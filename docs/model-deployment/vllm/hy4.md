@@ -522,7 +522,10 @@ docker exec -it hy4-p bash
 使用此镜像后，在 P 容器内安装以下版本插件，再启动服务：
 
 ```bash
-pip install vllm-hcu==0.25.1+dtk2604.torch2110.2611121359.g55130a -i https://pypi.sourcefind.cn/nightly/dtk/
+pip uninstall vllm_hcu -y
+pip uninstall deepgemm -y
+pip install http://42.228.13.241:18000/Jenkins/vllm_hcu-0.25.1%2Bdas.2bc9dd8.dtk26041-cp310-cp310-linux_x86_64.whl
+pip install http://42.228.13.241:18000/customized/deepgemm/dtk-26.04/deepgemm-2.1.0%2Bdas.dtk2604.4c43c1f.torch2110.2611241738.g4c43c1-cp310-cp310-manylinux_2_28_x86_64.whl
 ```
 
 #### 启动服务
@@ -545,6 +548,11 @@ export HY4_EXPERIMENTAL_STATIC_R16=1
 export LIGHTOP_MQA_LOGITS_BETA=1
 export TOKENIZERS_PARALLELISM=true
 export RAYON_NUM_THREADS=4
+export HSA_CO_DMACOPY_SIZE=67108864
+export W4A8_GRID=192
+export W4A8_NDISP=48
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export HY4_MEGA_FUSE_EPLB=1
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -552,7 +560,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --host 0.0.0.0 \
   --tensor-parallel-size 1 \
   --enable-expert-parallel \
-  --moe-backend deep_gemm \
+  --moe-backend deep_gemm_mega_moe \
   --enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true}' \
@@ -592,7 +600,7 @@ vllm bench serve \
   --prefix-repetition-prefix-len 79050 \
   --prefix-repetition-suffix-len 5950 \
   --prefix-repetition-output-len 1 \
-  --request-rate 2.55 \
+  --request-rate 3.08 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
@@ -626,7 +634,7 @@ vllm bench serve \
   --prefix-repetition-prefix-len 79050 \
   --prefix-repetition-suffix-len 5950 \
   --prefix-repetition-output-len 1 \
-  --request-rate 2.55 \
+  --request-rate 3.08 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
@@ -711,12 +719,15 @@ docker exec -it hy4-d bash
 使用此镜像后，在 D 容器内安装以下版本插件，再启动服务：
 
 ```bash
-pip install vllm-hcu==0.25.1+dtk2604.torch2110.2611121359.g55130a -i https://pypi.sourcefind.cn/nightly/dtk/
+pip uninstall vllm_hcu -y
+pip uninstall deepgemm -y
+pip install http://42.228.13.241:18000/Jenkins/vllm_hcu-0.25.1%2Bdas.2bc9dd8.dtk26041-cp310-cp310-linux_x86_64.whl
+pip install http://42.228.13.241:18000/customized/deepgemm/dtk-26.04/deepgemm-2.1.0%2Bdas.dtk2604.4c43c1f.torch2110.2611241738.g4c43c1-cp310-cp310-manylinux_2_28_x86_64.whl
 ```
 
 #### 启动服务
 
-`DecodeBenchConnector` 填充模拟 KV；MTP3 平均接受长度设为 2.95（含 bonus，对应约 65% draft token 接受率）。
+`DecodeBenchConnector` 填充模拟 KV；MTP3 平均接受长度设为 3.10（含 bonus，对应约 70% draft token 接受率）。
 
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
@@ -729,6 +740,9 @@ export VLLM_HCU_USE_FUSED_RMS_QUANT=1
 export VLLM_HCU_ENABLE_HYV4_ATTN_INPUT_OVERLAP=1
 export VLLM_HCU_ENABLE_BYTELEVEL_DETOKENIZER_TAIL=1
 export TOKENIZERS_PARALLELISM=false
+export VLLM_MOE_ROUTING_SIMULATION_STRATEGY=hcu_eplb_balancedness
+export VLLM_HCU_MOE_ROUTING_SIMULATION_BALANCEDNESS=0.6
+export VLLM_RANDOMIZE_DP_DUMMY_INPUTS=1
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -739,7 +753,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --moe-backend deep_gemm \
   --no-enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true,"rejection_sample_method":"synthetic","synthetic_acceptance_length":2.95}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true,"rejection_sample_method":"synthetic","synthetic_acceptance_length":3.10}' \
   --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
   --reasoning-parser hy_v4 \
   --enable-auto-tool-choice \
@@ -811,7 +825,6 @@ vllm bench serve \
   --random-output-len 1200 \
   --random-prefix-len 0 \
   --random-range-ratio 0 \
-  --request-rate 2.55 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
@@ -821,7 +834,7 @@ vllm bench serve \
   --host 127.0.0.1 \
   --port 8000 \
   --num-prompts 2920 \
-  --max-concurrency 146 \
+  --max-concurrency 128 \
   --ignore-eos \
   --trust-remote-code \
   --seed 0 \
