@@ -188,6 +188,10 @@ docker exec -it hy4-d bash
 
 ```bash
 pip install vllm-hcu==0.25.1+dtk2604.torch2110.2611121359.g55130a -i https://pypi.sourcefind.cn/nightly/dtk/
+pip uninstall vllm_hcu -y
+pip uninstall deepgemm -y
+pip install http://42.228.13.241:18000/Jenkins/vllm_hcu-0.25.1%2Bdas.2bc9dd8.dtk26041-cp310-cp310-linux_x86_64.whl
+pip install http://42.228.13.241:18000/customized/deepgemm/dtk-26.04/deepgemm-2.1.0%2Bdas.dtk2604.4c43c1f.torch2110.2611241738.g4c43c1-cp310-cp310-manylinux_2_28_x86_64.whl
 ```
 
 #### P node
@@ -199,7 +203,7 @@ export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_USE_MODELSCOPE=1
 export VLLM_HOST_IP="$P_NODE_IP"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18998
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=0
 export ROCSHMEM_GDR_DISABLE_XDP=1
 export DEEP_EP_NORMAL_MNVL=1
 export VLLM_DEEPEP_BUFFER_SIZE_MB=4096
@@ -214,6 +218,15 @@ export HY4_EXPERIMENTAL_STATIC_R16=1
 export LIGHTOP_MQA_LOGITS_BETA=1
 export TOKENIZERS_PARALLELISM=true
 export RAYON_NUM_THREADS=4
+export HSA_CO_DMACOPY_SIZE=67108864
+export W4A8_GRID=192
+export W4A8_NDISP=48
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export HY4_MEGA_FUSE_EPLB=1
+export MC_ENABLE_HCA_PEER_AFFINITY=1
+export MC_GID_INDEX=3
+export MC_NIC_PEER_AFFINITY="mlx5_bond_0=mlx5_bond_0;mlx5_bond_1=mlx5_bond_6;mlx5_bond_2=mlx5_bond_8;mlx5_bond_3=mlx5_bond_7;mlx5_bond_4=mlx5_bond_4;mlx5_bond_5=mlx5_bond_14;mlx5_bond_6=mlx5_bond_11;mlx5_bond_7=mlx5_bond_15;mlx5_bond_8=mlx5_bond_3;mlx5_bond_9=mlx5_bond_12;mlx5_bond_10=mlx5_bond_2;mlx5_bond_11=mlx5_bond_10;mlx5_bond_12=mlx5_bond_5;mlx5_bond_13=mlx5_bond_13;mlx5_bond_14=mlx5_bond_1;mlx5_bond_15=mlx5_bond_9"
+export MC_TE_FILTERS=mlx5_bond_0,mlx5_bond_1,mlx5_bond_2,mlx5_bond_3,mlx5_bond_4,mlx5_bond_5,mlx5_bond_6,mlx5_bond_7,mlx5_bond_8,mlx5_bond_9,mlx5_bond_10,mlx5_bond_11,mlx5_bond_12,mlx5_bond_13,mlx5_bond_14,mlx5_bond_15
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -221,7 +234,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --host 0.0.0.0 \
   --tensor-parallel-size 1 \
   --enable-expert-parallel \
-  --moe-backend deep_gemm \
+  --moe-backend deep_gemm_mega_moe \
   --enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true}' \
@@ -253,7 +266,7 @@ export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_USE_MODELSCOPE=1
 export VLLM_HOST_IP="$D_NODE_IP"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18999
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=0
 export ROCSHMEM_IPC_MNVL=1
 export VLLM_DEEPEP_BUFFER_SIZE_MB=0
 export GPU_MAX_HW_QUEUES=3
@@ -261,6 +274,13 @@ export VLLM_HCU_USE_FUSED_RMS_QUANT=1
 export VLLM_HCU_ENABLE_HYV4_ATTN_INPUT_OVERLAP=1
 export VLLM_HCU_ENABLE_BYTELEVEL_DETOKENIZER_TAIL=1
 export TOKENIZERS_PARALLELISM=false
+export VLLM_MOE_ROUTING_SIMULATION_STRATEGY=hcu_eplb_balancedness
+export VLLM_HCU_MOE_ROUTING_SIMULATION_BALANCEDNESS=0.6
+export VLLM_RANDOMIZE_DP_DUMMY_INPUTS=1
+export MC_ENABLE_HCA_PEER_AFFINITY=1
+export MC_NIC_PEER_AFFINITY="mlx5_bond_0=mlx5_bond_0;mlx5_bond_1=mlx5_bond_14;mlx5_bond_2=mlx5_bond_10;mlx5_bond_3=mlx5_bond_8;mlx5_bond_4=mlx5_bond_4;mlx5_bond_5=mlx5_bond_12;mlx5_bond_6=mlx5_bond_1;mlx5_bond_7=mlx5_bond_3;mlx5_bond_8=mlx5_bond_2;mlx5_bond_9=mlx5_bond_15;mlx5_bond_10=mlx5_bond_11;mlx5_bond_11=mlx5_bond_6;mlx5_bond_12=mlx5_bond_9;mlx5_bond_13=mlx5_bond_13;mlx5_bond_14=mlx5_bond_5;mlx5_bond_15=mlx5_bond_7"
+export MC_GID_INDEX=3
+export MC_TE_FILTERS=mlx5_bond_0,mlx5_bond_1,mlx5_bond_2,mlx5_bond_3,mlx5_bond_4,mlx5_bond_5,mlx5_bond_6,mlx5_bond_7,mlx5_bond_8,mlx5_bond_9,mlx5_bond_10,mlx5_bond_11,mlx5_bond_12,mlx5_bond_13,mlx5_bond_14,mlx5_bond_15
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -271,7 +291,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --moe-backend deep_gemm \
   --enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true,"rejection_sample_method":"synthetic","synthetic_acceptance_length":3.10}' \
   --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
   --reasoning-parser hy_v4 \
   --enable-auto-tool-choice \
@@ -389,7 +409,7 @@ vllm bench serve \
   --prefix-repetition-prefix-len 79050 \
   --prefix-repetition-suffix-len 5950 \
   --prefix-repetition-output-len 1200 \
-  --request-rate 2.55 \
+  --request-rate 2.80 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
