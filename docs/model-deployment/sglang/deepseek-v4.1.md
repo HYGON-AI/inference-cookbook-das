@@ -101,8 +101,7 @@ sglang serve \
  --enable-single-batch-overlap \
  --speculative-moe-a2a-backend deepep \
  --speculative-moe-runner-backend deep_gemm \
- --disable-radix-cache \
- 2>&1 | tee running_dpsk-v41_nmz20_decode_nodisagg.log
+ --disable-radix-cache
 ```
 
 ### DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 1P1D BW1100 16x SGLang 0.5.18
@@ -178,8 +177,7 @@ sglang serve \
  --disable-radix-cache \
  --init-expert-location ./C-r32-ht.pt \
  --ep-num-redundant-experts 32 \
- --ep-dispatch-algorithm lp \
- 2>&1 | tee running_dpsk-v41_nmz2_prefill.log
+ --ep-dispatch-algorithm lp
 ```
 
 #### prefill(l3直通）- CP8EP8
@@ -274,9 +272,6 @@ export MASTER_METRICS_PORT="${MASTER_METRICS_PORT:-9014}"
 export METADATA_BIND_HOST="${METADATA_BIND_HOST:-$NODE_IP}"
 export METADATA_PORT="${METADATA_PORT:-8095}"
 export CLIENT_TTL="${CLIENT_TTL:-60}"
-export RUN_TS="${RUN_TS:-$(date +%Y%m%d_%H%M%S)}"
-
-mkdir -p "$SCRIPT_DIR/log/master"
 
 command -v mooncake_master >/dev/null 2>&1 || {
   echo "mooncake_master was not found in PATH" >&2
@@ -292,8 +287,7 @@ exec mooncake_master \
   --http_metadata_server_port="$METADATA_PORT" \
   --client_ttl="$CLIENT_TTL" \
   --logtostderr=true \
-  --minloglevel=0 \
-  2>&1 | tee "$SCRIPT_DIR/log/master/master_${RUN_TS}.log"
+  --minloglevel=0
 
 ```
 
@@ -323,11 +317,8 @@ export MC_ALLOWED_IBV_DEVICES="${MC_ALLOWED_IBV_DEVICES:-$RDMA_DEVICES}"
 export MC_ENABLE_DEST_DEVICE_AFFINITY="${MC_ENABLE_DEST_DEVICE_AFFINITY:-1}"
 export MC_IB_GID_INDEX="${MC_IB_GID_INDEX:-0}"
 export MC_IB_PCI_RELAXED_ORDERING="${MC_IB_PCI_RELAXED_ORDERING:-0}"
-export RUN_TS="${RUN_TS:-$(date +%Y%m%d_%H%M%S)}"
 export MC_MS_AUTO_DISC=1
 export MC_CUSTOM_TOPO_JSON=/mooncake-topo-custom.json
-
-mkdir -p "$SCRIPT_DIR/log/store/p0"
 
 command -v mooncake_client >/dev/null 2>&1 || {
   echo "mooncake_client was not found in PATH" >&2
@@ -343,8 +334,7 @@ exec env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
   --device_names="$RDMA_DEVICES" \
   --global_segment_size="$STORE_GLOBAL_SEGMENT_SIZE" \
   --enable_http_server=true \
-  --http_port="$STORE_HTTP_PORT" \
-  2>&1 | tee "$SCRIPT_DIR/log/store/store_${RUN_TS}.log"
+  --http_port="$STORE_HTTP_PORT"
 
 ```
 
@@ -429,8 +419,7 @@ sglang serve \
  --init-expert-location eplb_fp8_runB64_r32.pt \
  --ep-num-redundant-experts 32 \
  --ep-dispatch-algorithm lp \
- --enable-unified-cache-external-linker \
- 2>&1 | tee running_dpsk-v41_nmz20_prefill.log
+ --enable-unified-cache-external-linker
 ```
 
 #### D node DP8EP8
@@ -503,8 +492,7 @@ sglang serve \
  --disaggregation-mode decode \
  --disaggregation-transfer-backend mooncake \
  --disaggregation-bootstrap-port 8998 \
- --disable-radix-cache \
- 2>&1 | tee running_dpsk-v41_nmz22_decode.log
+ --disable-radix-cache
 ```
 
 #### Decode - DP16EP16
@@ -571,8 +559,7 @@ exec sglang serve \
  --init-expert-location /home/eplb_decode_ep16_r32.pt \
  --ep-num-redundant-experts 32 \
  --ep-dispatch-algorithm lp \
- --disable-radix-cache \
- 2>&1 | tee running_dpsk-v41_dp16_decode.log
+ --disable-radix-cache
 ```
 
 ### DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 1P1D scalex40-3G 40x SGLang 0.5.18
@@ -716,7 +703,6 @@ export SGLANG_SIMULATE_ACC_METHOD=match-expected
 export SGLANG_HCU_FUSED_MHC_BOUNDARY=1
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 
-mkdir -p ./log
 exec sglang serve \
   --model-path hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8/ \
   --tp-size 32 \
@@ -759,8 +745,7 @@ exec sglang serve \
   --ep-num-redundant-experts 32 \
   --eplb-algorithm auto \
   --numa-node 0 5 3 2 \
-  --tokenizer-worker-num 4 \
-  > "./log/node_${rank}_$(TZ=Asia/Shanghai date +%Y%m%d_%H%M%S).log" 2>&1
+  --tokenizer-worker-num 4
 ```
 
 ### DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 IFB BW1000 8x SGLang 0.5.18
@@ -822,8 +807,7 @@ sglang serve \
     --speculative-algorithm DSPARK \
     --speculative-dspark-block-size 5 \
     --speculative-moe-a2a-backend deepep \
-    --speculative-moe-runner-backend deep_gemm \
-    2>&1 | tee "running_dpsk-v41_DP8EP8_${the_host}.log"
+    --speculative-moe-runner-backend deep_gemm
 ```
 
 ### DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 1P1D BW1000 16x SGLang 0.5.18
@@ -878,8 +862,6 @@ readonly MODEL_PATH=${2:-/hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8}
 readonly CPU_OFFLOAD_GB=${CPU_OFFLOAD_GB:-0}
 readonly DIST_TIMEOUT=${DIST_TIMEOUT:-1800}
 
-the_host=$(hostname)
-
 sglang serve \
     --model-path "$MODEL_PATH" \
     --tp-size 8 \
@@ -912,8 +894,7 @@ sglang serve \
     --speculative-algorithm DSPARK \
     --speculative-dspark-block-size 5 \
     --speculative-moe-a2a-backend deepep \
-    --speculative-moe-runner-backend deep_gemm \
-    2>&1 | tee "running_dpsk-v41_PD_P_CP8EP8_${the_host}.log"
+    --speculative-moe-runner-backend deep_gemm
 ```
 
 #### Prefill(l3直通)
@@ -1104,9 +1085,6 @@ export MASTER_METRICS_PORT="${MASTER_METRICS_PORT:-9014}"
 export METADATA_BIND_HOST="${METADATA_BIND_HOST:-$NODE_IP}"
 export METADATA_PORT="${METADATA_PORT:-8095}"
 export CLIENT_TTL="${CLIENT_TTL:-60}"
-export RUN_TS="${RUN_TS:-$(date +%Y%m%d_%H%M%S)}"
-
-mkdir -p "$SCRIPT_DIR/log/master"
 
 command -v mooncake_master >/dev/null 2>&1 || {
   echo "mooncake_master was not found in PATH" >&2
@@ -1122,8 +1100,7 @@ exec mooncake_master \
   --http_metadata_server_port="$METADATA_PORT" \
   --client_ttl="$CLIENT_TTL" \
   --logtostderr=true \
-  --minloglevel=0 \
-  2>&1 | tee "$SCRIPT_DIR/log/master/master_${RUN_TS}.log"
+  --minloglevel=0
 
 ```
 
@@ -1153,11 +1130,8 @@ export MC_ALLOWED_IBV_DEVICES="${MC_ALLOWED_IBV_DEVICES:-$RDMA_DEVICES}"
 export MC_ENABLE_DEST_DEVICE_AFFINITY="${MC_ENABLE_DEST_DEVICE_AFFINITY:-1}"
 export MC_IB_GID_INDEX="${MC_IB_GID_INDEX:-0}"
 export MC_IB_PCI_RELAXED_ORDERING="${MC_IB_PCI_RELAXED_ORDERING:-0}"
-export RUN_TS="${RUN_TS:-$(date +%Y%m%d_%H%M%S)}"
 export MC_MS_AUTO_DISC=1
 export MC_CUSTOM_TOPO_JSON=/mooncake-topo-custom.json
-
-mkdir -p "$SCRIPT_DIR/log/store/p0"
 
 command -v mooncake_client >/dev/null 2>&1 || {
   echo "mooncake_client was not found in PATH" >&2
@@ -1173,8 +1147,7 @@ exec env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
   --device_names="$RDMA_DEVICES" \
   --global_segment_size="$STORE_GLOBAL_SEGMENT_SIZE" \
   --enable_http_server=true \
-  --http_port="$STORE_HTTP_PORT" \
-  2>&1 | tee "$SCRIPT_DIR/log/store/store_${RUN_TS}.log"
+  --http_port="$STORE_HTTP_PORT"
 
 ```
 
@@ -1230,8 +1203,6 @@ readonly MODEL_PATH=${2:-/hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8}
 readonly CPU_OFFLOAD_GB=${CPU_OFFLOAD_GB:-0}
 readonly DIST_TIMEOUT=${DIST_TIMEOUT:-1800}
 
-the_host=$(hostname)
-
 sglang serve \
     --model-path "$MODEL_PATH" \
     --tp-size 8 \
@@ -1263,8 +1234,7 @@ sglang serve \
     --speculative-dspark-block-size 5 \
     --speculative-moe-a2a-backend deepep \
     --speculative-moe-runner-backend deep_gemm \
-    --enable-unified-cache-external-linker \
-    2>&1 | tee "running_dpsk-v41_PD_P_CP8EP8_${the_host}.log"
+    --enable-unified-cache-external-linker
 
 ```
 
@@ -1318,8 +1288,6 @@ readonly CPU_OFFLOAD_GB=${CPU_OFFLOAD_GB:-0}
 readonly DIST_TIMEOUT=${DIST_TIMEOUT:-1800}
 readonly BOOTSTRAP_PORT=${BOOTSTRAP_PORT:-8998}
 
-the_host=$(hostname)
-
 sglang serve \
     --model-path "$MODEL_PATH" \
     --tp-size 8 \
@@ -1351,8 +1319,7 @@ sglang serve \
     --disaggregation-ib-device shca_0,shca_1,shca_2,shca_3 \
     --disaggregation-mode decode \
     --disaggregation-transfer-backend mooncake \
-    --disaggregation-bootstrap-port "$BOOTSTRAP_PORT" \
-    2>&1 | tee "running_dpsk-v41_PD_D_DP8EP8_${the_host}.log"
+    --disaggregation-bootstrap-port "$BOOTSTRAP_PORT"
 ```
 
 ### DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 EPD BW1000 17x SGLang 0.5.18
@@ -1450,8 +1417,6 @@ if (( ${#gpu_list[@]} < NUM_ENCODERS )); then
     exit 1
 fi
 
-the_host=$(hostname)
-
 launch_encoder() {
     local idx=$1 gpu=$2 port=$3
     HIP_VISIBLE_DEVICES="$gpu" sglang serve \
@@ -1468,8 +1433,7 @@ launch_encoder() {
         --mm-attention-backend "$MM_ATTN_BACKEND" \
         --enable-prefix-mm-cache \
         --dist-timeout "$DIST_TIMEOUT" \
-        --watchdog-timeout "$WATCHDOG_TIMEOUT" \
-        2>&1 | tee "running_dpsk-v41_PD_E_TP1_ENCODER_${the_host}_${idx}.log"
+        --watchdog-timeout "$WATCHDOG_TIMEOUT"
 }
 
 if (( NUM_ENCODERS == 1 )); then
@@ -1554,8 +1518,6 @@ export MC_ALLOWED_IBV_DEVICES="${MC_ALLOWED_IBV_DEVICES:-$IB_DEVICE}"
 export SGLANG_HOST_IP="${SGLANG_HOST_IP:-$PREFILL_HOST}"
 export SGLANG_LOCAL_IP_NIC="${SGLANG_LOCAL_IP_NIC:-$NET_IFNAME}"
 export SGLANG_EMBEDDING_POOL_SIZE_MB=512
-the_host=$(hostname)
-
 sglang serve \
     --model-path "$MODEL_PATH" \
     --tp-size 8 \
@@ -1593,8 +1555,7 @@ sglang serve \
     --speculative-algorithm DSPARK \
     --speculative-dspark-block-size 5 \
     --speculative-moe-a2a-backend deepep \
-    --speculative-moe-runner-backend deep_gemm \
-    2>&1 | tee "running_dpsk-v41_PD_P_CP8EP8_${the_host}.log"
+    --speculative-moe-runner-backend deep_gemm
 
 ```
 
@@ -1653,8 +1614,6 @@ export UCX_NET_DEVICES="${UCX_NET_DEVICES:-$IB_DEVICE}"
 export MC_ALLOWED_IBV_DEVICES="${MC_ALLOWED_IBV_DEVICES:-$IB_DEVICE}"
 export SGLANG_HOST_IP="${SGLANG_HOST_IP:-$DECODE_HOST}"
 export SGLANG_LOCAL_IP_NIC="${SGLANG_LOCAL_IP_NIC:-$NET_IFNAME}"
-the_host=$(hostname)
-
 sglang serve \
     --model-path "$MODEL_PATH" \
     --tp-size 8 \
@@ -1689,9 +1648,7 @@ sglang serve \
     --speculative-algorithm DSPARK \
     --speculative-dspark-block-size 5 \
     --speculative-moe-a2a-backend deepep \
-    --speculative-moe-runner-backend deep_gemm \
-
-    2>&1 | tee "running_dpsk-v41_PD_D_TP8EP8_lowlatency_dspark_fractionstatic_0.80_${the_host}.log"
+    --speculative-moe-runner-backend deep_gemm
 
 ```
 
@@ -1749,8 +1706,6 @@ readonly MODEL_PATH=${2:-/hygon/DeepSeek-V4.1-Flash-Channel-INT4-w4a8}
 readonly CPU_OFFLOAD_GB=${CPU_OFFLOAD_GB:-0}
 readonly DIST_TIMEOUT=${DIST_TIMEOUT:-1800}
 
-the_host=$(hostname)
-
 sglang serve \
     --model-path "$MODEL_PATH" \
     --tp-size 4 \
@@ -1782,8 +1737,7 @@ sglang serve \
     --speculative-moe-runner-backend deep_gemm \
     --disaggregation-ib-device "$RDMA_DEVICES" \
     --disaggregation-mode prefill \
-    --disaggregation-transfer-backend mooncake \
-    2>&1 | tee "running_dpsk-v41_PD_P_CP4EP4_layersplit_sbo_dspark_fractionstatic_0.85_${the_host}.log"
+    --disaggregation-transfer-backend mooncake
 ```
 
 #### D node
@@ -1841,8 +1795,6 @@ readonly CPU_OFFLOAD_GB=${CPU_OFFLOAD_GB:-0}
 readonly DIST_TIMEOUT=${DIST_TIMEOUT:-1800}
 readonly BOOTSTRAP_PORT=${BOOTSTRAP_PORT:-8998}
 
-the_host=$(hostname)
-
 sglang serve \
     --model-path "$MODEL_PATH" \
     --tp-size 4 \
@@ -1873,8 +1825,7 @@ sglang serve \
     --disaggregation-ib-device "$RDMA_DEVICES" \
     --disaggregation-mode decode \
     --disaggregation-transfer-backend mooncake \
-    --disaggregation-bootstrap-port "$BOOTSTRAP_PORT" \
-    2>&1 | tee "running_dpsk-v41_PD_D_DP4EP4_DSPARK_${the_host}.log"
+    --disaggregation-bootstrap-port "$BOOTSTRAP_PORT"
 ```
 
 
