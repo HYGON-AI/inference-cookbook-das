@@ -8,13 +8,13 @@ DeepSeek-V4.1 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V
 
 | 模型权重                                                     | 量化方式  | SGLang 镜像 | 推荐硬件 | 卡数  | 部署方式 | 启动命令                                                     |
 | ------------------------------------------------------------ | --------- | ----------- | -------- | ----- | -------- | ------------------------------------------------------------ |
-| [hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8) | FP8 W8A8  | [0.5.18](../docker_images.md) | BW1100   | 8     | IFB      | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
-|  | FP8 W8A8  | [0.5.18](../docker_images.md) | BW1100   | 16    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-bw1100-16x-sglang-0518) |
-|                                                              | FP8 W8A8  | [0.5.18](../docker_images.md) | scalex40-3G | 40    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-scalex40-3g-40x-sglang-0518) |
-| [hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8) | INT4-W4A8 | [0.5.18](../docker_images.md) | BW1000   | 8     | IFB      | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-ifb-bw1000-8x-sglang-0518) |
-|                                                              | INT4-W4A8 | [0.5.18](../docker_images.md) | BW1000   | 16    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-1p1d-bw1000-16x-sglang-0518) |
-|                                                              | INT4-W4A8 | [0.5.18](../docker_images.md) | BW1000   | 17 | EPD      | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-epd-bw1000-17x-sglang-0518) |
-| [hygon/DeepSeek-V4.1-Flash-Channel-INT4-w4a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-Channel-INT4-w4a8) | INT4-W4A8 | [0.5.18](../docker_images.md) | BW1100   | 8     | 1P1D     | [**`>_`**](#deepseek-v41-flash-channel-int4-w4a8-1p1d-bw1100-8x-sglang-0518) |
+| [hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8) | FP8 W8A8  |  | BW1100   | 8     | IFB      | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
+|  | FP8 W8A8  |  | BW1100   | 16    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-bw1100-16x-sglang-0518) |
+|                                                              | FP8 W8A8  |  | scalex40-3G | 40    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-scalex40-3g-40x-sglang-0518) |
+| [hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8) | INT4-W4A8 |  | BW1000   | 8     | IFB      | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-ifb-bw1000-8x-sglang-0518) |
+|                                                              | INT4-W4A8 |  | BW1000   | 16    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-1p1d-bw1000-16x-sglang-0518) |
+|                                                              | INT4-W4A8 |  | BW1000   | 17 | EPD      | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-epd-bw1000-17x-sglang-0518) |
+| [hygon/DeepSeek-V4.1-Flash-Channel-INT4-w4a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-Channel-INT4-w4a8) | INT4-W4A8 |  | BW1100   | 8     | 1P1D     | [**`>_`**](#deepseek-v41-flash-channel-int4-w4a8-1p1d-bw1100-8x-sglang-0518) |
 
 ## DeepEP 配置
 
