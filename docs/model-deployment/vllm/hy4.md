@@ -187,11 +187,12 @@ docker exec -it hy4-d bash
 使用此镜像后，P、D 两端均需在容器内安装以下版本插件，再启动服务：
 
 ```bash
-pip install vllm-hcu==0.25.1+dtk2604.torch2110.2611121359.g55130a -i https://pypi.sourcefind.cn/nightly/dtk/
 pip uninstall vllm_hcu -y
 pip uninstall deepgemm -y
-pip install http://42.228.13.241:18000/Jenkins/vllm_hcu-0.25.1%2Bdas.2bc9dd8.dtk26041-cp310-cp310-linux_x86_64.whl
-pip install http://42.228.13.241:18000/customized/deepgemm/dtk-26.04/deepgemm-2.1.0%2Bdas.dtk2604.4c43c1f.torch2110.2611241738.g4c43c1-cp310-cp310-manylinux_2_28_x86_64.whl
+pip uninstall flash_mla -y
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/b0a/7c1ff95999a2a/vllm_hcu-0.25.1%2Bdtk2604.torch2110.2612021558.g646085-cp310-cp310-linux_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/customer/2604/5ca/c65bd863d623f/deepgemm-2.1.0%2Bdtk2604.torch2110.2612021346.g1c322d-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/f9f/e32752b2ccfbf/flash_mla-1.2.0%2Bdtk2604.torch2110.2611242128.gcbe4a0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
 ```
 
 #### P node
@@ -223,6 +224,10 @@ export W4A8_GRID=192
 export W4A8_NDISP=48
 export NCCL_GRAPH_MIXING_SUPPORT=1
 export HY4_MEGA_FUSE_EPLB=1
+export VLLM_HCU_HYV4_D576_MLS=1
+export FLASH_MLA_ENABLE_MLS_RESIDENT_PREFILL=1
+unset FLASH_MLA_DISABLE_DSA_MLS_PREFILL
+export W4A8_HANG_FIX=1
 export MC_ENABLE_HCA_PEER_AFFINITY=1
 export MC_GID_INDEX=3
 export MC_NIC_PEER_AFFINITY="mlx5_bond_0=mlx5_bond_0;mlx5_bond_1=mlx5_bond_6;mlx5_bond_2=mlx5_bond_8;mlx5_bond_3=mlx5_bond_7;mlx5_bond_4=mlx5_bond_4;mlx5_bond_5=mlx5_bond_14;mlx5_bond_6=mlx5_bond_11;mlx5_bond_7=mlx5_bond_15;mlx5_bond_8=mlx5_bond_3;mlx5_bond_9=mlx5_bond_12;mlx5_bond_10=mlx5_bond_2;mlx5_bond_11=mlx5_bond_10;mlx5_bond_12=mlx5_bond_5;mlx5_bond_13=mlx5_bond_13;mlx5_bond_14=mlx5_bond_1;mlx5_bond_15=mlx5_bond_9"
@@ -544,8 +549,10 @@ docker exec -it hy4-p bash
 ```bash
 pip uninstall vllm_hcu -y
 pip uninstall deepgemm -y
-pip install http://42.228.13.241:18000/Jenkins/vllm_hcu-0.25.1%2Bdas.2bc9dd8.dtk26041-cp310-cp310-linux_x86_64.whl
-pip install http://42.228.13.241:18000/customized/deepgemm/dtk-26.04/deepgemm-2.1.0%2Bdas.dtk2604.4c43c1f.torch2110.2611241738.g4c43c1-cp310-cp310-manylinux_2_28_x86_64.whl
+pip uninstall flash_mla -y
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/b0a/7c1ff95999a2a/vllm_hcu-0.25.1%2Bdtk2604.torch2110.2612021558.g646085-cp310-cp310-linux_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/customer/2604/5ca/c65bd863d623f/deepgemm-2.1.0%2Bdtk2604.torch2110.2612021346.g1c322d-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/f9f/e32752b2ccfbf/flash_mla-1.2.0%2Bdtk2604.torch2110.2611242128.gcbe4a0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
 ```
 
 #### 启动服务
@@ -573,6 +580,10 @@ export W4A8_GRID=192
 export W4A8_NDISP=48
 export NCCL_GRAPH_MIXING_SUPPORT=1
 export HY4_MEGA_FUSE_EPLB=1
+export VLLM_HCU_HYV4_D576_MLS=1
+export FLASH_MLA_ENABLE_MLS_RESIDENT_PREFILL=1
+unset FLASH_MLA_DISABLE_DSA_MLS_PREFILL
+export W4A8_HANG_FIX=1
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -741,8 +752,10 @@ docker exec -it hy4-d bash
 ```bash
 pip uninstall vllm_hcu -y
 pip uninstall deepgemm -y
-pip install http://42.228.13.241:18000/Jenkins/vllm_hcu-0.25.1%2Bdas.2bc9dd8.dtk26041-cp310-cp310-linux_x86_64.whl
-pip install http://42.228.13.241:18000/customized/deepgemm/dtk-26.04/deepgemm-2.1.0%2Bdas.dtk2604.4c43c1f.torch2110.2611241738.g4c43c1-cp310-cp310-manylinux_2_28_x86_64.whl
+pip uninstall flash_mla -y
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/b0a/7c1ff95999a2a/vllm_hcu-0.25.1%2Bdtk2604.torch2110.2612021558.g646085-cp310-cp310-linux_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/customer/2604/5ca/c65bd863d623f/deepgemm-2.1.0%2Bdtk2604.torch2110.2612021346.g1c322d-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/f9f/e32752b2ccfbf/flash_mla-1.2.0%2Bdtk2604.torch2110.2611242128.gcbe4a0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
 ```
 
 #### 启动服务
