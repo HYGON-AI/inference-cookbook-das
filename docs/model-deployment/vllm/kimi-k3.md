@@ -129,7 +129,6 @@ vllm serve hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 \
   --node-rank 1 \
   --master-addr "${MASTER_ADDR}" \
   --master-port "${MASTER_PORT}" \
-  --headless \
   --quantization slimquant_w4a8 \
   --moe-backend aiter \
   -cc.pass_config.fuse_allreduce_rms=False \
@@ -160,7 +159,6 @@ vllm serve hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 \
   --node-rank 2 \
   --master-addr "${MASTER_ADDR}" \
   --master-port "${MASTER_PORT}" \
-  --headless \
   --quantization slimquant_w4a8 \
   --moe-backend aiter \
   -cc.pass_config.fuse_allreduce_rms=False \
