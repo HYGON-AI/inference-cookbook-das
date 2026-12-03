@@ -352,7 +352,7 @@
       <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/kimi-k2.md">✅</a></td>
     </tr>
     <tr>
-      <td rowspan="10" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg" height="40"/><br/>MiniMax</td>
+      <td rowspan="12" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg" height="40"/><br/>MiniMax</td>
       <td rowspan="2">MiniMax-M3</td>
       <td>vLLM</td>
       <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/minimax-m3.md">✅</a></td><td align="center">-</td>
@@ -360,6 +360,15 @@
     <tr>
       <td>SGLang</td>
       <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/minimax-m3.md">✅</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">MiniMax-M3.1</td>
+      <td>vLLM</td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/minimax-m31.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">MiniMax-M2.7</td>
@@ -510,10 +519,14 @@
       <td align="center">-</td><td align="center">✅</td><td align="center">✅</td>
     </tr>
     <tr>
-      <td rowspan="1" align="center"><img src="assets/sand.ai.png" height="40"/><br/>Sand.ai</td>
+      <td rowspan="2" align="center"><img src="assets/sand.ai.png" height="40"/><br/>Sand.ai</td>
       <td rowspan="1">MAGI-2-preview</td>
       <td>PyTorch</td>
       <td align="center">🚧</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/diffusion/magi-2-preview/MAGI-2-preview.md">✅</a></td><td align="center">🚧</td>
+    </tr>
+    <tr>
+      <td>MAGI-2-preview</td><td>vLLM-Omni</td>
+      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/magi2-preview.md">✅</a></td><td align="center">-</td>
     </tr>
     <tr>
       <td align="center">Google</td>
