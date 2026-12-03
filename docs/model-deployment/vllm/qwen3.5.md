@@ -1916,6 +1916,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
+export NCCL_GRAPH_MIXING_SUPPORT=1
 
 vllm serve Qwen/Qwen3.5-397B-A17B \
   --trust-remote-code \
@@ -1943,6 +1944,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
+export NCCL_GRAPH_MIXING_SUPPORT=1
 
 vllm serve Qwen/Qwen3.5-397B-A17B \
   --trust-remote-code \
