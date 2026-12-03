@@ -519,6 +519,18 @@
       <td align="center">-</td><td align="center">✅</td><td align="center">✅</td>
     </tr>
     <tr>
+      <td align="center">inclusionAI</td>
+      <td>Ming-Image-0.2-Design</td>
+      <td>SGLang Diffusion</td>
+      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/ming-image-0.2.md">✅</a></td><td align="center">-</td>
+    </tr>
+    <tr>
+      <td align="center">Lightricks</td>
+      <td>LTX-2.5 (Distilled)</td>
+      <td>SGLang Diffusion</td>
+      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/ltx-2.5.md">✅</a></td><td align="center">-</td>
+    </tr>
+    <tr>
       <td rowspan="2" align="center"><img src="assets/sand.ai.png" height="40"/><br/>Sand.ai</td>
       <td rowspan="1">MAGI-2-preview</td>
       <td>PyTorch</td>
