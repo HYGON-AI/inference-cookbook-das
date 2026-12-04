@@ -289,7 +289,7 @@
       <td rowspan="5" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png" height="40"/><br/>Tencent</td>
       <td rowspan="2">Hy4</td>
       <td>vLLM</td>
-      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/hy4.md">✅</a></td>
+      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/hy4.md#hy4-flash-channel-int4-w4a8-ifb-bw1000-4x-vllm-0330">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/hy4.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
