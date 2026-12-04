@@ -149,41 +149,19 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
 
 #### 环境准备
 
-在宿主机的 `/data/models/Hy4-flash-Channel-INT4-w4a8` 准备完整模型目录，包含配置、分词器和全部 safetensors 权重。下文统一使用此路径；使用其他路径时同步调整服务端和客户端的模型路径。
+镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261203-2241`。
+
+以下命令均在已配置好 HCU 设备和驱动访问的容器内执行，使用前确认 GPU 0–3 可用。
+
+确保容器内的 `/data/models/Hy4-flash-Channel-INT4-w4a8` 为完整模型目录，包含配置、分词器和全部 safetensors 权重。下文统一使用此路径；使用其他路径时同步调整服务端和客户端的模型路径。
 
 权重约 198 GiB，模型和工作目录应位于容量足够的存储上。Engram CPU offload 会使用主机内存，需要预留足够的可用内存。
 
-在本 cookbook 仓库根目录执行，准备工作目录和配套性能测试脚本：
+`/volume` 为容器内的可写工作目录。在容器中的本 cookbook 仓库根目录执行，准备目录和配套性能测试脚本：
 
 ```bash
-mkdir -p /data/hy4-flash-tp4
-cp docs/model-deployment/vllm/configs/hy4-flash/benchmark_tp4.py /data/hy4-flash-tp4/
-```
-
-#### 创建容器
-
-在宿主机执行，使用前确认 GPU 0–3 可用。
-
-```bash
-docker pull 42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261203-2241
-
-docker run --ipc=host --network=host \
-  --name=hy4-flash-w4a8-tp4 \
-  --privileged \
-  --device=/dev/kfd --device=/dev/dri \
-  --group-add video \
-  --cap-add=SYS_PTRACE \
-  --security-opt seccomp=unconfined \
-  -v /data:/data \
-  -v /data/hy4-flash-tp4:/volume \
-  -v /opt/hyhal:/opt/hyhal:ro \
-  -v /usr/local/hyhal:/usr/local/hyhal:ro \
-  --workdir /volume \
-  --ulimit stack=-1:-1 \
-  --ulimit memlock=-1:-1 \
-  -itd 42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261203-2241 bash
-
-docker exec -it hy4-flash-w4a8-tp4 bash
+mkdir -p /volume
+cp docs/model-deployment/vllm/configs/hy4-flash/benchmark_tp4.py /volume/
 ```
 
 #### 启动服务
@@ -232,13 +210,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 ### Hy4-flash-Channel-INT4-w4a8（TP4）
 
-在宿主机另开终端，进入 Flash 服务所在容器：
-
-```bash
-docker exec -it hy4-flash-w4a8-tp4 bash
-```
-
-等待服务初始化完成后执行：
+在服务所在容器的另一终端中，等待服务初始化完成后执行：
 
 ```bash
 curl -f http://127.0.0.1:8000/health
@@ -263,13 +235,7 @@ curl -fsS http://127.0.0.1:8000/v1/chat/completions \
 
 测试时保持该实例仅接收压测请求。重复使用同一种子前，在服务空闲时重启该实例以清空前缀缓存，再重新预热；结果目录应为新目录。
 
-在宿主机另开终端，进入 Flash 服务所在容器：
-
-```bash
-docker exec -it hy4-flash-w4a8-tp4 bash
-```
-
-在容器内执行：
+在服务所在容器的另一终端中执行：
 
 ```bash
 HIP_VISIBLE_DEVICES= python3 -u /volume/benchmark_tp4.py \
