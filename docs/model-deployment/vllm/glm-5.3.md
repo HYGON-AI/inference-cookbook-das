@@ -2,26 +2,26 @@
 
 ## 模型简介
 
-本文提供 GLM-5.3 系列模型在 BW1100、BW1000、K100_AI 上的 vLLM 0.28.1 部署命令，具体权重规格和支持平台见模型列表。
+本文提供 GLM-5.3 系列模型在 BW1100、BW1000、K100_AI 上的 vLLM 0.28.1(未发版) 部署命令，具体权重规格和支持平台见模型列表。
 
 ## 模型列表
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | ---- | -------- | -------- |
-| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
-| | FP8 W8A8 | 0.28.1 | BW1100 | 16 | 1P1D | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-1p1d-bw1100-16x-vllm-0281) |
-| [hygon/GLM-5.3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | FP8 W8A8 | 0.28.1 | BW1100（96G） | 16 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw110096g-16x-vllm-0281) |
-| [hygon/GLM-5.3-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | BW1000 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | K100_AI | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-k100_ai-8x-vllm-0281) |
-| [hygon/GLM-5.3-Channel-INT4-w4a16](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT4-w4a16) | INT4 W4A16 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-bw1100-8x-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | BW1000 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-bw1000-16x-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | K100_AI | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-k100_ai-16x-vllm-0281) |
-| [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | BW1100（96G） | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw110096g-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | BW1000 | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
+| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
+| | FP8 W8A8 | 0.28.1(未发版) | BW1100 | 16 | 1P1D | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-1p1d-bw1100-16x-vllm-0281) |
+| [hygon/GLM-5.3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
+|  | FP8 W8A8 | 0.28.1(未发版) | BW1100（96G） | 16 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw110096g-16x-vllm-0281) |
+| [hygon/GLM-5.3-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1(未发版) | BW1000 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1(未发版) | K100_AI | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-k100_ai-8x-vllm-0281) |
+| [hygon/GLM-5.3-Channel-INT4-w4a16](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT4-w4a16) | INT4 W4A16 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-bw1100-8x-vllm-0281) |
+|  | INT4 W4A16 | 0.28.1(未发版) | BW1000 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-bw1000-16x-vllm-0281) |
+|  | INT4 W4A16 | 0.28.1(未发版) | K100_AI | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-k100_ai-16x-vllm-0281) |
+| [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1(未发版) | BW1100（96G） | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw110096g-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1(未发版) | BW1000 | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1(未发版) | K100_AI | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
 
 
 ### 0.28.1 平台支持说明
@@ -600,7 +600,7 @@ vllm serve hygon/GLM-5.3-Channel-INT8-w8a8 \
 
 总计 16 卡，2 个节点，每个节点 8 卡；各节点执行对应 rank 命令，`MASTER_ADDR` 为 rank 0 节点地址，所有节点使用相同的 `MASTER_ADDR` 和 `MASTER_PORT`。
 
-`--tokenizer-mode glm5_next` 需要镜像内的 vLLM 已注册该模式（如 0.28.1+das.29071fe.dtk2610 未注册，会报 `No tokenizer registered for tokenizer_mode='glm5_next'`），未注册时使用默认 `auto` 即可。
+`--tokenizer-mode glm5_next` 需要镜像内的 vLLM 已注册该模式（如 0.28.1(未发版)+das.29071fe.dtk2610 未注册，会报 `No tokenizer registered for tokenizer_mode='glm5_next'`），未注册时使用默认 `auto` 即可。
 
 #### rank 0
 
