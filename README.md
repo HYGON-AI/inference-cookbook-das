@@ -154,7 +154,7 @@
     <tr>
       <td>Qwen-Image 2.1</td>
       <td>SGLang Diffusion</td>
-      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/qwen-image-2.1.md">✅</a></td><td align="center">-</td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
     </tr>
     <tr>
       <td rowspan="2">Qwen2-72B</td>
@@ -368,7 +368,7 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/minimax-m31.md">✅</a></td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
     </tr>
     <tr>
       <td rowspan="2">MiniMax-M2.7</td>
@@ -522,13 +522,13 @@
       <td align="center">inclusionAI</td>
       <td>Ming-Image-0.2-Design</td>
       <td>SGLang Diffusion</td>
-      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/ming-image-0.2.md">✅</a></td><td align="center">-</td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
     </tr>
     <tr>
       <td align="center">Lightricks</td>
       <td>LTX-2.5 (Distilled)</td>
       <td>SGLang Diffusion</td>
-      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/ltx-2.5.md">✅</a></td><td align="center">-</td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
     </tr>
     <tr>
       <td rowspan="2" align="center"><img src="assets/sand.ai.png" height="40"/><br/>Sand.ai</td>
