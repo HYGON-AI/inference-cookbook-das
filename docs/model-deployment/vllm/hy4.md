@@ -149,8 +149,6 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
 
 #### 环境准备
 
-镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261203-2241`。
-
 以下命令均在已配置好 HCU 设备和驱动访问的容器内执行，使用前确认 GPU 0–3 可用。
 
 确保容器内的 `/data/models/Hy4-flash-Channel-INT4-w4a8` 为完整模型目录，包含配置、分词器和全部 safetensors 权重。下文统一使用此路径；使用其他路径时同步调整服务端和客户端的模型路径。
