@@ -6,7 +6,7 @@ Step-3.7-Flash 是 Step 系列大语言模型，本文档提供其在 vLLM 上�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1(未发版) | BW1100 | 96G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw1100-8x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 64G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw1000-8x-vllm-0281) |

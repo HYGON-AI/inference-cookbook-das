@@ -6,7 +6,7 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型，支持文�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw100-4x-sglang-0518) |
 |  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1100-4x-sglang-0512) |

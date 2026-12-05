@@ -6,7 +6,7 @@ MiMo-V2-Flash 是小米推出的大规模 MoE（混合专家）语言模型，�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
 | [XiaomiMiMo/MiMo-V2-Flash](https://www.modelscope.cn/models/XiaomiMiMo/MiMo-V2-Flash) | BLOCK FP8 | 0.5.18 | BW1100 | 144G | 8 | IFB | [**`>_`**](#mimo-v2-flash-ifb-bw1100-8x-sglang-0518) |
 |  | BLOCK FP8 | [0.5.10](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#mimo-v2-flash-ifb-bw1100-8x-sglang-0510) |

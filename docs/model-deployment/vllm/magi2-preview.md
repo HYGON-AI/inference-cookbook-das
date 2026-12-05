@@ -6,7 +6,7 @@ MAGI-2-preview 是支持文本生成视频、图像生成视频及同步音频�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [sand-ai/MAGI-2-preview](https://huggingface.co/sand-ai/MAGI-2-preview) | BF16 | 0.33.0rc1 | BW1000 | 64G | 8 | IFB（在线服务） | [**`>_`**](#magi-2-preview-ifb-bw1000-8x-vllm-033) |
 |  | BF16 | 0.33.0rc1 | BW1000 | 64G | 4 | IFB（在线服务） | [**`>_`**](#magi-2-preview-ifb-bw1000-4x-vllm-033) |

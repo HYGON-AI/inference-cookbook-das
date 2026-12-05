@@ -6,7 +6,7 @@ Qwen3.8 系列模型面向长上下文推理与工具调用场景，支持 SGLan
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen3.8-27B](https://www.modelscope.cn/models/Qwen/Qwen3.8-27B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-2x-sglang-0518) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1000-2x-sglang-0518) |

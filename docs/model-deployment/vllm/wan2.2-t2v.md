@@ -7,7 +7,7 @@ Wan2.2-T2V-A14B-Diffusers 为其 Diffusers 格式的权重，可直接在 vLLM-O
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Wan-AI/Wan2.2-T2V-A14B-Diffusers](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B-Diffusers) | BF16 | 0.18 | BW1000 | 64G | 8 | IFB | [**`>_`**](#wan22-t2v-a14b-diffusers-ifb-bw1000-8x-vllm-018) |
 |                                                                                                       | BF16 | 0.18 | BW1100 | 144G | 8 | IFB | [**`>_`**](#wan22-t2v-a14b-diffusers-ifb-bw1100-8x-vllm-018) |

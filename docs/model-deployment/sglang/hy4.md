@@ -2,7 +2,7 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 48 | PD | [**`>_`**](#hy4-preview-channel-int4-w4a8-pd分离-bw1000-48-x-sglang-0518-ppp2cp8ep8ddcp4dp8ep16) |
 | [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 48 | PD (HiCache) | [**`>_`**](#hy4-preview-channel-int4-w4a8-pd分离-bw1000-48-x-sglang-0518-ppp2cp8ep8ddcp4dp8ep16hicache) |

@@ -6,7 +6,7 @@ Kimi-K2.7-Code 的 SGLang 部署说明。
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
 | [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw1100-8x-sglang-0518) |
 |  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw1000-16x-sglang-0518) |
