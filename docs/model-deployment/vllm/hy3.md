@@ -15,7 +15,7 @@ Hy3 是由腾讯混元团队开发的一款拥有 2950 亿参数的混合专家�
 |  | FP8 W8A8 | 0.21 | BW1100(超节点) | 32 | 2P1D | [**`>_`**](#hy3-channel-fp8-w8a8-2p1d-bw1100-32x-vllm-021) |
 | [hygon/Hy3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100 | 4 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100-4x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1100（96G） | 4 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw110096g-4x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1(未发版) | BW1000 | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1000-8x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1(未发版) | BW1000(144G) | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1000-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW100 | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | K100_AI | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-k100_ai-8x-vllm-0281) |
 

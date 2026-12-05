@@ -10,7 +10,7 @@
 | -------- | -------- | --------- | -------- | ---- | -------- | -------- |
 | [moonshotai/Kimi-K2.6](https://www.modelscope.cn/models/moonshotai/Kimi-K2.6) | INT4 W4A16 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#kimi-k26-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A16 | 0.28.1(未发版) | BW1100（96G） | 8 | IFB | [**`>_`**](#kimi-k26-ifb-bw110096g-8x-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1(未发版) | BW1000 | 16 | IFB | [**`>_`**](#kimi-k26-ifb-bw1000-16x-vllm-0281) |
+|  | INT4 W4A16 | 0.28.1(未发版) | BW1000(144G) | 16 | IFB | [**`>_`**](#kimi-k26-ifb-bw1000-16x-vllm-0281) |
 |  | INT4 W4A16 | 0.28.1(未发版) | K100_AI | 16 | IFB | [**`>_`**](#kimi-k26-ifb-k100_ai-16x-vllm-0281) |
 
 ## 启动命令
