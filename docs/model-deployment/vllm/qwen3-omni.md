@@ -6,10 +6,10 @@ Qwen3-Omni-30B-A3B-Instruct 是阿里通义千问推出的全模态（Omni）模
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | -------------- | -------- | ---- | -------- | -------- |
-| [Qwen/Qwen3-Omni-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-Omni-30B-A3B-Instruct) | BF16 | 0.29 | BW1000 | 2 | IFB | [**`>_`**](#qwen3-omni-30b-a3b-instruct-ifb-bw1000-2x-vllm-omni-029) |
-|  | BF16 | 0.29 | BW1100 | 1 | IFB | [**`>_`**](#qwen3-omni-30b-a3b-instruct-ifb-bw1100-1x-vllm-omni-029) |
+| 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
+| -------- | -------- | -------------- | -------- | --- | ---- | -------- | -------- |
+| [Qwen/Qwen3-Omni-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-Omni-30B-A3B-Instruct) | BF16 | 0.29 | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen3-omni-30b-a3b-instruct-ifb-bw1000-2x-vllm-omni-029) |
+|  | BF16 | 0.29 | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen3-omni-30b-a3b-instruct-ifb-bw1100-1x-vllm-omni-029) |
 
 本文使用 `thinker-only` pipeline，提供纯文本生成和音频理解的部署及调用示例，只输出文本，不包含语音生成阶段。
 
