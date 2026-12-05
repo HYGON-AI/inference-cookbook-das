@@ -20,7 +20,7 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | ---- | -------- | -------- |
-| [Qwen/Qwen3-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 1 | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 1 | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-bw1100-1x-vllm-021) |
@@ -32,8 +32,8 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 1x | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 1x | IFB | [**`>_`**](#qwen3-vl-2b-instruct-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [hygon/Qwen3-VL-2B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-2b-instruct-channel-fp8-ifb-bw1100-1x-vllm-0281) |
-| [Qwen/Qwen3-VL-2B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Thinking) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-bw1100-1x-vllm-0281) |
+| [hygon/Qwen3-VL-2B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-2b-instruct-channel-fp8-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-2B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Thinking) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 1 | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 1 | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-bw1100-1x-vllm-021) |
@@ -45,8 +45,8 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 1x | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 1x | IFB | [**`>_`**](#qwen3-vl-2b-thinking-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [hygon/Qwen3-VL-2B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Thinking-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-2b-thinking-channel-fp8-ifb-bw1100-1x-vllm-0281) |
-| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1100-1x-vllm-0281) |
+| [hygon/Qwen3-VL-2B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Thinking-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-2b-thinking-channel-fp8-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 1 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 1 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1100-1x-vllm-021) |
@@ -58,8 +58,8 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 1x | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 1x | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [hygon/Qwen3-VL-4B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-channel-fp8-ifb-bw1100-1x-vllm-0281) |
-| [Qwen/Qwen3-VL-4B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Thinking) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-bw1100-1x-vllm-0281) |
+| [hygon/Qwen3-VL-4B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-channel-fp8-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-4B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Thinking) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 1 | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 1 | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-bw1100-1x-vllm-021) |
@@ -71,7 +71,7 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 1x | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 1x | IFB | [**`>_`**](#qwen3-vl-4b-thinking-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [Qwen/Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 1 | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 1 | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | 0.21 | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-bw1100-1x-vllm-021) |
@@ -83,8 +83,8 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 1x | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 1x | IFB | [**`>_`**](#qwen3-vl-8b-instruct-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [hygon/Qwen3-VL-8B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-8b-instruct-channel-fp8-ifb-bw1100-1x-vllm-0281) |
-| [Qwen/Qwen3-VL-8B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-bw1100-1x-vllm-0281) |
+| [hygon/Qwen3-VL-8B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-8b-instruct-channel-fp8-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-8B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 1 | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 1 | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-bw1100-1x-vllm-021) |
@@ -96,8 +96,8 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 1x | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 1x | IFB | [**`>_`**](#qwen3-vl-8b-thinking-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [hygon/Qwen3-VL-8B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Thinking-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-8b-thinking-channel-fp8-ifb-bw1100-1x-vllm-0281) |
-| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-bw1100-1x-vllm-0281) |
+| [hygon/Qwen3-VL-8B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Thinking-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-8b-thinking-channel-fp8-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 2 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-bw1000-2x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 2 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-k100_ai-2x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-bw1100-1x-vllm-021) |
@@ -109,7 +109,7 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 2x | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-bw1000-2x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 2x | IFB | [**`>_`**](#qwen3-vl-30b-a3b-instruct-ifb-k100_ai-2x-vllm-018-hotfix) |
-| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 2 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1000-2x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 2 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-k100_ai-2x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1100-1x-vllm-021) |
@@ -134,7 +134,7 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 2x | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-bw1000-2x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 2x | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-k100_ai-2x-vllm-018-hotfix) |
-| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | 0.28.1(未发版) | BW1100（144G） | 8 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-8x-vllm-0281) |
+| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-8x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1000-16x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-k100_ai-16x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 8x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-8x-vllm-021) |
@@ -146,8 +146,8 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 8x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-8x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 16x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1000-16x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 16x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-k100_ai-16x-vllm-018-hotfix) |
-| [hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100（144G） | 4 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-channel-fp8-ifb-bw1100-4x-vllm-0281) |
-| [Qwen/Qwen3-VL-235B-A22B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Thinking) | BF16 | 0.28.1(未发版) | BW1100（144G） | 8 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-bw1100-8x-vllm-0281) |
+| [hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8) | FP8 | 0.28.1(未发版) | BW1100 | 4 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-channel-fp8-ifb-bw1100-4x-vllm-0281) |
+| [Qwen/Qwen3-VL-235B-A22B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Thinking) | BF16 | 0.28.1(未发版) | BW1100 | 8 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-bw1100-8x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-bw1000-16x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-k100_ai-16x-vllm-0281) |
 |  | BF16 | 0.21 | BW1100 | 8x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-bw1100-8x-vllm-021) |
@@ -159,7 +159,7 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 8x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-bw1100-8x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 16x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-bw1000-16x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 16x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-thinking-ifb-k100_ai-16x-vllm-018-hotfix) |
-| [hygon/Qwen3-VL-4B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Thinking-Channel-FP8) | FP8 W8A8 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen3-vl-4b-thinking-channel-fp8-ifb-bw1100-1x-vllm-0281) |
+| [hygon/Qwen3-VL-4B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Thinking-Channel-FP8) | FP8 W8A8 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen3-vl-4b-thinking-channel-fp8-ifb-bw1100-1x-vllm-0281) |
 ---
 
 ### 0.28.1 平台支持说明

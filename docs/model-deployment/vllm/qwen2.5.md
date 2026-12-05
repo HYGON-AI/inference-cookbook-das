@@ -8,7 +8,7 @@ Qwen2.5 是阿里通义千问开源大语言模型系列，支持中英文、多
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | ---- | -------- | -------- |
-| [Qwen/Qwen2.5-14B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B-Instruct) | BF16 | 0.28.1(未发版) | BW1100（144G） | 1 | IFB | [**`>_`**](#qwen25-14b-instruct-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen2.5-14B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B-Instruct) | BF16 | 0.28.1(未发版) | BW1100 | 1 | IFB | [**`>_`**](#qwen25-14b-instruct-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 1 | IFB | [**`>_`**](#qwen25-14b-instruct-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | 1 | IFB | [**`>_`**](#qwen25-14b-instruct-ifb-k100_ai-1x-vllm-0281) |
 

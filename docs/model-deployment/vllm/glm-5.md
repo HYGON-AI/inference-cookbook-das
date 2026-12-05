@@ -8,7 +8,7 @@ GLM-5 是智谱 AI 推出的新一代大语言模型，在中文理解、长文�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | ---- | -------- | -------- |
-| [ZhipuAI/GLM-5](https://www.modelscope.cn/models/ZhipuAI/GLM-5) | BF16 | 0.28.1(未发版) | BW1100（144G） | 16 | IFB | [**`>_`**](#glm-5-ifb-bw1100-16x-vllm-0281) |
+| [ZhipuAI/GLM-5](https://www.modelscope.cn/models/ZhipuAI/GLM-5) | BF16 | 0.28.1(未发版) | BW1100 | 16 | IFB | [**`>_`**](#glm-5-ifb-bw1100-16x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 32 | IFB | [**`>_`**](#glm-5-ifb-bw1000-32x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 32 | IFB | [**`>_`**](#glm-5-ifb-bw1000-32x-vllm-021) |
 | [hygon/GLM-5-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1(未发版) | BW1100（144G） | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
