@@ -12,8 +12,8 @@ Kimi-K3 是 Moonshot AI 推出的 Kimi 系列模型，面向长上下文、工�
 | [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | 144G | 16 | IFB | [**`>_`**](#kimi-k3-int4-ifb-bw1100-16x-sglang-0518) |
 | [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | 144G | 32 | Prefill | [**`>_`**](#kimi-k3-int4-prefill-bw1100-32x-sglang-0518) |
 | [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | 144G | 32 | Decode | [**`>_`**](#kimi-k3-int4-decode-bw1100-32x-sglang-0518) |
-| [hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8) | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G |  | 32 | Prefill | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-prefill-scalex40-3g-32x-sglang-0518) |
-|  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G |  | 32 | Decode | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-decode-scalex40-3g-32x-sglang-0518) |
+| [hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8) | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 32 | Prefill | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-prefill-scalex40-3g-32x-sglang-0518) |
+|  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 32 | Decode | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-decode-scalex40-3g-32x-sglang-0518) |
 |  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | BW1100 | 144G | 16 | IFB | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-ifb-bw1100-16x-sglang-0518) |
 
 ## 启动命令
@@ -274,7 +274,7 @@ sglang serve \
   --disable-radix-cache
 ```
 
-### Kimi-K3-Channel-W4A8-INT4-W8A8-INT8 Prefill ScaleX40-3G 32x SGLang 0.5.18
+### Kimi-K3-Channel-W4A8-INT4-W8A8-INT8 Prefill scaleX40-3G 32x SGLang 0.5.18
 
 在 8 个节点上分别运行，每节点 4 卡（TP4 / PP8）。以下为 rank 0 命令，其余节点将 `--node-rank` 改为 1～7；所有节点的 `--dist-init-addr` 填写本组 rank 0 的地址。此命令用于单独测量 Prefill。
 
@@ -314,7 +314,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### Kimi-K3-Channel-W4A8-INT4-W8A8-INT8 Decode ScaleX40-3G 32x SGLang 0.5.18
+### Kimi-K3-Channel-W4A8-INT4-W8A8-INT8 Decode scaleX40-3G 32x SGLang 0.5.18
 
 在 8 个节点上分别运行，每节点 4 卡（TP32 / DP16 / EP32）。以下为 rank 0 命令，其余节点将 `--node-rank` 改为 1～7；所有节点的 `--dist-init-addr` 填写本组 rank 0 的地址。本方案使用 fake transfer 和模拟接受长度 5，用于独立测量 Decode，不与上面的 Prefill 组成真实 PD 分离服务。启动前按实际机器调整 IB 网卡和设备，并从测试机器复制草稿模型、拓扑文件和调优文件，确保命令中的路径在各节点可读。
 

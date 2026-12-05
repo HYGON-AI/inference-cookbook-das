@@ -10,7 +10,7 @@ DeepSeek-V4.1 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V
 | ------------------------------------------------------------ | --------- | ----------- | -------- | --- | ----- | -------- | ------------------------------------------------------------ |
 | [hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8) | FP8 W8A8  |  | BW1100   | 144G | 8     | IFB      | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
 |  | FP8 W8A8  |  | BW1100   | 144G | 16    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-bw1100-16x-sglang-0518) |
-|                                                              | FP8 W8A8  |  | scalex40-3G |  | 40    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-scalex40-3g-40x-sglang-0518) |
+|                                                              | FP8 W8A8  |  | scaleX40-3G | 144G | 40    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-scalex40-3g-40x-sglang-0518) |
 | [hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8) | INT4-W4A8 |  | BW1000   | 64G | 8     | IFB      | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-ifb-bw1000-8x-sglang-0518) |
 |                                                              | INT4-W4A8 |  | BW1000   | 64G | 16    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-1p1d-bw1000-16x-sglang-0518) |
 |                                                              | INT4-W4A8 |  | BW1000   | 64G | 17 | EPD      | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-epd-bw1000-17x-sglang-0518) |
@@ -562,7 +562,7 @@ exec sglang serve \
  --disable-radix-cache
 ```
 
-### DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 1P1D scalex40-3G 40x SGLang 0.5.18
+### DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 1P1D scaleX40-3G 40x SGLang 0.5.18
 
 #### P node
 
