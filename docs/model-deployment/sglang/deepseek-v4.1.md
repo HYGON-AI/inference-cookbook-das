@@ -6,7 +6,7 @@ DeepSeek-V4.1 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V
 
 ## 模型列表
 
-| 模型权重                                                     | 量化方式  | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数  | 部署方式 | 启动命令                                                     |
+| 模型权重                                                     | 量化方式  | SGLang 镜像 | 推荐硬件 | 显存 | 卡数  | 部署方式 | 启动命令                                                     |
 | ------------------------------------------------------------ | --------- | ----------- | -------- | --- | ----- | -------- | ------------------------------------------------------------ |
 | [hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8) | FP8 W8A8  |  | BW1100   | 144G | 8     | IFB      | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
 |  | FP8 W8A8  |  | BW1100   | 144G | 16    | 1P1D     | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-1p1d-bw1100-16x-sglang-0518) |
