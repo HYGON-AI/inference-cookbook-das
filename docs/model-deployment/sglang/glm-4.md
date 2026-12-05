@@ -2,7 +2,7 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存 | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | -------- | -------- | --- | ---- | -------- | -------- |
 | [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw1000-4x-sglang-0518) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw100-4x-sglang-0518) |

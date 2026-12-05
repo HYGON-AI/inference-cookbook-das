@@ -6,7 +6,7 @@ Kimi K2.6 是一个开源的原生多模态智能体模型，在长周期编码�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存 | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
 | [moonshotai/Kimi-K2.6](https://www.modelscope.cn/models/moonshotai/Kimi-K2.6) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#kimi-k26-ifb-bw1100-8x-sglang-0518) |
 |  | INT4 W4A16 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 24 | 1P1D | [**`>_`**](#kimi-k26-1p1d-scalex40-3g-24x-sglang-0512) |

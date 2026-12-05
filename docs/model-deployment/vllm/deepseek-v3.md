@@ -6,7 +6,7 @@ DeepSeek-V3 是由深度求索推出的基于MoE架构的高性能开源大语�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 显存 | 卡数 | 部署方式 | 启动命令 |
+| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 显存&nbsp;(GB) | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [hygon/DeepSeek-V3-0324-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1(未发版) | BW1100（144G） | 144G | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | FP8 W8A8 | 0.28.1(未发版) | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw110096g-16x-vllm-0281) |
