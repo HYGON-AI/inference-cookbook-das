@@ -8,7 +8,7 @@ Kimi-K2 是月之暗面（Moonshot AI）推出的新一代大语言模型，以�
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K2-Instruct](https://www.modelscope.cn/models/moonshotai/Kimi-K2-Instruct) | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 16x | IFB | [**\`>_\`**](#kimi-k2-instruct-ifb-bw1100-16x-sglang-0510) |
+| [moonshotai/Kimi-K2-Instruct](https://www.modelscope.cn/models/moonshotai/Kimi-K2-Instruct) | FP8 W8A8 | 0.5.10 | BW1100(144G) | mlx | 16x | IFB | [**\`>_\`**](#kimi-k2-instruct-ifb-bw1100-16x-sglang-0510) |
 
 ## 启动命令
 

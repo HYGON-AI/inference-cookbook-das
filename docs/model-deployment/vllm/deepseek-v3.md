@@ -8,18 +8,18 @@ DeepSeek-V3 是由深度求索推出的基于MoE架构的高性能开源大语�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [hygon/DeepSeek-V3-0324-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
+| [hygon/DeepSeek-V3-0324-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | FP8 W8A8 | 0.28.1(未发版) | BW1100（96G） | mlx | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw110096g-16x-vllm-0281) |
-|  | FP8 W8A8 | 0.21    | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-021) |
-|                                                                                    | FP8 W8A8 | 0.18    | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-018) |
-|                                                                                    | FP8 W8A8 | 0.15    | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-015) |
-| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
+|  | FP8 W8A8 | 0.21    | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-021) |
+|                                                                                    | FP8 W8A8 | 0.18    | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-018) |
+|                                                                                    | FP8 W8A8 | 0.15    | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-015) |
+| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1100（96G） | mlx | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw110096g-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1000 | mlx | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | K100_AI | mlx | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1000-16x-vllm-021) |
-| [hygon/DeepSeek-V3-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-V3-W4A8-V2) | INT4 W4A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw1100-8x-vllm-0281) |
+| [hygon/DeepSeek-V3-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-V3-W4A8-V2) | INT4 W4A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1(未发版) | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw1000-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1(未发版) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-k100_ai-8x-vllm-0281) |
 

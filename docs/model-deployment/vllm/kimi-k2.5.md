@@ -8,13 +8,13 @@ Kimi-K2.5 是月之暗面（Moonshot AI）推出的新一代大语言模型，�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-0281) |
+| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A16 | 0.28.1(未发版) | BW1100（96G） | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw110096g-8x-vllm-0281) |
 |  | INT4 W4A16 | 0.28.1(未发版) | BW1000 | mlx | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw1000-16x-vllm-0281) |
 |  | INT4 W4A16 | 0.28.1(未发版) | K100_AI | mlx | 16 | IFB | [**`>_`**](#kimi-k25-ifb-k100_ai-16x-vllm-0281) |
-|  | INT4 W4A16 | 0.21 | BW1100 | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-021) |
-|  | INT4 W4A16 | 0.18 | BW1100 | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-015) |
-|  | INT4 W4A16 | 0.15 | BW1100 | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-015) |
+|  | INT4 W4A16 | 0.21 | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-021) |
+|  | INT4 W4A16 | 0.18 | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-015) |
+|  | INT4 W4A16 | 0.15 | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100-8x-vllm-015) |
 
 ## 启动命令
 

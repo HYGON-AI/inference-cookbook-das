@@ -8,11 +8,11 @@ Qwen3-Next 是 Qwen 系列的大语言模型。本页提供 Qwen3-Next-80B-A3B-I
 
 | 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen3-Next-80B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1100-4x-sglang-0518) |
+| [Qwen/Qwen3-Next-80B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1100-4x-sglang-0518) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1000-4x-sglang-0518) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw100-4x-sglang-0518) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-k100_ai-4x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1100-4x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100(144G) | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1100-4x-sglang-0512) |
 |  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1000-4x-sglang-0512) |
 |  | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-k100_ai-4x-sglang-0512) |
 

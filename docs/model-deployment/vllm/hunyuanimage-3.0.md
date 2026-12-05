@@ -8,7 +8,7 @@ HunyuanImage-3.0 是腾讯混元推出的原生多模态文生图（Text-to-Imag
 
 | 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [Tencent-Hunyuan/HunyuanImage-3.0](https://www.modelscope.cn/models/Tencent-Hunyuan/HunyuanImage-3.0) | BF16 | 0.29 | BW1100 | mlx | 4 | IFB | [**`>_`**](#hunyuanimage-30-ifb-bw1100-4x-vllm-omni-029) |
+| [Tencent-Hunyuan/HunyuanImage-3.0](https://www.modelscope.cn/models/Tencent-Hunyuan/HunyuanImage-3.0) | BF16 | 0.29 | BW1100(144G) | mlx | 4 | IFB | [**`>_`**](#hunyuanimage-30-ifb-bw1100-4x-vllm-omni-029) |
 
 ## 启动命令
 

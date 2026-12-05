@@ -6,7 +6,7 @@
 
 | 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | mlx | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100-8x-sglang-0518) |
+| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100(144G) | mlx | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100-8x-sglang-0518) |
 |  | BF16 | 0.5.18 | BW1000 | mlx | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1000-8x-sglang-0518) |
 
 
