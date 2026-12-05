@@ -8,7 +8,7 @@ bge-reranker-v2-m3 是 BAAI 发布的 reranker 模型，基于 M3 架构，用�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [BAAI/bge-reranker-v2-m3](https://www.modelscope.cn/models/BAAI/bge-reranker-v2-m3) | BF16 | 0.28.1(未发版) | BW1100(144G) | mlx | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw1100-1x-vllm-0281) |
+| [BAAI/bge-reranker-v2-m3](https://www.modelscope.cn/models/BAAI/bge-reranker-v2-m3) | BF16 | 0.28.1(未发版) | BW1100 | mlx | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | mlx | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw1000-1x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | K100_AI | mlx | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | 0.21 | BW1000 | mlx | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw1000-1x-vllm-021) |

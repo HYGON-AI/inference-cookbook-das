@@ -8,71 +8,71 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | 0.28.1(未发版) | BW1100(144G) | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw1100-16x-vllm-0281) |
+| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | 0.28.1(未发版) | BW1100 | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw1100-16x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1100（96G） | mlx | 32 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw110096g-32x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | mlx | 32 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw1000-32x-vllm-0281) |
-| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | FP16 | 0.28.1(未发版) | BW1100(144G) | mlx | 1 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-1x-vllm-0281) |
+| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | FP16 | 0.28.1(未发版) | BW1100 | mlx | 1 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-1x-vllm-0281) |
 |  | FP16 | 0.28.1(未发版) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1000-4x-vllm-0281) |
 |  | FP16 | 0.28.1(未发版) | K100_AI | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-k100_ai-4x-vllm-0281) |
-|  | FP16 | [0.21](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-2x-vllm-021) |
+|  | FP16 | [0.21](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-2x-vllm-021) |
 |                                                                                                                   | FP16 | [0.21](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1000-4x-vllm-021) |
 |                                                                                                                   | FP16 | [0.21](../docker_images.md) | K100_AI | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-k100_ai-4x-vllm-021) |
-|                                                                                                                   | FP16 | [0.18](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-2x-vllm-018) |
+|                                                                                                                   | FP16 | [0.18](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-2x-vllm-018) |
 |                                                                                                                   | FP16 | [0.18](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1000-4x-vllm-018) |
 |                                                                                                                   | FP16 | [0.18](../docker_images.md) | K100_AI | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-k100ai-4x-vllm-018) |
-| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | 0.28.1(未发版) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-2x-vllm-0281) |
+| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | 0.28.1(未发版) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-2x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1000-4x-vllm-0281) |
 |  | FP16 | 0.28.1(未发版) | K100_AI | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai-4x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-2x-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-2x-vllm-021) |
 |                                                                                                                     | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1000-4x-vllm-021) |
 |                                                                                                                     | BF16 | [0.21](../docker_images.md) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai-8x-vllm-021) |
-|                                                                                                                     | BF16 | [0.18](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-2x-vllm-018) |
+|                                                                                                                     | BF16 | [0.18](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-2x-vllm-018) |
 |                                                                                                                     | BF16 | [0.18](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1000-4x-vllm-018) |
 |                                                                                                                     | BF16 | [0.18](../docker_images.md) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100ai-8x-vllm-018) |
-| [hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1100-2x-vllm-0281) |
+| [hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1100-2x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1000-4x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | K100_AI | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-k100_ai-4x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1100-2x-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1100-2x-vllm-021) |
 |                                                                                                                                             | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1000-4x-vllm-021) |
 |                                                                                                                                             | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-k100_ai-8x-vllm-021) |
-|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1100-2x-vllm-018) |
+|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1100-2x-vllm-018) |
 |                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-bw1000-4x-vllm-018) |
 |                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-ifb-k100ai-8x-vllm-018) |
-| [hygon/DeepSeek-R1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
+| [hygon/DeepSeek-R1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1100（96G） | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw110096g-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1000 | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | K100_AI | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
 |                                                                                                              | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1000-16x-vllm-021) |
-|                                                                                                              | INT8 W8A8 | [0.18](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-018) |
+|                                                                                                              | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-018) |
 |                                                                                                              | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1000-16x-vllm-018) |
-|                                                                                                              | INT8 W8A8 | [0.15](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-015) |
+|                                                                                                              | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1100-8x-vllm-015) |
 |                                                                                                              | INT8 W8A8 | [0.15](../docker_images.md) | BW1000 | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-channel-int8-w8a8-ifb-bw1000-16x-vllm-015) |
-| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
+| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | FP8 W8A8 | 0.28.1(未发版) | BW1100（96G） | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw110096g-16x-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-021) |
-|                                                                                                             | FP8 W8A8 | [0.18](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-018) |
-|                                                                                                             | FP8 W8A8 | [0.15](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-015) |
-| [hygon/DeepSeek-R1-W4A8-V2_6](https://www.modelscope.cn/models/hygon/DeepSeek-R1-W4A8-V2_6) | INT4 W4A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-0281) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-021) |
+|                                                                                                             | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-018) |
+|                                                                                                             | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-015) |
+| [hygon/DeepSeek-R1-W4A8-V2_6](https://www.modelscope.cn/models/hygon/DeepSeek-R1-W4A8-V2_6) | INT4 W4A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1(未发版) | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1000-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1(未发版) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-k100_ai-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-021) |
+|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-021) |
 |                                                                                              | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1000-8x-vllm-021) |
 |                                                                                              | INT4 W4A8 | [0.21](../docker_images.md) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-k100_ai-8x-vllm-021) |
-|                                                                                              | INT4 W4A8 | 0.18 | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-018) |
+|                                                                                              | INT4 W4A8 | 0.18 | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-018) |
 |                                                                                              | INT4 W4A8 | 0.18 | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1000-8x-vllm-018) |
-| [hygon/DeepSeek-R1-0528-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
+| [hygon/DeepSeek-R1-0528-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1100（96G） | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw110096g-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | BW1000 | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1(未发版) | K100_AI | mlx | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
-| [hygon/DeepSeek-R1-0528-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-W4A8-V2) | INT4 W4A8 | 0.28.1(未发版) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-8x-vllm-0281) |
+| [hygon/DeepSeek-R1-0528-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-W4A8-V2) | INT4 W4A8 | 0.28.1(未发版) | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1(未发版) | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1000-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1(未发版) | K100_AI | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-k100_ai-8x-vllm-0281) |
-|  | INT4 W4A8 | 0.21 | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-8x-vllm-021) |
+|  | INT4 W4A8 | 0.21 | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-8x-vllm-021) |
 |                                      | INT4 W4A8 | 0.21 | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1000-8x-vllm-021) |
-|                                      | INT4 W4A8 | [0.18](../docker_images.md) | BW1100(144G) | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-4x-vllm-018) |
+|                                      | INT4 W4A8 | [0.18](../docker_images.md) | BW1100 | mlx | 4 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-4x-vllm-018) |
 |                                      | INT4 W4A8 | [0.18](../docker_images.md) | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1000-8x-vllm-018) |
-|  | W4A8 | [0.15] | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-ifb-bw1100-8x-vllm-015) |
+|  | W4A8 | [0.15] | BW1100 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-ifb-bw1100-8x-vllm-015) |
 |  | W4A8 | [0.15] | BW1000 | mlx | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-ifb-bw1000-8x-vllm-015) |
 
 

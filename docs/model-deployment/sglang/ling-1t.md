@@ -8,8 +8,8 @@ Ling-1T-FP8 是 inclusionAI 发布的 Ling 系列模型。
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
-| [inclusionAI/Ling-1T-FP8](https://www.modelscope.cn/models/inclusionAI/Ling-1T-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#ling-1t-fp8-ifb-bw1100-8x-sglang-0518) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#ling-1t-fp8-ifb-bw1100-8x-sglang-0512) |
+| [inclusionAI/Ling-1T-FP8](https://www.modelscope.cn/models/inclusionAI/Ling-1T-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#ling-1t-fp8-ifb-bw1100-8x-sglang-0518) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#ling-1t-fp8-ifb-bw1100-8x-sglang-0512) |
 
 ## 启动命令
 

@@ -8,28 +8,28 @@ Qwen3.8 系列模型面向长上下文推理与工具调用场景，支持 SGLan
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen3.8-27B](https://www.modelscope.cn/models/Qwen/Qwen3.8-27B) | BF16 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-2x-sglang-0518) |
+| [Qwen/Qwen3.8-27B](https://www.modelscope.cn/models/Qwen/Qwen3.8-27B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-2x-sglang-0518) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1000-2x-sglang-0518) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw100-2x-sglang-0518) |
 |  | BF16 | 0.5.18 | K100_AI | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-k100_ai-2x-sglang-0518) |
-|   | BF16 | 0.5.12 | BW1100(144G) | mlx | 1 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-1x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-2x-sglang-0512) |
+|   | BF16 | 0.5.12 | BW1100 | mlx | 1 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-1x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-2x-sglang-0512) |
 |  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1000-2x-sglang-0512) |
 |  | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-ifb-k100_ai-2x-sglang-0512) |
-| [hygon/Qwen3.8-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.8-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1100-2x-sglang-0518) |
+| [hygon/Qwen3.8-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.8-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1100-2x-sglang-0518) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1000-2x-sglang-0518) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw100-2x-sglang-0518) |
 |  | INT8 W8A8 | 0.5.18 | K100_AI | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-k100_ai-2x-sglang-0518) |
-|   | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1100-2x-sglang-0512) |
+|   | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1100-2x-sglang-0512) |
 |  | W8A8 | 0.5.12 | BW1000 | mlx | 1 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1000-1x-sglang-0512) |
 |  | W8A8 | 0.5.12 | BW1000 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1000-2x-sglang-0512-262k) |
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-bw1000-2x-sglang-0512) |
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-int8-w8a8-ifb-k100_ai-2x-sglang-0512) |
-| [hygon/Qwen3.8-27B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.8-27B-Channel-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-fp8-ifb-bw1100-2x-sglang-0518) |
-| [Qwen/Qwen3.8-Flash-Next](https://www.modelscope.cn/models/Qwen/Qwen3.8-Flash-Next) | BF16 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 8 | IFB | [**`>_`**](#qwen38-flash-next-ifb-bw1100-8x-sglang-0518) |
+| [hygon/Qwen3.8-27B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.8-27B-Channel-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#qwen38-27b-channel-fp8-ifb-bw1100-2x-sglang-0518) |
+| [Qwen/Qwen3.8-Flash-Next](https://www.modelscope.cn/models/Qwen/Qwen3.8-Flash-Next) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 8 | IFB | [**`>_`**](#qwen38-flash-next-ifb-bw1100-8x-sglang-0518) |
 | | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 8 | IFB | [**`>_`**](#qwen38-flash-next-ifb-bw1000-8x-sglang-0518) |
-| [hygon/Qwen3.8-Flash-Next-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.8-Flash-Next-Channel-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 4 | IFB | [**`>_`**](#qwen38-flash-next-channel-fp8-ifb-bw1100-4x-sglang-0518) |
-| [hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100(144G) | mlx | 4 | IFB | [**`>_`**](#qwen38-flash-next-channel-int8-w8a8-ifb-bw1100-4x-sglang-0518) |
+| [hygon/Qwen3.8-Flash-Next-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.8-Flash-Next-Channel-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 4 | IFB | [**`>_`**](#qwen38-flash-next-channel-fp8-ifb-bw1100-4x-sglang-0518) |
+| [hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 4 | IFB | [**`>_`**](#qwen38-flash-next-channel-int8-w8a8-ifb-bw1100-4x-sglang-0518) |
 | | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#qwen38-flash-next-channel-int8-w8a8-ifb-bw1000-4x-sglang-0518) |
 | [hygon/Qwen3.8-Flash-Next-Mixed-w4a8](https://www.modelscope.cn/models/hygon/Qwen3.8-Flash-Next-Mixed-w4a8) | INT4 W4A8 | 0.5.18 | BW1000 | mlx | 4 | IFB | [**`>_`**](#qwen38-flash-next-mixed-w4a8-ifb-bw1000-4x-sglang-0518) |
 
