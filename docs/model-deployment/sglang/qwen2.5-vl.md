@@ -6,17 +6,17 @@ Qwen2.5-VL 是通义千问视觉语言模型系列，覆盖多种参数规模和
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | ---- | -------- | -------- |
-| [Qwen/Qwen2.5-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-32B-Instruct) | BF16 | 0.5.18 | BW1100 | 2 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1100-2x-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | 4 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1000-4x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 2 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1100-2x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 4 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1000-4x-sglang-0512) |
-| [Qwen/Qwen2.5-VL-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-72B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 4 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1100-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 8 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1000-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 8 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw100-8x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 4 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1100-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 8 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1000-8x-sglang-0512) |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 卡数 | 部署方式 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
+| [Qwen/Qwen2.5-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-32B-Instruct) | BF16 | 0.5.18 | BW1100 | mlx | 2 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1100-2x-sglang-0518) |
+|  | BF16 | 0.5.18 | BW1000 | mlx | 4 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1000-4x-sglang-0518) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 2 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1100-2x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 4 | IFB | [**`>_`**](#qwen25-vl-32b-instruct-ifb-bw1000-4x-sglang-0512) |
+| [Qwen/Qwen2.5-VL-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-72B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 4 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1100-4x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 8 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1000-8x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 8 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw100-8x-sglang-0518) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 4 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1100-4x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 8 | IFB | [**`>_`**](#qwen25-vl-72b-instruct-ifb-bw1000-8x-sglang-0512) |
 
 ## 启动命令
 
