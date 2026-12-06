@@ -33,7 +33,7 @@ DeepSeek-V4 是 DeepSeek 系列大语言模型，本文档提供其在 vLLM 上�
 |  | INT8 | 0.28.1 | BW1100（96G） | 96G | 32 | IFB | [**`>_`**](#deepseek-v4-pro-0813-int8-channel-ifb-bw110096g-32x-vllm-0281) |
 | [hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100（144G） | 144G | 8 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw110096g-16x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | BW1000 | 64G | 16 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
 
 
 ### 0.28.1 平台支持说明
@@ -1553,7 +1553,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
-export VLLM_HCU_BF16_FP32_MMAC=0
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 
 vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -1577,7 +1577,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --reasoning-parser deepseek_v4 \
   --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
   --gpu-memory-utilization 0.96 \
-  --max-model-len 143360 \
+  --max-model-len 131072 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 64 \
   --max-cudagraph-capture-size 16
@@ -1587,7 +1587,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
-export VLLM_HCU_BF16_FP32_MMAC=0
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 
 vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -1612,7 +1612,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --reasoning-parser deepseek_v4 \
   --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
   --gpu-memory-utilization 0.96 \
-  --max-model-len 143360 \
+  --max-model-len 131072 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 64 \
   --max-cudagraph-capture-size 16
