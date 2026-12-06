@@ -8,11 +8,11 @@ Gemma-4-26B-A4B-it 是 Gemma4 系列指令模型，采用 MoE 架构，支持 sl
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| gemma-4-26B-A4B-it | BF16 | 0.28.1(未发版) | BW |  | 1 | IFB | [**`>_`**](#gemma-4-26b-a4b-it-ifb-bw-1x-vllm-0281) |
+| gemma-4-26B-A4B-it | BF16 | 0.28.1 | BW |  | 1 | IFB | [**`>_`**](#gemma-4-26b-a4b-it-ifb-bw-1x-vllm-0281) |
 
 ### 0.28.1 平台支持说明
 
-当前已在BW1000 HCU 单卡（GPU1，TP1）完成文本推理验证。容器使用 vLLM `0.28.1(未发版)+das.29071fe.dtk2610`、PyTorch 2.11.0 和 Transformers 5.21.0，模型权重为 BF16，KV Cache 为 FP8。其他硬件、卡数和量化方式待补充。
+当前已在BW1000 HCU 单卡（GPU1，TP1）完成文本推理验证。容器使用 vLLM `0.28.1+das.29071fe.dtk2610`、PyTorch 2.11.0 和 Transformers 5.21.0，模型权重为 BF16，KV Cache 为 FP8。其他硬件、卡数和量化方式待补充。
 
 Gemma4 的 SWA 层 head dimension 为 256，full attention 层 head dimension 为 512。当前版本启动日志报告异构 head dimension，自动选择 `TRITON_ATTN`。
 
