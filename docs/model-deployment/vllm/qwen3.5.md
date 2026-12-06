@@ -172,7 +172,8 @@ vllm serve Qwen/Qwen3.5-0.8B \
   --enable-mamba-fine-grained-prefix-cache \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
   --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.85
 ```
 
 ### Qwen3.5-0.8B IFB K100_AI 1x vLLM 0.28.1
@@ -432,7 +433,8 @@ vllm serve Qwen/Qwen3.5-9B \
   --tool-call-parser qwen3_coder \
   --reasoning-parser qwen3 \
   --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.85
 ```
 
 
