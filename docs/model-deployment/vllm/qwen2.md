@@ -8,9 +8,10 @@ Qwen2 是阿里通义千问开源大语言模型系列，支持多种参数规�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen2-0.5B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-0.5B-Instruct) | BF16 | 0.28.1 | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1100-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1000-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-k100_ai-1x-vllm-0281) |
+| [Qwen/Qwen2-0.5B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-0.5B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1100-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1000-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw100-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1100-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1000-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-k100_ai-1x-vllm-021) |
@@ -20,9 +21,10 @@ Qwen2 是阿里通义千问开源大语言模型系列，支持多种参数规�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-05b-instruct-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [Qwen/Qwen2-1.5B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-1.5B-Instruct) | BF16 | 0.28.1 | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1100-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1000-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-k100_ai-1x-vllm-0281) |
+| [Qwen/Qwen2-1.5B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-1.5B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1100-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1000-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw100-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1100-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1000-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-k100_ai-1x-vllm-021) |
@@ -32,9 +34,10 @@ Qwen2 是阿里通义千问开源大语言模型系列，支持多种参数规�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-15b-instruct-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [Qwen/Qwen2-7B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-7B-Instruct) | BF16 | 0.28.1 | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1100-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1000-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-k100_ai-1x-vllm-0281) |
+| [Qwen/Qwen2-7B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-7B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1100-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1000-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw100-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1100-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1000-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-k100_ai-1x-vllm-021) |
@@ -44,9 +47,10 @@ Qwen2 是阿里通义千问开源大语言模型系列，支持多种参数规�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-bw1000-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen2-7b-instruct-ifb-k100_ai-1x-vllm-018-hotfix) |
-| [Qwen/Qwen2-57B-A14B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-57B-A14B-Instruct) | BF16 | 0.28.1 | BW1100 | 96G | 2 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1100-2x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1000-4x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-k100_ai-4x-vllm-0281) |
+| [Qwen/Qwen2-57B-A14B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-57B-A14B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1100-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1000-4x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw100-4x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-k100_ai-4x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1100-2x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1000-4x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-k100_ai-4x-vllm-021) |
@@ -56,9 +60,10 @@ Qwen2 是阿里通义千问开源大语言模型系列，支持多种参数规�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 2 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1100-2x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-bw1000-4x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen2-57b-a14b-instruct-ifb-k100_ai-4x-vllm-018-hotfix) |
-| [Qwen/Qwen2-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-72B-Instruct) | BF16 | 0.28.1 | BW1100 | 96G | 2 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-bw1100-2x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-bw1000-4x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-k100_ai-4x-vllm-0281) |
+| [Qwen/Qwen2-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-72B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-bw1100-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-bw1000-4x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-bw100-4x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-k100_ai-4x-vllm-0281) |
 |  | BF16 | 0.21 | BW1100 | 144G | 2 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-bw1100-2x-vllm-021) |
 |  | BF16 | 0.21 | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-bw1000-4x-vllm-021) |
 |  | BF16 | 0.21 | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen2-72b-instruct-ifb-k100_ai-4x-vllm-021) |
@@ -86,6 +91,20 @@ vllm serve Qwen/Qwen2-0.5B-Instruct \
 ```
 
 ### Qwen2-0.5B-Instruct IFB BW1000 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-0.5B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen2-0.5B-Instruct IFB BW100 1x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -249,6 +268,20 @@ vllm serve Qwen/Qwen2-1.5B-Instruct \
   --max-num-seqs 64
 ```
 
+### Qwen2-1.5B-Instruct IFB BW100 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-1.5B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
 ### Qwen2-1.5B-Instruct IFB K100_AI 1x vLLM 0.28.1
 
 ```bash
@@ -387,6 +420,21 @@ vllm serve Qwen/Qwen2-7B-Instruct \
 ```
 
 ### Qwen2-7B-Instruct IFB BW1000 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-7B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype bfloat16 \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen2-7B-Instruct IFB BW100 1x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -554,6 +602,21 @@ vllm serve Qwen/Qwen2-57B-A14B-Instruct \
   --max-num-seqs 64
 ```
 
+### Qwen2-57B-A14B-Instruct IFB BW100 4x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-57B-A14B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 4 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
 ### Qwen2-57B-A14B-Instruct IFB K100_AI 4x vLLM 0.28.1
 
 ```bash
@@ -698,6 +761,21 @@ vllm serve Qwen/Qwen2-72B-Instruct \
 ```
 
 ### Qwen2-72B-Instruct IFB BW1000 4x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-72B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 4 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen2-72B-Instruct IFB BW100 4x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
