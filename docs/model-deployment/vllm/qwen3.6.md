@@ -766,7 +766,9 @@ vllm serve hygon/Qwen3.6-27B-Channel-INT8-w8a8 \
   --tool-call-parser qwen3_coder \
   --reasoning-parser qwen3 \
   --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
+  --max-num-seqs 64 \
+  --max-model-len 131072 \
+  --gpu-memory-utilization 0.85
 ```
 
 ### Qwen3.6-27B-Channel-INT8-w8a8 IFB K100_AI 1x vLLM 0.28.1
