@@ -64,7 +64,7 @@
     <tr>
       <td rowspan="2">Qwen3.5</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.5.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen3.5.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.5.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3.5.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.5.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.5.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.5.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -91,7 +91,7 @@
     <tr>
       <td rowspan="2">Qwen3-VL</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -127,7 +127,7 @@
     <tr>
       <td rowspan="2">Qwen2.5-VL</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5-vl.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.5-vl.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.5-vl.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -145,7 +145,7 @@
     <tr>
       <td rowspan="2">Qwen2-VL</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen2-vl.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen2-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2-vl.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen2-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2-vl.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -159,7 +159,7 @@
     <tr>
       <td rowspan="2">Qwen2-72B</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
