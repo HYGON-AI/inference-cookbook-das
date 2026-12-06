@@ -55,6 +55,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 |                                                                                                             | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-vllm-015) |
 | [hygon/DeepSeek-R1-W4A8-V2_6](https://www.modelscope.cn/models/hygon/DeepSeek-R1-W4A8-V2_6) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1000-8x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw100-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-k100_ai-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1100-8x-vllm-021) |
 |                                                                                              | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw1000-8x-vllm-021) |
@@ -67,6 +68,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 |  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
 | [hygon/DeepSeek-R1-0528-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-W4A8-V2) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1000-8x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw100-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-k100_ai-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1100-8x-vllm-021) |
 |                                      | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw1000-8x-vllm-021) |
@@ -1461,6 +1463,34 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --max-num-seqs 64
 ```
 
+### DeepSeek-R1-W4A8-V2_6 IFB BW100 8x vLLM 0.28.1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_e5m2 \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_r1 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
 ### DeepSeek-R1-W4A8-V2_6 IFB K100_AI 8x vLLM 0.28.1
 
 ```bash
@@ -1807,6 +1837,25 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
 ```
 
 ### DeepSeek-R1-0528-W4A8-V2 IFB BW1000 8x vLLM 0.28.1
+
+```bash
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_CAT_MLA=0
+
+vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### DeepSeek-R1-0528-W4A8-V2 IFB BW100 8x vLLM 0.28.1
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
