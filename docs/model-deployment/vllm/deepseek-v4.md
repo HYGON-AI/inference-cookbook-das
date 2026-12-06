@@ -307,6 +307,8 @@ vllm serve hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8 \
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export VLLM_ENGINE_READY_TIMEOUT_S=7200
 
 vllm serve hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8 \
@@ -349,6 +351,8 @@ vllm serve hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8 \
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export VLLM_ENGINE_READY_TIMEOUT_S=7200
 
 vllm serve hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8 \
