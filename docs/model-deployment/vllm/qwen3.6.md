@@ -8,7 +8,7 @@ Qwen3.6 模型相较于 Qwen3.5 模型，**在智能体编程能力、推理速�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | 0.28.1 | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1100-1x-vllm-0281) |
+| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1000-2x-vllm-0281) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-k100_ai-2x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1100-1x-vllm-021) |
@@ -20,7 +20,7 @@ Qwen3.6 模型相较于 Qwen3.5 模型，**在智能体编程能力、推理速�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1100-1x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1000-2x-vllm-018-hotfix) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-k100_ai-2x-vllm-018-hotfix) |
-| [hygon/Qwen3.6-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1100-1x-vllm-0281) |
+| [hygon/Qwen3.6-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1100-1x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1000-1x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-k100_ai-1x-vllm-0281) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1100-1x-vllm-021) |
