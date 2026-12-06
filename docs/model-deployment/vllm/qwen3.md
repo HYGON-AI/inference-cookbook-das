@@ -10,6 +10,7 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen3-0.6B](https://www.modelscope.cn/models/Qwen/Qwen3-0.6B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen3-06b-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-06b-ifb-bw1000-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen3-06b-ifb-bw100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen3-06b-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen3-06b-ifb-bw1100-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-06b-ifb-bw1000-1x-vllm-021) |
@@ -24,6 +25,7 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 | [hygon/Qwen3-0.6B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-0.6B-Channel-FP8) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen3-06b-channel-fp8-kv-fp8_e4m3-tp1-pp1-ifb-bw1100-1x-vllm-0281) |
 | [Qwen/Qwen3-1.7B](https://www.modelscope.cn/models/Qwen/Qwen3-1.7B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen3-17b-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-17b-ifb-bw1000-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen3-17b-ifb-bw100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen3-17b-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | 0.21 | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen3-17b-ifb-bw1100-1x-vllm-021) |
 |  | BF16 | 0.21 | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-17b-ifb-bw1000-1x-vllm-021) |
@@ -36,6 +38,7 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen3-17b-ifb-k100_ai-1x-vllm-018-hotfix) |
 | [Qwen/Qwen3-4B](https://www.modelscope.cn/models/Qwen/Qwen3-4B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen3-4b-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-4b-ifb-bw1000-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen3-4b-ifb-bw100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen3-4b-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen3-4b-ifb-bw1100-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-4b-ifb-bw1000-1x-vllm-021) |
@@ -90,6 +93,7 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 |  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-8b-channel-int8-w8a8-ifb-bw1000-1x-vllm-018-hotfix) |
 | [Qwen/Qwen3-14B](https://www.modelscope.cn/models/Qwen/Qwen3-14B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen3-14b-ifb-bw1100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-ifb-bw1000-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-ifb-bw100-1x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-ifb-k100_ai-1x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen3-14b-ifb-bw1100-1x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-ifb-bw1000-1x-vllm-021) |
@@ -102,6 +106,7 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-ifb-k100_ai-1x-vllm-018-hotfix) |
 | [Qwen/Qwen3-14B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3-14B-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen3-14b-channel-int8-w8a8-ifb-bw1100-1x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-channel-int8-w8a8-ifb-bw1000-1x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-channel-int8-w8a8-ifb-bw100-1x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-channel-int8-w8a8-ifb-k100_ai-1x-vllm-0281) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen3-14b-channel-int8-w8a8-ifb-bw1100-1x-vllm-021) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen3-14b-channel-int8-w8a8-ifb-bw1000-1x-vllm-021) |
@@ -228,6 +233,20 @@ vllm serve Qwen/Qwen3-0.6B \
 ```
 
 ### Qwen3-0.6B IFB BW1000 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3-0.6B \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen3-0.6B IFB BW100 1x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -414,6 +433,20 @@ vllm serve Qwen/Qwen3-1.7B \
   --max-num-seqs 64
 ```
 
+### Qwen3-1.7B IFB BW100 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3-1.7B \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
 ### Qwen3-1.7B IFB K100_AI 1x vLLM 0.28.1
 
 ```bash
@@ -549,6 +582,23 @@ vllm serve Qwen/Qwen3-4B \
 ```
 
 ### Qwen3-4B IFB BW1000 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3-4B \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser hermes \
+  --reasoning-parser qwen3 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen3-4B IFB BW100 1x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1335,6 +1385,23 @@ vllm serve Qwen/Qwen3-14B \
   --max-num-seqs 64
 ```
 
+### Qwen3-14B IFB BW100 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3-14B \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser hermes \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
 ### Qwen3-14B IFB K100_AI 1x vLLM 0.28.1
 
 ```bash
@@ -1480,6 +1547,23 @@ vllm serve hygon/Qwen3-14B-Channel-INT8-w8a8 \
 ```
 
 ### Qwen3-14B-Channel-INT8-w8a8 IFB BW1000 1x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/Qwen3-14B-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser hermes \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen3-14B-Channel-INT8-w8a8 IFB BW100 1x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
