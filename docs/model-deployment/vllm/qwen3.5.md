@@ -111,7 +111,6 @@ Qwen3.5 是 Qwen3 系列的增强版本，在推理能力、代码生成、多�
 | [Qwen/Qwen3.5-397B-A17B](https://www.modelscope.cn/models/Qwen/Qwen3.5-397B-A17B) | BF16 | 0.28.1 | BW1100（144G） | 144G | 8 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-bw1100-8x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-bw110096g-16x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-bw1000-16x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 16 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-bw100-16x-vllm-0281) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-k100_ai-16x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-bw1100-8x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-bw1000-16x-vllm-021) |
@@ -2022,69 +2021,6 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
 ```
 
 ### Qwen3.5-397B-A17B IFB BW1000 16x vLLM 0.28.1
-
-在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
-
-#### rank 0
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-export NCCL_GRAPH_MIXING_SUPPORT=1
-
-vllm serve Qwen/Qwen3.5-397B-A17B \
-  --trust-remote-code \
-  --tensor-parallel-size 16 \
-  --nnodes 2 \
-  --node-rank 0 \
-  --master-addr "${MASTER_ADDR}" \
-  --master-port "${MASTER_PORT}" \
-  --attention-backend FLASH_ATTN \
-  --moe-backend triton \
-  --kv-cache-dtype fp8_e5m2 \
-  --enable-prefix-caching \
-  --mamba-cache-mode align \
-  --prefix-match-unit 64 \
-  --enable-mamba-fine-grained-prefix-cache \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3 \
-  --no-async-scheduling \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-#### rank 1
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-export NCCL_GRAPH_MIXING_SUPPORT=1
-
-vllm serve Qwen/Qwen3.5-397B-A17B \
-  --trust-remote-code \
-  --tensor-parallel-size 16 \
-  --nnodes 2 \
-  --node-rank 1 \
-  --master-addr "${MASTER_ADDR}" \
-  --master-port "${MASTER_PORT}" \
-  --attention-backend FLASH_ATTN \
-  --moe-backend triton \
-  --kv-cache-dtype fp8_e5m2 \
-  --enable-prefix-caching \
-  --mamba-cache-mode align \
-  --prefix-match-unit 64 \
-  --enable-mamba-fine-grained-prefix-cache \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3 \
-  --no-async-scheduling \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64 \
-  --headless
-```
-
-### Qwen3.5-397B-A17B IFB BW100 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 

@@ -136,7 +136,6 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2x | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-k100_ai-2x-vllm-018-hotfix) |
 | [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-8x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1000-16x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw100-16x-vllm-0281) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-k100_ai-16x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-8x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 16x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1000-16x-vllm-021) |
@@ -1575,59 +1574,6 @@ vllm serve Qwen/Qwen3-VL-235B-A22B-Instruct \
 ```
 
 ### Qwen3-VL-235B-A22B-Instruct IFB BW1000 16x vLLM 0.28.1
-
-总计 16 卡，2 个节点；各节点执行对应 rank 命令，MASTER_ADDR 和 MASTER_PORT 在所有节点设置为相同值。
-
-#### rank 0
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-
-vllm serve Qwen/Qwen3-VL-235B-A22B-Instruct \
-  --trust-remote-code \
-  --tensor-parallel-size 8 \
-  --pipeline-parallel-size 2 \
-  --nnodes 2 \
-  --node-rank 0 \
-  --master-addr "${MASTER_ADDR}" \
-  --master-port "${MASTER_PORT}" \
-  --dtype bfloat16 \
-  --safetensors-load-strategy prefetch \
-  --hf-overrides '{"architectures": ["Qwen3VLMoeForConditionalGeneration"], "text_config": {"architectures": ["Qwen3VLMoeForConditionalGeneration"]}}' \
-  --attention-backend FLASH_ATTN \
-  --moe-backend aiter \
-  --kv-cache-dtype fp8_e5m2 \
-  --enable-prefix-caching \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-#### rank 1
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-
-vllm serve Qwen/Qwen3-VL-235B-A22B-Instruct \
-  --trust-remote-code \
-  --tensor-parallel-size 8 \
-  --pipeline-parallel-size 2 \
-  --nnodes 2 \
-  --node-rank 1 \
-  --master-addr "${MASTER_ADDR}" \
-  --master-port "${MASTER_PORT}" \
-  --dtype bfloat16 \
-  --safetensors-load-strategy prefetch \
-  --hf-overrides '{"architectures": ["Qwen3VLMoeForConditionalGeneration"], "text_config": {"architectures": ["Qwen3VLMoeForConditionalGeneration"]}}' \
-  --attention-backend FLASH_ATTN \
-  --moe-backend aiter \
-  --kv-cache-dtype fp8_e5m2 \
-  --enable-prefix-caching \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64 \
-  --headless
-```
-
-### Qwen3-VL-235B-A22B-Instruct IFB BW100 16x vLLM 0.28.1
 
 总计 16 卡，2 个节点；各节点执行对应 rank 命令，MASTER_ADDR 和 MASTER_PORT 在所有节点设置为相同值。
 
