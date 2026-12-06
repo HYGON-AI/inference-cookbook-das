@@ -173,10 +173,10 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 |  | FP16 | [0.21](../docker_images.md) | BW1100 | 144G | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1100-4x-vllm-021) |
 |  | FP16 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1000-4x-vllm-021) |
 |  | FP16 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-k100_ai-4x-vllm-021) |
-| Qwen3-Coder-480B-A35B-Instruct-W8A8 | W8A8 | 0.28.1(未发版) | BW1100 | 96G | 8 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | W8A8 | 0.28.1(未发版) | BW1000 | 64G | 16 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-w8a8-ifb-bw1000-16x-vllm-0281) |
+| Qwen3-Coder-480B-A35B-Instruct-W8A8 | W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-w8a8-ifb-bw1100-8x-vllm-0281) |
+|  | W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-w8a8-ifb-bw1000-16x-vllm-0281) |
 |  | W8A8 | 0.28.1(未发版) | K100_AI | 64G | 16 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-w8a8-ifb-k100_ai-16x-vllm-0281) |
-| [Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8-Dynamic](https://www.modelscope.cn/models/Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8-Dynamic) | FP8 | 0.28.1(未发版) | BW1100 | 96G | 8 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-fp8-dynamic-ifb-bw1100-8x-vllm-0281) |
+| [Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8-Dynamic](https://www.modelscope.cn/models/Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8-Dynamic) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-fp8-dynamic-ifb-bw1100-8x-vllm-0281) |
 |  | FP8 | 0.21 | BW1100 | 144G | 8 | IFB | [**`>_`**](#qwen3-coder-480b-a35b-instruct-fp8-dynamic-ifb-bw1100-8x-vllm-021) |
 | [Qwen/Qwen3-235B-A22B](https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B) | BF16 | 0.28.1(未发版) | BW1100 | 96G | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-ifb-bw1100-8x-vllm-0281) |
 |  | BF16 | 0.28.1(未发版) | BW1000 | 64G | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-ifb-bw1000-8x-vllm-0281) |
