@@ -9,13 +9,13 @@ DeepSeek-V3.1 是深度求索推出的混合推理 MoE 大模型（总参数约 
 
 | 模型权重                                                                                                 | 量化方式 | vLLM 镜像                  | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令                                                          |
 | -------------------------------------------------------------------------------------------------------- | -------- | -------------------------- | -------- | --- | ---- | -------- | ----------------------------------------------------------------- |
-| DeepSeek-V3.1-Terminus-fp8（本地 Channel 权重） | FP8 W8A8 | 0.28.1(未发版)                     | BW1100（144G） | 144G | 8    | IFB      | [**`>_`**](#deepseek-v31-terminus-ifb-bw1100-8x-vllm-0281) |
-|  | FP8 W8A8 | 0.28.1(未发版) | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#deepseek-v31-terminus-ifb-bw110096g-16x-vllm-0281) |
+| DeepSeek-V3.1-Terminus-fp8（本地 Channel 权重） | FP8 W8A8 | 0.28.1                     | BW1100（144G） | 144G | 8    | IFB      | [**`>_`**](#deepseek-v31-terminus-ifb-bw1100-8x-vllm-0281) |
+|  | FP8 W8A8 | 0.28.1 | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#deepseek-v31-terminus-ifb-bw110096g-16x-vllm-0281) |
 | [deepseek-ai/DeepSeek-V3.1-Terminus](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V3.1-Terminus) | FP8 W8A8 | [0.21](../docker_images.md) | BW1100   | 144G | 8    | IFB      | [**`>_`**](#deepseek-v31-terminus-ifb-bw1100-8x-vllm-021)  |
 
 ## 启动命令
 
-vLLM 0.28.1(未发版) 的以下单节点及双节点命令使用 Channel FP8 权重，示例路径为 `/public4/opendas/DL_DATA/llm-models/DeepSeek-V3.1-Terminus-fp8`，请按实际部署环境替换为容器内可见的模型路径。该权重配置为 `compressed-tensors`，权重采用 `channel` 量化；不要替换成配置为 `fp8`、`weight_block_size: [128, 128]` 的原生权重，否则与 `slimquant_marlin` 参数不匹配。主模型和 MTP 均显式指定 `slimquant_marlin`。
+vLLM 0.28.1 的以下单节点及双节点命令使用 Channel FP8 权重，示例路径为 `/public4/opendas/DL_DATA/llm-models/DeepSeek-V3.1-Terminus-fp8`，请按实际部署环境替换为容器内可见的模型路径。该权重配置为 `compressed-tensors`，权重采用 `channel` 量化；不要替换成配置为 `fp8`、`weight_block_size: [128, 128]` 的原生权重，否则与 `slimquant_marlin` 参数不匹配。主模型和 MTP 均显式指定 `slimquant_marlin`。
 
 ### DeepSeek-V3.1-Terminus IFB BW1100 8x vLLM 0.28.1
 
