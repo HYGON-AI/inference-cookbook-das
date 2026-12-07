@@ -9,22 +9,24 @@ GLM-4.7 是智谱 AI 推出的大语言模型，支持长上下文和高效推�
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.28.1 | BW1100（144G） | 144G | 8 | IFB | [**`>_`**](#glm-47-ifb-bw1100-8x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#glm-47-ifb-bw110096g-16x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-47-ifb-bw1000-16x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#glm-47-ifb-bw110096g-16x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-47-ifb-bw1000-16x-vllm-0281) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-47-ifb-k100_ai-16x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-47-ifb-bw1100-8x-vllm-021) |
-| [ZhipuAI/GLM-4.7-FP8](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-FP8) | FP8 W8A8 | 0.28.1 | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-47-fp8-ifb-bw1100-8x-vllm-0281) |
-| [hygon/GLM-4.7-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-4.7-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-47-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 8 | IFB | [**`>_`**](#glm-47-channel-int8-w8a8-ifb-bw1000-8x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 8 | IFB | [**`>_`**](#glm-47-channel-int8-w8a8-ifb-k100_ai-8x-vllm-0281) |
+| [ZhipuAI/GLM-4.7-FP8](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-FP8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-47-fp8-ifb-bw1100-8x-vllm-0281) |
+| [hygon/GLM-4.7-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-4.7-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-47-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#glm-47-channel-int8-w8a8-ifb-bw1000-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | IFB | [**`>_`**](#glm-47-channel-int8-w8a8-ifb-bw100-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | IFB | [**`>_`**](#glm-47-channel-int8-w8a8-ifb-k100_ai-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | IFB | [**``>_``**](#glm-47-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
 |  | INT8 W8A8 | 0.21 | BW1000 | 64G | 8 | IFB | [**``>_``**](#glm-47-channel-int8-w8a8-ifb-bw1000-8x-vllm-021) |
 |  | INT8 W8A8 | 0.21 | K100_AI | 64G | 8 | IFB | [**``>_``**](#glm-47-channel-int8-w8a8-ifb-k100_ai-8x-vllm-021) |
 |  | INT8 W8A8 | 0.18 | BW1100 | 144G | 8 | IFB | [**``>_``**](#glm-47-channel-int8-w8a8-ifb-bw1100-8x-vllm-018) |
 |  | INT8 W8A8 | 0.18 | BW1000 | 64G | 8 | IFB | [**``>_``**](#glm-47-channel-int8-w8a8-ifb-bw1000-8x-vllm-018) |
 |  | INT8 W8A8 | 0.18 | K100_AI | 64G | 8 | IFB | [**``>_``**](#glm-47-channel-int8-w8a8-ifb-k100_ai-8x-vllm-018) |
-| [ZhipuAI/GLM-4.7-Flash](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-Flash) | BF16 | 0.28.1 | BW1100 | 96G | 2 | IFB | [**`>_`**](#glm-47-flash-ifb-bw1100-2x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 2 | IFB | [**`>_`**](#glm-47-flash-ifb-bw1000-2x-vllm-0281) |
+| [ZhipuAI/GLM-4.7-Flash](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-Flash) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | IFB | [**`>_`**](#glm-47-flash-ifb-bw1100-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#glm-47-flash-ifb-bw1000-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | IFB | [**`>_`**](#glm-47-flash-ifb-bw100-2x-vllm-0281) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 2 | IFB | [**`>_`**](#glm-47-flash-ifb-k100_ai-2x-vllm-0281) |
 
 ## 启动命令
@@ -299,6 +301,27 @@ vllm serve hygon/GLM-4.7-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
+### GLM-4.7-Channel-INT8-w8a8 IFB BW100 8x vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/GLM-4.7-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len 131072 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
 ### GLM-4.7-Channel-INT8-w8a8 IFB K100_AI 8x vLLM 0.28.1
 
 ```bash
@@ -314,7 +337,7 @@ vllm serve hygon/GLM-4.7-Channel-INT8-w8a8 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3,"attention_backend":"TRITON_ATTN"}' \
   --disable-cascade-attn \
   --compilation-config '{"cudagraph_mode":"PIECEWISE"}' \
-  --max-model-len 32768 \
+  --max-model-len 131072 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
 ```
@@ -462,6 +485,30 @@ vllm serve ZhipuAI/GLM-4.7-Flash \
 ```
 
 ### GLM-4.7-Flash IFB BW1000 2x vLLM 0.28.1
+
+```bash
+
+vllm serve ZhipuAI/GLM-4.7-Flash \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --speculative-config.method mtp \
+  --speculative-config.num_speculative_tokens 3 \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64
+```
+
+### GLM-4.7-Flash IFB BW100 2x vLLM 0.28.1
 
 ```bash
 
