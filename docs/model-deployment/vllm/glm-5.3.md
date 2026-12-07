@@ -627,7 +627,7 @@ vllm serve hygon/GLM-5.3-Channel-INT8-w8a8 \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
   --no-async-scheduling \
-  --gpu-memory-utilization 0.95 \
+  --gpu-memory-utilization 0.96 \
   --max-model-len 163840 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
@@ -658,7 +658,7 @@ vllm serve hygon/GLM-5.3-Channel-INT8-w8a8 \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
   --no-async-scheduling \
-  --gpu-memory-utilization 0.95 \
+  --gpu-memory-utilization 0.96 \
   --max-model-len 163840 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64 \
