@@ -17,7 +17,7 @@ Hy3 是由腾讯混元团队开发的一款拥有 2950 亿参数的混合专家�
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100（96G） | 96G | 4 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw110096g-4x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1000-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | BW100 | 64G | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100-8x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-k100_ai-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-k100_ai-8x-vllm-0281) |
 
 
 ### 0.28.1 平台支持说明

@@ -10,7 +10,7 @@ QwQ 是 Qwen 系列的推理模型。本页提供 QwQ-32B 在 HCU 平台上的 v
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | FP16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100-2x-vllm-0281) |
 |  | FP16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1000-2x-vllm-0281) |
-|  | FP16 | 0.28.1 | K100_AI | 64G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai-2x-vllm-0281) |
+|  | FP16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai-2x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100-2x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1000-2x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai-2x-vllm-021) |
