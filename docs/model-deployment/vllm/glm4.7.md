@@ -8,8 +8,8 @@ GLM-4.7 是智谱 AI 推出的大语言模型，支持长上下文和高效推�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.28.1 | BW1100（144G） | 144G | 8 | IFB | [**`>_`**](#glm-47-ifb-bw1100-8x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1100（96G） | 96G | 16 | IFB | [**`>_`**](#glm-47-ifb-bw110096g-16x-vllm-0281) |
+| [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-47-ifb-bw1100-8x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | IFB | [**`>_`**](#glm-47-ifb-bw110096g-16x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-47-ifb-bw1000-16x-vllm-0281) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-47-ifb-k100_ai-16x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-47-ifb-bw1100-8x-vllm-021) |
