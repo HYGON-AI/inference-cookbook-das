@@ -188,7 +188,7 @@
     <tr>
       <td rowspan="2">DeepSeek-V4</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v4.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v4.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v4.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -224,7 +224,7 @@
     <tr>
       <td rowspan="2">DeepSeek-R1</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
