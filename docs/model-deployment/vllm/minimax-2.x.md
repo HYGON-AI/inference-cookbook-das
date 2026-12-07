@@ -537,8 +537,8 @@ vllm serve hygon/MiniMax-M2.7-Channel-FP8-w8a8 \
   --tool-call-parser minimax_m2 \
   --reasoning-parser minimax_m2 \
   --compilation-config '{"pass_config":{"fuse_act_quant":false},"cudagraph_mode":"FULL_AND_PIECEWISE","custom_ops":["all"]}' \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64
 ```
 
