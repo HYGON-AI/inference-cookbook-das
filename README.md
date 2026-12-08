@@ -56,7 +56,7 @@
       <td rowspan="2">Qwen3.6</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.6.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.6.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3.6.md#qwen36-27b-bf16-vllm-0281-bw100-64g-2x-tp2-mlx">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.6.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3.6.md#qwen36-35b-a3b-bf16-vllm-0281-bw1000-64g-2x-tp2ep2-shcasf_b075">shca(sf_b075)</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.6.md">✅</a></td>
     </tr>
@@ -168,10 +168,10 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">🚧</td>
-      <td align="center">-</td>
-      <td align="center">🚧</td>
-      <td align="center">🚧</td>
+      <td align="center"><a href="docs/model-deployment/sglang/qwq.md#qwq-32b-ifb-k100_ai-4x-sglang-0518">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/qwq.md#qwq-32b-ifb-bw100-2x-sglang-0518">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/qwq.md#qwq-32b-ifb-bw1000-2x-sglang-0518">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/qwq.md#qwq-32b-ifb-bw1100-2x-sglang-0518">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">Qwen2.5-VL</td>
@@ -420,7 +420,7 @@
       <td rowspan="2">GLM-4.7</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md">✅</a></td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md#glm-47-channel-int8-w8a8-ifb-bw100-8x-vllm-0281">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md">✅</a><br/><a href="docs/model-deployment/vllm/glm4.7.md#glm-47-bf16-vllm-0281-bw1000-64g-16x-tp16-shcasf_b075">shca(sf_b075)</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md">✅</a></td>
     </tr>
@@ -459,7 +459,7 @@
       <td>SGLang</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/hy4.md#hy4-preview-channel-int4-w4a8-pd分离-bw1000-48-x-sglang-0518-ppp2cp8ep8ddcp4dp8ep16">✅</a></td>
       <td align="center">-</td>
     </tr>
     <tr>
@@ -499,7 +499,7 @@
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/kimi-k3.md#kimi-k3-channel-int4-w4a8-int8-w8a8-ifb-bw1100-16x-vllm-0281">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -520,8 +520,8 @@
       <td>SGLang</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/kimi-k2.7.md#kimi-k27-code-ifb-bw1000-16x-sglang-0518">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/kimi-k2.7.md#kimi-k27-code-ifb-bw1100-8x-sglang-0518">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">Kimi-K2.6</td>
@@ -605,7 +605,7 @@
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md#minimax-m27-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -665,7 +665,7 @@
       <td rowspan="2">MiMo-V2-Flash</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/mimo-v2-flash.md">✅</a></td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/mimo-v2-flash.md#mimo-v2-flash-channel-int8-w8a8-ifb-bw100-8x-vllm-0281">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/mimo-v2-flash.md">✅</a><br/><a href="docs/model-deployment/vllm/mimo-v2-flash.md#mimo-v2-flash-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075">shca(sf_b075)</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/mimo-v2-flash.md">✅</a></td>
     </tr>
@@ -776,10 +776,10 @@
     </tr>
     <tr>
       <td>vLLM</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/bge-reranker.md#bge-reranker-v2-m3-ifb-k100_ai-1x-vllm-0281">✅</a></td>
       <td align="center">-</td>
       <td align="center"><a href="docs/model-deployment/vllm/bge-reranker.md">✅</a></td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/bge-reranker.md#bge-reranker-v2-m3-ifb-bw1100-1x-vllm-0281">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/66798ee6b2baacfd9fc927b6/pGTbOSAjnsqwwn24PiX60.png" height="40" alt=""/><br/>Stability AI</td>
