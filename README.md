@@ -21,7 +21,7 @@
 
 ✅ 已验证 &nbsp;|&nbsp; 🚧 开发中 &nbsp;|&nbsp; `-` 暂未验证
 
-同一厂商内的模型按发布时间从新到旧排列。
+仅列出已有部署文档的模型；同一厂商内按发布时间从新到旧排列。
 
 <table>
   <thead>
@@ -37,7 +37,7 @@
   </thead>
   <tbody>
     <tr>
-      <td rowspan="27" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40" alt=""/><br/>Qwen</td>
+      <td rowspan="26" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40" alt=""/><br/>Qwen</td>
       <td rowspan="2">Qwen3.8</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
@@ -127,14 +127,6 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-vl.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-vl.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-vl.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>Qwen3-Omni</td>
-      <td>SGLang-Omni</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
     </tr>
     <tr>
       <td rowspan="2">Qwen3-Coder</td>
@@ -242,15 +234,7 @@
       <td align="center">-</td>
     </tr>
     <tr>
-      <td rowspan="3" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/662e1f9da266499277937d33/fyKuazRifqiaIO34xrhhm.jpeg" height="40" alt=""/><br/>InclusionAI</td>
-      <td>Ming-Image-0.2-Design</td>
-      <td>SGLang Diffusion</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
+      <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/662e1f9da266499277937d33/fyKuazRifqiaIO34xrhhm.jpeg" height="40" alt=""/><br/>InclusionAI</td>
       <td rowspan="2">Ling-1T</td>
       <td>vLLM</td>
       <td align="center">-</td>
@@ -556,22 +540,7 @@
       <td align="center"><a href="docs/model-deployment/sglang/kimi-k2.md">✅</a></td>
     </tr>
     <tr>
-      <td rowspan="12" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg" height="40" alt=""/><br/>MiniMax</td>
-      <td rowspan="2">MiniMax-M3.1</td>
-      <td>vLLM</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
+      <td rowspan="8" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg" height="40" alt=""/><br/>MiniMax</td>
       <td rowspan="2">MiniMax-H3</td>
       <td>vLLM-Omni</td>
       <td align="center">🚧</td>
@@ -632,22 +601,7 @@
       <td align="center"><a href="docs/model-deployment/sglang/minimax-m2.5.md">✅</a></td>
     </tr>
     <tr>
-      <td rowspan="2">MiniMax-M2</td>
-      <td>vLLM</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
-      <td rowspan="4" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/644f7e6233ac8f46fa0b9e26/CmF2ocXhkr2UtHXgmwq7-.png" height="40" alt=""/><br/>StepFun</td>
+      <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/644f7e6233ac8f46fa0b9e26/CmF2ocXhkr2UtHXgmwq7-.png" height="40" alt=""/><br/>StepFun</td>
       <td rowspan="2">Step-3.7-Flash</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/step-3.7-flash.md">✅</a></td>
@@ -661,21 +615,6 @@
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
-    </tr>
-    <tr>
-      <td rowspan="2">Step-3.5</td>
-      <td>vLLM</td>
-      <td align="center">🚧</td>
-      <td align="center">-</td>
-      <td align="center">🚧</td>
-      <td align="center">🚧</td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">🚧</td>
-      <td align="center">-</td>
-      <td align="center">🚧</td>
-      <td align="center">🚧</td>
     </tr>
     <tr>
       <td rowspan="4" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680cb7d1233834890a64acee/5w_4aLfF-7MAyaIPOV498.jpeg" height="40" alt=""/><br/>Xiaomi MiMo</td>
@@ -828,15 +767,6 @@
       <td align="center">-</td>
       <td align="center"><a href="docs/model-deployment/diffusion/sd1.5.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/diffusion/sd1.5.md">✅</a></td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
-      <td align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/669524bcbcd81f395e8f60f6/0ynfqKEWMh_dn3h4ff1K5.png" height="40" alt=""/><br/>Lightricks</td>
-      <td>LTX-2.5 (Distilled)</td>
-      <td>SGLang Diffusion</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
       <td align="center">-</td>
     </tr>
     <tr>
