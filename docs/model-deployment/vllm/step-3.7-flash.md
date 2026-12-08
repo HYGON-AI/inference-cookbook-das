@@ -6,12 +6,12 @@ Step-3.7-Flash 是 Step 系列大语言模型，本文档提供其在 vLLM 上�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1 | BW1100 | 96G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw1100-8x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw1000-8x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-k100_ai-8x-vllm-0281) |
-| [hygon/Step-3.7-Flash-FP8-Channel](https://www.modelscope.cn/models/hygon/Step-3.7-Flash-FP8-Channel) | FP8 Channel | [0.21](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#step-37-flash-fp8-channel-ifb-bw1100-8x-vllm-021) |
+| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | --- | ---- | -------- | -------- |
+| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1 | BW1100 | mlx | 96G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw1100-8x-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1000 | mlx | 64G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw1000-8x-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | 8 | IFB | [**`>_`**](#step-37-flash-ifb-k100_ai-8x-vllm-0281) |
+| [hygon/Step-3.7-Flash-FP8-Channel](https://www.modelscope.cn/models/hygon/Step-3.7-Flash-FP8-Channel) | FP8 Channel | [0.21](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#step-37-flash-fp8-channel-ifb-bw1100-8x-vllm-021) |
 
 ## 启动命令
 
