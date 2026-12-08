@@ -21,6 +21,8 @@
 
 ✅ 已验证 &nbsp;|&nbsp; 🚧 开发中 &nbsp;|&nbsp; `-` 暂未验证
 
+同一厂商内的模型按发布时间从新到旧排列。
+
 <table>
   <thead>
     <tr>
@@ -36,6 +38,14 @@
   <tbody>
     <tr>
       <td rowspan="28" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40" alt=""/><br/>Qwen</td>
+      <td>Qwen-Image 2.1</td>
+      <td>SGLang Diffusion</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+    </tr>
+    <tr>
       <td rowspan="2">Qwen3.8</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
@@ -49,22 +59,6 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen3.8.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/qwen3.8.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/qwen3.8.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>Qwen3-ASR</td>
-      <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3-asr.md">✅</a></td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3-asr.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3-asr.md#qwen3-asr-06b-hf-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3-asr.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>Qwen3-ForcedAligner</td>
-      <td>vLLM</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3-forcedaligner.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">Qwen3.6</td>
@@ -97,12 +91,20 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen3.5.md">✅</a></td>
     </tr>
     <tr>
-      <td>Qwen3-Omni</td>
-      <td>SGLang-Omni</td>
+      <td>Qwen3-ASR</td>
+      <td>vLLM</td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-asr.md">✅</a></td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-asr.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3-asr.md#qwen3-asr-06b-hf-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-asr.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>Qwen3-ForcedAligner</td>
+      <td>vLLM</td>
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-forcedaligner.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">Qwen3-TTS</td>
@@ -135,6 +137,14 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-vl.md">✅</a></td>
     </tr>
     <tr>
+      <td>Qwen3-Omni</td>
+      <td>SGLang-Omni</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+    </tr>
+    <tr>
       <td rowspan="2">Qwen3-Coder</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
@@ -165,19 +175,19 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen3.md">✅</a></td>
     </tr>
     <tr>
-      <td rowspan="2">Qwen2.5</td>
+      <td rowspan="2">QwQ</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen2.5.md#qwen25-14b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a><br/><a href="docs/model-deployment/vllm/qwq.md#qwq-32b-fp16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075">shca(sf_b075)</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
+      <td align="center">🚧</td>
       <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center">🚧</td>
+      <td align="center">🚧</td>
     </tr>
     <tr>
       <td rowspan="2">Qwen2.5-VL</td>
@@ -195,19 +205,19 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td>
     </tr>
     <tr>
-      <td rowspan="2">QwQ</td>
+      <td rowspan="2">Qwen2.5</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a><br/><a href="docs/model-deployment/vllm/qwq.md#qwq-32b-fp16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075">shca(sf_b075)</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwq.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen2.5.md#qwen25-14b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen2.5.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">🚧</td>
       <td align="center">-</td>
-      <td align="center">🚧</td>
-      <td align="center">🚧</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
     </tr>
     <tr>
       <td rowspan="2">Qwen2-VL</td>
@@ -219,14 +229,6 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
-      <td>Qwen-Image 2.1</td>
-      <td>SGLang Diffusion</td>
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
@@ -249,6 +251,14 @@
     </tr>
     <tr>
       <td rowspan="3" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/662e1f9da266499277937d33/fyKuazRifqiaIO34xrhhm.jpeg" height="40" alt=""/><br/>InclusionAI</td>
+      <td>Ming-Image-0.2-Design</td>
+      <td>SGLang Diffusion</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+    </tr>
+    <tr>
       <td rowspan="2">Ling-1T</td>
       <td>vLLM</td>
       <td align="center">-</td>
@@ -262,14 +272,6 @@
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center"><a href="docs/model-deployment/sglang/ling-1t.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>Ming-Image-0.2-Design</td>
-      <td>SGLang Diffusion</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
     </tr>
     <tr>
       <td rowspan="12" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6538815d1bdb3c40db94fbfa/xMBly9PUMphrFVMxLX4kq.png" height="40" alt=""/><br/>DeepSeek</td>
@@ -333,21 +335,6 @@
       <td align="center">🚧</td>
     </tr>
     <tr>
-      <td rowspan="2">DeepSeek-V3</td>
-      <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a><br/><a href="docs/model-deployment/vllm/deepseek-v3.md#deepseek-v3-w4a8-v2-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8-shcasf_b075">shca(sf_b075)</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/deepseek-v3.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/sglang/deepseek-v3.md">✅</a></td>
-    </tr>
-    <tr>
       <td rowspan="2">DeepSeek-R1</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/deepseek-r1.md">✅</a></td>
@@ -363,7 +350,52 @@
       <td align="center"><a href="docs/model-deployment/sglang/deepseek-r1.md">✅</a></td>
     </tr>
     <tr>
+      <td rowspan="2">DeepSeek-V3</td>
+      <td>vLLM</td>
+      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a><br/><a href="docs/model-deployment/vllm/deepseek-v3.md#deepseek-v3-w4a8-v2-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8-shcasf_b075">shca(sf_b075)</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/deepseek-v3.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/deepseek-v3.md">✅</a></td>
+    </tr>
+    <tr>
       <td rowspan="14" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62dc173789b4cf157d36ebee/i_pxzM2ZDo3Ub-BEgIkE9.png" height="40" alt=""/><br/>Z.ai</td>
+      <td rowspan="2">GLM-5.3-Flash</td>
+      <td>vLLM</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1000-64g-17x-cp8ep8dp8ep8-shcasf_b075">✅ shca(sf_b075)</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx">✅</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1100-144g-8x-dp8ep8-mlx">INT8 IFB</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx">INT8 EPD</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1100-96g-17x-cp8ep8dp8ep8-mlx">INT4 EP8</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">GLM-5.3</td>
+      <td>vLLM</td>
+      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a></td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a><br/><a href="docs/model-deployment/vllm/glm-5.3.md#glm-53-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075">shca(sf_b075)</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md">✅</a></td>
+    </tr>
+    <tr>
       <td rowspan="2">GLM-5.2</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/glm-5.2.md">✅</a></td>
@@ -422,36 +454,6 @@
       <td align="center">-</td>
       <td align="center">🚧</td>
       <td align="center"><a href="docs/model-deployment/sglang/glm4.7.md">✅</a></td>
-    </tr>
-    <tr>
-      <td rowspan="2">GLM-5.3</td>
-      <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a></td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a><br/><a href="docs/model-deployment/vllm/glm-5.3.md#glm-53-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075">shca(sf_b075)</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md">✅</a></td>
-    </tr>
-    <tr>
-      <td rowspan="2">GLM-5.3-Flash</td>
-      <td>vLLM</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/glm-5.3.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1000-64g-17x-cp8ep8dp8ep8-shcasf_b075">✅ shca(sf_b075)</a></td>
-      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx">✅</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1100-144g-8x-dp8ep8-mlx">INT8 IFB</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx">INT8 EPD</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1100-96g-17x-cp8ep8dp8ep8-mlx">INT4 EP8</a></td>
     </tr>
     <tr>
       <td rowspan="2">GLM-4-32B-0414</td>
@@ -578,21 +580,6 @@
     </tr>
     <tr>
       <td rowspan="12" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg" height="40" alt=""/><br/>MiniMax</td>
-      <td rowspan="2">MiniMax-M3</td>
-      <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/minimax-m3.md">✅</a></td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/minimax-m3.md">✅</a><br/><a href="docs/model-deployment/vllm/minimax-m3.md#minimax-m3-bf16-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075">shca(sf_b075)</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/minimax-m3.md">✅</a></td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/minimax-m3.md">✅</a></td>
-    </tr>
-    <tr>
       <td rowspan="2">MiniMax-M3.1</td>
       <td>vLLM</td>
       <td align="center">-</td>
@@ -606,6 +593,36 @@
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
+    </tr>
+    <tr>
+      <td rowspan="2">MiniMax-H3</td>
+      <td>vLLM-Omni</td>
+      <td align="center">🚧</td>
+      <td align="center">-</td>
+      <td align="center">🚧</td>
+      <td align="center">🚧</td>
+    </tr>
+    <tr>
+      <td>SGLang Diffusion</td>
+      <td align="center">🚧</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/minimax-h3.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/minimax-h3.md">✅</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">MiniMax-M3</td>
+      <td>vLLM</td>
+      <td align="center"><a href="docs/model-deployment/vllm/minimax-m3.md">✅</a></td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/minimax-m3.md">✅</a><br/><a href="docs/model-deployment/vllm/minimax-m3.md#minimax-m3-bf16-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075">shca(sf_b075)</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/minimax-m3.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/minimax-m3.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">MiniMax-M2.7</td>
@@ -653,37 +670,7 @@
       <td align="center">-</td>
     </tr>
     <tr>
-      <td rowspan="2">MiniMax-H3</td>
-      <td>vLLM-Omni</td>
-      <td align="center">🚧</td>
-      <td align="center">-</td>
-      <td align="center">🚧</td>
-      <td align="center">🚧</td>
-    </tr>
-    <tr>
-      <td>SGLang Diffusion</td>
-      <td align="center">🚧</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/minimax-h3.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/sglang/minimax-h3.md">✅</a></td>
-    </tr>
-    <tr>
       <td rowspan="4" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/644f7e6233ac8f46fa0b9e26/CmF2ocXhkr2UtHXgmwq7-.png" height="40" alt=""/><br/>StepFun</td>
-      <td rowspan="2">Step-3.5</td>
-      <td>vLLM</td>
-      <td align="center">🚧</td>
-      <td align="center">-</td>
-      <td align="center">🚧</td>
-      <td align="center">🚧</td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">🚧</td>
-      <td align="center">-</td>
-      <td align="center">🚧</td>
-      <td align="center">🚧</td>
-    </tr>
-    <tr>
       <td rowspan="2">Step-3.7-Flash</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/step-3.7-flash.md">✅</a></td>
@@ -697,6 +684,21 @@
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
+    </tr>
+    <tr>
+      <td rowspan="2">Step-3.5</td>
+      <td>vLLM</td>
+      <td align="center">🚧</td>
+      <td align="center">-</td>
+      <td align="center">🚧</td>
+      <td align="center">🚧</td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">🚧</td>
+      <td align="center">-</td>
+      <td align="center">🚧</td>
+      <td align="center">🚧</td>
     </tr>
     <tr>
       <td rowspan="4" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/680cb7d1233834890a64acee/5w_4aLfF-7MAyaIPOV498.jpeg" height="40" alt=""/><br/>Xiaomi MiMo</td>
@@ -731,28 +733,6 @@
     </tr>
     <tr>
       <td rowspan="12" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b610677ea7952def8b29c6/N6jQbbeaa_FcUY-wI1dgG.png" height="40" alt=""/><br/>Wan</td>
-      <td rowspan="3">Wan2.1-I2V</td>
-      <td>vLLM-Omni</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
-      <td>Wan-DAS</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/wan-das/wan2.1-i2v.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/wan-das/wan2.1-i2v.md">✅</a></td>
-    </tr>
-    <tr>
       <td rowspan="3">Wan2.2-I2V</td>
       <td>vLLM-Omni</td>
       <td align="center">-</td>
@@ -819,6 +799,28 @@
       <td align="center"><a href="docs/model-deployment/wan-das/wan2.2-ti2v.md">✅</a></td>
     </tr>
     <tr>
+      <td rowspan="3">Wan2.1-I2V</td>
+      <td>vLLM-Omni</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+    </tr>
+    <tr>
+      <td>Wan-DAS</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/wan-das/wan2.1-i2v.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/wan-das/wan2.1-i2v.md">✅</a></td>
+    </tr>
+    <tr>
       <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" height="40" alt=""/><br/>BAAI</td>
       <td rowspan="2">BGE</td>
       <td>Infinity</td>
@@ -836,19 +838,19 @@
     </tr>
     <tr>
       <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/66798ee6b2baacfd9fc927b6/pGTbOSAjnsqwwn24PiX60.png" height="40" alt=""/><br/>Stability AI</td>
-      <td>Stable Diffusion 1.5</td>
-      <td>Diffusers</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/diffusion/sd1.5.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/diffusion/sd1.5.md">✅</a></td>
-      <td align="center">-</td>
-    </tr>
-    <tr>
       <td>Stable Diffusion XL</td>
       <td>Diffusers</td>
       <td align="center">-</td>
       <td align="center"><a href="docs/model-deployment/diffusion/sdxl.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/diffusion/sdxl.md">✅</a></td>
+      <td align="center">-</td>
+    </tr>
+    <tr>
+      <td>Stable Diffusion 1.5</td>
+      <td>Diffusers</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/diffusion/sd1.5.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/diffusion/sd1.5.md">✅</a></td>
       <td align="center">-</td>
     </tr>
     <tr>
