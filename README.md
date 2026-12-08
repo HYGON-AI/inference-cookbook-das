@@ -41,7 +41,7 @@
       <td rowspan="2">Qwen3.8</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md#qwen38-27b-ifb-bw100-2x-vllm-0281">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
     </tr>
