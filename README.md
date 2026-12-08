@@ -820,7 +820,7 @@
       <td align="center">-</td>
     </tr>
     <tr>
-      <td rowspan="2" align="center">Stability AI</td>
+      <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/66798ee6b2baacfd9fc927b6/pGTbOSAjnsqwwn24PiX60.png" height="40" alt=""/><br/>Stability AI</td>
       <td>Stable Diffusion 1.5</td>
       <td>Diffusers</td>
       <td align="center">-</td>
@@ -837,7 +837,7 @@
       <td align="center">-</td>
     </tr>
     <tr>
-      <td align="center">Lightricks</td>
+      <td align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/669524bcbcd81f395e8f60f6/0ynfqKEWMh_dn3h4ff1K5.png" height="40" alt=""/><br/>Lightricks</td>
       <td>LTX-2.5 (Distilled)</td>
       <td>SGLang Diffusion</td>
       <td align="center">-</td>
@@ -855,7 +855,7 @@
       <td align="center">🚧</td>
     </tr>
     <tr>
-      <td align="center">Google</td>
+      <td align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" height="40" alt=""/><br/>Google</td>
       <td>Gemma-4-26B-A4B-it</td>
       <td>vLLM</td>
       <td align="center">-</td>
