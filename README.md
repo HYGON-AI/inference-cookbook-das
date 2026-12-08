@@ -447,7 +447,7 @@
       <td align="center">-</td>
     </tr>
     <tr>
-      <td rowspan="5" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png" height="40" alt=""/><br/>Tencent</td>
+      <td rowspan="6" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png" height="40" alt=""/><br/>Tencent</td>
       <td rowspan="2">Hy4</td>
       <td>vLLM</td>
       <td align="center">-</td>
@@ -478,7 +478,7 @@
       <td align="center"><a href="docs/model-deployment/sglang/hy3.md">✅</a></td>
     </tr>
     <tr>
-      <td>HunyuanImage-3.0</td>
+      <td rowspan="2">HunyuanImage-3.0</td>
       <td>vLLM-Omni</td>
       <td align="center">-</td>
       <td align="center">-</td>
@@ -486,7 +486,14 @@
       <td align="center"><a href="docs/model-deployment/vllm/hunyuanimage-3.0.md">✅</a></td>
     </tr>
     <tr>
-      <td rowspan="9" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/641c1e77c3983aa9490f8121/X1yT2rsaIbR9cdYGEVu0X.jpeg" height="40" alt=""/><br/>Moonshot AI</td>
+      <td>SGLang-Omni</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+    </tr>
+    <tr>
+      <td rowspan="10" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/641c1e77c3983aa9490f8121/X1yT2rsaIbR9cdYGEVu0X.jpeg" height="40" alt=""/><br/>Moonshot AI</td>
       <td rowspan="2">Kimi-K3</td>
       <td>vLLM</td>
       <td align="center">-</td>
@@ -502,12 +509,19 @@
       <td align="center"><a href="docs/model-deployment/sglang/kimi-k3.md">✅</a></td>
     </tr>
     <tr>
-      <td>Kimi-K2.7-Code</td>
+      <td rowspan="2">Kimi-K2.7-Code</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/kimi-k2.7.md">✅</a></td>
       <td align="center">-</td>
       <td align="center"><a href="docs/model-deployment/vllm/kimi-k2.7.md">✅</a><br/><a href="docs/model-deployment/vllm/kimi-k2.7.md#kimi-k27-code-int4-w4a16-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075">shca(sf_b075)</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/kimi-k2.7.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
     </tr>
     <tr>
       <td rowspan="2">Kimi-K2.6</td>
