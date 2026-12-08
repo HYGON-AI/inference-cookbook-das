@@ -41,7 +41,7 @@
       <td rowspan="2">Qwen3.8</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md#qwen38-27b-bf16-vllm-0281-bw100-64g-2x-tp2-mlx">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3.8.md#qwen38-flash-next-bf16-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075">shca(sf_b075)</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
     </tr>
