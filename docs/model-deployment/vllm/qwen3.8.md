@@ -46,6 +46,93 @@ Qwen3.8 系列模型面向长上下文推理与工具调用场景，支持 vLLM 
 
 BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供 BW1100 启动命令：`hygon/Qwen3.8-27B-Channel-FP8`、`hygon/Qwen3.8-Flash-Next-Channel-FP8`。
 
+### 启动前页缓存清理（Qwen3.8-Flash-Next INT8 / W4A8）
+
+部署 `hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8` 与 `hygon/Qwen3.8-Flash-Next-Mixed-w4a8` 模型时，由于启用了 `--engram-config.cpu_offload=true`，启动阶段需为 PLE（Per-Layer Embedding）表在宿主机内存中分配大容量锁页内存（4 卡场景合计约 205 GB）。若对应 NUMA 节点的物理内存被文件页缓存（Page Cache）大量占用，可能导致锁页内存分配失败或触发 OOM。
+
+建议启动前先定向释放模型权重文件的页缓存；若清理后对应 NUMA 节点空闲内存仍不足（常见 8 卡双路服务器中 0–3 号卡对应 `node 0`、4–7 号卡对应 `node 1`，4 卡场景建议 `free >= 230000 MB`），可再按需清理整机页缓存：
+
+```bash
+# 1. 定向释放模型权重文件的页缓存（推荐，对同节点其他进程影响较小）
+python3 -c '
+import glob, os, sys
+for p in sorted(glob.glob(os.path.join(sys.argv[1], "*.safetensors"))):
+    fd = os.open(p, os.O_RDONLY)
+    try: os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+    finally: os.close(fd)
+' /path/to/model
+
+# 2. （可选，需 root 权限）若空闲内存仍不足，额外清理整机页缓存
+sync && echo 1 | sudo tee /proc/sys/vm/drop_caches
+
+# 3. 检查各 NUMA 节点空闲内存（4 卡场景建议对应节点 >= 230000 MB）
+numactl --hardware | grep -E "^node [0-9]+ (size|free)"
+```
+
+<details>
+<summary>展开查看完整脚本 <code>clean_page_cache.sh</code>（支持一键清理与前后内存对比）</summary>
+
+```bash
+#!/usr/bin/env bash
+# 用法:
+#   bash clean_page_cache.sh <MODEL_DIR>        # 仅释放指定模型权重页缓存（推荐）
+#   bash clean_page_cache.sh <MODEL_DIR> --all  # 额外释放整机页缓存（需 root 权限）
+#   bash clean_page_cache.sh --all              # 仅释放整机页缓存（需 root 权限）
+set -euo pipefail
+
+MODEL_DIR="${MODEL_DIR:-}"
+DROP_ALL=false
+for arg in "$@"; do
+  case "$arg" in
+    --all) DROP_ALL=true ;;
+    *) MODEL_DIR="$arg" ;;
+  esac
+done
+
+[ -n "$MODEL_DIR" ] || [ "$DROP_ALL" = true ] || {
+  echo "用法: bash $0 <MODEL_DIR> [--all]" >&2; exit 1
+}
+
+show_free() {
+  echo "[$1] NUMA 节点空闲内存:"
+  if command -v numactl >/dev/null 2>&1; then
+    numactl --hardware | grep -E "^node [0-9]+ (size|free)" || true
+  else
+    free -m
+  fi
+}
+
+show_free "清理前"
+
+if [ -n "$MODEL_DIR" ]; then
+  [ -d "$MODEL_DIR" ] || { echo "错误: 目录不存在: $MODEL_DIR" >&2; exit 1; }
+  MODEL_DIR="$MODEL_DIR" python3 - <<'EOF'
+import glob, os
+files = sorted(glob.glob(os.path.join(os.environ["MODEL_DIR"], "*.safetensors")))
+for p in files:
+    fd = os.open(p, os.O_RDONLY)
+    try:
+        os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+    finally:
+        os.close(fd)
+print(f"已释放 {len(files)} 个 safetensors 文件的页缓存。")
+EOF
+fi
+
+if [ "$DROP_ALL" = true ]; then
+  if [ "$(id -u)" -ne 0 ]; then
+    echo "警告: --all 需要 root 权限，已跳过整机页缓存清理。" >&2
+  else
+    sync
+    echo 1 > /proc/sys/vm/drop_caches
+  fi
+fi
+
+show_free "清理后"
+```
+
+</details>
+
 ## 启动命令
 
 ### Qwen3.8-Flash-Next IFB BW1100 8x vLLM 0.28.1
