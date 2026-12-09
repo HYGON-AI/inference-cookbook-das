@@ -46,6 +46,140 @@ Qwen3.8 系列模型面向长上下文推理与工具调用场景，支持 vLLM 
 
 BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供 BW1100 启动命令：`hygon/Qwen3.8-27B-Channel-FP8`、`hygon/Qwen3.8-Flash-Next-Channel-FP8`。
 
+### 启动前页缓存清理（Qwen3.8-Flash-Next INT8 / W4A8）
+
+部署 `hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8` 和 `hygon/Qwen3.8-Flash-Next-Mixed-w4a8` 模型时，由于启用了 `--engram-config.cpu_offload=true`，服务启动阶段需要为 PLE（Per-Layer Embedding）表在宿主机内存中分配大容量锁页内存（Pinned Memory，4 卡场景下各 rank 合计约需 205 GB）。若对应 NUMA 节点的物理内存被文件页缓存（Page Cache，尤其是模型权重文件读取后残留的缓存）大量占用，可能导致锁页内存分配失败或触发 OOM。
+
+建议在启动服务前执行以下脚本清理页缓存：
+
+- **默认模式（推荐）**：仅通过 `posix_fadvise(POSIX_FADV_DONTNEED)` 释放指定模型权重文件的页缓存，对同节点其他进程影响较小。
+- **`--all` 模式**：在清理模型权重页缓存的基础上额外释放整机页缓存（`drop_caches=1`，需要 `root` 权限；不会丢失数据，但会清空宿主机其他文件的页缓存）。
+- **清理后检查**：请结合所使用加速卡所属的 NUMA 节点查看 `free` 内存（常见 8 卡双路服务器中，0–3 号卡通常对应 `node 0`，4–7 号卡对应 `node 1`），4 卡部署场景建议对应 NUMA 节点空闲内存不少于 `230000 MB`（约 230 GB）。
+
+将以下内容保存为 `clean_page_cache.sh`：
+
+```bash
+#!/usr/bin/env bash
+# 启动 Qwen3.8-Flash-Next（INT8 / W4A8）模型前清理页缓存，
+# 为 CPU Offload 的 PLE 表锁页内存分配（4 卡场景合计约 205 GB）预留充足的 NUMA 节点空闲内存。
+#
+# 用法:
+#   bash clean_page_cache.sh <MODEL_DIR>          # 仅释放指定模型权重文件的页缓存（推荐）
+#   bash clean_page_cache.sh <MODEL_DIR> --all    # 额外释放整机页缓存（需要 root 权限）
+#   bash clean_page_cache.sh --all                # 仅释放整机页缓存（需要 root 权限）
+#
+# 也可通过环境变量指定模型目录:
+#   MODEL_DIR=/path/to/model bash clean_page_cache.sh [--all]
+
+set -euo pipefail
+
+MODEL_DIR="${MODEL_DIR:-}"
+DROP_ALL=false
+
+usage() {
+  cat <<'EOF'
+用法:
+  bash clean_page_cache.sh <MODEL_DIR> [--all]
+  MODEL_DIR=/path/to/model bash clean_page_cache.sh [--all]
+  bash clean_page_cache.sh --all
+
+选项:
+  <MODEL_DIR>   本地模型权重目录（包含 *.safetensors 文件）
+  --all         额外清理整机页缓存（echo 1 > /proc/sys/vm/drop_caches，需要 root 权限）
+  -h, --help    显示帮助信息
+EOF
+}
+
+for arg in "$@"; do
+  case "$arg" in
+    --all)
+      DROP_ALL=true
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -*)
+      echo "错误: 未知参数 '$arg'" >&2
+      usage >&2
+      exit 1
+      ;;
+    *)
+      MODEL_DIR="$arg"
+      ;;
+  esac
+done
+
+if [ -z "$MODEL_DIR" ] && [ "$DROP_ALL" = false ]; then
+  echo "错误: 请指定模型权重目录 <MODEL_DIR> 或使用 --all 参数。" >&2
+  usage >&2
+  exit 1
+fi
+
+show_free() {
+  echo "[$1] NUMA 节点空闲内存:"
+  if command -v numactl >/dev/null 2>&1; then
+    numactl --hardware | grep -E "^node [0-9]+ (size|free)" || true
+  else
+    echo "提示: 未检测到 numactl，以下为整机内存概览（free -m）:"
+    free -m
+  fi
+}
+
+show_free "清理前"
+
+if [ -n "$MODEL_DIR" ]; then
+  if [ ! -d "$MODEL_DIR" ]; then
+    echo "错误: 模型目录不存在: $MODEL_DIR" >&2
+    exit 1
+  fi
+
+  echo "正在释放模型权重页缓存: $MODEL_DIR"
+  MODEL_DIR="$MODEL_DIR" python3 - <<'EOF'
+import glob
+import os
+import sys
+
+model_dir = os.environ["MODEL_DIR"]
+files = sorted(glob.glob(os.path.join(model_dir, "*.safetensors")))
+if not files:
+    print(f"警告: 目录 {model_dir} 下未找到 *.safetensors 文件", file=sys.stderr)
+    sys.exit(0)
+
+for path in files:
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+    finally:
+        os.close(fd)
+
+print(f"已释放 {len(files)} 个 safetensors 文件的页缓存。")
+EOF
+fi
+
+if [ "$DROP_ALL" = true ]; then
+  if [ "$(id -u)" -ne 0 ]; then
+    echo "警告: --all 需要 root 权限，已跳过整机页缓存清理。" >&2
+  else
+    echo "正在释放整机页缓存 (drop_caches=1)..."
+    sync
+    echo 1 > /proc/sys/vm/drop_caches
+  fi
+fi
+
+show_free "清理后"
+```
+
+执行示例：
+
+```bash
+# 仅清理指定模型权重目录的页缓存（推荐）
+bash clean_page_cache.sh /path/to/Qwen3.8-Flash-Next-Channel-INT8-w8a8
+
+# 若清理后对应 NUMA 节点空闲内存仍不足 230000 MB，可加 --all 清理整机页缓存（需 root 权限）
+sudo bash clean_page_cache.sh /path/to/Qwen3.8-Flash-Next-Channel-INT8-w8a8 --all
+```
+
 ## 启动命令
 
 ### Qwen3.8-Flash-Next IFB BW1100 8x vLLM 0.28.1
