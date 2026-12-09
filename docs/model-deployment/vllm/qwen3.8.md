@@ -48,15 +48,15 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ### 启动前页缓存清理（Qwen3.8-Flash-Next INT8 / W4A8）
 
-部署 `hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8` 与 `hygon/Qwen3.8-Flash-Next-Mixed-w4a8` 模型时，由于启用了 `--engram-config.cpu_offload=true`，启动阶段需为 PLE（Per-Layer Embedding）表在宿主机内存中分配大容量锁页内存（4 卡场景合计约 205 GB）。若对应 NUMA 节点的物理内存被文件页缓存（Page Cache）大量占用，可能导致锁页内存分配失败或触发 OOM。
+部署 `hygon/Qwen3.8-Flash-Next-Channel-INT8-w8a8` 与 `hygon/Qwen3.8-Flash-Next-Mixed-w4a8` 模型时，由于启用了 `--engram-config.cpu_offload=true`，启动阶段需为 PLE（Per-Layer Embedding）表在宿主机内存中分配大量锁页内存。若对应 NUMA 节点的物理内存被文件页缓存（Page Cache）大量占用，可能导致锁页内存分配失败或触发 OOM。
 
-建议在启动服务前先保存下方 `clean_page_cache.sh` 脚本并执行清理（常见 8 卡双路服务器中 0–3 号卡对应 `node 0`、4–7 号卡对应 `node 1`，4 卡场景建议清理后对应 NUMA 节点 `free >= 230000 MB`）：
+建议在启动服务前先保存下方 `clean_page_cache.sh` 脚本并执行清理，确保所使用加速卡对应的 NUMA 节点保留充足空闲内存（常见 8 卡双路服务器中 0–3 号卡对应 `node 0`、4–7 号卡对应 `node 1`）：
 
 ```bash
 # 仅释放指定模型权重文件的页缓存（推荐，对同节点其他进程影响较小）
 bash clean_page_cache.sh /path/to/model
 
-# 若对应 NUMA 节点空闲内存仍不足 230000 MB，可加 --all 额外清理整机页缓存（需 root 权限）
+# 若清理后对应 NUMA 节点空闲内存仍不足，可加 --all 额外清理整机页缓存（需 root 权限）
 sudo bash clean_page_cache.sh /path/to/model --all
 ```
 
