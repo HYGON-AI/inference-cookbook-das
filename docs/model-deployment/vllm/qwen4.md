@@ -32,7 +32,6 @@ vllm serve Qwen/Qwen4-35B-A3B \
   --language-model-only \
   --trust-remote-code \
   --enable-prefix-caching \
-  --mamba-cache-mode align \
   --prefix-match-unit 32 \
   --enable-mamba-shared-prefix-checkpoint \
   --tensor-parallel-size 2 \
@@ -54,22 +53,45 @@ vllm serve Qwen/Qwen4-35B-A3B \
 ```
 
 ### Qwen4-35B-A3B-FP8 IFB BW1000 2x vLLM 0.33
-
 ```bash
 
 ```
 
 ### Qwen4-35B-A3B-W8A8 IFB BW1100 1x vLLM 0.33
-
 ```bash
 
 ```
 
 ### Qwen4-35B-A3B-W8A8 IFB BW1000 2x vLLM 0.33
-
 ```bash
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
 
+vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
+  -tp 1 \
+  -dp 2 \
+  --enable-expert-parallel \
+  --enable-ep-weight-filter \
+  --moe-backend aiter \
+  --gdn-prefill-backend hcu-aiter \
+  --served-model-name qwen4 \
+  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --trust-remote-code \
+  --engram-config.cpu_offload=true \
+  --engram-config.embedding_across_dp=true \
+  --kv-cache-dtype fp8_e5m2 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 10240 \
+  --gpu-memory-utilization 0.95 \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
+  --speculative-config.method mtp \
+  --speculative-config.num_speculative_tokens 3 \
+  --all2all-backend allgather_reducescatter
 ```
+
 
 ## API 调用
 
