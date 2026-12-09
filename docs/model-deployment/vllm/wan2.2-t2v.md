@@ -19,6 +19,8 @@ Wan2.2-T2V-A14B-Diffusers 为其 Diffusers 格式的权重，可直接在 vLLM-O
 #### 离线推理(Offline Inference)
 
 ```bash
+export VLLM_OMNI_VIDEO_SYNC_TIMEOUT=3600
+
 cd vllm-omni/examples/offline_inference/text_to_video
 
 python text_to_video.py --model Wan-AI/Wan2.2-T2V-A14B-Diffusers \
@@ -44,6 +46,8 @@ python text_to_video.py --model Wan-AI/Wan2.2-T2V-A14B-Diffusers \
 ##### 启动 vllm server
 
 ```bash
+export VLLM_OMNI_VIDEO_SYNC_TIMEOUT=3600
+
 vllm serve Wan-AI/Wan2.2-T2V-A14B-Diffusers \
     --omni \
     --port 8098 \
@@ -53,11 +57,14 @@ vllm serve Wan-AI/Wan2.2-T2V-A14B-Diffusers \
     --vae-patch-parallel-size 8
 ```
 
-##### API Calls
+##### 使用 curl 请求（Sync API）
+
+服务启动后，在客户端终端执行以下命令。请求完成后，视频保存到当前目录的 `wan22_t2v_output.mp4`，响应头保存到 `wan22_t2v_headers.txt`。
 
 ```bash
-curl -s http://localhost:8098/v1/videos \
-  -H "Accept: application/json" \
+curl --fail-with-body -sS -X POST http://localhost:8098/v1/videos/sync \
+  -H "Accept: video/mp4" \
+  -D wan22_t2v_headers.txt \
   -F "prompt=Two anthropomorphic cats in comfy boxing gear and bright gloves fight intensely on a spotlighted stage." \
   -F "width=1280" \
   -F "height=720" \
@@ -66,20 +73,11 @@ curl -s http://localhost:8098/v1/videos \
   -F "fps=16" \
   -F "num_inference_steps=40" \
   -F "guidance_scale=4.0" \
+  -F "guidance_scale_2=4.0" \
   -F "boundary_ratio=0.875" \
   -F "flow_shift=5.0" \
-  -F "seed=42"
-```
-##### Retrieve a job
-
-```bash
-curl -s http://localhost:8098/v1/videos/${video_id} | jq .
-```
-
-##### Download the completed video
-
-```bash
-curl -L http://localhost:8098/v1/videos/${video_id}/content -o wan22_output.mp4
+  -F "seed=42" \
+  -o wan22_t2v_output.mp4
 ```
 
 ### Wan2.2-T2V-A14B-Diffusers IFB BW1100 8x vLLM 0.18
@@ -87,6 +85,8 @@ curl -L http://localhost:8098/v1/videos/${video_id}/content -o wan22_output.mp4
 #### 离线推理(Offline Inference)
 
 ```bash
+export VLLM_OMNI_VIDEO_SYNC_TIMEOUT=3600
+
 cd vllm-omni/examples/offline_inference/text_to_video
 
 python text_to_video.py --model Wan-AI/Wan2.2-T2V-A14B-Diffusers \
@@ -112,6 +112,8 @@ python text_to_video.py --model Wan-AI/Wan2.2-T2V-A14B-Diffusers \
 ##### 启动 vllm server
 
 ```bash
+export VLLM_OMNI_VIDEO_SYNC_TIMEOUT=3600
+
 vllm serve Wan-AI/Wan2.2-T2V-A14B-Diffusers \
     --omni \
     --port 8098 \
@@ -121,11 +123,14 @@ vllm serve Wan-AI/Wan2.2-T2V-A14B-Diffusers \
     --vae-patch-parallel-size 8
 ```
 
-##### API Calls
+##### 使用 curl 请求（Sync API）
+
+服务启动后，在客户端终端执行以下命令。请求完成后，视频保存到当前目录的 `wan22_t2v_output.mp4`，响应头保存到 `wan22_t2v_headers.txt`。
 
 ```bash
-curl -s http://localhost:8098/v1/videos \
-  -H "Accept: application/json" \
+curl --fail-with-body -sS -X POST http://localhost:8098/v1/videos/sync \
+  -H "Accept: video/mp4" \
+  -D wan22_t2v_headers.txt \
   -F "prompt=Two anthropomorphic cats in comfy boxing gear and bright gloves fight intensely on a spotlighted stage." \
   -F "width=1280" \
   -F "height=720" \
@@ -134,18 +139,9 @@ curl -s http://localhost:8098/v1/videos \
   -F "fps=16" \
   -F "num_inference_steps=40" \
   -F "guidance_scale=4.0" \
+  -F "guidance_scale_2=4.0" \
   -F "boundary_ratio=0.875" \
   -F "flow_shift=5.0" \
-  -F "seed=42"
-```
-##### Retrieve a job
-
-```bash
-curl -s http://localhost:8098/v1/videos/${video_id} | jq .
-```
-
-##### Download the completed video
-
-```bash
-curl -L http://localhost:8098/v1/videos/${video_id}/content -o wan22_output.mp4
+  -F "seed=42" \
+  -o wan22_t2v_output.mp4
 ```
