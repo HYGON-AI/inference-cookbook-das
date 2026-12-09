@@ -652,7 +652,7 @@
       <td>FLUX.2 Klein 9B (BF16 / FP8)</td>
       <td>SGLang Diffusion</td>
       <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/flux2-klein-9b.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/flux2-klein-9b.md">🚧</a></td>
     </tr>
   </tbody>
 </table>

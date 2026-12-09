@@ -11,44 +11,14 @@
 
 ## 环境与依赖
 
-使用 Python 3.10、HCU PyTorch 2.11.0、DTK 26.10.1 的 SGLang 0.5.18 环境。可获取的基础镜像如下，进入容器后再安装本页所列源码版本：
+**Draft：等待包含本次适配的新镜像。当前镜像不能直接按本页复现 FP8 部署，尚无完成镜像验收的推荐拉取命令。** 下文启动参数和实测数据来自源码适配环境，不能将其视为当前发布镜像已经支持。
 
-```bash
-docker pull 42.228.13.241:5000/jenkins/model_test_env/sglang:0.5.18-ubuntu22.04-dtk26101-py3.10-20261129-0923
+实测环境为 Python 3.10、HCU PyTorch 2.11.0、DTK 26.10.1、SGLang HCU 0.5.18。新镜像需要包含以下两个改动：
 
-mkdir -p models outputs
+- [SGLang 官方 packed FLUX.2 FP8 权重加载支持 #763](https://github.com/HYGON-AI/sglang-das/pull/763)，对应源码 `f5b7d86257dba630da0d2bf07521dab42a395dac`。
+- [DeepGEMM scalar scale 支持 #6](https://github.com/HYGON-AI/deepgemm-das/pull/6)，对应源码 `5b77a9a9d2efcc5ef66e96a23caf5d3d4a0e85a4`，并配套与 PyTorch/DTK 匹配的 native binary。
 
-docker run -it --name flux2-klein-9b \
-  --network host --ipc host \
-  --device /dev/kfd --device /dev/mkfd --device /dev/dri \
-  -v /opt/hyhal:/opt/hyhal:ro \
-  -v "$PWD/models:/models" \
-  -v "$PWD/outputs:/outputs" \
-  --entrypoint /bin/bash \
-  42.228.13.241:5000/jenkins/model_test_env/sglang:0.5.18-ubuntu22.04-dtk26101-py3.10-20261129-0923
-```
-
-该基础镜像的 digest 为 `sha256:1f5f33be16e5a999d86a16fa57c02d4a5d31ae14c99a419f087b412ae497b6cb`。本页性能是在以此镜像为基础、补齐下述版本和依赖的环境中采集，不能仅凭基础镜像标签判断 FP8 支持已经就绪。HCU 依赖获取见 [SGLang HCU 安装说明](https://github.com/HYGON-AI/sglang-das/blob/release/20260825_v0.5.18/README_HCU.md)。
-
-FP8 使用带官方 packed checkpoint 加载支持的 SGLang 源码，固定版本为 `f5b7d86257dba630da0d2bf07521dab42a395dac`。在容器中安装，保留基础环境中匹配的 HCU 算子依赖：
-
-```bash
-git clone https://github.com/FrankXu0908/sglang-das.git /opt/sglang-das
-git -C /opt/sglang-das checkout f5b7d86257dba630da0d2bf07521dab42a395dac
-python3 -m pip install -e '/opt/sglang-das/python[srt]' --no-deps --no-build-isolation
-```
-
-FP8 还需要 DeepGEMM 的 scalar scale 支持，固定源码为 `5b77a9a9d2efcc5ef66e96a23caf5d3d4a0e85a4`。已有包含该修复且与 PyTorch/DTK 匹配的 HCU wheel 时直接安装该 wheel；从源码安装的方法为：
-
-```bash
-git clone https://github.com/FrankXu0908/deepgemm-das.git /opt/deepgemm-das
-git -C /opt/deepgemm-das checkout 5b77a9a9d2efcc5ef66e96a23caf5d3d4a0e85a4
-cd /opt/deepgemm-das
-python3 setup.py bdist_wheel
-python3 -m pip install --no-deps dist/deepgemm-*.whl
-```
-
-模型实测使用 DeepGEMM 2.1.0 native binary 配套上述 Python 修复。源码构建方法来自 [DeepGEMM 安装说明](https://github.com/FrankXu0908/deepgemm-das/tree/5b77a9a9d2efcc5ef66e96a23caf5d3d4a0e85a4)；本页没有对新编译的 native binary 另做模型复测。
+容器需要映射 `/dev/kfd`、`/dev/mkfd`、`/dev/dri`，只读挂载宿主机 `/opt/hyhal`。将模型目录挂载到 `/models`，可写输出目录挂载到 `/outputs`。模型实测使用 DeepGEMM 2.1.0 native binary 配套上述 Python 修复，未对完整新镜像做部署验收。
 
 ## 下载模型
 
