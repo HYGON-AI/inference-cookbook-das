@@ -9,14 +9,14 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [ZhipuAI/GLM-5.1](https://www.modelscope.cn/models/ZhipuAI/GLM-5.1) | BF16 | 0.28.1 | BW1100 | 96G | 16 | IFB | [**`>_`**](#glm-51-ifb-bw1100-16x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 32 | IFB | [**`>_`**](#glm-51-ifb-bw110096g-32x-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1100 | 96G | 32 | IFB | [**`>_`**](#glm-51-ifb-bw110096g-32x-vllm-0281) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 32 | IFB | [**`>_`**](#glm-51-ifb-bw1000-32x-vllm-0281) |
 | [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw110096g-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | BW1000 | 64G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1000-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1 | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-k100_ai-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-k100_ai-16x-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-k100_ai-16x-vllm-0281) |
 |  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100-8x-vllm-021) |
 |  | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1000-8x-vllm-021) |
 |  | INT4 W4A8 | 0.18 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100-8x-vllm-018) |
@@ -30,9 +30,9 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 | [hygon/GLM-5.1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | BW1100 | 96G | 16 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw110096g-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 32 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1000-32x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 32 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1000-32x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 32 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-k100_ai-32x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 32 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-k100_ai-32x-vllm-0281) |
 |  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
 |  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1100-8x-vllm-018) |
 |  | INT8 W8A8 | 0.18 | BW1100 | 144G | 24 | 1P1D | [**`>_`**](#glm-51-channel-int8-w8a8-1p1d-bw1100-24x-vllm-018) |
@@ -109,6 +109,7 @@ vllm serve ZhipuAI/GLM-5.1 \
 #### rank 0
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
 export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
 
@@ -137,6 +138,7 @@ vllm serve ZhipuAI/GLM-5.1 \
 #### rank 1
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
 export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
 
@@ -166,6 +168,7 @@ vllm serve ZhipuAI/GLM-5.1 \
 #### rank 2
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
 export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
 
@@ -195,6 +198,7 @@ vllm serve ZhipuAI/GLM-5.1 \
 #### rank 3
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
 export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
 
