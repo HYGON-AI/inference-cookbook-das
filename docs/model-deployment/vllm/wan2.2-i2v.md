@@ -17,6 +17,8 @@ Wan2.2-I2V-A14B-4steps-Diffusers-bf16 是基于Wan2.2-I2V-A14B-Diffusers 架构�
 ### 离线推理(Offline Inference)
 ```bash
 
+export VLLM_OMNI_VIDEO_SYNC_TIMEOUT=3600
+
 cd vllm-omni/examples/offline_inference/image_to_video
 
 python image_to_video.py   --model hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16  \
@@ -44,6 +46,7 @@ python image_to_video.py   --model hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16  
 
 #### 启动vllm server
 ```bash
+export VLLM_OMNI_VIDEO_SYNC_TIMEOUT=3600
 
 vllm serve hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16 \
     --omni \
@@ -55,86 +58,31 @@ vllm serve hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16 \
 
 > 如需优先提升推理性能，可在启动前设置 `export ENABLE_SPARSE_ATTN=1` 开启稀疏注意力；该配置可能导致生成视频质量下降，默认推荐关闭以保证效果。
 
-#### 启动comfyui
+#### 使用 curl 请求（Sync API）
+
+将 `input.png` 替换为客户端本地的输入图片路径，`input_reference=@...` 会上传文件内容，无需将图片放到服务端。不要同时传入 `input_reference` 和 `image_reference`。
+
+服务启动后，在客户端终端执行以下命令。请求完成后，视频保存到当前目录的 `wan22_i2v_output.mp4`，响应头保存到 `wan22_i2v_headers.txt`。
+
 ```bash
-cd ComfyUI
-python main.py --listen 0.0.0.0 --port 8188
+curl --fail-with-body -sS -X POST http://localhost:8000/v1/videos/sync \
+  -H "Accept: video/mp4" \
+  -D wan22_i2v_headers.txt \
+  -F "prompt=The white dragon warrior stands still, eyes full of determination and strength. The camera slowly moves closer or circles around the warrior, highlighting the powerful presence and heroic spirit of the character." \
+  -F "input_reference=@input.png" \
+  -F "negative_prompt=色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走" \
+  -F "width=1280" \
+  -F "height=720" \
+  -F "num_frames=121" \
+  -F "fps=24" \
+  -F "num_inference_steps=4" \
+  -F "guidance_scale=1.0" \
+  -F "guidance_scale_2=1.0" \
+  -F "boundary_ratio=0.875" \
+  -F "flow_shift=5.0" \
+  -F 'extra_params={"sample_solver":"euler"}' \
+  -F "seed=42" \
+  -o wan22_i2v_output.mp4
 ```
-启动后访问 `http://<server-ip>:8188` 打开 Web 界面
 
-在 ComfyUI Web 界面中拖拽构建以下节点链：
-
-```
-[Load Image] → [vLLM-Omni Diffusion Sampling Params]
-             → [vLLM-Omni Generate Video]
-             → [Save Video]
-```
-
-或直接导入 JSON 工作流：
-```json
-{
-  "97": {
-    "inputs": {
-      "image": "input.png"
-    },
-    "class_type": "LoadImage",
-    "_meta": {
-      "title": "加载图像"
-    }
-  },
-  "108": {
-    "inputs": {
-      "filename_prefix": "video/Wan2.2_i2v",
-      "format": "auto",
-      "codec": "auto",
-      "video": [
-        "132",
-        0
-      ]
-    },
-    "class_type": "SaveVideo",
-    "_meta": {
-      "title": "保存视频"
-    }
-  },
-  "132": {
-    "inputs": {
-      "url": "http://vllm-server-ip:8000/v1",
-      "model": "Wan2.2-I2V-A14B-4steps-Diffusers-bf16",
-      "prompt": "The white dragon warrior stands still, eyes full of determination and strength. The camera slowly moves closer or circles around the warrior, highlighting the powerful presence and heroic spirit of the character.",
-      "negative_prompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
-      "width": 1280,
-      "height": 720,
-      "fps": 24,
-      "num_frames": 121,
-      "image": [
-        "97",
-        0
-      ],
-      "sampling_params": [
-        "133",
-        0
-      ]
-    },
-    "class_type": "VLLMOmniGenerateVideo",
-    "_meta": {
-      "title": "Generate Video"
-    }
-  },
-  "133": {
-    "inputs": {
-      "n": 1,
-      "num_inference_steps": 4,
-      "guidance_scale": 1,
-      "true_cfg_scale": 5,
-      "vae_use_slicing": false,
-      "vae_use_tiling": false,
-      "seed": 284
-    },
-    "class_type": "VLLMOmniDiffusionSampling",
-    "_meta": {
-      "title": "Diffusion Sampling Params"
-    }
-  }
-}
-```
+对于本文使用的 4-Step 蒸馏权重，通过 `extra_params` 指定 `sample_solver=euler`，并将两个阶段的 `guidance_scale`、`guidance_scale_2` 均设为 `1.0`。不要直接套用普通 I2V 模型的 40 步配置。
