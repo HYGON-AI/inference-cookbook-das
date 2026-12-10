@@ -62,7 +62,7 @@ vllm serve /public4/opendas/DL_DATA/llm-models/DeepSeek-V3.1-Terminus-fp8 \
   --node-rank 0 \
   --master-addr "${MASTER_ADDR}" \
   --master-port "${MASTER_PORT}" \
-  --max-model-len 131072 \
+  --max-model-len 141072 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
 ```
@@ -87,7 +87,7 @@ vllm serve /public4/opendas/DL_DATA/llm-models/DeepSeek-V3.1-Terminus-fp8 \
   --node-rank 1 \
   --master-addr "${MASTER_ADDR}" \
   --master-port "${MASTER_PORT}" \
-  --max-model-len 131072 \
+  --max-model-len 141072 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64 \
   --headless
