@@ -9,11 +9,14 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [ZhipuAI/GLM-5.1](https://www.modelscope.cn/models/ZhipuAI/GLM-5.1) | BF16 | 0.28.1 | BW1100 | 96G | 16 | IFB | [**`>_`**](#glm-51-ifb-bw1100-16x-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1100 | 96G | 32 | IFB | [**`>_`**](#glm-51-ifb-bw110096g-32x-vllm-0281) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 32 | IFB | [**`>_`**](#glm-51-ifb-bw1000-32x-vllm-0281) |
 | [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw110096g-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | BW1000 | 64G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1000-8x-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1 | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-k100_ai-8x-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-k100_ai-16x-vllm-0281) |
 |  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100-8x-vllm-021) |
 |  | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1000-8x-vllm-021) |
 |  | INT4 W4A8 | 0.18 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100-8x-vllm-018) |
@@ -27,7 +30,9 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 | [hygon/GLM-5.1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | BW1100 | 96G | 16 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw110096g-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 32 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1000-32x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 32 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-k100_ai-32x-vllm-0281) |
 |  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
 |  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1100-8x-vllm-018) |
 |  | INT8 W8A8 | 0.18 | BW1100 | 144G | 24 | 1P1D | [**`>_`**](#glm-51-channel-int8-w8a8-1p1d-bw1100-24x-vllm-018) |
@@ -93,6 +98,129 @@ vllm serve ZhipuAI/GLM-5.1 \
   --reasoning-parser glm47 \
   --max-model-len 131072 \
   --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+### GLM-5.1 IFB BW1100（96G） 32x vLLM 0.28.1
+
+总计 32 卡，4 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`；rank 0 提供 API，其他节点使用 `--headless`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
+vllm serve ZhipuAI/GLM-5.1 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
+vllm serve ZhipuAI/GLM-5.1 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+#### rank 2
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
+vllm serve ZhipuAI/GLM-5.1 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
+  --node-rank 2 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+#### rank 3
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
+vllm serve ZhipuAI/GLM-5.1 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
+  --node-rank 3 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64 \
   --headless
 ```
@@ -289,6 +417,75 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --max-num-seqs 64
 ```
 
+### GLM-5.1-Channel-INT4-w4a8 IFB BW1000 16x vLLM 0.28.1
+
+总计 16 卡，2 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`；rank 0 提供 API，其他节点使用 `--headless`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
 ### GLM-5.1-Channel-INT4-w4a8 IFB K100_AI 8x vLLM 0.28.1
 
 ```bash
@@ -318,6 +515,75 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
 ```
 
 > `--gpu-memory-utilization 0.96` 用于容纳 32768 上下文的 KV cache：K100_AI 单卡 64 GB 下权重占 49.8 GiB、CUDA Graph 占 1.9 GiB，默认 `0.92` 只剩 1.35 GiB 可用 KV，而 32768 需要 3.39 GiB，会报 `ValueError: ... KV cache is needed, which is larger than the available KV cache memory`；取 0.96 后可用 KV 为 3.91 GiB（37,440 tokens）。若需保留默认 `0.92`，可将 `--max-model-len` 降至 12288。
+
+### GLM-5.1-Channel-INT4-w4a8 IFB K100_AI 16x vLLM 0.28.1
+
+总计 16 卡，2 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`；rank 0 提供 API，其他节点使用 `--headless`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --dtype bfloat16 \
+  --nnodes 2 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend triton \
+  --all2all-backend allgather_reducescatter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --gpu-memory-utilization 0.96 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --dtype bfloat16 \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend triton \
+  --all2all-backend allgather_reducescatter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --gpu-memory-utilization 0.96 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+  --headless
+```
 
 ### GLM-5.1-Channel-INT4-w4a8 IFB BW1100 8x vLLM 0.21
 
@@ -836,6 +1102,149 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
+### GLM-5.1-Channel-INT8-w8a8 IFB BW1000 32x vLLM 0.28.1
+
+总计 32 卡，4 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`；rank 0 提供 API，其他节点使用 `--headless`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+K100_AI \
+一、GLM-5 系列（2 个脚本）
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+K100_AI \
+一、GLM-5 系列（2 个脚本） \
+  --headless
+```
+
+#### rank 2
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 2 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+K100_AI \
+一、GLM-5 系列（2 个脚本） \
+  --headless
+```
+
+#### rank 3
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 3 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+K100_AI \
+一、GLM-5 系列（2 个脚本） \
+  --headless
+```
+
 ### GLM-5.1-Channel-INT8-w8a8 IFB K100_AI 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
@@ -900,6 +1309,141 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --max-model-len 32768 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
+```
+
+### GLM-5.1-Channel-INT8-w8a8 IFB K100_AI 32x vLLM 0.28.1
+
+总计 32 卡，4 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`；rank 0 提供 API，其他节点使用 `--headless`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend triton \
+  --all2all-backend allgather_reducescatter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+三、Qwen 系列（2 个脚本）
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend triton \
+  --all2all-backend allgather_reducescatter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+三、Qwen 系列（2 个脚本） \
+  --headless
+```
+
+#### rank 2
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 2 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend triton \
+  --all2all-backend allgather_reducescatter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+三、Qwen 系列（2 个脚本） \
+  --headless
+```
+
+#### rank 3
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 3 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend triton \
+  --all2all-backend allgather_reducescatter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --api-server-count 1 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+三、Qwen 系列（2 个脚本） \
+  --headless
 ```
 
 ### GLM-5.1-Channel-INT8-w8a8 IFB BW1100 8x vLLM 0.21
