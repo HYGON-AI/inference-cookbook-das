@@ -13,7 +13,7 @@ GLM-5 是智谱 AI 推出的新一代大语言模型，在中文理解、长文�
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 32 | IFB | [**`>_`**](#glm-5-ifb-bw1000-32x-vllm-021) |
 | [hygon/GLM-5-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw110096g-8x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-k100_ai-16x-vllm-0281) |
 |  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw1100-8x-vllm-021) |
 |  | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | PP2+TP8 | [**`>_`**](#glm-5-channel-int4-w4a8-pp2tp8-bw1000-16x-vllm-021) |
