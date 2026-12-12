@@ -378,7 +378,7 @@
     <tr>
       <td rowspan="2">MiniMax-M2.5</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/minimax-2.x.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -533,10 +533,19 @@
       <td align="center">🚧</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/diffusion/magi-2-preview/MAGI-2-preview.md">✅</a></td><td align="center">🚧</td>
     </tr>
     <tr>
-      <td align="center">Google</td>
+      <td align="center" rowspan="3">Google</td>
       <td>Gemma-4-26B-A4B-it</td>
       <td>vLLM</td>
       <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/gemma-4-26b-a4b.md">✅</a></td><td align="center">-</td>
+    </tr>
+    <tr>
+      <td rowspan="2">Gemma-4-31B-it</td>
+      <td>vLLM</td>
+      <td align="center"><a href="docs/model-deployment/vllm/gemma-4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/gemma-4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/gemma-4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/gemma-4.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
     </tr>
   </tbody>
 </table>
