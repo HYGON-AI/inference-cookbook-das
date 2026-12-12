@@ -8,7 +8,7 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [ZhipuAI/GLM-5.1](https://www.modelscope.cn/models/ZhipuAI/GLM-5.1) | BF16 | 0.28.1 | BW1100 | 96G | 16 | IFB | [**`>_`**](#glm-51-ifb-bw1100-16x-vllm-0281) |
+| [ZhipuAI/GLM-5.1](https://www.modelscope.cn/models/ZhipuAI/GLM-5.1) | BF16 | 0.28.1 | BW1100 | 96G | 32 | IFB | [**`>_`**](#glm-51-ifb-bw1100-32x-vllm-0281) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 32 | IFB | [**`>_`**](#glm-51-ifb-bw1000-32x-vllm-0281) |
 | [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw110096g-8x-vllm-0281) |
@@ -42,17 +42,21 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### GLM-5.1 IFB BW1100 16x vLLM 0.28.1
+### GLM-5.1 IFB BW1100 32x vLLM 0.28.1
 
-总计 16 卡，2 个节点，每个节点 8 卡。各节点均需能够访问完整模型权重，并保持相同的软件环境。`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`；先在各节点设置这两个环境变量，再执行对应命令。API 请求发往 rank 0 节点。
+总计 32 卡，4 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
 
 #### rank 0
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
 vllm serve ZhipuAI/GLM-5.1 \
   --trust-remote-code \
-  --tensor-parallel-size 16 \
-  --nnodes 2 \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
   --node-rank 0 \
   --master-addr "${MASTER_ADDR}" \
   --master-port "${MASTER_PORT}" \
@@ -66,18 +70,23 @@ vllm serve ZhipuAI/GLM-5.1 \
   --enable-auto-tool-choice \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
-  --max-model-len 131072 \
-  --max-num-batched-tokens 16384 \
+  --host 0.0.0.0 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64
 ```
 
 #### rank 1
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
 vllm serve ZhipuAI/GLM-5.1 \
   --trust-remote-code \
-  --tensor-parallel-size 16 \
-  --nnodes 2 \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
   --node-rank 1 \
   --master-addr "${MASTER_ADDR}" \
   --master-port "${MASTER_PORT}" \
@@ -91,8 +100,68 @@ vllm serve ZhipuAI/GLM-5.1 \
   --enable-auto-tool-choice \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
-  --max-model-len 131072 \
-  --max-num-batched-tokens 16384 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+#### rank 2
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
+vllm serve ZhipuAI/GLM-5.1 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
+  --node-rank 2 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+#### rank 3
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
+vllm serve ZhipuAI/GLM-5.1 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --nnodes 4 \
+  --node-rank 3 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64 \
   --headless
 ```
