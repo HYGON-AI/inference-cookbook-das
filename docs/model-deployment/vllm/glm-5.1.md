@@ -104,6 +104,9 @@ vllm serve ZhipuAI/GLM-5.1 \
 #### rank 0
 
 ```bash
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
 vllm serve ZhipuAI/GLM-5.1 \
   --trust-remote-code \
   --tensor-parallel-size 32 \
@@ -113,7 +116,7 @@ vllm serve ZhipuAI/GLM-5.1 \
   --master-port "${MASTER_PORT}" \
   --dtype bfloat16 \
   --attention-backend FLASHMLA_SPARSE \
-  --moe-backend triton \
+  --moe-backend aiter \
   --kv-cache-dtype fp8_ds_mla \
   --block-size 64 \
   --enable-prefix-caching \
@@ -121,14 +124,18 @@ vllm serve ZhipuAI/GLM-5.1 \
   --enable-auto-tool-choice \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
+  --host 0.0.0.0 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64
 ```
 
 #### rank 1
 
 ```bash
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
 vllm serve ZhipuAI/GLM-5.1 \
   --trust-remote-code \
   --tensor-parallel-size 32 \
@@ -138,7 +145,7 @@ vllm serve ZhipuAI/GLM-5.1 \
   --master-port "${MASTER_PORT}" \
   --dtype bfloat16 \
   --attention-backend FLASHMLA_SPARSE \
-  --moe-backend triton \
+  --moe-backend aiter \
   --kv-cache-dtype fp8_ds_mla \
   --block-size 64 \
   --enable-prefix-caching \
@@ -146,8 +153,8 @@ vllm serve ZhipuAI/GLM-5.1 \
   --enable-auto-tool-choice \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64 \
   --headless
 ```
@@ -155,6 +162,9 @@ vllm serve ZhipuAI/GLM-5.1 \
 #### rank 2
 
 ```bash
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
 vllm serve ZhipuAI/GLM-5.1 \
   --trust-remote-code \
   --tensor-parallel-size 32 \
@@ -164,7 +174,7 @@ vllm serve ZhipuAI/GLM-5.1 \
   --master-port "${MASTER_PORT}" \
   --dtype bfloat16 \
   --attention-backend FLASHMLA_SPARSE \
-  --moe-backend triton \
+  --moe-backend aiter \
   --kv-cache-dtype fp8_ds_mla \
   --block-size 64 \
   --enable-prefix-caching \
@@ -172,8 +182,8 @@ vllm serve ZhipuAI/GLM-5.1 \
   --enable-auto-tool-choice \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64 \
   --headless
 ```
@@ -181,6 +191,9 @@ vllm serve ZhipuAI/GLM-5.1 \
 #### rank 3
 
 ```bash
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_FUSED_SILU_MUL_QUANT=0
+
 vllm serve ZhipuAI/GLM-5.1 \
   --trust-remote-code \
   --tensor-parallel-size 32 \
@@ -190,7 +203,7 @@ vllm serve ZhipuAI/GLM-5.1 \
   --master-port "${MASTER_PORT}" \
   --dtype bfloat16 \
   --attention-backend FLASHMLA_SPARSE \
-  --moe-backend triton \
+  --moe-backend aiter \
   --kv-cache-dtype fp8_ds_mla \
   --block-size 64 \
   --enable-prefix-caching \
@@ -198,8 +211,8 @@ vllm serve ZhipuAI/GLM-5.1 \
   --enable-auto-tool-choice \
   --tool-call-parser glm47 \
   --reasoning-parser glm47 \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64 \
   --headless
 ```
