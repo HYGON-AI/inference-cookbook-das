@@ -11,6 +11,7 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1000-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100-8x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-k100_ai-8x-vllm-0281) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8x | IFB | [**``>_``**](#minimax-m25-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1000-8x-vllm-021) |
@@ -27,6 +28,7 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 | [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#minimax-m27-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
 | [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1100-8x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1000-8x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw100-8x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-k100_ai-8x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1100-8x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1000-8x-vllm-021) |
@@ -57,6 +59,32 @@ vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
 ```
 
 ### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1000 8x vLLM 0.28.1
+
+Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --quantization slimquant_marlin \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 65536 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW100 8x vLLM 0.28.1
 
 Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
 
@@ -568,6 +596,31 @@ vllm serve hygon/MiniMax-M2.5-bf16 \
 ```
 
 ### MiniMax-M2.5-bf16 IFB BW1000 8x vLLM 0.28.1
+
+Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-bf16 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-bf16 IFB BW100 8x vLLM 0.28.1
 
 Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
 
