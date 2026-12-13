@@ -1577,7 +1577,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --reasoning-parser deepseek_v4 \
   --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
   --gpu-memory-utilization 0.96 \
-  --max-model-len 131072 \
+  --max-model-len 120000 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 64 \
   --max-cudagraph-capture-size 16
@@ -1612,7 +1612,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --reasoning-parser deepseek_v4 \
   --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
   --gpu-memory-utilization 0.96 \
-  --max-model-len 131072 \
+  --max-model-len 120000 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 64 \
   --max-cudagraph-capture-size 16
