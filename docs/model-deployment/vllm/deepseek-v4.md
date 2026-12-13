@@ -32,7 +32,7 @@ DeepSeek-V4 是 DeepSeek 系列大语言模型，本文档提供其在 vLLM 上�
 | [hygon/DeepSeek-V4-Pro-0813-INT8-Channel](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-0813-INT8-Channel) | INT8 | 0.28.1 | BW1100 | mlx | 144G | 16 | IFB | [**`>_`**](#deepseek-v4-pro-0813-int8-channel-ifb-bw1100-16x-vllm-0281) |
 |  | INT8 | 0.28.1 | BW1100 | mlx | 96G | 32 | IFB | [**`>_`**](#deepseek-v4-pro-0813-int8-channel-ifb-bw110096g-32x-vllm-0281) |
 | [hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw1100-8x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | BW1100 | mlx | 96G | 16 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw110096g-16x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | 16 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw110096g-16x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | 16 | IFB | [**`>_`**](#deepseek-v4-pro-0813-channel-int4-w4a8-ifb-bw1000-16x-vllm-0281) |
 
 
@@ -1577,7 +1577,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --reasoning-parser deepseek_v4 \
   --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
   --gpu-memory-utilization 0.96 \
-  --max-model-len 131072 \
+  --max-model-len 120000 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 64 \
   --max-cudagraph-capture-size 16
@@ -1612,7 +1612,7 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-INT4-w4a8 \
   --reasoning-parser deepseek_v4 \
   --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
   --gpu-memory-utilization 0.96 \
-  --max-model-len 131072 \
+  --max-model-len 120000 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 64 \
   --max-cudagraph-capture-size 16
