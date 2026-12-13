@@ -11,6 +11,7 @@ Hy4-preview 是 Hy 系列模型，本文档提供其在 vLLM 上的部署示例�
 | [hygon/Hy4-preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw110096g-16x-vllm-0281) |
 |  | FP8 W8A8 | 0.25.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0251) |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#hy4-preview-channel-int4-w4a8-ifb-bw110096g-8x-vllm-0281) |
 
 
 ### 0.28.1 平台支持说明
@@ -140,6 +141,24 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
   --tool-call-parser hy_v4 \
   --compilation-config '{"cudagraph_capture_sizes":[1,16]}' \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
+```
+
+### Hy4-preview-Channel-INT4-w4a8 IFB BW1100（96G） 8x vLLM 0.28.1
+
+```bash
+vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser hy_v4 \
+  --reasoning-parser hy_v4 \
+  --max-model-len 131072 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
 ```
 
 ## API 调用
