@@ -11,7 +11,7 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB(TP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-tp8) |
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB(DP8EP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-dp8ep8) |
 | [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100-8x-sglang-0518) |
-| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | — | 25 | EPD | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-pd-bw1100-25x-sglang-0518) |
+| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | 96G | 25 | EPD | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-pd-bw1100-25x-sglang-0518) |
 
 ## 启动命令
 
@@ -884,15 +884,19 @@ sglang serve \
 
 ### GLM-5.3-Flash-Channel-FP8-w8a8 PD BW1100 25x SGLang 0.5.18
 
-使用 BW1100 和 mlx 网卡。Encoder 用 1 卡，Prefill 用 8 卡，Decode 两个节点各用 8 卡，Router 与 Prefill 同机。
+使用 BW1100（96G）和 mlx 网卡。Encoder 用 1 卡，Prefill 用 8 卡，Decode 两个节点各用 8 卡，Router 与 Prefill 同机。
 
-测试使用 SGLang `0.5.18-ubuntu22.04-dtk26041-py3.10-20261210-1421-glm`。Decode 使用镜像内 `/opt/dtk/tuning/fp8` 下的调优文件。
+#### 部署准备
 
-#### 公共配置
+在各角色的 Bash 会话中设置命令引用的节点地址，`E_HOST` 对应 Encoder，`P_HOST` 对应 Prefill，`D0_HOST` 和 `D1_HOST` 分别对应 Decode rank 0 和 rank 1。
 
-在各节点的 Bash 会话中设置 `E_HOST`、`P_HOST`、`D0_HOST` 和 `D1_HOST` 为对应节点的可达 IP，设置 `SOCKET_IFNAME` 为实际通信网口。按节点的网卡编号调整 `IB_DEVICES`，再执行公共配置和对应角色的启动命令。
+在 Encoder、Prefill 和 Decode 节点上，将 `SOCKET_IFNAME` 设为节点间通信使用的网口名，例如 `ens19f0`。用 `ibstat` 查看 IB 设备，将对应节点上状态为 `Active` 且未用于存储的 `mlx5_*` 设备名填入 `IB_DEVICES`，多个设备用逗号分隔。各角色命令中的设备列表按本机实际配置调整。参见 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
-将 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 Prefill 容器可读的位置，在 Prefill 命令中将 `<CONFIG_DIR>` 替换为实际目录。
+将 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 Prefill 容器可读的位置，并将命令中的 `<CONFIG_DIR>` 替换为实际目录。
+
+#### Encoder
+
+在 `E_HOST` 上启动 Encoder。
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -907,16 +911,8 @@ export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
-```
-
-#### Encoder
-
-在 `E_HOST` 上启动 Encoder。
-
-```bash
 ulimit -s 67108864
 export SGLANG_ENABLE_SPEC_V2=1
 export HSA_ENABLE_COREDUMP=1
@@ -958,14 +954,11 @@ export SGLANG_ENCODER_MAX_CONCURRENT_VIDEO=4
 export SGLANG_ENCODER_GLM_VIDEO_DECODE_WORKERS=4
 export SGLANG_VLM_MAX_PATCHES_PER_VIT=10000
 export SGLANG_VLM_MAX_IMAGES_PER_VIT=40
-export MOONCAKE_PROTOCOL=rdma
 export SGLANG_MC_RDMA_POOL_MAX_MB=4096
 export SGLANG_MC_RDMA_POOL_MAX_BUFFERS=16
 export MC_TCP_ENABLE_CONNECTION_POOL=true
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export GLM_ENABLE_ENCODER_SESSION_ID_HEADER=1
 export HIP_VISIBLE_DEVICES="0"
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}
 export GPU_MAX_HW_QUEUES=3
 sglang serve \
@@ -996,8 +989,21 @@ sglang serve \
 Encoder 就绪后，在 `P_HOST` 上启动 Prefill。
 
 ```bash
+export SGLANG_USE_MODELSCOPE=1
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export ROCSHMEM_IB_GID_INDEX=0
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export MC_GID_INDEX=0
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MOONCAKE_PROTOCOL=rdma
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+export PYTHONUNBUFFERED=1
+export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
 export HSA_ENABLE_COREDUMP=1
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTENFENCE=1
@@ -1019,15 +1025,10 @@ export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
 export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=1
 export HIP_GRAPH_USE_CMD_CACHE=0
-export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
-export MC_GID_INDEX=0
 export NCCL_IB_GID_INDEX=0
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
-export ROCSHMEM_IB_GID_INDEX=0
 export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export ROCSHMEM_HEAP_SIZE=3173741824
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
 export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
@@ -1062,7 +1063,6 @@ export HSA_USE_SVM=0
 export ROCSHMEM_PRINT_TOPO=1
 export USE_DCU_CUSTOM_ALLREDUCE=0
 export SGLANG_NSA_FUSE_TOPK=1
-export SGLANG_USE_MODELSCOPE=1
 export SGLANG_ENABLE_HCU_CONCAT_MLA_ABSORB_Q=1
 export SGLANG_ENABLE_JIT_DEEPGEMM=1
 export SGLANG_DSA_KPOOL_LIGHTOP_TOPK=1
@@ -1133,15 +1133,26 @@ sglang serve \
 在 `D0_HOST` 上启动 Decode rank 0，与 rank 1 配对启动。
 
 ```bash
+export SGLANG_USE_MODELSCOPE=1
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export ROCSHMEM_IB_GID_INDEX=0
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export MC_GID_INDEX=0
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MOONCAKE_PROTOCOL=rdma
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+export PYTHONUNBUFFERED=1
+export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
 export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="${IB_DEVICES}"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_DEEPGEMM_MOE=1
@@ -1160,7 +1171,6 @@ export SGLANG_NSA_FUSE_TOPK=1
 export ROCSHMEM_HEAP_SIZE=4737418240
 export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
 export MC_TE_FILTERS="${IB_DEVICES}"
-export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_MAX_NUM_CONTEXTS=96
 export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
 export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
@@ -1168,8 +1178,6 @@ export SGLANG_GET_LAST_LOC=1
 export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export ROCSHMEM_IB_GID_INDEX="${ROCSHMEM_IB_GID_INDEX:-0}"
-export MC_GID_INDEX=0
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=1
 export SGLANG_CREATE_EXTEND_AFTER_DECODE_SPEC_INFO=1
 export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
@@ -1291,15 +1299,26 @@ sglang serve \
 在 `D1_HOST` 上启动 Decode rank 1，连接 rank 0 的分布式初始化地址。
 
 ```bash
+export SGLANG_USE_MODELSCOPE=1
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export ROCSHMEM_IB_GID_INDEX=0
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export MC_GID_INDEX=0
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MOONCAKE_PROTOCOL=rdma
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+export PYTHONUNBUFFERED=1
+export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
 export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="${IB_DEVICES}"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_DEEPGEMM_MOE=1
@@ -1318,7 +1337,6 @@ export SGLANG_NSA_FUSE_TOPK=1
 export ROCSHMEM_HEAP_SIZE=4737418240
 export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
 export MC_TE_FILTERS="${IB_DEVICES}"
-export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_MAX_NUM_CONTEXTS=96
 export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
 export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
@@ -1326,8 +1344,6 @@ export SGLANG_GET_LAST_LOC=1
 export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export ROCSHMEM_IB_GID_INDEX="${ROCSHMEM_IB_GID_INDEX:-0}"
-export MC_GID_INDEX=0
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=1
 export SGLANG_CREATE_EXTEND_AFTER_DECODE_SPEC_INFO=1
 export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
@@ -1449,6 +1465,8 @@ sglang serve \
 Prefill 和 Decode 就绪后，在 `P_HOST` 上启动 Router，并在同一节点发送请求。
 
 ```bash
+export PYTHONUNBUFFERED=1
+export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
 export NO_PROXY='*'
 export no_proxy='*'
 python3 -m sglang_router.launch_router \
