@@ -11,7 +11,7 @@ DeepSeek-V3-0324 是 DeepSeek V3 系列的 MoE 大模型版本，适用于对话
 | [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1000-64g-16x-tp16-mlx) |
 | | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 144GB | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1100-144g-8x-tp8-mlx) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 64GB | 64G | 16 |  | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1000-64g-16x-mlx) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 64GB | 64G | 16 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1000-64g-16x-tp8-mlx) |
 
 ## 启动命令
 
@@ -209,7 +209,7 @@ sglang serve \
   --attention-backend hcu_mla
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.12 BW1000 64G 16x mlx
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.12 BW1000 64G 16x TP8 mlx
 
 
 #### Node 0
@@ -238,7 +238,7 @@ export ALLREDUCE_STREAM_WITH_COMPUTE=1
 
 sglang serve \
   --model-path hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
-  --numa-node 0 0 0 0 1 1 1 1
+  --numa-node 0 0 0 0 1 1 1 1 \
   --disable-radix-cache \
   --chunked-prefill-size -1 \
   --max-running-requests 32 \
@@ -290,7 +290,7 @@ export ALLREDUCE_STREAM_WITH_COMPUTE=1
 
 sglang serve \
   --model-path hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
-  --numa-node 0 0 0 0 1 1 1 1
+  --numa-node 0 0 0 0 1 1 1 1 \
   --disable-radix-cache \
   --chunked-prefill-size -1 \
   --max-running-requests 32 \
