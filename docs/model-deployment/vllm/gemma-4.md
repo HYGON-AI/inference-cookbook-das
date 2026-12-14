@@ -87,12 +87,16 @@ vllm serve hygon/gemma-4-31B-it \
 
 ### gemma-4-31B-it IFB BW1000 2x vLLM 0.28.1 MTP FlashAttention
 
-启动前，请使用包含 [Gemma4 FA 支持](https://github.com/HYGON-AI/vllm-plugin-das/pull/391?overview=false) 的 `vllm_hcu`，并确保当前HCU FlashAttention支持 D512/block32 packed K/V 内层 stride，或版本大于2611111719。
+**此方案仅支持纯文本输入。** 图文或混合请求请使用上方的 [BW1000 Triton 方案](#gemma-4-31b-it-ifb-bw1000-2x-vllm-0281)。如果当前终端曾导出 FA 开关，请先执行 `unset VLLM_HCU_GEMMA4_USE_FA`。仅指定 `--attention-backend TRITON_ATTN` 无法覆盖已启用的 Gemma4 FA 路由。
+
+启动前，请使用包含 [Gemma4 FA 支持](https://github.com/HYGON-AI/vllm-plugin-das/pull/391?overview=false) 的 `vllm_hcu`。HCU FlashAttention 必须支持 D512/block32 packed K/V 内层 stride，不能仅凭构建号判断兼容性。
+
+BW1000（gfx936）已使用 FlashAttention DAS `2611140208`（`g38948d`）完成单卡算子验证。NHD 和 HND 布局在 KV 长度为 519 和 17,000 时均通过 FP32 对照，最大绝对误差为 0.003970。下方双卡 MTP 配置尚未在 BW1000 上做端到端验证。
+
+将 `{PATH-TO-ASSISTANT-WEIGHT}` 替换为辅助模型的本地路径。以下两个环境变量仅对本次启动的服务生效。
 
 ```bash
-export VLLM_HCU_USE_CUSTOM_OPS=1
-export VLLM_HCU_GEMMA4_USE_FA=1
-
+VLLM_HCU_USE_CUSTOM_OPS=1 VLLM_HCU_GEMMA4_USE_FA=1 \
 vllm serve google/gemma-4-31B-it \
   --served-model-name gemma4 \
   --tensor-parallel-size 2 \
