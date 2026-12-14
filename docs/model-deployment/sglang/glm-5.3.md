@@ -886,7 +886,7 @@ sglang serve \
 
 #### 部署准备
 
-部署时，请按实际环境填写各节点的 IP，并将示例网口 `ens19f0` 和 `mlx5_*` 设备列表替换为本机用于通信的网口和 IB 设备。
+各节点 IP、通信网口 `SOCKET_IFNAME` 和 IB 设备列表 `IB_DEVICES` 按实际环境填写。
 
 网卡配置参考 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -900,13 +900,14 @@ sglang serve \
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
-export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME="ens19f0"
-export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_IB_GID_INDEX=0
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
@@ -962,8 +963,8 @@ export MC_TCP_ENABLE_CONNECTION_POOL=true
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export GLM_ENABLE_ENCODER_SESSION_ID_HEADER=1
 export HIP_VISIBLE_DEVICES="0"
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME=ens19f0
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}
 export GPU_MAX_HW_QUEUES=3
 sglang serve \
   --model-path "<MODEL_PATH>" \
@@ -974,7 +975,7 @@ sglang serve \
   --trust-remote-code \
   --encoder-only \
   --encoder-transfer-backend mooncake \
-  --disaggregation-ib-device mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9 \
+  --disaggregation-ib-device ${IB_DEVICES} \
   --dtype bfloat16 \
   --enable-metrics \
   --log-requests \
@@ -994,21 +995,22 @@ sglang serve \
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
-export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME="ens19f0"
-export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_IB_GID_INDEX=0
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME="ens19f0"
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export HSA_ENABLE_COREDUMP=1
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTENFENCE=1
@@ -1030,15 +1032,15 @@ export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
 export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=1
 export HIP_GRAPH_USE_CMD_CACHE=0
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export MC_GID_INDEX=0
 export NCCL_IB_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export ROCSHMEM_IB_GID_INDEX=0
-export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="ens19f0"
+export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export ROCSHMEM_HEAP_SIZE=3173741824
-export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
 export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
@@ -1103,7 +1105,7 @@ sglang serve \
   --disable-piecewise-cuda-graph  \
   --disable-chunked-prefix-cache \
   --disaggregation-mode prefill \
-  --disaggregation-ib-device "mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9" \
+  --disaggregation-ib-device "${IB_DEVICES}" \
   --disaggregation-transfer-backend mooncake  \
   --mem-fraction-static 0.8 \
   --max-running-requests 16 \
@@ -1146,28 +1148,29 @@ sglang serve \
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
-export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME="ens19f0"
-export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_IB_GID_INDEX=0
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME="ens19f0"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
-export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="ens19f0"
-export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_DEEPGEMM_MOE=1
@@ -1185,8 +1188,8 @@ export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_NSA_FUSE_TOPK=1
 export ROCSHMEM_HEAP_SIZE=4737418240
 export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
-export MC_TE_FILTERS="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_TE_FILTERS="${IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_MAX_NUM_CONTEXTS=96
 export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
 export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
@@ -1298,7 +1301,7 @@ sglang serve \
   --linear-attn-backend triton \
   --kv-cache-dtype fp8_e4m3 \
   --disaggregation-transfer-backend mooncake \
-  --disaggregation-ib-device "mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9" \
+  --disaggregation-ib-device "${IB_DEVICES}" \
   --disaggregation-mode decode \
   --speculative-algorithm EAGLE \
   --speculative-num-steps 5 \
@@ -1320,28 +1323,29 @@ sglang serve \
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
-export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME="ens19f0"
-export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_IB_GID_INDEX=0
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
-export NCCL_SOCKET_IFNAME="ens19f0"
-export GLOO_SOCKET_IFNAME="ens19f0"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
-export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="ens19f0"
-export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_DEEPGEMM_MOE=1
@@ -1359,8 +1363,8 @@ export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_NSA_FUSE_TOPK=1
 export ROCSHMEM_HEAP_SIZE=4737418240
 export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
-export MC_TE_FILTERS="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_TE_FILTERS="${IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_MAX_NUM_CONTEXTS=96
 export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
 export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
@@ -1472,7 +1476,7 @@ sglang serve \
   --linear-attn-backend triton \
   --kv-cache-dtype fp8_e4m3 \
   --disaggregation-transfer-backend mooncake \
-  --disaggregation-ib-device "mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9" \
+  --disaggregation-ib-device "${IB_DEVICES}" \
   --disaggregation-mode decode \
   --speculative-algorithm EAGLE \
   --speculative-num-steps 5 \
