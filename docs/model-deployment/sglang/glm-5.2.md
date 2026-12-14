@@ -4,24 +4,24 @@
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/GLM-5.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB(tp8) | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0518-tp8) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp-16x-sglang-0518) |
-| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0512) |
-|                                                                                                 | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp-16x-sglang-0512) |
-| [hygon/GLM-5.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB(tp8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0518-tp8) |
-|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TPEP | 8 | IFB(tp8ep8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpep-8x-sglang-0518-tp8ep8) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB(tp8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0512-tp8) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TPEP | 8 | IFB(tp8ep8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpep-8x-sglang-0512-tp8ep8) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:CP·D:— | 24 | PD | [**`>_`**](#glm-52-channel-fp8-w8a8-pd-scalex40-3g144g-shca-p-cpd--24x-sglang-0512) |
-| [hygon/GLM-5.2-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 4 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp-4x-sglang-0518) |
-|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp-8x-sglang-0518) |
+| [hygon/GLM-5.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518-tp8) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-sglang-0518) |
+| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
+|                                                                                                 | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-sglang-0512) |
+| [hygon/GLM-5.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518-tp8) |
+|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8EP8 | 8 | IFB(tp8ep8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8ep8-8x-sglang-0518-tp8ep8) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512-tp8) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8EP8 | 8 | IFB(tp8ep8) | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8ep8-8x-sglang-0512-tp8ep8) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:EP8CP8·D:DP16EP16 | 24 | PD | [**`>_`**](#glm-52-channel-fp8-w8a8-pd-scalex40-3g144g-shca-p-ep8cp8d-dp16ep16-24x-sglang-0512) |
+| [hygon/GLM-5.2-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP4 | 4 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp4-4x-sglang-0518) |
+|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp8-8x-sglang-0518) |
 | | INT4 W4A8 | 0.5.18 | BW1000 |  | 64G |  | 48 | 2P4D | [**`>_`**](#glm-52-channel-int4-w4a8-2p4d-bw1000-48x-sglang-0518) |
-|  | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP | 4 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp-4x-sglang-0512) |
-|                                                                                                 | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp-8x-sglang-0512) |
+|  | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP4 | 4 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp4-4x-sglang-0512) |
+|                                                                                                 | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp8-8x-sglang-0512) |
 
 ## 启动命令
 
-### GLM-5.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.18 (tp8)
+### GLM-5.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18 (tp8)
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -73,7 +73,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ```
 
-### GLM-5.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 16x SGLang 0.5.18
+### GLM-5.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP16 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -195,7 +195,7 @@ sglang serve \
   --mem-fraction-static 0.8
 ```
 
-### GLM-5.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.12
+### GLM-5.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -247,7 +247,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ~~~
 
-### GLM-5.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 16x SGLang 0.5.12
+### GLM-5.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP16 16x SGLang 0.5.12
 
 #### Node 0
 
@@ -371,7 +371,7 @@ sglang serve \
   --mem-fraction-static 0.8
 ~~~
 
-### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.18 (tp8)
+### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18 (tp8)
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -422,7 +422,7 @@ sglang serve \
   --speculative-num-draft-tokens 4
 ```
 
-### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPEP 8x SGLang 0.5.18 (tp8ep8)
+### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8EP8 8x SGLang 0.5.18 (tp8ep8)
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -484,7 +484,7 @@ sglang serve \
   --deepep-mode auto
 ```
 
-### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.12 (tp8)
+### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12 (tp8)
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -535,7 +535,7 @@ sglang serve \
   --speculative-num-draft-tokens 4
 ~~~
 
-### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPEP 8x SGLang 0.5.12 (tp8ep8)
+### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8EP8 8x SGLang 0.5.12 (tp8ep8)
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -597,7 +597,7 @@ sglang serve \
   --deepep-mode auto
 ~~~
 
-### GLM-5.2-Channel-FP8-w8a8 PD scaleX40-3G(144G) shca P-CP·D-— 24x SGLang 0.5.12
+### GLM-5.2-Channel-FP8-w8a8 PD scaleX40-3G(144G) shca P-EP8CP8·D-DP16EP16 24x SGLang 0.5.12
 #### DeepEP 配置
 
 以下 `ep_config.json` 仅作为参考配置。使用时请将其保存为 `ep_config.json`
@@ -1178,7 +1178,7 @@ python3 -m sglang_router.launch_router \
 ~~~
 
 
-### GLM-5.2-Channel-INT4-w4a8 IFB BW1100(144G) mlx TP 4x SGLang 0.5.18
+### GLM-5.2-Channel-INT4-w4a8 IFB BW1100(144G) mlx TP4 4x SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1232,7 +1232,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ```
 
-### GLM-5.2-Channel-INT4-w4a8 IFB BW1000(64G) mlx TP 8x SGLang 0.5.18
+### GLM-5.2-Channel-INT4-w4a8 IFB BW1000(64G) mlx TP8 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1933,7 +1933,7 @@ curl "http://<P_node0_ip>:30001/v1/chat/completions" \
   -d '{"model": "glm", "messages": [{"role": "user", "content": "你好"}], "max_tokens": 128}'
 ```
 
-### GLM-5.2-Channel-INT4-w4a8 IFB BW1100(144G) mlx TP 4x SGLang 0.5.12
+### GLM-5.2-Channel-INT4-w4a8 IFB BW1100(144G) mlx TP4 4x SGLang 0.5.12
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1986,7 +1986,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ~~~
 
-### GLM-5.2-Channel-INT4-w4a8 IFB BW1000(64G) mlx TP 8x SGLang 0.5.12
+### GLM-5.2-Channel-INT4-w4a8 IFB BW1000(64G) mlx TP8 8x SGLang 0.5.12
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1

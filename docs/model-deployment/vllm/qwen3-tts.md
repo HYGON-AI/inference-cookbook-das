@@ -9,11 +9,11 @@ Qwen3-TTS 基于 12 Hz 语音 tokenizer 生成 codec codes，再由 Code2Wav 解
 
 | 模型权重 | 任务类型 | vLLM-Omni 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Qwen/Qwen3-TTS-12Hz-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 | mlx |  | — | 1 | 单卡场景服务 | [**`>_`**](#06b-base-bw1000-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 | mlx |  | — | 1 | 单卡场景服务 | [**`>_`**](#17b-base-bw1000-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 | mlx |  | — | 1 | 单卡场景服务 | [**`>_`**](#06b-customvoice-bw1000-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 | mlx |  | — | 1 | 单卡场景服务 | [**`>_`**](#17b-customvoice-bw1000-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | VoiceDesign，自然语言设计音色 | 0.21 | BW1000 / BW1100 | mlx |  | — | 1 | 单卡场景服务 | [**`>_`**](#17b-voicedesign-bw1000-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 | mlx |  | TP1 | 1 | 单卡场景服务 | [**`>_`**](#06b-base-bw1000-mlx-tp1) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 | mlx |  | TP1 | 1 | 单卡场景服务 | [**`>_`**](#17b-base-bw1000-mlx-tp1) |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 | mlx |  | TP1 | 1 | 单卡场景服务 | [**`>_`**](#06b-customvoice-bw1000-mlx-tp1) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 | mlx |  | TP1 | 1 | 单卡场景服务 | [**`>_`**](#17b-customvoice-bw1000-mlx-tp1) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | VoiceDesign，自然语言设计音色 | 0.21 | BW1000 / BW1100 | mlx |  | TP1 | 1 | 单卡场景服务 | [**`>_`**](#17b-voicedesign-bw1000-mlx-tp1) |
 
 
 ## 部署准备
@@ -33,7 +33,7 @@ Qwen3-TTS 基于 12 Hz 语音 tokenizer 生成 codec codes，再由 Code2Wav 解
 
 `--deploy-config` 接收 YAML 文件路径。请先将本文 [YAML 配置](#yaml-配置) 中对应内容保存为启动命令里的文件名；Base、CustomVoice 和 VoiceDesign 的配置关系见该章节。
 
-### 0.6B Base BW1000 mlx
+### 0.6B Base BW1000 mlx TP1
 
 启动命令已包含 0.6B Base 的性能环境变量，使用 `qwen3_tts_base.yaml`：
 
@@ -46,7 +46,7 @@ QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 \
     --omni
 ```
 
-### 1.7B Base BW1000 mlx
+### 1.7B Base BW1000 mlx TP1
 
 启动命令已包含 1.7B Base 的性能环境变量，使用 `qwen3_tts_base.yaml`：
 
@@ -59,7 +59,7 @@ QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 \
     --omni
 ```
 
-### 0.6B CustomVoice BW1000 mlx
+### 0.6B CustomVoice BW1000 mlx TP1
 
 启动命令已包含 0.6B CustomVoice 的性能环境变量。使用 `qwen3_tts_customvoice.yaml`，完整 YAML 见下文。
 
@@ -72,7 +72,7 @@ QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 \
     --omni
 ```
 
-### 1.7B CustomVoice BW1000 mlx
+### 1.7B CustomVoice BW1000 mlx TP1
 
 启动命令已包含 1.7B CustomVoice 的三项性能环境变量。使用与 0.6B CustomVoice 相同的 `qwen3_tts_customvoice.yaml`。
 
@@ -85,7 +85,7 @@ QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 TORCHINDUCTOR_MAX_
     --omni
 ```
 
-### 1.7B VoiceDesign BW1000 mlx
+### 1.7B VoiceDesign BW1000 mlx TP1
 
 启动命令只设置 HIP sampler 开关，不设置 `TORCHINDUCTOR_*` 环境变量。使用 `qwen3_tts_voicedesign.yaml`，完整 YAML 见下文。
 

@@ -8,14 +8,14 @@ Step-3.7-Flash 是 Step 系列大语言模型，本文档提供其在 vLLM 上�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1 | BW1100 | mlx | 96G | TPEP | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw110096g-mlx-tpep-8x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | mlx | 64G | TPEP | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw100064g-mlx-tpep-8x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | TPEP | 8 | IFB | [**`>_`**](#step-37-flash-ifb-k100_ai64g-mlx-tpep-8x-vllm-0281) |
-| [hygon/Step-3.7-Flash-FP8-Channel](https://www.modelscope.cn/models/hygon/Step-3.7-Flash-FP8-Channel) | FP8 Channel | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#step-37-flash-fp8-channel-ifb-bw1100144g-mlx-tp-8x-vllm-021) |
+| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1 | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1000 | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#step-37-flash-ifb-bw100064g-mlx-tp8ep8-8x-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#step-37-flash-ifb-k100_ai64g-mlx-tp8ep8-8x-vllm-0281) |
+| [hygon/Step-3.7-Flash-FP8-Channel](https://www.modelscope.cn/models/hygon/Step-3.7-Flash-FP8-Channel) | FP8 Channel | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#step-37-flash-fp8-channel-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
 
 ## 启动命令
 
-### Step-3.7-Flash IFB BW1100(96G) mlx TPEP 8x vLLM 0.28.1
+### Step-3.7-Flash IFB BW1100(96G) mlx TP8EP8 8x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -37,7 +37,7 @@ vllm serve stepfun-ai/Step-3.7-Flash \
   --max-num-seqs 64
 ```
 
-### Step-3.7-Flash IFB BW1000(64G) mlx TPEP 8x vLLM 0.28.1
+### Step-3.7-Flash IFB BW1000(64G) mlx TP8EP8 8x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -59,7 +59,7 @@ vllm serve stepfun-ai/Step-3.7-Flash \
   --max-num-seqs 64
 ```
 
-### Step-3.7-Flash IFB K100_AI(64G) mlx TPEP 8x vLLM 0.28.1
+### Step-3.7-Flash IFB K100_AI(64G) mlx TP8EP8 8x vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -80,7 +80,7 @@ vllm serve stepfun-ai/Step-3.7-Flash \
   --max-num-seqs 64
 ```
 
-### Step-3.7-Flash-FP8-Channel IFB BW1100(144G) mlx TP 8x vLLM 0.21
+### Step-3.7-Flash-FP8-Channel IFB BW1100(144G) mlx TP8 8x vLLM 0.21
 
 ```bash
 export GPU_MAX_HW_QUEUES=4

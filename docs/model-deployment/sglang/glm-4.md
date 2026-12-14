@@ -4,14 +4,14 @@
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | -------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw100064g-mlx-tp-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw10064g-mlx-tp-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-k100_ai64g-mlx-tp-4x-sglang-0518) |
+| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw100064g-mlx-tp4-4x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw10064g-mlx-tp4-4x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-k100_ai64g-mlx-tp4-4x-sglang-0518) |
 
 
 ## 启动命令
 
-### GLM-4-32B-0414 IFB BW1000(64G) mlx TP 4x SGLang 0.5.18
+### GLM-4-32B-0414 IFB BW1000(64G) mlx TP4 4x SGLang 0.5.18
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -53,7 +53,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ```
 
-### GLM-4-32B-0414 IFB BW100(64G) mlx TP 4x SGLang 0.5.18
+### GLM-4-32B-0414 IFB BW100(64G) mlx TP4 4x SGLang 0.5.18
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -95,7 +95,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ```
 
-### GLM-4-32B-0414 IFB K100_AI(64G) mlx TP 4x SGLang 0.5.18
+### GLM-4-32B-0414 IFB K100_AI(64G) mlx TP4 4x SGLang 0.5.18
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0

@@ -9,11 +9,11 @@ DeepSeek-V3.1 是深度求索推出的混合推理 MoE 大模型（总参数约 
 
 | 模型权重                                                                                                 | 量化方式 | vLLM 镜像                  | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令                                                          |
 | -------------------------------------------------------------------------------------------------------- | -------- | -------------------------- | -------- | --- | --- | --- | ---- | -------- | ----------------------------------------------------------------- |
-| [deepseek-ai/DeepSeek-V3.1-Terminus](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V3.1-Terminus) | FP8 W8A8 | [0.21](../docker_images.md) | BW1100   | mlx | 144G | TP | 8    | IFB      | [**`>_`**](#deepseek-v31-terminus-ifb-bw1100144g-mlx-tp-8x-vllm-021)  |
+| [deepseek-ai/DeepSeek-V3.1-Terminus](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V3.1-Terminus) | FP8 W8A8 | [0.21](../docker_images.md) | BW1100   | mlx | 144G | TP8 | 8    | IFB      | [**`>_`**](#deepseek-v31-terminus-ifb-bw1100144g-mlx-tp8-8x-vllm-021)  |
 
 ## 启动命令
 
-### DeepSeek-V3.1-Terminus IFB BW1100(144G) mlx TP 8x vLLM 0.21
+### DeepSeek-V3.1-Terminus IFB BW1100(144G) mlx TP8 8x vLLM 0.21
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-V3.1-Terminus \

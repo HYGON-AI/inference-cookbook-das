@@ -8,10 +8,10 @@ Hy4-preview 是 Hy 系列模型，本文档提供其在 vLLM 上的部署示例�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/Hy4-preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 16 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw110096g-mlx-tp-16x-vllm-0281) |
-|  | FP8 W8A8 | 0.25.1 | BW1100 | mlx | 144G | TP/PP | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100144g-mlx-tppp-8x-vllm-0251) |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 8 | IFB | [**`>_`**](#hy4-preview-channel-int4-w4a8-ifb-bw110096g-mlx-tp-8x-vllm-0281) |
+| [hygon/Hy4-preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP16 | 16 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw110096g-mlx-tp16-16x-vllm-0281) |
+|  | FP8 W8A8 | 0.25.1 | BW1100 | mlx | 144G | TP8/PP8 | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8pp8-8x-vllm-0251) |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8 | 8 | IFB | [**`>_`**](#hy4-preview-channel-int4-w4a8-ifb-bw110096g-mlx-tp8-8x-vllm-0281) |
 
 
 ### 0.28.1 平台支持说明
@@ -20,7 +20,7 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### Hy4-preview-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.28.1
+### Hy4-preview-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 
@@ -39,7 +39,7 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Hy4-preview-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP 16x vLLM 0.28.1
+### Hy4-preview-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP16 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -94,7 +94,7 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
   --headless
 ```
 
-### Hy4-preview-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP/PP 8x vLLM 0.25.1
+### Hy4-preview-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8/PP8 8x vLLM 0.25.1
 
 #### TP 方式
 
@@ -143,7 +143,7 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 ```
 
-### Hy4-preview-Channel-INT4-w4a8 IFB BW1100(96G) mlx TP 8x vLLM 0.28.1
+### Hy4-preview-Channel-INT4-w4a8 IFB BW1100(96G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \

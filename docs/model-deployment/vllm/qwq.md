@@ -8,20 +8,20 @@ QwQ 是 Qwen 系列的推理模型。本页提供 QwQ-32B 在 HCU 平台上的 v
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | FP16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw110096g-mlx-tp-2x-vllm-0281) |
-|  | FP16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw10064g-mlx-tp-2x-vllm-0281) |
-|  | FP16 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp-2x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp-2x-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp-2x-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | mlx | 64G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp-2x-vllm-021) |
-|  | BF16 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 4 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp-4x-vllm-018) |
-|  | BF16 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 4 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp-4x-vllm-018) |
-|  | BF16 | [0.18](../docker_images.md) | K100_AI | mlx | 64G | TP | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp-4x-vllm-018) |
+| [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | FP16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw110096g-mlx-tp2-2x-vllm-0281) |
+|  | FP16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw10064g-mlx-tp2-2x-vllm-0281) |
+|  | FP16 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp2-2x-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp2-2x-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp2-2x-vllm-021) |
+|  | BF16 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP4 | 4 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp4-4x-vllm-018) |
+|  | BF16 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp4-4x-vllm-018) |
+|  | BF16 | [0.18](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp4-4x-vllm-018) |
 
 ## 启动命令
 
-### QwQ-32B IFB BW1100(96G) mlx TP 2x vLLM 0.28.1
+### QwQ-32B IFB BW1100(96G) mlx TP2 2x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -37,7 +37,7 @@ vllm serve Qwen/QwQ-32B \
   --max-num-seqs 64
 ```
 
-### QwQ-32B IFB BW1000(64G) mlx TP 2x vLLM 0.28.1
+### QwQ-32B IFB BW1000(64G) mlx TP2 2x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -55,7 +55,7 @@ vllm serve Qwen/QwQ-32B \
 ```
 
 
-### QwQ-32B IFB BW100(64G) mlx TP 2x vLLM 0.28.1
+### QwQ-32B IFB BW100(64G) mlx TP2 2x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -73,7 +73,7 @@ vllm serve Qwen/QwQ-32B \
 ```
 
 
-### QwQ-32B IFB K100_AI(64G) mlx TP 2x vLLM 0.28.1
+### QwQ-32B IFB K100_AI(64G) mlx TP2 2x vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -89,7 +89,7 @@ vllm serve Qwen/QwQ-32B \
   --max-num-seqs 64
 ```
 
-### QwQ-32B IFB BW1100(144G) mlx TP 2x vLLM 0.21
+### QwQ-32B IFB BW1100(144G) mlx TP2 2x vLLM 0.21
 
 ```bash
 vllm serve Qwen/QwQ-32B \
@@ -103,7 +103,7 @@ vllm serve Qwen/QwQ-32B \
   --disable-cascade-attn
 ```
 
-### QwQ-32B IFB BW1000(64G) mlx TP 2x vLLM 0.21
+### QwQ-32B IFB BW1000(64G) mlx TP2 2x vLLM 0.21
 
 ```bash
 vllm serve Qwen/QwQ-32B \
@@ -117,7 +117,7 @@ vllm serve Qwen/QwQ-32B \
   --disable-cascade-attn
 ```
 
-### QwQ-32B IFB K100_AI(64G) mlx TP 2x vLLM 0.21
+### QwQ-32B IFB K100_AI(64G) mlx TP2 2x vLLM 0.21
 
 ```bash
 vllm serve Qwen/QwQ-32B \
@@ -130,7 +130,7 @@ vllm serve Qwen/QwQ-32B \
   --no-enable-prefix-caching \
   --disable-cascade-attn
 ```
-### QwQ-32B IFB BW1100(144G) mlx TP 4x vLLM 0.18
+### QwQ-32B IFB BW1100(144G) mlx TP4 4x vLLM 0.18
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
@@ -148,7 +148,7 @@ vllm serve Qwen/QwQ-32B \
   --disable-cascade-attn
 ```
 
-### QwQ-32B IFB BW1000(64G) mlx TP 4x vLLM 0.18
+### QwQ-32B IFB BW1000(64G) mlx TP4 4x vLLM 0.18
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
@@ -166,7 +166,7 @@ vllm serve Qwen/QwQ-32B \
   --disable-cascade-attn
 ```
 
-### QwQ-32B IFB K100_AI(64G) mlx TP 4x vLLM 0.18
+### QwQ-32B IFB K100_AI(64G) mlx TP4 4x vLLM 0.18
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3

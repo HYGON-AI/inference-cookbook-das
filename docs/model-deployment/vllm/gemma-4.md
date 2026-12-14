@@ -8,15 +8,15 @@ Gemma-4-31B-it 是 Gemma 系列指令模型，本文档提供其在 vLLM 上的�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/gemma-4-31B-it](https://www.modelscope.cn/models/hygon/gemma-4-31B-it) | BF16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw110096g-mlx-tp-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw10064g-mlx-tp-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-k100_ai64g-mlx-tp-2x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP | 1 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp-1x-vllm-021) |
+| [hygon/gemma-4-31B-it](https://www.modelscope.cn/models/hygon/gemma-4-31B-it) | BF16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw110096g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw10064g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-k100_ai64g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 1 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp2-1x-vllm-021) |
 
 ## 启动命令
 
-### gemma-4-31B-it IFB BW1100(96G) mlx TP 2x vLLM 0.28.1
+### gemma-4-31B-it IFB BW1100(96G) mlx TP2 2x vLLM 0.28.1
 
 ```bash
 vllm serve hygon/gemma-4-31B-it \
@@ -32,24 +32,7 @@ vllm serve hygon/gemma-4-31B-it \
   --limit-mm-per-prompt '{"image":1,"video":0}'
 ```
 
-### gemma-4-31B-it IFB BW1000(64G) mlx TP 2x vLLM 0.28.1
-
-```bash
-vllm serve hygon/gemma-4-31B-it \
-  --trust-remote-code \
-  --tensor-parallel-size 2 \
-  --attention-backend TRITON_ATTN \
-  --enable-prefix-caching \
-  --enable-auto-tool-choice \
-  --tool-call-parser gemma4 \
-  --reasoning-parser gemma4 \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64 \
-  --limit-mm-per-prompt '{"image":1,"video":0}'
-```
-
-### gemma-4-31B-it IFB BW100(64G) mlx TP 2x vLLM 0.28.1
+### gemma-4-31B-it IFB BW1000(64G) mlx TP2 2x vLLM 0.28.1
 
 ```bash
 vllm serve hygon/gemma-4-31B-it \
@@ -66,7 +49,7 @@ vllm serve hygon/gemma-4-31B-it \
   --limit-mm-per-prompt '{"image":1,"video":0}'
 ```
 
-### gemma-4-31B-it IFB K100_AI(64G) mlx TP 2x vLLM 0.28.1
+### gemma-4-31B-it IFB BW100(64G) mlx TP2 2x vLLM 0.28.1
 
 ```bash
 vllm serve hygon/gemma-4-31B-it \
@@ -83,7 +66,24 @@ vllm serve hygon/gemma-4-31B-it \
   --limit-mm-per-prompt '{"image":1,"video":0}'
 ```
 
-### Gemma-4-31B-it IFB BW1000(64G) mlx TP 1x vLLM 0.21
+### gemma-4-31B-it IFB K100_AI(64G) mlx TP2 2x vLLM 0.28.1
+
+```bash
+vllm serve hygon/gemma-4-31B-it \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --attention-backend TRITON_ATTN \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser gemma4 \
+  --reasoning-parser gemma4 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+  --limit-mm-per-prompt '{"image":1,"video":0}'
+```
+
+### Gemma-4-31B-it IFB BW1000(64G) mlx TP2 1x vLLM 0.21
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0

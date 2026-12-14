@@ -9,12 +9,12 @@ Wan2.2-T2V-A14B-Diffusers 为其 Diffusers 格式的权重，可直接在 vLLM-O
 
 | 模型权重 | 量化方式 | vLLM-Omni 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [Wan-AI/Wan2.2-T2V-A14B-Diffusers](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B-Diffusers) | BF16 | 0.18 | BW1000 | mlx | 64G | TPCFGSPVAE | 8 | IFB | [**`>_`**](#wan22-t2v-a14b-diffusers-ifb-bw100064g-mlx-tpcfgspvae-8x-vllm-018) |
-|                                                                                                       | BF16 | 0.18 | BW1100 | mlx | 144G | CFGSPVAE | 8 | IFB | [**`>_`**](#wan22-t2v-a14b-diffusers-ifb-bw1100144g-mlx-cfgspvae-8x-vllm-018) |
+| [Wan-AI/Wan2.2-T2V-A14B-Diffusers](https://www.modelscope.cn/models/Wan-AI/Wan2.2-T2V-A14B-Diffusers) | BF16 | 0.18 | BW1000 | mlx | 64G | TP2CFG2SP2VAE8 | 8 | IFB | [**`>_`**](#wan22-t2v-a14b-diffusers-ifb-bw100064g-mlx-tp2cfg2sp2vae8-8x-vllm-018) |
+|                                                                                                       | BF16 | 0.18 | BW1100 | mlx | 144G | CFG2SP4VAE8 | 8 | IFB | [**`>_`**](#wan22-t2v-a14b-diffusers-ifb-bw1100144g-mlx-cfg2sp4vae8-8x-vllm-018) |
 
 ## 启动命令
 
-### Wan2.2-T2V-A14B-Diffusers IFB BW1000(64G) mlx TPCFGSPVAE 8x vLLM 0.18
+### Wan2.2-T2V-A14B-Diffusers IFB BW1000(64G) mlx TP2CFG2SP2VAE8 8x vLLM 0.18
 
 #### 离线推理(Offline Inference)
 
@@ -80,7 +80,7 @@ curl --fail-with-body -sS -X POST http://localhost:8098/v1/videos/sync \
   -o wan22_t2v_output.mp4
 ```
 
-### Wan2.2-T2V-A14B-Diffusers IFB BW1100(144G) mlx CFGSPVAE 8x vLLM 0.18
+### Wan2.2-T2V-A14B-Diffusers IFB BW1100(144G) mlx CFG2SP4VAE8 8x vLLM 0.18
 
 #### 离线推理(Offline Inference)
 

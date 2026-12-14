@@ -8,24 +8,24 @@ DeepSeek-V3 是由深度求索推出的基于MoE架构的高性能开源大语�
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/DeepSeek-V3-0324-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TPPP | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw110096g-mlx-tppp-16x-vllm-0281) |
-|  | FP8 W8A8 | 0.21    | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-021) |
-|                                                                                    | FP8 W8A8 | 0.18    | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-018) |
-|                                                                                    | FP8 W8A8 | 0.15    | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-015) |
-| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TPPP | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw110096g-mlx-tppp-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw100064g-mlx-tp-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TP | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw100064g-mlx-tp-16x-vllm-021) |
-| [hygon/DeepSeek-V3-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-V3-W4A8-V2) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw110096g-mlx-tp-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw100064g-mlx-tp-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-k100_ai64g-mlx-tp-8x-vllm-0281) |
+| [hygon/DeepSeek-V3-0324-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8PP2 | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8pp2-16x-vllm-0281) |
+|  | FP8 W8A8 | 0.21    | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
+|                                                                                    | FP8 W8A8 | 0.18    | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
+|                                                                                    | FP8 W8A8 | 0.15    | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
+| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8PP2 | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw110096g-mlx-tp8pp2-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
+| [hygon/DeepSeek-V3-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-V3-W4A8-V2) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw110096g-mlx-tp8-8x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw100064g-mlx-tp8-8x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-k100_ai64g-mlx-tp8-8x-vllm-0281) |
 
 ## 启动命令
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 
@@ -47,7 +47,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(96G) mlx TPPP 16x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP8PP2 16x vLLM 0.28.1
 
 总计 16 卡，2 个节点，每个节点 8 卡，采用 PP2×TP8（流水线并行 2、张量并行 8）。在各节点分别设置 `MASTER_ADDR` 和 `MASTER_PORT` 后执行对应命令；`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`。rank 0 提供 API，rank 1 使用 `--headless`。
 
@@ -110,7 +110,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
   --headless
 ```
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.21
+### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x vLLM 0.21
 
 ```bash
 vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
@@ -130,7 +130,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
     --attention-backend FLASHMLA
 ```
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.18
+### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASHMLA=1
@@ -156,7 +156,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
     }'
 ```
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.15
+### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x vLLM 0.15
 
 ```bash
 rm -rf ~/.cache
@@ -194,7 +194,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8  \
   }'
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
@@ -214,7 +214,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100(96G) mlx TPPP 16x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100(96G) mlx TP8PP2 16x vLLM 0.28.1
 
 总计 16 卡，2 个节点，每个节点 8 卡，采用 PP2×TP8（流水线并行 2、张量并行 8）。在各节点分别设置 `MASTER_ADDR` 和 `MASTER_PORT` 后执行对应命令；`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`。rank 0 提供 API，rank 1 使用 `--headless`。
 
@@ -275,7 +275,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 16x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP16 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -334,7 +334,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP 16x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP16 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -387,7 +387,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.21
+### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x vLLM 0.21
 
 ```bash
 vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
@@ -404,7 +404,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --attention-backend FLASHMLA
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 16x vLLM 0.21
+### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP16 16x vLLM 0.21
 
 #### Node 0
 
@@ -449,7 +449,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-V3-W4A8-V2 IFB BW1100(96G) mlx TP 8x vLLM 0.28.1
+### DeepSeek-V3-W4A8-V2 IFB BW1100(96G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -472,7 +472,7 @@ vllm serve hygon/DeepSeek-V3-W4A8-V2 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3-W4A8-V2 IFB BW1000(64G) mlx TP 8x vLLM 0.28.1
+### DeepSeek-V3-W4A8-V2 IFB BW1000(64G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -494,7 +494,7 @@ vllm serve hygon/DeepSeek-V3-W4A8-V2 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3-W4A8-V2 IFB K100_AI(64G) mlx TP 8x vLLM 0.28.1
+### DeepSeek-V3-W4A8-V2 IFB K100_AI(64G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1

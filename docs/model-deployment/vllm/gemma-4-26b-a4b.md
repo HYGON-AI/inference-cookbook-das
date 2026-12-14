@@ -8,7 +8,7 @@ Gemma-4-26B-A4B-it 是 Gemma4 系列指令模型，采用 MoE 架构，支持 sl
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| gemma-4-26B-A4B-it | BF16 | 0.28.1 | BW | mlx |  | — | 1 | IFB | [**`>_`**](#gemma-4-26b-a4b-it-ifb-bw-mlx-1x-vllm-0281) |
+| gemma-4-26B-A4B-it | BF16 | 0.28.1 | BW | mlx |  | TP1 | 1 | IFB | [**`>_`**](#gemma-4-26b-a4b-it-ifb-bw-mlx-tp1-1x-vllm-0281) |
 
 ### 0.28.1 平台支持说明
 
@@ -20,7 +20,7 @@ Gemma4 的 SWA 层 head dimension 为 256，full attention 层 head dimension �
 
 ## 启动命令
 
-### Gemma-4-26B-A4B-it IFB BW mlx 1x vLLM 0.28.1
+### Gemma-4-26B-A4B-it IFB BW mlx TP1 1x vLLM 0.28.1
 
 ```bash
 export HIP_VISIBLE_DEVICES=1

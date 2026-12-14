@@ -8,17 +8,17 @@
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/MiMo-V2-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TPEP | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw110096g-mlx-tpep-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TPEP | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw100064g-mlx-tpep-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TPEP | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw10064g-mlx-tpep-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TPEP | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-k100_ai64g-mlx-tpep-8x-vllm-0281) |
-| [hygon/MiMo-V2-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw110096g-mlx-tp-8x-vllm-0281) |
+| [hygon/MiMo-V2-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw100064g-mlx-tp8ep8-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw10064g-mlx-tp8ep8-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8ep8-8x-vllm-0281) |
+| [hygon/MiMo-V2-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8-8x-vllm-0281) |
 
 第二批平台支持：BW1000 不支持以下 FP8 权重模型，仅提供 BW1100 命令：`hygon/MiMo-V2-Flash-Channel-FP8-w8a8`。
 
 ## 启动命令
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 IFB BW1100(96G) mlx TPEP 8x vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 IFB BW1100(96G) mlx TP8EP8 8x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -41,7 +41,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 IFB BW1000(64G) mlx TPEP 8x vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP8EP8 8x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -65,7 +65,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 IFB BW100(64G) mlx TPEP 8x vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 IFB BW100(64G) mlx TP8EP8 8x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -89,7 +89,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TPEP 8x vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP8EP8 8x vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -112,7 +112,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP 8x vLLM 0.28.1
+### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP8 8x vLLM 0.28.1
 
 ```bash
 

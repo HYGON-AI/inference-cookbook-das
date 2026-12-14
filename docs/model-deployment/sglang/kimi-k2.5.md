@@ -8,16 +8,16 @@ Kimi K2.5 是一个开源的原生多模态智能体模型，在 Kimi-K2-Base �
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp-8x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TPPP | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-tppp-16x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp-8x-sglang-0512) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TPPP | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-tppp-16x-sglang-0512) |
-|  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp-8x-sglang-0510) |
-|  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | P:TP·D:TP | 16 | 1P1D | [**`>_`**](#kimi-k25-1p1d-bw1100144g-mlx-p-tpd-tp-16x-sglang-0510) |
+| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8PP2 | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-tp8pp2-16x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8PP2 | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-tp8pp2-16x-sglang-0512) |
+|  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0510) |
+|  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | P:TP8·D:TP8 | 16 | 1P1D | [**`>_`**](#kimi-k25-1p1d-bw1100144g-mlx-p-tp8d-tp8-16x-sglang-0510) |
 
 ## 启动命令
 
-### Kimi-K2.5 IFB BW1100(144G) mlx TP 8x SGLang 0.5.18
+### Kimi-K2.5 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
 
 ```bash
 export AITER_AR_ENABLE_REG_CAPTURE=0
@@ -59,7 +59,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### Kimi-K2.5 IFB BW1000(64G) mlx TPPP 16x SGLang 0.5.18
+### Kimi-K2.5 IFB BW1000(64G) mlx TP8PP2 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -151,7 +151,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### Kimi-K2.5 IFB BW1100(144G) mlx TP 8x SGLang 0.5.12
+### Kimi-K2.5 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -192,7 +192,7 @@ sglang serve \
   --context-length 65536
 ```
 
-### Kimi-K2.5 IFB BW1000(64G) mlx TPPP 16x SGLang 0.5.12
+### Kimi-K2.5 IFB BW1000(64G) mlx TP8PP2 16x SGLang 0.5.12
 
 #### node 0
 
@@ -284,7 +284,7 @@ sglang serve \
   --context-length 65536
 ```
 
-### Kimi-K2.5 IFB BW1100(144G) mlx TP 8x SGLang 0.5.10
+### Kimi-K2.5 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.10
 
 ```
 export SGLANG_USE_LIGHTOP=1
@@ -326,7 +326,7 @@ python3 -m sglang.launch_server \
   --context-length 65536
 ```
 
-### Kimi-K2.5 1P1D BW1100(144G) mlx P-TP·D-TP 16x SGLang 0.5.10
+### Kimi-K2.5 1P1D BW1100(144G) mlx P-TP8·D-TP8 16x SGLang 0.5.10
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 

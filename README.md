@@ -127,7 +127,7 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md#qwen25-vl-72b-instruct-ifb-bw10064g-mlx-tp-8x-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td>
+      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md#qwen25-vl-72b-instruct-ifb-bw10064g-mlx-tp8-8x-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">QwQ</td>
@@ -188,7 +188,7 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw10064g-mlx-tpdp-8x-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td>
+      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw10064g-mlx-dp8ep8-8x-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">DeepSeek-V3.2</td>

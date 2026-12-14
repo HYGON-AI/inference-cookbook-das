@@ -10,32 +10,32 @@ MiniMax-M2.5-Channel-FP8-w8a8 是 MiniMax 推出的大规模 MoE（混合专家�
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1100144g-mlx-tp-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 16 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw100064g-mlx-tp-16x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-k100_ai64g-mlx-tp-8x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TPDP | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1100144g-mlx-tpdp-8x-sglang-0512) |
-| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0518) |
-|  | INT8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:TP·D:TPDP | 16 | 1P1D | [**`>_`**](#minimax-m25-channel-int8-w8a8-1p1d-bw1100144g-mlx-p-tpd-tpdp-16x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp-8x-sglang-0518) |
-|  | INT8 W8A8 | 0.5.18 | BW1000 | mlx | 64G | P:TP·D:TPDP | 16 | 1P1D | [**`>_`**](#minimax-m25-channel-int8-w8a8-1p1d-bw100064g-mlx-p-tpd-tpdp-16x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP | 16 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp-16x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TPDP | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-tpdp-8x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp-8x-sglang-0512) |
-|  | INT8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | TPDP | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-int8-w8a8-ifb-bw1100144g-mlx-tpdp-8x) |
-|                                                                                                 | INT8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TPPP·D:TP | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-int8-w8a8-1p1d-bw1100144g-mlx-p-tpppd-tp-16x) |
-|                                                                                                 | INT8 W8A8 | 0.5.10 | BW1000 | mlx | 64G | TP | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-int8-w8a8-ifb-bw100064g-mlx-tp-8x) |
+| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw100064g-mlx-tp16-16x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-k100_ai64g-mlx-tp8-8x-sglang-0518) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0512) |
+| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
+|  | INT8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:TP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#minimax-m25-channel-int8-w8a8-1p1d-bw1100144g-mlx-p-tp8d-dp8ep8-16x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0518) |
+|  | INT8 W8A8 | 0.5.18 | BW1000 | mlx | 64G | P:TP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#minimax-m25-channel-int8-w8a8-1p1d-bw100064g-mlx-p-tp8d-dp8ep8-16x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16-16x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0512) |
+|  | INT8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-int8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x) |
+|                                                                                                 | INT8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-int8-w8a8-1p1d-bw1100144g-mlx-p-tp2pp4d-tp8-16x) |
+|                                                                                                 | INT8 W8A8 | 0.5.10 | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x) |
 |                                                                                                 | INT8 W8A8 | 0.5.10 | BW1000 |  | 64G |  | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-int8-w8a8-1p1d-bw1000-16x) |
-| [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TPDP | 8 | IFB | [**`>_`**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpdp-8x-sglang-0518) |
-|  | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:TP·D:TP | 16 | 1P1D | [**`>_`**](#minimax-m25-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tpd-tp-16x-sglang-0518) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:TP·D:TP | 8 | 1P1D | [**`>_`**](#minimax-m25-channel-fp8-w8a8-1p1d-scalex40-3g144g-shca-p-tpd-tp-8x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TPDP | 8 | IFB | [**`>_`**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpdp-8x-sglang-0512) |
-|  | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | TPDP | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpdp-8x) |
-|                                                                                                 | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TPPP·D:TP | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tpppd-tp-16x) |
+| [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0518) |
+|  | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:TP8EP8·D:TP8 | 16 | 1P1D | [**`>_`**](#minimax-m25-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tp8ep8d-tp8-16x-sglang-0518) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:TP4·D:TP4 | 8 | 1P1D | [**`>_`**](#minimax-m25-channel-fp8-w8a8-1p1d-scalex40-3g144g-shca-p-tp4d-tp4-8x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0512) |
+|  | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x) |
+|                                                                                                 | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tp2pp4d-tp8-16x) |
 
 
 ## 启动命令
 
-### MiniMax-M2.5-bf16 IFB BW1100(144G) mlx TP 8x SGLang 0.5.18
+### MiniMax-M2.5-bf16 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -70,7 +70,7 @@ sglang serve \
   --max-running-requests 512
 ```
 
-### MiniMax-M2.5-bf16 IFB BW1000(64G) mlx TP 16x SGLang 0.5.18
+### MiniMax-M2.5-bf16 IFB BW1000(64G) mlx TP16 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -150,7 +150,7 @@ sglang serve \
   --dist-init-addr '<node0_ip>:5000'
 ```
 
-### MiniMax-M2.5-bf16 IFB K100_AI(64G) mlx TP 8x SGLang 0.5.18
+### MiniMax-M2.5-bf16 IFB K100_AI(64G) mlx TP8 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -193,7 +193,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### MiniMax-M2.5-bf16 IFB BW1100(144G) mlx TPDP 8x SGLang 0.5.12
+### MiniMax-M2.5-bf16 IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.12
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -228,7 +228,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.18
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -269,7 +269,7 @@ sglang serve \
   --max-running-requests 512
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P-TP·D-TPDP 16x SGLang 0.5.18
+### MiniMax-M2.5-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P-TP8·D-DP8EP8 16x SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -400,7 +400,7 @@ python3 -m sglang_router.launch_router \
   --port 30001
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 8x SGLang 0.5.18
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP8 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -442,7 +442,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 1P1D BW1000(64G) mlx P-TP·D-TPDP 16x SGLang 0.5.18
+### MiniMax-M2.5-Channel-INT8-w8a8 1P1D BW1000(64G) mlx P-TP8·D-DP8EP8 16x SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -573,7 +573,7 @@ python3 -m sglang_router.launch_router \
   --port 30001
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP 16x SGLang 0.5.18
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP16 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -669,7 +669,7 @@ sglang serve \
   --dist-init-addr "<node0_ip>:5000"
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx TPDP 8x SGLang 0.5.12
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.12
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -705,7 +705,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 8x SGLang 0.5.12
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP8 8x SGLang 0.5.12
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -743,7 +743,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### MiniMax-M2-5-Channel-INT8-w8a8 IFB BW1100(144G) mlx TPDP 8x
+### MiniMax-M2-5-Channel-INT8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x
 
 网卡配置参考：[mlx]
 
@@ -784,7 +784,7 @@ sglang serve \
   --port 30000
 ```
 
-### MiniMax-M2-5-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 8x
+### MiniMax-M2-5-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP8 8x
 
 网卡配置参考：[mlx]
 
@@ -825,7 +825,7 @@ sglang serve \
   --port 30000
 ```
 
-### MiniMax-M2.5-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPDP 8x SGLang 0.5.18
+### MiniMax-M2.5-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -865,7 +865,7 @@ sglang serve \
   --max-running-requests 512
 ```
 
-### MiniMax-M2.5-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TP·D-TP 16x SGLang 0.5.18
+### MiniMax-M2.5-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TP8EP8·D-TP8 16x SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -1000,7 +1000,7 @@ python3 -m sglang_router.launch_router \
   --port 30001
 ```
 
-### MiniMax-M2.5-Channel-FP8-w8a8 1P1D scaleX40-3G(144G) shca P-TP·D-TP 8x SGLang 0.5.12
+### MiniMax-M2.5-Channel-FP8-w8a8 1P1D scaleX40-3G(144G) shca P-TP4·D-TP4 8x SGLang 0.5.12
 
 网卡配置参考：[shca]
 
@@ -1149,7 +1149,7 @@ python3 -m sglang_router.launch_router \
   --port <router_port>
 ```
 
-### MiniMax-M2.5-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPDP 8x SGLang 0.5.12
+### MiniMax-M2.5-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.12
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -1187,7 +1187,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### MiniMax-M2-5-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPDP 8x
+### MiniMax-M2-5-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x
 
 网卡配置参考：[mlx]
 
@@ -1228,7 +1228,7 @@ sglang serve \
   --port 30000
 ```
 
-### MiniMax-M2-5-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P-TPPP·D-TP 16x
+### MiniMax-M2-5-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P-TP2PP4·D-TP8 16x
 
 网卡配置参考：[mlx]
 
@@ -1416,7 +1416,7 @@ sglang serve \
   --disaggregation-ib-device shca_0,shca_1,shca_2,shca_3
 ```
 
-### MiniMax-M2-5-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TPPP·D-TP 16x
+### MiniMax-M2-5-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TP2PP4·D-TP8 16x
 
 网卡配置参考：[mlx]
 

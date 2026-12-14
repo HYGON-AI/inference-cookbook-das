@@ -4,25 +4,25 @@
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [hygon/Hy3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0518-tp8) |
-| | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TPDP | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-tpdp-8x-sglang-0518-tp8dp8) |
-| | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-tp-8x-sglang-0518-tp8) |
-| | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TPDP | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-tpdp-8x-sglang-0518-tp8dp8) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw10064g-mlx-tp-8x-sglang-0518) |
-| | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp-8x-sglang-0518-tp8) |
-|  | INT8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | TP | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0512-tp8) |
-|  | INT8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | TPDP | 8 | IFB (tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-tpdp-8x-sglang-0512-tp8dp8) |
-|  | INT8 W8A8 | 0.5.12 | BW1000 | mlx | 64G | TP | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-tp-8x-sglang-0512-tp8) |
-|  | INT8 W8A8 | 0.5.12 | BW1000 | mlx | 64G | TPDP | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-tpdp-8x-sglang-0512-tp8dp8) |
+| [hygon/Hy3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518-tp8) |
+| | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518-tp8dp8) |
+| | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0518-tp8) |
+| | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518-tp8dp8) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw10064g-mlx-tp8-8x-sglang-0518) |
+| | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-sglang-0518-tp8) |
+|  | INT8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512-tp8) |
+|  | INT8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB (tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0512-tp8dp8) |
+|  | INT8 W8A8 | 0.5.12 | BW1000 | mlx | 64G | TP8 | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0512-tp8) |
+|  | INT8 W8A8 | 0.5.12 | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0512-tp8dp8) |
 |  | INT8 W8A8 | 0.5.12 | BW1000 |  | 64G |  | 8 | PD分离(tp8+tp8) | [**`>_`**](#hy3-channel-int8-w8a8-pd分离-bw1000-8x-sglang-0512-tp8tp8) |
 |  | INT8 W8A8 | 0.5.12 | BW1000 |  | 64G |  | 8 | PD分离(pp8+ep8) | [**`>_`**](#hy3-channel-int8-w8a8-pd分离-bw1000-8x-sglang-0512-pp8ep8) |
-| [hygon/Hy3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0518-tp8) |
-| | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TPDP | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpdp-8x-sglang-0518-tp8dp8) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-sglang-0512-tp8) |
+| [hygon/Hy3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518-tp8) |
+| | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB(tp8dp8) | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518-tp8dp8) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512-tp8) |
 
 ## 启动命令
 
-### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.18 (tp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18 (tp8)
 
 ```bash
 export SGLANG_ROCM_USE_AITER_MOE=false
@@ -45,7 +45,7 @@ sglang serve \
   --dtype bfloat16
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx TPDP 8x SGLang 0.5.18 (tp8dp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx DP8EP8 8x SGLang 0.5.18 (tp8dp8)
 
 ```bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -106,7 +106,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 8x SGLang 0.5.18 (tp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP8 8x SGLang 0.5.18 (tp8)
 
 ```bash
 export SGLANG_ROCM_USE_AITER_MOE=false
@@ -128,7 +128,7 @@ sglang serve \
   --reasoning-parser hunyuan
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx TPDP 8x SGLang 0.5.18 (tp8dp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx DP8EP8 8x SGLang 0.5.18 (tp8dp8)
 
 ```bash
 export PYTHONUNBUFFERED=1
@@ -190,7 +190,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW100(64G) mlx TP 8x SGLang 0.5.18
+### Hy3-Channel-INT8-w8a8 IFB BW100(64G) mlx TP8 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_ROCM_USE_AITER_MOE=false
@@ -210,7 +210,7 @@ sglang serve \
   --reasoning-parser hunyuan
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP 8x SGLang 0.5.18 (tp8)
+### Hy3-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP8 8x SGLang 0.5.18 (tp8)
 
 ```bash
 export SGLANG_ROCM_USE_AITER_MOE=0
@@ -237,7 +237,7 @@ sglang serve \
   --reasoning-parser hunyuan
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.12 (tp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12 (tp8)
 
 ```bash
 export SGLANG_ROCM_USE_AITER_MOE=false
@@ -260,7 +260,7 @@ sglang serve \
   --reasoning-parser hunyuan
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx TPDP 8x SGLang 0.5.12 (tp8dp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1100(144G) mlx DP8EP8 8x SGLang 0.5.12 (tp8dp8)
 
 ```bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -321,7 +321,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 8x SGLang 0.5.12 (tp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP8 8x SGLang 0.5.12 (tp8)
 
 ```bash
 export SGLANG_ROCM_USE_AITER_MOE=false
@@ -344,7 +344,7 @@ sglang serve \
   --reasoning-parser hunyuan
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx TPDP 8x SGLang 0.5.12 (tp8dp8)
+### Hy3-Channel-INT8-w8a8 IFB BW1000(64G) mlx DP8EP8 8x SGLang 0.5.12 (tp8dp8)
 
 ```bash
 set -Eeuo pipefail
@@ -1294,7 +1294,7 @@ python -m sglang_router.launch_router "${ROUTER_ARGS[@]}" \
 
 ```
 
-### Hy3-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.18 (tp8)
+### Hy3-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18 (tp8)
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -1343,7 +1343,7 @@ sglang serve \
   --reasoning-parser hunyuan
 ```
 
-### Hy3-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPDP 8x SGLang 0.5.18 (tp8dp8)
+### Hy3-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP8EP8 8x SGLang 0.5.18 (tp8dp8)
 
 ```bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -1402,7 +1402,7 @@ sglang serve \
   --reasoning-parser hunyuan
 ```
 
-### Hy3-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x SGLang 0.5.12 (tp8)
+### Hy3-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12 (tp8)
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
