@@ -8,14 +8,14 @@ Kimi-K2.7-Code 的 SGLang 部署说明。
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0512) |
+| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1100-144g-tp8-mlx-8x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1000-64g-pp2tp8-mlx-16x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1100-144g-tp8-mlx-8x-sglang-0512) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1000-64g-pp2tp8-mlx-16x-sglang-0512) |
 
 ## 启动命令
 
-### Kimi-K2.7-Code IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
+### Kimi-K2.7-Code BW1100 144G TP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export AITER_AR_ENABLE_REG_CAPTURE=0
@@ -58,7 +58,7 @@ sglang serve \
   --attention-backend hcu_mla
 ```
 
-### Kimi-K2.7-Code IFB BW1000(64G) mlx PP2TP8 16x SGLang 0.5.18
+### Kimi-K2.7-Code BW1000 64G PP2TP8 mlx 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -158,7 +158,7 @@ sglang serve \
   --attention-backend hcu_mla
 ```
 
-### Kimi-K2.7-Code IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12
+### Kimi-K2.7-Code BW1100 144G TP8 mlx 8x SGLang 0.5.12
 
 ```bash
 export HIP_GRAPH_ACCUMULATE_DISPATCH=0
@@ -200,7 +200,7 @@ sglang serve \
   --attention-backend hcu_mla
 ```
 
-### Kimi-K2.7-Code IFB BW1000(64G) mlx PP2TP8 16x SGLang 0.5.12
+### Kimi-K2.7-Code BW1000 64G PP2TP8 mlx 16x SGLang 0.5.12
 
 #### node 0
 

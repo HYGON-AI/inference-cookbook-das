@@ -8,17 +8,17 @@ DeepSeek-V3.2 是 DeepSeek V3 系列的 MoE 大模型版本，面向高吞吐对
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-sglang-0518) |
-| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-|                                                                                                                     | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-sglang-0512) |
-|                                                                                                                   | FP8 W8A8 | 0.5.10 | BW1100 | 144G | 8x | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0510) |
+| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0512) |
+| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-bw1000-64g-tp16-mlx-16x-sglang-0518) |
+| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0512) |
+|                                                                                                                     | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-bw1000-64g-tp16-mlx-16x-sglang-0512) |
+|                                                                                                                   | FP8 W8A8 | 0.5.10 | BW1100 | 144G | 8x | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0510) |
 
 ## 启动命令
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
+### DeepSeek-V3.2-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -80,7 +80,7 @@ sglang serve \
   --numa-node 3 1 1 0 7 5 5 4
 ```
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12
+### DeepSeek-V3.2-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.12
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -141,7 +141,7 @@ sglang serve \
   --reasoning-parser deepseek-v3
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
+### DeepSeek-V3.2-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -201,7 +201,7 @@ sglang serve \
   --nsa-decode-backend flashmla_kv
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP16 16x SGLang 0.5.18
+### DeepSeek-V3.2-Channel-INT8-w8a8 BW1000 64G TP16 mlx 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -339,7 +339,7 @@ sglang serve \
   --host '<node1_ip>'
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12
+### DeepSeek-V3.2-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.12
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -400,7 +400,7 @@ sglang serve \
   --reasoning-parser deepseek-v3
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP16 16x SGLang 0.5.12
+### DeepSeek-V3.2-Channel-INT8-w8a8 BW1000 64G TP16 mlx 16x SGLang 0.5.12
 
 #### Node 0
 
@@ -531,7 +531,7 @@ sglang serve \
 ```
 
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.10
+### DeepSeek-V3.2-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.10
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1

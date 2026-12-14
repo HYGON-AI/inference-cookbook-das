@@ -127,7 +127,7 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md#qwen25-vl-72b-instruct-ifb-bw10064g-mlx-tp8-8x-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td>
+      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md#qwen25-vl-72b-instruct-bw100-64g-tp8-mlx-8x-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/qwen2.5-vl.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">QwQ</td>

@@ -6,15 +6,15 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/GLM-5.3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 8 | DP8EP8 | shca | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-scalex40-3g144g-shca-dp8ep8-8x-sglang-0518) |
-|                                                                                                 | FP8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 24 | CP8EP8 + DP16EP16 | shca | [**`>_`**](#glm-53-channel-fp8-w8a8-pd-scalex40-3g144g-shca-pcp8ep8ddp16ep16-24x-sglang-0518) |
-|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518-tp8) |
-|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518-dp8ep8) |
-| [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
+| [hygon/GLM-5.3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 8 | DP8EP8 | shca | [**`>_`**](#glm-53-channel-fp8-w8a8-scalex40-3g-144g-dp8ep8-shca-8x-sglang-0518) |
+|                                                                                                 | FP8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 24 | CP8EP8 + DP16EP16 | shca | [**`>_`**](#glm-53-channel-fp8-w8a8-scalex40-3g-144g-cp8ep8--dp16ep16-shca-24x-sglang-0518) |
+|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-53-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
+|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#glm-53-channel-fp8-w8a8-bw1100-144g-dp8ep8-mlx-8x-sglang-0518) |
+| [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-53-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
 
 ## 启动命令
 
-### GLM-5.3-Channel-FP8-w8a8 IFB scaleX40-3G(144G) shca DP8EP8 8x SGLang 0.5.18
+### GLM-5.3-Channel-FP8-w8a8 scaleX40-3G 144G DP8EP8 shca 8x SGLang 0.5.18
 
 #### node 0
 
@@ -174,7 +174,7 @@ sglang serve \
   --speculative-draft-lm-head-vp-size 8
 ```
 
-### GLM-5.3-Channel-FP8-w8a8 PD scaleX40-3G(144G) shca P:CP8EP8·D:DP16EP16 24x SGLang 0.5.18
+### GLM-5.3-Channel-FP8-w8a8 scaleX40-3G 144G CP8EP8 + DP16EP16 shca 24x SGLang 0.5.18
 
 #### DeepEP 配置
 
@@ -706,7 +706,7 @@ python3 -m sglang_router.launch_router \
   --port 30001
 ```
 
-### GLM-5.3-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18 (TP8)
+### GLM-5.3-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -757,7 +757,7 @@ sglang serve \
   --speculative-num-draft-tokens 4
 ```
 
-### GLM-5.3-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP8EP8 8x SGLang 0.5.18 (DP8EP8)
+### GLM-5.3-Channel-FP8-w8a8 BW1100 144G DP8EP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -829,7 +829,7 @@ sglang serve \
   --chunked-prefill-size 16384
 ```
 
-### GLM-5.3-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
+### GLM-5.3-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1

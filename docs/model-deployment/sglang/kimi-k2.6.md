@@ -8,16 +8,16 @@ Kimi K2.6 是一个开源的原生多模态智能体模型，在长周期编码�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [moonshotai/Kimi-K2.6](https://www.modelscope.cn/models/moonshotai/Kimi-K2.6) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 24 | PP2TP4 + DP16EP16 | shca | [**`>_`**](#kimi-k26-1p1d-scalex40-3g144g-shca-ppp2tp4ddp16ep16-24x-sglang-0512) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k26-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0512) |
-|  | INT4 W4A16 | 0.5.10 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-ifb-bw1100144g-mlx-tp8-8x-sglang-0510) |
-|  | INT4 W4A16 | 0.5.10 | BW1100 | 144G | 16 | TP8 + TP8 | mlx | [**`>_`**](#kimi-k26-1p1d-bw1100144g-mlx-ptp8dtp8-16x-sglang-0510) |
+| [moonshotai/Kimi-K2.6](https://www.modelscope.cn/models/moonshotai/Kimi-K2.6) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-bw1100-144g-tp8-mlx-8x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 24 | PP2TP4 + DP16EP16 | shca | [**`>_`**](#kimi-k26-scalex40-3g-144g-pp2tp4--dp16ep16-shca-24x-sglang-0512) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-bw1100-144g-tp8-mlx-8x-sglang-0512) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k26-bw1000-64g-pp2tp8-mlx-16x-sglang-0512) |
+|  | INT4 W4A16 | 0.5.10 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-bw1100-144g-tp8-mlx-8x-sglang-0510) |
+|  | INT4 W4A16 | 0.5.10 | BW1100 | 144G | 16 | TP8 + TP8 | mlx | [**`>_`**](#kimi-k26-bw1100-144g-tp8--tp8-mlx-16x-sglang-0510) |
 
 ## 启动命令
 
-### Kimi-K2.6 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
+### Kimi-K2.6 BW1100 144G TP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export AITER_AR_ENABLE_REG_CAPTURE=0
@@ -59,7 +59,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### Kimi-K2.6 1P1D scaleX40-3G(144G) shca P:PP2TP4·D:DP16EP16 24x SGLang 0.5.12
+### Kimi-K2.6 scaleX40-3G 144G PP2TP4 + DP16EP16 shca 24x SGLang 0.5.12
 
 #### EPLB 配置参考：[EPLB](../../optimization/static-eplb-sglang.md)。
 
@@ -466,7 +466,7 @@ python3 -m sglang_router.launch_router \
   --port 30001
 ```
 
-### Kimi-K2.6 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.12
+### Kimi-K2.6 BW1100 144G TP8 mlx 8x SGLang 0.5.12
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -507,7 +507,7 @@ sglang serve \
   --context-length 65536
 ```
 
-### Kimi-K2.6 IFB BW1000(64G) mlx PP2TP8 16x SGLang 0.5.12
+### Kimi-K2.6 BW1000 64G PP2TP8 mlx 16x SGLang 0.5.12
 
 #### node 0
 
@@ -599,7 +599,7 @@ sglang serve \
   --context-length 65536
 ```
 
-### Kimi-K2.6 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.10
+### Kimi-K2.6 BW1100 144G TP8 mlx 8x SGLang 0.5.10
 
 ```
 export SGLANG_USE_LIGHTOP=1
@@ -641,7 +641,7 @@ python3 -m sglang.launch_server \
   --context-length 65536
 ```
 
-### Kimi-K2.6 1P1D BW1100(144G) mlx P:TP8·D:TP8 16x SGLang 0.5.10
+### Kimi-K2.6 BW1100 144G TP8 + TP8 mlx 16x SGLang 0.5.10
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 

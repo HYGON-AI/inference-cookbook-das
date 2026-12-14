@@ -8,10 +8,10 @@ MiniMax-M3 是采用 MoE 和 MiniMax Sparse Attention（MSA）的长上下文模
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [MiniMax-M3-BF16](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.5.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#minimax-m3-bf16-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + FP8 KV | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#minimax-m3-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + BF16 KV | 0.5.18 | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#minimax-m3-channel-fp8-w8a8-prefill-bw1100144g-mlx-cp8ep8-8x-sglang-0518) |
-| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + FP8 KV | 0.5.18 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#minimax-m3-channel-fp8-w8a8-decode-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
+| [MiniMax-M3-BF16](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.5.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#minimax-m3-bf16-bw1100-144g-tp8-mlx-8x-sglang-0518) |
+| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + FP8 KV | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#minimax-m3-channel-fp8-w8a8-bw1100-144g-dp8ep8-mlx-8x-sglang-0518) |
+| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + BF16 KV | 0.5.18 | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#minimax-m3-channel-fp8-w8a8-bw1100-144g-prefill-cp8ep8-mlx-8x-sglang-0518) |
+| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + FP8 KV | 0.5.18 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#minimax-m3-channel-fp8-w8a8-bw1100-144g-decode-dp8ep8-mlx-8x-sglang-0518) |
 
 ## DeepEP 配置
 
@@ -46,7 +46,7 @@ Expert placement 按照 [EPLB](../../optimization/static-eplb-sglang.md) 中的 
 
 ## 启动命令
 
-### MiniMax-M3-BF16 IFB BW1100(144G) mlx TP8 8x SGLang 0.5.18
+### MiniMax-M3-BF16 BW1100 144G TP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -84,7 +84,7 @@ sglang serve \
   --host 0.0.0.0
 ```
 
-### MiniMax-M3-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP8EP8 8x SGLang 0.5.18
+### MiniMax-M3-Channel-FP8-w8a8 BW1100 144G DP8EP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -135,7 +135,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### MiniMax-M3-Channel-FP8-w8a8 Prefill BW1100(144G) mlx CP8EP8 8x SGLang 0.5.18
+### MiniMax-M3-Channel-FP8-w8a8 BW1100 144G Prefill CP8EP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -212,7 +212,7 @@ sglang serve \
   --host 0.0.0.0
 ```
 
-### MiniMax-M3-Channel-FP8-w8a8 Decode BW1100(144G) mlx DP8EP8 8x SGLang 0.5.18
+### MiniMax-M3-Channel-FP8-w8a8 BW1100 144G Decode DP8EP8 mlx 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
