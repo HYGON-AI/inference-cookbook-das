@@ -11,9 +11,9 @@ MiniMax-M2.7-Channel-FP8-w8a8 是 MiniMax 推出的大规模 MoE（混合专家�
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
 | [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m27-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0518) |
-|  | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D | [**`>_`**](#minimax-m27-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tp2pp4d-tp8-16x-sglang-0518) |
+|  | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D | [**`>_`**](#minimax-m27-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp2pp4dtp8-16x-sglang-0518) |
 |  | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#minimax-m2-7-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x) |
-|                                                                                                 | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-7-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tp2pp4d-tp8-16x) |
+|                                                                                                 | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-7-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp2pp4dtp8-16x) |
 
 
 ## 启动命令
@@ -55,7 +55,7 @@ sglang serve \
   --max-running-requests 512
 ```
 
-### MiniMax-M2.7-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TP2PP4·D-TP8 16x SGLang 0.5.18
+### MiniMax-M2.7-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:TP2PP4·D:TP8 16x SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -204,7 +204,7 @@ sglang serve \
   --port 30000 
 ```
 
-### MiniMax-M2-7-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TP2PP4·D-TP8 16x
+### MiniMax-M2-7-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:TP2PP4·D:TP8 16x
 
 网卡配置参考：[mlx]
 

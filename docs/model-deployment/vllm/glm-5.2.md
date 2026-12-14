@@ -23,7 +23,7 @@ GLM-5.2 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 | [hygon/GLM-5.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8PP2 | 16 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8ep8pp2-16x-vllm-0281) |
 |  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | P:TP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#glm-52-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tp8d-dp8ep8-16x-vllm-021) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | P:TP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#glm-52-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp8ddp8ep8-16x-vllm-021) |
 |  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
 |  | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
 | [hygon/GLM-5.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
@@ -35,7 +35,7 @@ GLM-5.2 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 |  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
 |  | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-018) |
 |  | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
-|  | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | P:TP8·D:DP16EP16 | 24 | 1P1D | [**`>_`**](#glm-52-channel-int8-w8a8-1p1d-bw1100144g-mlx-p-tp8d-dp16ep16-24x-vllm-015) |
+|  | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | P:TP8·D:DP16EP16 | 24 | 1P1D | [**`>_`**](#glm-52-channel-int8-w8a8-1p1d-bw1100144g-mlx-ptp8ddp16ep16-24x-vllm-015) |
 
 ## 启动命令
 
@@ -915,7 +915,7 @@ vllm serve hygon/GLM-5.2-Channel-FP8-w8a8 \
     --reasoning-parser glm45
 ```
 
-### GLM-5.2-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TP8·D-DP8EP8 16x vLLM 0.21
+### GLM-5.2-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:TP8·D:DP8EP8 16x vLLM 0.21
 
 #### P node
 
@@ -1587,7 +1587,7 @@ vllm serve hygon/GLM-5.2-Channel-INT8-w8a8 \
   --speculative_config '{"method": "mtp", "num_speculative_tokens": 2, "quantization": "slimquant_marlin"}'
 ```
 
-### GLM-5.2-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P-TP8·D-DP16EP16 24x vLLM 0.15
+### GLM-5.2-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P:TP8·D:DP16EP16 24x vLLM 0.15
 
 以下示例中 `10.16.1.36` 为 P 节点，也是代理节点，`10.16.1.42` 是 D node 0 的主节点，实际部署时请根据实际情况修改。
 
