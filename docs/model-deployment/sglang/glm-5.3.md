@@ -886,9 +886,9 @@ sglang serve \
 
 #### 部署准备
 
-将 `<E_node0_ip>`、`<P_node0_ip>`、`<D_node0_ip>` 和 `<D_node1_ip>` 分别替换为 Encoder、Prefill 和两个 Decode 节点的实际 IP。按实际环境设置端口和 `NUMA_NODES`，并调整命令中的 `SOCKET_IFNAME` 和 `IB_DEVICES`。`NUMA_NODES` 按本机可见 GPU 的顺序填写，多个编号用空格分隔。
+将 `<E_node0_ip>`、`<P_node0_ip>`、`<D_node0_ip>` 和 `<D_node1_ip>` 分别替换为 Encoder、Prefill 和两个 Decode 节点的实际 IP。Encoder 和 Router 的监听地址 `<E_bind_ip>` 和 `<Router_bind_ip>` 可沿用原脚本的 `0.0.0.0`。按实际环境调整 `SOCKET_IFNAME`、`IB_DEVICES` 和 `--numa-node`，命令中的 NUMA 编号为原脚本的设置。
 
-原脚本的端口设置为 `E_PORT=18080`、`P_PORT=8080`、`D_PORT=8080`、`DIST_PORT=20000`、`BOOTSTRAP_PORT=8998`、`PREFILL_NCCL_PORT=7198`、`DECODE_NCCL_PORT=7199`、`ROUTER_PORT=31025` 和 `ROUTER_PROM_PORT=11025`。各节点引用同一端口变量时使用相同的值。
+原脚本的端口设置为 `<E_PORT>` 为 `18080`、`<P_PORT>` 为 `8080`、`<D_PORT>` 为 `8080`、`<DIST_PORT>` 为 `20000`、`<BOOTSTRAP_PORT>` 为 `8998`、`<PREFILL_NCCL_PORT>` 为 `7198`、`<DECODE_NCCL_PORT>` 为 `7199`、`<ROUTER_PORT>` 为 `31025` 和 `<ROUTER_PROM_PORT>` 为 `11025`。同名端口占位符使用相同的值。
 
 网卡配置参考 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -972,8 +972,8 @@ sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --tp-size 1 \
   --served-model-name glm-vlm-epd \
-  --host 0.0.0.0 \
-  --port "${E_PORT}" \
+  --host "<E_bind_ip>" \
+  --port "<E_PORT>" \
   --trust-remote-code \
   --encoder-only \
   --encoder-transfer-backend mooncake \
@@ -985,7 +985,7 @@ sglang serve \
   --enable-request-time-stats-logging \
   --mm-attention-backend fa3 \
   --mem-fraction-static 0.10 \
-  --numa-node ${NUMA_NODES} \
+  --numa-node 0 \
   --watchdog-timeout 3600000 \
   --disable-radix-cache \
   --enable-prefix-mm-cache
@@ -1093,16 +1093,16 @@ sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
   --host "<P_node0_ip>" \
-  --port "${P_PORT}" \
+  --port "<P_PORT>" \
   --random-seed 42 \
   --context-length 1048576 \
   --chunked-prefill-size 32768 \
   --max-prefill-tokens 32768  \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
   --encoder-transfer-backend mooncake \
-  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
-  --nccl-port "${PREFILL_NCCL_PORT}" \
+  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
+  --nccl-port "<PREFILL_NCCL_PORT>" \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph  \
   --disable-chunked-prefix-cache \
@@ -1127,7 +1127,7 @@ sglang serve \
   --nsa-prefill-backend flashmla_auto \
   --nsa-decode-backend flashmla_kv  \
   --kv-cache-dtype fp8_e4m3 \
-  --numa-node ${NUMA_NODES}  \
+  --numa-node 0 0 1 1 2 2 3 3  \
   --enable-hierarchical-cache \
   --hicache-size 12 \
   --hicache-write-policy write_through  \
@@ -1265,17 +1265,17 @@ export HIPBLASLT_TUNING_OVERRIDE_FILE="/opt/dtk/tuning/fp8/hipblaslt.config"
 sglang serve \
   --nnodes 2 \
   --node-rank 0 \
-  --dist-init-addr "<D_node0_ip>:${DIST_PORT}" \
+  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
   --encoder-transfer-backend mooncake \
-  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
-  --nccl-port "${DECODE_NCCL_PORT}" \
+  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
+  --nccl-port "<DECODE_NCCL_PORT>" \
   --served-model-name GLM-5.3-Flash-Channel-FP8-w8a8 \
   --host "<D_node0_ip>" \
-  --port "${D_PORT}" \
+  --port "<D_PORT>" \
   --max-running-requests 128 \
   --random-seed 42 \
   --disable-shared-experts-fusion \
@@ -1315,7 +1315,7 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=16 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --numa-node ${NUMA_NODES} \
+  --numa-node 0 0 1 1 2 2 3 3 \
   --enable-linear-replayssm-spec
 ```
 
@@ -1440,17 +1440,17 @@ export HIPBLASLT_TUNING_OVERRIDE_FILE="/opt/dtk/tuning/fp8/hipblaslt.config"
 sglang serve \
   --nnodes 2 \
   --node-rank 1 \
-  --dist-init-addr "<D_node0_ip>:${DIST_PORT}" \
+  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
   --encoder-transfer-backend mooncake \
-  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
-  --nccl-port "${DECODE_NCCL_PORT}" \
+  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
+  --nccl-port "<DECODE_NCCL_PORT>" \
   --served-model-name GLM-5.3-Flash-Channel-FP8-w8a8 \
   --host "<D_node1_ip>" \
-  --port "${D_PORT}" \
+  --port "<D_PORT>" \
   --max-running-requests 128 \
   --random-seed 42 \
   --disable-shared-experts-fusion \
@@ -1490,7 +1490,7 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=16 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --numa-node ${NUMA_NODES} \
+  --numa-node 0 0 1 1 2 2 3 3 \
   --enable-linear-replayssm-spec
 ```
 
@@ -1504,12 +1504,12 @@ export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
 export NO_PROXY='*'
 export no_proxy='*'
 python3 -m sglang_router.launch_router \
-  --host "0.0.0.0" \
-  --port "${ROUTER_PORT}" \
-  --prometheus-port "${ROUTER_PROM_PORT}" \
+  --host "<Router_bind_ip>" \
+  --port "<ROUTER_PORT>" \
+  --prometheus-port "<ROUTER_PROM_PORT>" \
   --pd-disaggregation \
-  --prefill "http://<P_node0_ip>:${P_PORT}" "${BOOTSTRAP_PORT}" \
-  --decode "http://<D_node0_ip>:${D_PORT}" \
+  --prefill "http://<P_node0_ip>:<P_PORT>" "<BOOTSTRAP_PORT>" \
+  --decode "http://<D_node0_ip>:<D_PORT>" \
   --policy cache_aware \
   --request-timeout-secs 72000 \
   --worker-startup-timeout-secs 3600 \
