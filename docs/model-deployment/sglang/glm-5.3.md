@@ -886,7 +886,7 @@ sglang serve \
 
 #### 部署准备
 
-在运行各角色命令前，设置其引用的 IP、端口、`SOCKET_IFNAME`、`IB_DEVICES` 和 `NUMA_NODES`。`NUMA_NODES` 按本机可见 GPU 的顺序填写 NUMA 节点编号，多个编号用空格分隔。
+将 `<E_node0_ip>`、`<P_node0_ip>`、`<D_node0_ip>` 和 `<D_node1_ip>` 分别替换为 Encoder、Prefill 和两个 Decode 节点的实际 IP。按实际环境设置端口和 `NUMA_NODES`，并调整命令中的 `SOCKET_IFNAME` 和 `IB_DEVICES`。`NUMA_NODES` 按本机可见 GPU 的顺序填写，多个编号用空格分隔。
 
 原脚本的端口设置为 `E_PORT=18080`、`P_PORT=8080`、`D_PORT=8080`、`DIST_PORT=20000`、`BOOTSTRAP_PORT=8998`、`PREFILL_NCCL_PORT=7198`、`DECODE_NCCL_PORT=7199`、`ROUTER_PORT=31025` 和 `ROUTER_PROM_PORT=11025`。各节点引用同一端口变量时使用相同的值。
 
@@ -894,14 +894,16 @@ sglang serve \
 
 将 [DeepEP 配置文件 `ep_config.json`](./configs/glm-5.3-flash/ep_config.json) 放置在 Prefill 容器可读取的目录，并将 `--deepep-config` 设为该文件在 Prefill 容器内的实际路径。
 
-将各启动命令中的 `<MODEL_PATH>` 替换为对应容器内的模型权重目录。
+在 Encoder、Prefill 和 Decode 的启动环境中设置 `SGLANG_USE_MODELSCOPE=1`，以从 ModelScope 加载模型。
 
 #### Encoder
 
 在 Encoder 节点执行。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -967,7 +969,7 @@ export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}
 export GPU_MAX_HW_QUEUES=3
 sglang serve \
-  --model-path "<MODEL_PATH>" \
+  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --tp-size 1 \
   --served-model-name glm-vlm-epd \
   --host 0.0.0.0 \
@@ -991,10 +993,12 @@ sglang serve \
 
 #### Prefill
 
-在 Prefill 节点设置 `E_HOST` 为 Encoder IP、`P_HOST` 为本机 IP。Encoder 就绪后执行。
+Encoder 就绪后，在 Prefill 节点执行。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -1086,16 +1090,16 @@ export SGLANG_DSA_ENABLE_MTP_PRECOMPUTE_METADATA=0
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 export SGLANG_TIMEOUT_KEEP_ALIVE=120
 sglang serve \
-  --model-path "<MODEL_PATH>" \
+  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
-  --host "${P_HOST}" \
+  --host "<P_node0_ip>" \
   --port "${P_PORT}" \
   --random-seed 42 \
   --context-length 1048576 \
   --chunked-prefill-size 32768 \
   --max-prefill-tokens 32768  \
   --language-only \
-  --encoder-urls "http://${E_HOST}:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:${E_PORT}" \
   --encoder-transfer-backend mooncake \
   --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
   --nccl-port "${PREFILL_NCCL_PORT}" \
@@ -1142,10 +1146,12 @@ sglang serve \
 
 #### Decode rank 0
 
-在 Decode rank 0 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为本机 IP。与 rank 1 配对启动。
+在 Decode rank 0 节点执行，与 rank 1 配对启动。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -1259,16 +1265,16 @@ export HIPBLASLT_TUNING_OVERRIDE_FILE="/opt/dtk/tuning/fp8/hipblaslt.config"
 sglang serve \
   --nnodes 2 \
   --node-rank 0 \
-  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
-  --model-path "<MODEL_PATH>" \
+  --dist-init-addr "<D_node0_ip>:${DIST_PORT}" \
+  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://${E_HOST}:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:${E_PORT}" \
   --encoder-transfer-backend mooncake \
   --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
   --nccl-port "${DECODE_NCCL_PORT}" \
   --served-model-name GLM-5.3-Flash-Channel-FP8-w8a8 \
-  --host "${D0_HOST}" \
+  --host "<D_node0_ip>" \
   --port "${D_PORT}" \
   --max-running-requests 128 \
   --random-seed 42 \
@@ -1315,10 +1321,12 @@ sglang serve \
 
 #### Decode rank 1
 
-在 Decode rank 1 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为 rank 0 IP、`D1_HOST` 为本机 IP。与 rank 0 配对启动。
+在 Decode rank 1 节点执行，与 rank 0 配对启动。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -1432,16 +1440,16 @@ export HIPBLASLT_TUNING_OVERRIDE_FILE="/opt/dtk/tuning/fp8/hipblaslt.config"
 sglang serve \
   --nnodes 2 \
   --node-rank 1 \
-  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
-  --model-path "<MODEL_PATH>" \
+  --dist-init-addr "<D_node0_ip>:${DIST_PORT}" \
+  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://${E_HOST}:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:${E_PORT}" \
   --encoder-transfer-backend mooncake \
   --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
   --nccl-port "${DECODE_NCCL_PORT}" \
   --served-model-name GLM-5.3-Flash-Channel-FP8-w8a8 \
-  --host "${D1_HOST}" \
+  --host "<D_node1_ip>" \
   --port "${D_PORT}" \
   --max-running-requests 128 \
   --random-seed 42 \
@@ -1488,7 +1496,7 @@ sglang serve \
 
 #### Router
 
-在 Prefill 节点设置 `P_HOST` 为本机 IP、`D0_HOST` 为 Decode rank 0 IP。Prefill 和 Decode 就绪后启动 Router。
+Prefill 和 Decode 就绪后，在 Prefill 节点启动 Router。
 
 ```bash
 export PYTHONUNBUFFERED=1
@@ -1500,8 +1508,8 @@ python3 -m sglang_router.launch_router \
   --port "${ROUTER_PORT}" \
   --prometheus-port "${ROUTER_PROM_PORT}" \
   --pd-disaggregation \
-  --prefill "http://${P_HOST}:${P_PORT}" "${BOOTSTRAP_PORT}" \
-  --decode "http://${D0_HOST}:${D_PORT}" \
+  --prefill "http://<P_node0_ip>:${P_PORT}" "${BOOTSTRAP_PORT}" \
+  --decode "http://<D_node0_ip>:${D_PORT}" \
   --policy cache_aware \
   --request-timeout-secs 72000 \
   --worker-startup-timeout-secs 3600 \
