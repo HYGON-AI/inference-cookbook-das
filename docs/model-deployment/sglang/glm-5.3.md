@@ -888,6 +888,8 @@ sglang serve \
 
 各节点 IP、通信网口 `SOCKET_IFNAME` 和 IB 设备列表 `IB_DEVICES` 按实际环境填写。
 
+`--numa-node` 按各节点的实际拓扑调整，参数值依次填写本机可见 GPU 对应的 NUMA 节点编号。
+
 网卡配置参考 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
 将 [DeepEP 配置文件 `ep_config.json`](./configs/glm-5.3-flash/ep_config.json) 放置在 Prefill 容器可读取的目录，并将 `--deepep-config` 设为该文件在 Prefill 容器内的实际路径。
