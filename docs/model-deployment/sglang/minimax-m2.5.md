@@ -22,7 +22,7 @@ MiniMax-M2.5-Channel-FP8-w8a8 是 MiniMax 推出的大规模 MoE（混合专家�
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0512) |
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0512) |
 |  | INT8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-int8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x) |
-|                                                                                                 | INT8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-int8-w8a8-1p1d-bw1100144g-mlx-ptp2pp4dtp8-16x) |
+|                                                                                                 | INT8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:PP4TP2·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-int8-w8a8-1p1d-bw1100144g-mlx-ppp4tp2dtp8-16x) |
 |                                                                                                 | INT8 W8A8 | 0.5.10 | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x) |
 |                                                                                                 | INT8 W8A8 | 0.5.10 | BW1000 |  | 64G |  | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-int8-w8a8-1p1d-bw1000-16x) |
 | [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0518) |
@@ -30,7 +30,7 @@ MiniMax-M2.5-Channel-FP8-w8a8 是 MiniMax 推出的大规模 MoE（混合专家�
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:TP4·D:TP4 | 8 | 1P1D | [**`>_`**](#minimax-m25-channel-fp8-w8a8-1p1d-scalex40-3g144g-shca-ptp4dtp4-8x-sglang-0512) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0512) |
 |  | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#minimax-m2-5-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x) |
-|                                                                                                 | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP2PP4·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp2pp4dtp8-16x) |
+|                                                                                                 | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:PP4TP2·D:TP8 | 16 | 1P1D| [**`>_`**](#minimax-m2-5-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ppp4tp2dtp8-16x) |
 
 
 ## 启动命令
@@ -1228,7 +1228,7 @@ sglang serve \
   --port 30000
 ```
 
-### MiniMax-M2-5-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P:TP2PP4·D:TP8 16x
+### MiniMax-M2-5-Channel-INT8-w8a8 1P1D BW1100(144G) mlx P:PP4TP2·D:TP8 16x
 
 网卡配置参考：[mlx]
 
@@ -1416,7 +1416,7 @@ sglang serve \
   --disaggregation-ib-device shca_0,shca_1,shca_2,shca_3
 ```
 
-### MiniMax-M2-5-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:TP2PP4·D:TP8 16x
+### MiniMax-M2-5-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:PP4TP2·D:TP8 16x
 
 网卡配置参考：[mlx]
 

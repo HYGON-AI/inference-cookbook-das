@@ -25,12 +25,12 @@ GLM-5 是智谱 AI 推出的新一代大语言模型，在中文理解、长文�
 |                                                                                                 | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP8CP8·D:DP16EP16 | 24 | 1P1D | [**`>_`**](#glm-5-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp8cp8ddp16ep16-24x-sglang-0510) |
 | [hygon/GLM-5-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
 |                                                                                                 | INT4 W4A8 | 0.5.18 | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw100064g-mlx-tp8-8x-sglang-0518) |
-|                                                                                                 | INT4 W4A8 | 0.5.18 | BW1000 | mlx | 64G | P:TP8PP2CP8·D:DP16EP16 | 32 | 2P2D | [**`>_`**](#glm-5-channel-int4-w4a8-2p2d-bw100064g-mlx-ptp8pp2cp8ddp16ep16-32x-sglang-0518) |
+|                                                                                                 | INT4 W4A8 | 0.5.18 | BW1000 | mlx | 64G | P:PP2TP8CP8·D:DP16EP16 | 32 | 2P2D | [**`>_`**](#glm-5-channel-int4-w4a8-2p2d-bw100064g-mlx-ppp2tp8cp8ddp16ep16-32x-sglang-0518) |
 |                                                                                                 | INT4 W4A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw10064g-mlx-tp8-8x-sglang-0518) |
 |                                                                                                 | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
 |                                                                                                 | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw100064g-mlx-tp8-8x-sglang-0512) |
 |                                                                                                 | INT4 W4A8 | 0.5.10 | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#glm-5-channel-int4-w4a8-ifb-bw100064g-mlx-tp8-8x-sglang-0510) |
-|                                                                                                 | INT4 W4A8 | 0.5.10 | BW1000 | mlx | 64G | P:TP8PP2CP8·D:DP16EP16 | 32 | 1P1D | [**`>_`**](#glm-5-channel-int4-w4a8-1p1d-bw100064g-mlx-ptp8pp2cp8ddp16ep16-32x-sglang-0510) |
+|                                                                                                 | INT4 W4A8 | 0.5.10 | BW1000 | mlx | 64G | P:PP2TP8CP8·D:DP16EP16 | 32 | 1P1D | [**`>_`**](#glm-5-channel-int4-w4a8-1p1d-bw100064g-mlx-ppp2tp8cp8ddp16ep16-32x-sglang-0510) |
 
 ## 启动命令
 
@@ -2001,7 +2001,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ```
 
-### GLM-5-Channel-INT4-w4a8 2P2D BW1000(64G) mlx P:TP8PP2CP8·D:DP16EP16 32x SGLang 0.5.18
+### GLM-5-Channel-INT4-w4a8 2P2D BW1000(64G) mlx P:PP2TP8CP8·D:DP16EP16 32x SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -2480,7 +2480,7 @@ sglang serve \
   --speculative-num-draft-tokens 4
 ```
 
-### GLM-5-Channel-INT4-w4a8 1P1D BW1000(64G) mlx P:TP8PP2CP8·D:DP16EP16 32x SGLang 0.5.10
+### GLM-5-Channel-INT4-w4a8 1P1D BW1000(64G) mlx P:PP2TP8CP8·D:DP16EP16 32x SGLang 0.5.10
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 

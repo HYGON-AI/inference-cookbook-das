@@ -10,9 +10,9 @@ Kimi-K3 是 Moonshot AI 推出的 Kimi 系列模型，面向长上下文、工�
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
 | [moonshotai/Kimi-K3](https://www.modelscope.cn/models/moonshotai/Kimi-K3) | FP4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP16 | 16 | IFB | [**`>_`**](#kimi-k3-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
 | [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | mlx | 144G | TP16 | 16 | IFB | [**`>_`**](#kimi-k3-int4-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
-| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | mlx | 144G | TP4PP8 | 32 | Prefill | [**`>_`**](#kimi-k3-int4-prefill-bw1100144g-mlx-tp4pp8-32x-sglang-0518) |
+| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | mlx | 144G | PP8TP4 | 32 | Prefill | [**`>_`**](#kimi-k3-int4-prefill-bw1100144g-mlx-pp8tp4-32x-sglang-0518) |
 | [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 |  | 144G |  | 32 | Decode | [**`>_`**](#kimi-k3-int4-decode-bw1100-32x-sglang-0518) |
-| [hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8) | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | shca | 144G | TP4PP8 | 32 | Prefill | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-prefill-scalex40-3g144g-shca-tp4pp8-32x-sglang-0518) |
+| [hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8) | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | shca | 144G | PP8TP4 | 32 | Prefill | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-prefill-scalex40-3g144g-shca-pp8tp4-32x-sglang-0518) |
 |  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | shca | 144G | TP32DP16EP32 | 32 | Decode | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-decode-scalex40-3g144g-shca-tp32dp16ep32-32x-sglang-0518) |
 |  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | TP16DP2EP16 | 16 | IFB | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-ifb-bw1100144g-mlx-tp16dp2ep16-16x-sglang-0518) |
 
@@ -164,7 +164,7 @@ sglang serve \
   --disable-radix-cache
 ```
 
-### kimi-k3-INT4 Prefill BW1100(144G) mlx TP4PP8 32x SGLang 0.5.18
+### kimi-k3-INT4 Prefill BW1100(144G) mlx PP8TP4 32x SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -274,7 +274,7 @@ sglang serve \
   --disable-radix-cache
 ```
 
-### Kimi-K3-Channel-W4A8-INT4-W8A8-INT8 Prefill scaleX40-3G(144G) shca TP4PP8 32x SGLang 0.5.18
+### Kimi-K3-Channel-W4A8-INT4-W8A8-INT8 Prefill scaleX40-3G(144G) shca PP8TP4 32x SGLang 0.5.18
 
 在 8 个节点上分别运行，每节点 4 卡（TP4 / PP8）。以下为 rank 0 命令，其余节点将 `--node-rank` 改为 1～7；所有节点的 `--dist-init-addr` 填写本组 rank 0 的地址。此命令用于单独测量 Prefill。
 

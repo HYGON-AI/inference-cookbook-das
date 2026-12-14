@@ -61,7 +61,7 @@ Qwen3.5-397B-A17B 采用 MoE 架构（397B 总参数 / 17B 激活参数）。
 |  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#qwen35-397b-a17b-ifb-bw100064g-mlx-tp16-16x-sglang-0512) |
 | [hygon/Qwen3.5-397B-A17B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP4 | 4 | IFB | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4-4x-sglang-0518) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP4 | 4 | IFB | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4-4x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:TP2PP4·D:DP16EP16 | 24 | PD | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-pd-scalex40-3g144g-shca-ptp2pp4ddp16ep16-24x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:PP4TP2·D:DP16EP16 | 24 | PD | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-pd-scalex40-3g144g-shca-ppp4tp2ddp16ep16-24x-sglang-0512) |
 | [hygon/Qwen3.5-397B-A17B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-FP8) | FP8 W8A8 | [0.5.10](../docker_images.md) | BW1100 | mlx | 144G | TP4 |  4 | IFB  | [**`>_`**](#qwen35-397b-a17b-channel-fp8-ifb-bw1100144g-mlx-tp4-4x-sglang-0510)   |
 |                                                                                                            | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | P:TP4·D:TP8 | 12 | 1P1D | [**`>_`**](#qwen35-397b-a17b-channel-fp8-1p1d-bw1100144g-mlx-ptp4dtp8-12x-sglang-0510) |
 | [hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
@@ -1806,7 +1806,7 @@ sglang serve \
   --max-running-requests 64
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8-w8a8 PD scaleX40-3G(144G) shca P:TP2PP4·D:DP16EP16 24x SGLang 0.5.12
+### Qwen3.5-397B-A17B-Channel-FP8-w8a8 PD scaleX40-3G(144G) shca P:PP4TP2·D:DP16EP16 24x SGLang 0.5.12
 
 #### P node 0
 
