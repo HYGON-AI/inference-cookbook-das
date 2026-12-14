@@ -886,9 +886,9 @@ sglang serve \
 
 #### 部署准备
 
-各节点 IP、通信网口 `SOCKET_IFNAME` 和 IB 设备列表 `IB_DEVICES` 按实际环境填写。
+在运行各角色命令前，设置其引用的 IP、端口、`SOCKET_IFNAME`、`IB_DEVICES` 和 `NUMA_NODES`。`NUMA_NODES` 按本机可见 GPU 的顺序填写 NUMA 节点编号，多个编号用空格分隔。
 
-`--numa-node` 按各节点的实际拓扑调整，参数值依次填写本机可见 GPU 对应的 NUMA 节点编号。
+原脚本的端口设置为 `E_PORT=18080`、`P_PORT=8080`、`D_PORT=8080`、`DIST_PORT=20000`、`BOOTSTRAP_PORT=8998`、`PREFILL_NCCL_PORT=7198`、`DECODE_NCCL_PORT=7199`、`ROUTER_PORT=31025` 和 `ROUTER_PROM_PORT=11025`。各节点引用同一端口变量时使用相同的值。
 
 网卡配置参考 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -901,9 +901,7 @@ sglang serve \
 在 Encoder 节点执行。
 
 ```bash
-export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
-export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -973,7 +971,7 @@ sglang serve \
   --tp-size 1 \
   --served-model-name glm-vlm-epd \
   --host 0.0.0.0 \
-  --port 18080 \
+  --port "${E_PORT}" \
   --trust-remote-code \
   --encoder-only \
   --encoder-transfer-backend mooncake \
@@ -985,7 +983,7 @@ sglang serve \
   --enable-request-time-stats-logging \
   --mm-attention-backend fa3 \
   --mem-fraction-static 0.10 \
-  --numa-node 0 \
+  --numa-node ${NUMA_NODES} \
   --watchdog-timeout 3600000 \
   --disable-radix-cache \
   --enable-prefix-mm-cache
@@ -996,9 +994,7 @@ sglang serve \
 在 Prefill 节点设置 `E_HOST` 为 Encoder IP、`P_HOST` 为本机 IP。Encoder 就绪后执行。
 
 ```bash
-export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
-export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -1093,16 +1089,16 @@ sglang serve \
   --model-path "<MODEL_PATH>" \
   --trust-remote-code \
   --host "${P_HOST}" \
-  --port 8080 \
+  --port "${P_PORT}" \
   --random-seed 42 \
   --context-length 1048576 \
   --chunked-prefill-size 32768 \
   --max-prefill-tokens 32768  \
   --language-only \
-  --encoder-urls "http://${E_HOST}:18080" \
+  --encoder-urls "http://${E_HOST}:${E_PORT}" \
   --encoder-transfer-backend mooncake \
-  --disaggregation-bootstrap-port 8998 \
-  --nccl-port 7198 \
+  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
+  --nccl-port "${PREFILL_NCCL_PORT}" \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph  \
   --disable-chunked-prefix-cache \
@@ -1127,7 +1123,7 @@ sglang serve \
   --nsa-prefill-backend flashmla_auto \
   --nsa-decode-backend flashmla_kv  \
   --kv-cache-dtype fp8_e4m3 \
-  --numa-node 0 0 1 1 2 2 3 3  \
+  --numa-node ${NUMA_NODES}  \
   --enable-hierarchical-cache \
   --hicache-size 12 \
   --hicache-write-policy write_through  \
@@ -1149,9 +1145,7 @@ sglang serve \
 在 Decode rank 0 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为本机 IP。与 rank 1 配对启动。
 
 ```bash
-export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
-export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -1265,17 +1259,17 @@ export HIPBLASLT_TUNING_OVERRIDE_FILE="/opt/dtk/tuning/fp8/hipblaslt.config"
 sglang serve \
   --nnodes 2 \
   --node-rank 0 \
-  --dist-init-addr "${D0_HOST}:20000" \
+  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
   --model-path "<MODEL_PATH>" \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://${E_HOST}:18080" \
+  --encoder-urls "http://${E_HOST}:${E_PORT}" \
   --encoder-transfer-backend mooncake \
-  --disaggregation-bootstrap-port 8998 \
-  --nccl-port 7199 \
+  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
+  --nccl-port "${DECODE_NCCL_PORT}" \
   --served-model-name GLM-5.3-Flash-Channel-FP8-w8a8 \
   --host "${D0_HOST}" \
-  --port 8080 \
+  --port "${D_PORT}" \
   --max-running-requests 128 \
   --random-seed 42 \
   --disable-shared-experts-fusion \
@@ -1315,7 +1309,7 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=16 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --numa-node 0 0 1 1 2 2 3 3 \
+  --numa-node ${NUMA_NODES} \
   --enable-linear-replayssm-spec
 ```
 
@@ -1324,9 +1318,7 @@ sglang serve \
 在 Decode rank 1 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为 rank 0 IP、`D1_HOST` 为本机 IP。与 rank 0 配对启动。
 
 ```bash
-export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
-export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="${IB_DEVICES}"
@@ -1440,17 +1432,17 @@ export HIPBLASLT_TUNING_OVERRIDE_FILE="/opt/dtk/tuning/fp8/hipblaslt.config"
 sglang serve \
   --nnodes 2 \
   --node-rank 1 \
-  --dist-init-addr "${D0_HOST}:20000" \
+  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
   --model-path "<MODEL_PATH>" \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://${E_HOST}:18080" \
+  --encoder-urls "http://${E_HOST}:${E_PORT}" \
   --encoder-transfer-backend mooncake \
-  --disaggregation-bootstrap-port 8998 \
-  --nccl-port 7199 \
+  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
+  --nccl-port "${DECODE_NCCL_PORT}" \
   --served-model-name GLM-5.3-Flash-Channel-FP8-w8a8 \
   --host "${D1_HOST}" \
-  --port 8080 \
+  --port "${D_PORT}" \
   --max-running-requests 128 \
   --random-seed 42 \
   --disable-shared-experts-fusion \
@@ -1490,7 +1482,7 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=16 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --numa-node 0 0 1 1 2 2 3 3 \
+  --numa-node ${NUMA_NODES} \
   --enable-linear-replayssm-spec
 ```
 
@@ -1505,11 +1497,11 @@ export NO_PROXY='*'
 export no_proxy='*'
 python3 -m sglang_router.launch_router \
   --host "0.0.0.0" \
-  --port "31025" \
-  --prometheus-port "11025" \
+  --port "${ROUTER_PORT}" \
+  --prometheus-port "${ROUTER_PROM_PORT}" \
   --pd-disaggregation \
-  --prefill "http://${P_HOST}:8080" 8998 \
-  --decode "http://${D0_HOST}:8080" \
+  --prefill "http://${P_HOST}:${P_PORT}" "${BOOTSTRAP_PORT}" \
+  --decode "http://${D0_HOST}:${D_PORT}" \
   --policy cache_aware \
   --request-timeout-secs 72000 \
   --worker-startup-timeout-secs 3600 \
