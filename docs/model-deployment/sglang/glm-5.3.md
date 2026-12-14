@@ -888,7 +888,7 @@ sglang serve \
 
 网卡配置参考 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
-将 [DeepEP 配置文件 `ep_config.json`](./configs/glm-5.3-flash/ep_config.json) 放置在 Prefill 容器可读取的目录，并将 `--deepep-config` 设为该文件在容器内的绝对路径。
+将 [DeepEP 配置文件 `ep_config.json`](./configs/glm-5.3-flash/ep_config.json) 放置在 Prefill 容器可读取的目录，并将 `--deepep-config` 设为该文件在 Prefill 容器内的实际路径。
 
 #### Encoder
 
