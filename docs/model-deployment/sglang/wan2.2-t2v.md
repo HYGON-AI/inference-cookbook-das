@@ -8,7 +8,7 @@ Wan2.2-T2V-A14B 是阿里通义实验室推出的文生视频（Text-to-Video）
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [Wan-AI/Wan2.2-T2V-A14B-Diffusers](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers) | BF16 | 0.5.18 | BW1100 | 144G | 4x | SP4 | mlx | [启动命令](#wan22-t2v-a14b-diffusers-bf16-sglang-0518-bw1100-144g-4x-online-sp4-mlx) |
 

@@ -6,7 +6,7 @@ GLM-5 是智谱 AI 推出的新一代大语言模型，在中文理解、长文�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [ZhipuAI/GLM-5](https://www.modelscope.cn/models/ZhipuAI/GLM-5) | BF16 | 0.5.18 | BW1000 | 64G | 32 |  |  | [**`>_`**](#glm-5-bf16-sglang-0518-bw1000-64g-32x) |
 | [hygon/GLM-5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-5-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |

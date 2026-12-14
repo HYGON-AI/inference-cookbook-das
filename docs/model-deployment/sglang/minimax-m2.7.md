@@ -8,7 +8,7 @@ MiniMax-M2.7-Channel-FP8-w8a8 是 MiniMax 推出的大规模 MoE（混合专家�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP4DP2 | mlx | [**`>_`**](#minimax-m27-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-8x-tp4dp2-mlx) |
 |  | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 16 | PP4TP2+TP8 | mlx | [**`>_`**](#minimax-m27-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-16x-pp4tp2tp8-mlx) |

@@ -6,7 +6,7 @@
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [moonshotai/Kimi-K2.6](https://www.modelscope.cn/models/moonshotai/Kimi-K2.6) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-int4-w4a16-vllm-0281-bw1100-144g-8x-tp8-mlx) |
 |  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-int4-w4a16-vllm-0281-bw1100-96g-8x-tp8-mlx) |

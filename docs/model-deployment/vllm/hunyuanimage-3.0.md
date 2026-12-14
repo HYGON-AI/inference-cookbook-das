@@ -6,7 +6,7 @@ HunyuanImage-3.0 是腾讯混元推出的原生多模态文生图（Text-to-Imag
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [Tencent-Hunyuan/HunyuanImage-3.0](https://www.modelscope.cn/models/Tencent-Hunyuan/HunyuanImage-3.0) | BF16 | 0.21 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#hunyuanimage-30-bf16-vllm-omni-021-bw1100-144g-4x-tp4-mlx) |
 

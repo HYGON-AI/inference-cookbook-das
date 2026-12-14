@@ -6,7 +6,7 @@ bge-reranker-v2-m3 是 BAAI 发布的 reranker 模型，基于 M3 架构，用�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [BAAI/bge-reranker-v2-m3](https://www.modelscope.cn/models/BAAI/bge-reranker-v2-m3) | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |

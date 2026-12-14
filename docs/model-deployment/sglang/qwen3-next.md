@@ -6,7 +6,7 @@ Qwen3-Next 是 Qwen 系列的大语言模型。本页提供 Qwen3-Next-80B-A3B-I
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [Qwen/Qwen3-Next-80B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-bw1100-144g-4x-tp4-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-bw1000-64g-4x-tp4-mlx) |

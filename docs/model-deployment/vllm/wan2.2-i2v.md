@@ -7,7 +7,7 @@ Wan2.2-I2V-A14B-4steps-Diffusers-bf16 是基于Wan2.2-I2V-A14B-Diffusers 架构�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16](https://www.modelscope.cn/models/hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16) | BF16 | 0.18 | BW1000 | 64G | 8 | TP2SP4VAE8 | mlx | [**`>_`**](#wan22-i2v-a14b-4steps-diffusers-bf16-bf16-vllm-018-bw1000--bw1100-64g--144g-8x-tp2sp4vae8-mlx) |
 | | BF16 | 0.18 | BW1100 | 144G | 8 | TP2SP4VAE8 | mlx | [**`>_`**](#wan22-i2v-a14b-4steps-diffusers-bf16-bf16-vllm-018-bw1000--bw1100-64g--144g-8x-tp2sp4vae8-mlx) |

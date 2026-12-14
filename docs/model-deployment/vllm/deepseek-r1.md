@@ -6,7 +6,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | 0.28.1 | BW1100 | 144G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1100-144g-16x-tp16ep16-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1100-96g-32x-tp32ep32-mlx) |

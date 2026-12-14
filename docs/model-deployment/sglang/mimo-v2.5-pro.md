@@ -6,7 +6,7 @@ MiMo-V2.5-Pro 是小米推出的大规模 MoE（混合专家）语言模型，�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 16x | TP16DP2EP16 | mlx | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-16x-tp16dp2ep16-mlx) |
 | | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16x | TP16DP2EP16 | mlx | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-16x-tp16dp2ep16-mlx) |

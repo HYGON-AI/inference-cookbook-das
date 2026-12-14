@@ -8,7 +8,7 @@ Prefill 和 Decode 是分别侧重输入处理、输出生成的独立 API 服�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | BW1100 | 144G | 8 | TP4DP2EP8 | mlx | [**`>_`**](#step-5-preview-channel-fp8-w8a8-channel-fp8-w8a8--fp8-kv-cache-vllm-0281-bw1100-144g-8x-tp4dp2ep8-mlx) |
 |  | Channel FP8 W8A8 + FP8 KV cache | [0.28.1](https://github.com/HYGON-AI/inference-cookbook-das/blob/main/docs/model-deployment/docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#step-5-preview-channel-fp8-w8a8-channel-fp8-w8a8--fp8-kv-cache-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |

@@ -7,7 +7,7 @@ Qwen3-TTS 基于 12 Hz 语音 tokenizer 生成 codec codes，再由 Code2Wav 解
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Qwen/Qwen3-TTS-12Hz-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base)<br>Base，参考音频音色复刻 |  | 0.21 | BW1000 / BW1100 |  | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-vllm-omni-021-bw1000--bw1100-1x-tp1-mlx) |
 | [Qwen/Qwen3-TTS-12Hz-1.7B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base)<br>Base，参考音频音色复刻 |  | 0.21 | BW1000 / BW1100 |  | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-vllm-omni-021-bw1000--bw1100-1x-tp1-mlx) |

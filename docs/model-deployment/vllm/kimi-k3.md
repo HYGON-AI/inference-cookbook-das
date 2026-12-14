@@ -6,7 +6,7 @@ Kimi-K3 是 Moonshot AI 推出的 Kimi 系列模型，面向长上下文、工�
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8) | INT4 W4A8 / INT8 W8A8 | 0.28.1 | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#kimi-k3-channel-int4-w4a8-int8-w8a8-int4-w4a8--int8-w8a8-vllm-0281-bw1100-144g-16x-tp16-mlx) |
 |  | INT4 W4A8 / INT8 W8A8 | 0.28.1 | BW1100 | 96G | 32 | TP32 | mlx | [**`>_`**](#kimi-k3-channel-int4-w4a8-int8-w8a8-int4-w4a8--int8-w8a8-vllm-0281-bw1100-96g-32x-tp32-mlx) |

@@ -6,7 +6,7 @@ Qwen2.5-VL 是通义千问视觉语言模型系列，覆盖多种参数规模和
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [Qwen/Qwen2.5-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-32B-Instruct) | BF16 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bf16-sglang-0518-bw1100-144g-2x-tp2-mlx) |
 |  | BF16 | 0.5.18 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bf16-sglang-0518-bw1000-64g-4x-tp4-mlx) |

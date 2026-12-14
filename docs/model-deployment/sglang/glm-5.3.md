@@ -4,7 +4,7 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 
 ## 模型列表
 
-| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/GLM-5.3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 8 | DP8EP8 | shca | [**`>_`**](#glm-53-channel-fp8-w8a8-fp8-w8a8-sglang-0518-scalex40-3g-144g-8x-dp8ep8-shca) |
 |                                                                                                 | FP8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 24 | CP8EP8+DP16EP16 | shca | [**`>_`**](#glm-53-channel-fp8-w8a8-fp8-w8a8-sglang-0518-scalex40-3g-144g-24x-cp8ep8dp16ep16-shca) |
