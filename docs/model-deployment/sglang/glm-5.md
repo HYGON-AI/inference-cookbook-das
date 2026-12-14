@@ -10,7 +10,7 @@ GLM-5 是智谱 AI 推出的新一代大语言模型，在中文理解、长文�
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
 | [ZhipuAI/GLM-5](https://www.modelscope.cn/models/ZhipuAI/GLM-5) | BF16 | 0.5.18 | BW1000 | 64G | 32 |  |  | [**`>_`**](#glm-5-ifb-bw1000x32-sglang-0518) |
 | [hygon/GLM-5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-5-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-sglang-0518) |
-|                                                                                                 | INT8 W8A8 | 0.5.18 | BW1100 | 144G | 24 | TP8CP8+DP16EP16 | mlx | [**`>_`**](#glm-5-channel-int8-w8a8-bw1100x24-144g-tp8cp8dp16ep16-1p2d-mlx-sglang-0518) |
+|                                                                                                 | INT8 W8A8 | 0.5.18 | BW1100 | 144G | 24 | TP8CP8+DP16EP16 | mlx | [**`>_`**](#glm-5-channel-int8-w8a8-bw1100x24-144g-tp8cp8dp16ep16-mlx-sglang-0518) |
 |                                                                                                 | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-5-channel-int8-w8a8-bw1000x16-64g-tp16-mlx-sglang-0518) |
 |                                                                                                 | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-5-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-sglang-0512) |
 |                                                                                                 | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-5-channel-int8-w8a8-bw1000x16-64g-tp16-mlx-sglang-0512) |
@@ -303,7 +303,7 @@ sglang serve \
   --custom-all-reduce-backend native
 ```
 
-### GLM-5-Channel-INT8-w8a8 BW1100x24 144G TP8CP8+DP16EP16 (1P2D) mlx SGLang 0.5.18
+### GLM-5-Channel-INT8-w8a8 BW1100x24 144G TP8CP8+DP16EP16 mlx SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
