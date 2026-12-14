@@ -188,7 +188,7 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md#deepseek-v4-flash-0731-channel-int8-w8a8-bw100-64g-8x-dp8ep8-mlx-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td>
+      <td align="center">🚧</td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md#deepseek-v4-flash-0731-channel-int8-w8a8-bw100-64g-dp8ep8-mlx-8x-sglang-0518">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td><td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.md">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">DeepSeek-V3.2</td>
