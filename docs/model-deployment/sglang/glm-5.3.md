@@ -886,8 +886,9 @@ sglang serve \
 
 #### 部署准备
 
-1. **选通信网卡。** 用 `ibstat` 查找状态为 `Active` 且未用于存储的 `mlx5_*` 设备。把本机设备名用逗号分隔，填到各启动块的 `IB_DEVICES`。在同一 Bash 会话里设置实际通信网口，例如 `export SOCKET_IFNAME=ens19f0`。参见 [IB 网卡配置](../../troubleshooting/common-issues.md#ib网卡)。
-2. **准备 DeepEP 配置。** 下载 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)，放进 Prefill 容器可读的目录。将启动命令中的 `<CONFIG_DIR>/ep_config.json` 改为容器内的实际文件路径。
+网卡配置参考 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
+
+**准备 DeepEP 配置。** 下载 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)，放进 Prefill 容器可读的目录。将启动命令中的 `<CONFIG_DIR>/ep_config.json` 改为容器内的实际文件路径。
 
 #### Encoder
 
