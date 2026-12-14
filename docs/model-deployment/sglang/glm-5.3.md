@@ -886,15 +886,12 @@ sglang serve \
 
 #### 部署准备
 
-在各角色的 Bash 会话中设置命令引用的节点地址，`E_HOST` 对应 Encoder，`P_HOST` 对应 Prefill，`D0_HOST` 和 `D1_HOST` 分别对应 Decode rank 0 和 rank 1。
-
-在 Encoder、Prefill 和 Decode 节点上，将 `SOCKET_IFNAME` 设为节点间通信使用的网口名，例如 `ens19f0`。用 `ibstat` 查看 IB 设备，将对应节点上状态为 `Active` 且未用于存储的 `mlx5_*` 设备名填入 `IB_DEVICES`，多个设备用逗号分隔。各角色命令中的设备列表按本机实际配置调整。参见 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
-
-将 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 Prefill 容器可读的位置，并将命令中的 `<CONFIG_DIR>` 替换为实际目录。
+1. **选通信网卡。** 用 `ibstat` 查找状态为 `Active` 且未用于存储的 `mlx5_*` 设备。把本机设备名用逗号分隔，填到各启动块的 `IB_DEVICES`。在同一 Bash 会话里设置实际通信网口，例如 `export SOCKET_IFNAME=ens19f0`。参见 [IB 网卡配置](../../troubleshooting/common-issues.md#ib网卡)。
+2. **准备 DeepEP 配置。** 下载 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)，放进 Prefill 容器可读的目录。将启动命令中的 `<CONFIG_DIR>/ep_config.json` 改为容器内的实际文件路径。
 
 #### Encoder
 
-在 `E_HOST` 上启动 Encoder。
+在 Encoder 节点执行。
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -984,7 +981,7 @@ sglang serve \
 
 #### Prefill
 
-Encoder 就绪后，在 `P_HOST` 上启动 Prefill。
+在 Prefill 节点设置 `E_HOST` 为 Encoder IP、`P_HOST` 为本机 IP。Encoder 就绪后执行。
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -1128,7 +1125,7 @@ sglang serve \
 
 #### Decode rank 0
 
-在 `D0_HOST` 上启动 Decode rank 0，与 rank 1 配对启动。
+在 Decode rank 0 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为本机 IP。与 rank 1 配对启动。
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -1294,7 +1291,7 @@ sglang serve \
 
 #### Decode rank 1
 
-在 `D1_HOST` 上启动 Decode rank 1，连接 rank 0 的分布式初始化地址。
+在 Decode rank 1 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为 rank 0 IP、`D1_HOST` 为本机 IP。与 rank 0 配对启动。
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1
@@ -1460,7 +1457,7 @@ sglang serve \
 
 #### Router
 
-Prefill 和 Decode 就绪后，在 `P_HOST` 上启动 Router，并在同一节点发送请求。
+在 Prefill 节点设置 `P_HOST` 为本机 IP、`D0_HOST` 为 Decode rank 0 IP。Prefill 和 Decode 就绪后启动 Router。
 
 ```bash
 export PYTHONUNBUFFERED=1
