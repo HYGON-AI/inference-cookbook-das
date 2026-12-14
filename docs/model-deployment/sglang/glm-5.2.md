@@ -12,7 +12,7 @@
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-bw1100-144g-tp8ep8-mlx-8x-sglang-0518) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0512) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-bw1100-144g-tp8ep8-mlx-8x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 24 | CP8EP8 + DP16EP16 | shca | [**`>_`**](#glm-52-channel-fp8-w8a8-scalex40-3g-144g-cp8ep8--dp16ep16-shca-24x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 24 | CP8EP8 + DP16EP16 | shca | [**`>_`**](#glm-52-channel-fp8-w8a8-scalex40-3g-144g-pcp8ep8ddp16ep16-shca-24x-sglang-0512) |
 | [hygon/GLM-5.2-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-bw1100-144g-tp4-mlx-4x-sglang-0518) |
 |  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-bw1000-64g-tp8-mlx-8x-sglang-0518) |
 | | INT4 W4A8 | 0.5.18 | BW1000 | 64G | 48 |  |  | [**`>_`**](#glm-52-channel-int4-w4a8-2p4d-bw1000-48x-sglang-0518) |
@@ -597,7 +597,7 @@ sglang serve \
   --deepep-mode auto
 ~~~
 
-### GLM-5.2-Channel-FP8-w8a8 scaleX40-3G 144G CP8EP8 + DP16EP16 shca 24x SGLang 0.5.12
+### GLM-5.2-Channel-FP8-w8a8 scaleX40-3G 144G P:CP8EP8·D:DP16EP16 shca 24x SGLang 0.5.12
 #### DeepEP 配置
 
 以下 `ep_config.json` 仅作为参考配置。使用时请将其保存为 `ep_config.json`

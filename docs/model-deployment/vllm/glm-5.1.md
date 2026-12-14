@@ -30,10 +30,10 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 |  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-k100_ai-64g-tp32ep32-mlx-32x-vllm-0281) |
 |  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-021) |
 |  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-018) |
-|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8--dp16ep16-mlx-24x-vllm-018) |
+|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-ptp8ddp16ep16-mlx-24x-vllm-018) |
 |  | INT8 W8A8 | 0.18 | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp16-mlx-16x-vllm-018) |
 |  | INT8 W8A8 | 0.15 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-015) |
-|  | INT8 W8A8 | 0.15 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8--dp16ep16-mlx-24x-vllm-015) |
+|  | INT8 W8A8 | 0.15 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-ptp8ddp16ep16-mlx-24x-vllm-015) |
 
 
 ### 0.28.1 平台支持说明
@@ -1236,7 +1236,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
 ```
 
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 + DP16EP16 mlx 24x vLLM 0.18
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G P:TP8·D:DP16EP16 mlx 24x vLLM 0.18
 
 以下示例中 `13.13.3.21` 为 P 节点，`13.13.3.25` 为 D node 0，`13.13.3.28` 为 D node 1，实际部署时请根据实际情况修改。
 
@@ -1472,7 +1472,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --speculative_config '{"method": "mtp", "num_speculative_tokens": 2, "quantization": "slimquant_marlin"}'
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 + DP16EP16 mlx 24x vLLM 0.15
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G P:TP8·D:DP16EP16 mlx 24x vLLM 0.15
 
 以下示例中 `10.16.1.36` 为 P 节点，也是代理节点，`10.16.1.42` 是 D node 0 的主节点，实际部署时请根据实际情况修改。
 

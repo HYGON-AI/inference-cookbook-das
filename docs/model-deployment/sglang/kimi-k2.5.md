@@ -13,7 +13,7 @@ Kimi K2.5 是一个开源的原生多模态智能体模型，在 Kimi-K2-Base �
 |  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-bw1100-144g-tp8-mlx-8x-sglang-0512) |
 |  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k25-bw1000-64g-pp2tp8-mlx-16x-sglang-0512) |
 |  | INT4 W4A16 | 0.5.10 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-bw1100-144g-tp8-mlx-8x-sglang-0510) |
-|  | INT4 W4A16 | 0.5.10 | BW1100 | 144G | 16 | TP8 + TP8 | mlx | [**`>_`**](#kimi-k25-bw1100-144g-tp8--tp8-mlx-16x-sglang-0510) |
+|  | INT4 W4A16 | 0.5.10 | BW1100 | 144G | 16 | TP8 + TP8 | mlx | [**`>_`**](#kimi-k25-bw1100-144g-ptp8dtp8-mlx-16x-sglang-0510) |
 
 ## 启动命令
 
@@ -326,7 +326,7 @@ python3 -m sglang.launch_server \
   --context-length 65536
 ```
 
-### Kimi-K2.5 BW1100 144G TP8 + TP8 mlx 16x SGLang 0.5.10
+### Kimi-K2.5 BW1100 144G P:TP8·D:TP8 mlx 16x SGLang 0.5.10
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 

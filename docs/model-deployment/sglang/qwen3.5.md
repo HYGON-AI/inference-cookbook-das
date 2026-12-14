@@ -61,9 +61,9 @@ Qwen3.5-397B-A17B 采用 MoE 架构（397B 总参数 / 17B 激活参数）。
 |  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1000-64g-tp16-mlx-16x-sglang-0512) |
 | [hygon/Qwen3.5-397B-A17B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-bw1100-144g-tp4-mlx-4x-sglang-0518) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-bw1100-144g-tp4-mlx-4x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 24 | PP4TP2 + DP16EP16 | shca | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-scalex40-3g-144g-pp4tp2--dp16ep16-shca-24x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 24 | PP4TP2 + DP16EP16 | shca | [**`>_`**](#qwen35-397b-a17b-channel-fp8-w8a8-scalex40-3g-144g-ppp4tp2ddp16ep16-shca-24x-sglang-0512) |
 | [hygon/Qwen3.5-397B-A17B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-FP8) | FP8 W8A8 | [0.5.10](../docker_images.md) | BW1100 | 144G |  4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-144g-tp4-mlx-4x-sglang-0510)   |
-|                                                                                                            | FP8 W8A8 | 0.5.10 | BW1100 | 144G | 12 | TP4 + TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-144g-tp4--tp8-mlx-12x-sglang-0510) |
+|                                                                                                            | FP8 W8A8 | 0.5.10 | BW1100 | 144G | 12 | TP4 + TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-144g-ptp4dtp8-mlx-12x-sglang-0510) |
 | [hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw1000-64g-tp8-mlx-8x-sglang-0518) |
 | [hygon/Qwen3.5-397B-A17B-W8A8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-W8A8) | INT8 W8A8 | [0.5.10](../docker_images.md) | BW1000 | 64G |  8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-bw1000-64g-tp8-mlx-8x-sglang-0510)          |
@@ -1806,7 +1806,7 @@ sglang serve \
   --max-running-requests 64
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8-w8a8 scaleX40-3G 144G PP4TP2 + DP16EP16 shca 24x SGLang 0.5.12
+### Qwen3.5-397B-A17B-Channel-FP8-w8a8 scaleX40-3G 144G P:PP4TP2·D:DP16EP16 shca 24x SGLang 0.5.12
 
 #### P node 0
 
@@ -2342,7 +2342,7 @@ sglang serve \
 
 > 图文数据集场景需额外添加：环境变量 `export SGLANG_USE_CUDA_IPC_TRANSPORT=1`，启动命令添加 `--mm-attention-backend fa3`，`--keep-mm-feature-on-device`
 
-### Qwen3.5-397B-A17B-Channel-FP8 BW1100 144G TP4 + TP8 mlx 12x SGLang 0.5.10
+### Qwen3.5-397B-A17B-Channel-FP8 BW1100 144G P:TP4·D:TP8 mlx 12x SGLang 0.5.10
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
