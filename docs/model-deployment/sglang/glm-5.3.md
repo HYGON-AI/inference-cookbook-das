@@ -886,15 +886,9 @@ sglang serve \
 
 #### 部署准备
 
-将 `<E_node0_ip>`、`<P_node0_ip>`、`<D_node0_ip>` 和 `<D_node1_ip>` 分别替换为 Encoder、Prefill 和两个 Decode 节点的实际 IP。Encoder 和 Router 的监听地址 `<E_bind_ip>` 和 `<Router_bind_ip>` 可沿用原脚本的 `0.0.0.0`。按实际环境调整 `SOCKET_IFNAME`、`IB_DEVICES` 和 `--numa-node`，命令中的 NUMA 编号为原脚本的设置。
+按实际环境替换 IP 和端口占位符，同名占位符取值一致。根据节点配置调整 `SOCKET_IFNAME`、`IB_DEVICES` 和 `--numa-node`。参见 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
-原脚本的端口设置为 `<E_PORT>` 为 `18080`、`<P_PORT>` 为 `8080`、`<D_PORT>` 为 `8080`、`<DIST_PORT>` 为 `20000`、`<BOOTSTRAP_PORT>` 为 `8998`、`<PREFILL_NCCL_PORT>` 为 `7198`、`<DECODE_NCCL_PORT>` 为 `7199`、`<ROUTER_PORT>` 为 `31025` 和 `<ROUTER_PROM_PORT>` 为 `11025`。同名端口占位符使用相同的值。
-
-网卡配置参考 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
-
-将 [DeepEP 配置文件 `ep_config.json`](./configs/glm-5.3-flash/ep_config.json) 放置在 Prefill 容器可读取的目录，并将 `--deepep-config` 设为该文件在 Prefill 容器内的实际路径。
-
-在 Encoder、Prefill 和 Decode 的启动环境中设置 `SGLANG_USE_MODELSCOPE=1`，以从 ModelScope 加载模型。
+将 `--deepep-config` 指向 Prefill 容器内可读的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)，并在 Encoder、Prefill 和 Decode 的启动环境中设置 `SGLANG_USE_MODELSCOPE=1`。
 
 #### Encoder
 
