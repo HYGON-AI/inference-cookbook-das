@@ -7,41 +7,41 @@ Qwen3.6 模型相较于 Qwen3.5 模型，**在智能体编程能力、推理速�
 ## 模型列表
 
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|                                                                       | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwen36-27b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0518) |
-|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
-|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
-|                                                                       | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
-| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | 0.5.10 | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-ifb-bw1100144g-mlx-tp2-2x-sglang-0510) |
-| [hygon/Qwen3.6-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp4-4x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
-| [hygon/Qwen3.6-27B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-27b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-| [Qwen/Qwen3.6-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen3.6-35B-A3B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|                                                                                             | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-k100_ai64g-mlx-tp2-2x-sglang-0518) |
-|                                                                                             | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
-|                                                                                             | BF16 | 0.5.12 | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
-|                                                                                             | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
-|                                                                       | BF16 | 0.5.10 | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-ifb-bw1100144g-mlx-tp2-2x-sglang-0510) |
-| [hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|                                                                                                                   | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp2-2x-sglang-0518) |
-|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
-|                                                                                                                   | INT8 W8A8 | 0.5.12 | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
-|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
-| [hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|                                                                                                                  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|                                                                       | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen36-27b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0518) |
+|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
+|                                                                       | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
+| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | 0.5.10 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-ifb-bw1100144g-mlx-tp2-2x-sglang-0510) |
+| [hygon/Qwen3.6-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp4-4x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
+| [hygon/Qwen3.6-27B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+| [Qwen/Qwen3.6-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen3.6-35B-A3B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|                                                                                             | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-k100_ai64g-mlx-tp2-2x-sglang-0518) |
+|                                                                                             | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+|                                                                                             | BF16 | 0.5.12 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
+|                                                                                             | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
+|                                                                       | BF16 | 0.5.10 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-ifb-bw1100144g-mlx-tp2-2x-sglang-0510) |
+| [hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|                                                                                                                   | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp2-2x-sglang-0518) |
+|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+|                                                                                                                   | INT8 W8A8 | 0.5.12 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-bw100064g-mlx-tp2-2x-sglang-0512) |
+|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp2-2x-sglang-0512) |
+| [hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|                                                                                                                  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
 
 ## 启动命令
 

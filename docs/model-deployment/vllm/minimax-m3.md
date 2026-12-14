@@ -6,12 +6,12 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.28.1 | BW1100 | mlx | 144G | TP8EP8 | 8 | IFB | [**`>_`**](#minimax-m3-ifb-bw1100144g-mlx-tp8ep8-8x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP16EP16 | 16 | IFB | [**`>_`**](#minimax-m3-ifb-bw110096g-mlx-tp16ep16-16x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#minimax-m3-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#minimax-m3-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m3-ifb-bw1100144g-mlx-tp8ep8-8x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-ifb-bw110096g-mlx-tp16ep16-16x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
 
 ## 启动命令
 

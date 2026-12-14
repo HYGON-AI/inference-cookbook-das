@@ -6,36 +6,36 @@ GLM-5.2 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [ZhipuAI/GLM-5.2](https://www.modelscope.cn/models/ZhipuAI/GLM-5.2) | BF16 | 0.28.1 | BW1100 | mlx | 144G | TP16 | 16 | IFB | [**`>_`**](#glm-52-ifb-bw1100144g-mlx-tp16-16x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1100 | mlx | 96G | TP32 | 32 | IFB | [**`>_`**](#glm-52-ifb-bw110096g-mlx-tp32-32x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | mlx | 64G | TP32 | 32 | IFB | [**`>_`**](#glm-52-ifb-bw100064g-mlx-tp32-32x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | TP32 | 32 | IFB | [**`>_`**](#glm-52-ifb-k100_ai64g-mlx-tp32-32x-vllm-0281) |
-| [hygon/GLM-5.2-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | K100_AI | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-k100_ai64g-mlx-tp8ep8-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
-|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
-|  | INT4 W4A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
-|  | INT4 W4A8 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8 | 16 | PP2+TP8 | [**`>_`**](#glm-52-channel-int4-w4a8-pp2tp8-bw100064g-mlx-pp2tp8-16x-vllm-018) |
-|  | INT4 W4A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
-| [hygon/GLM-5.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | P:TP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#glm-52-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp8ddp8ep8-16x-vllm-021) |
-|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
-|  | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
-| [hygon/GLM-5.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | BW1000 | mlx | 64G | TP32EP32 | 32 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp32ep32-32x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-018) |
-|  | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
-|  | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | P:TP8·D:DP16EP16 | 24 | 1P1D | [**`>_`**](#glm-52-channel-int8-w8a8-1p1d-bw1100144g-mlx-ptp8ddp16ep16-24x-vllm-015) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [ZhipuAI/GLM-5.2](https://www.modelscope.cn/models/ZhipuAI/GLM-5.2) | BF16 | 0.28.1 | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#glm-52-ifb-bw1100144g-mlx-tp16-16x-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1100 | 96G | 32 | TP32 | mlx | [**`>_`**](#glm-52-ifb-bw110096g-mlx-tp32-32x-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1000 | 64G | 32 | TP32 | mlx | [**`>_`**](#glm-52-ifb-bw100064g-mlx-tp32-32x-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | 64G | 32 | TP32 | mlx | [**`>_`**](#glm-52-ifb-k100_ai64g-mlx-tp32-32x-vllm-0281) |
+| [hygon/GLM-5.2-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-k100_ai64g-mlx-tp8ep8-8x-vllm-0281) |
+|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
+|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
+|  | INT4 W4A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
+|  | INT4 W4A8 | [0.18](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-pp2tp8-bw100064g-mlx-pp2tp8-16x-vllm-018) |
+|  | INT4 W4A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
+| [hygon/GLM-5.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 16 | TP8 + DP8EP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp8ddp8ep8-16x-vllm-021) |
+|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
+|  | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
+| [hygon/GLM-5.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp32ep32-32x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-018) |
+|  | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
+|  | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-52-channel-int8-w8a8-1p1d-bw1100144g-mlx-ptp8ddp16ep16-24x-vllm-015) |
 
 ## 启动命令
 

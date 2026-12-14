@@ -6,13 +6,13 @@ bge-reranker-v2-m3 是 BAAI 发布的 reranker 模型，基于 M3 架构，用�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [BAAI/bge-reranker-v2-m3](https://www.modelscope.cn/models/BAAI/bge-reranker-v2-m3) | BF16 | 0.28.1 | BW1100 | mlx | 96G | TP1 | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw110096g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw100064g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-k100_ai64g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | 0.21 | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw100064g-mlx-tp1-1x-vllm-021) |
-|  | BF16 | 0.18 | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#bge-reranker-v2-m3-ifb-bw100064g-mlx-tp1-1x-vllm-018) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [BAAI/bge-reranker-v2-m3](https://www.modelscope.cn/models/BAAI/bge-reranker-v2-m3) | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-ifb-bw110096g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-ifb-bw100064g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-ifb-k100_ai64g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-ifb-bw100064g-mlx-tp1-1x-vllm-021) |
+|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-ifb-bw100064g-mlx-tp1-1x-vllm-018) |
 
 ## 启动命令
 

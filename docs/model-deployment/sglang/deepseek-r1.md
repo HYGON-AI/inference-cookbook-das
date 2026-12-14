@@ -6,31 +6,31 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型系列，面向复杂推理�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | BF16 | 0.5.18 | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw100064g-mlx-tp4-4x-sglang-0512) |
-| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP16 | 16 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP32 | 32 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw100064g-mlx-tp32-32x-sglang-0518) |
-| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8x | IFB | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw100064g-mlx-tp8-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw10064g-mlx-tp8-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai64g-mlx-tp8-8x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw100064g-mlx-tp8-8x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0512) |
-| [hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw100064g-mlx-tp4-4x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw10064g-mlx-tp4-4x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw100064g-mlx-tp4-4x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-sglang-0512) |
-|  | FP8 W8A8 | 0.5.10 | BW1100 | mlx | 144G | TP8 | 8x | IFB | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0510) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | BF16 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | 0.5.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw100064g-mlx-tp4-4x-sglang-0512) |
+| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-bf16-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 32 | TP32 | mlx | [**`>_`**](#deepseek-r1-bf16-ifb-bw100064g-mlx-tp32-32x-sglang-0518) |
+| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8x | TP8 | mlx | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
+| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw100064g-mlx-tp8-8x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw10064g-mlx-tp8-8x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai64g-mlx-tp8-8x-sglang-0518) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw100064g-mlx-tp8-8x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0512) |
+| [hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw100064g-mlx-tp4-4x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw10064g-mlx-tp4-4x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw100064g-mlx-tp4-4x-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-sglang-0512) |
+|  | FP8 W8A8 | 0.5.10 | BW1100 | 144G | 8x | TP8 | mlx | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0510) |
 
 ## 启动命令
 

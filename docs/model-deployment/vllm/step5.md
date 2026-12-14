@@ -8,14 +8,14 @@ Prefill 和 Decode 是分别侧重输入处理、输出生成的独立 API 服�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | BW1100 | mlx | 144G | TP4DP2EP8 | 8 | IFB | [**`>_`**](#step-5-preview-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2ep8-8x-vllm-0281) |
-|  | Channel FP8 W8A8 + FP8 KV cache | [0.28.1](https://github.com/HYGON-AI/inference-cookbook-das/blob/main/docs/model-deployment/docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#step-5-preview-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
-| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | BW1100 144GB（单机） | mlx | 144G | DP8EP8 | 8 | Prefill | [**`>_`**](#step-5-preview-channel-fp8-w8a8-prefill-bw1100144g-mlx-dp8ep8-8x-vllm-0281) |
-| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | BW1100 144GB（单机） | mlx | 144G | TP4DP2EP8 | 8 | Decode | [**`>_`**](#step-5-preview-channel-fp8-w8a8-decode-bw1100144g-mlx-tp4dp2ep8-8x-vllm-0281) |
-| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | gfx938 超节点（4 节点，每节点 4 卡） |  |  | DP16EP16 | 16 | Prefill | [**`>_`**](#step-5-preview-channel-fp8-w8a8-prefill-超节点-dp16ep16-44-卡-vllm-0281) |
-| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | gfx938 超节点（4 节点，每节点 4 卡） |  |  | TP4DP4EP16 | 16 | Decode | [**`>_`**](#step-5-preview-channel-fp8-w8a8-decode-超节点-tp4dp4ep16-44-卡-vllm-0281) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | BW1100 | 144G | 8 | TP4DP2EP8 | mlx | [**`>_`**](#step-5-preview-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2ep8-8x-vllm-0281) |
+|  | Channel FP8 W8A8 + FP8 KV cache | [0.28.1](https://github.com/HYGON-AI/inference-cookbook-das/blob/main/docs/model-deployment/docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#step-5-preview-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
+| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | BW1100 144GB（单机） | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#step-5-preview-channel-fp8-w8a8-prefill-bw1100144g-mlx-dp8ep8-8x-vllm-0281) |
+| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | BW1100 144GB（单机） | 144G | 8 | TP4DP2EP8 | mlx | [**`>_`**](#step-5-preview-channel-fp8-w8a8-decode-bw1100144g-mlx-tp4dp2ep8-8x-vllm-0281) |
+| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | gfx938 超节点（4 节点，每节点 4 卡） |  | 16 | DP16EP16 |  | [**`>_`**](#step-5-preview-channel-fp8-w8a8-prefill-超节点-dp16ep16-44-卡-vllm-0281) |
+| [hygon/Step-5-Preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Step-5-Preview-Channel-FP8-w8a8) | Channel FP8 W8A8 + FP8 KV cache | 0.28.1 | gfx938 超节点（4 节点，每节点 4 卡） |  | 16 | TP4DP4EP16 |  | [**`>_`**](#step-5-preview-channel-fp8-w8a8-decode-超节点-tp4dp4ep16-44-卡-vllm-0281) |
 
 ## 启动命令
 

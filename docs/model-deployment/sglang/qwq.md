@@ -6,15 +6,15 @@ QwQ 是 Qwen 系列的推理模型。本页提供 QwQ-32B 在 HCU 平台上的 S
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 4 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp2-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0512) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-ifb-bw10064g-mlx-tp2-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0518) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp2-2x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP2 | mlx | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp2-4x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp4-4x-sglang-0512) |
 
 ## 启动命令
 

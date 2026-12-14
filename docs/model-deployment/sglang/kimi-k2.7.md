@@ -6,12 +6,12 @@ Kimi-K2.7-Code 的 SGLang 部署说明。
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8 | 16 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8 | 16 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0512) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#kimi-k27-code-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0512) |
 
 ## 启动命令
 

@@ -6,14 +6,14 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1100 | mlx | 96G |  | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw110096g-mlx-1x-vllm-033) |
-|  | BF16 | [0.33](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw100064g-mlx-tp2-2x-vllm-033) |
-| [Qwen/Qwen4-35B-A3B-FP8](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B-FP8) | FP8 | [0.33](../docker_images.md) | BW1100 | mlx | 96G |  | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-fp8-ifb-bw110096g-mlx-1x-vllm-033) |
-|  | FP8 | [0.33](../docker_images.md) | BW1000 | mlx | 64G |  | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-fp8-ifb-bw100064g-mlx-2x-vllm-033) |
-| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | mlx | 96G |  | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw110096g-mlx-1x-vllm-033) |
-|  | W8A8 | [0.33](../docker_images.md) | BW1000 | mlx | 64G | DP2EP2 | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw100064g-mlx-dp2ep2-2x-vllm-033) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-ifb-bw110096g-mlx-1x-vllm-033) |
+|  | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen4-35b-a3b-ifb-bw100064g-mlx-tp2-2x-vllm-033) |
+| [Qwen/Qwen4-35B-A3B-FP8](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B-FP8) | FP8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-ifb-bw110096g-mlx-1x-vllm-033) |
+|  | FP8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 |  | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-ifb-bw100064g-mlx-2x-vllm-033) |
+| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw110096g-mlx-1x-vllm-033) |
+|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw100064g-mlx-dp2ep2-2x-vllm-033) |
 
 ## 启动命令
 

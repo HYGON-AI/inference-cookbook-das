@@ -6,13 +6,13 @@ Gemma-4-31B-it 是 Gemma 系列指令模型，本文档提供其在 vLLM 上的�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/gemma-4-31B-it](https://www.modelscope.cn/models/hygon/gemma-4-31B-it) | BF16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw110096g-mlx-tp2-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp2-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw10064g-mlx-tp2-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP2 | 2 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-k100_ai64g-mlx-tp2-2x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP2 | 1 | IFB | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp2-1x-vllm-021) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/gemma-4-31B-it](https://www.modelscope.cn/models/hygon/gemma-4-31B-it) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-ifb-bw110096g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-ifb-bw10064g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-ifb-k100_ai64g-mlx-tp2-2x-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-ifb-bw100064g-mlx-tp2-1x-vllm-021) |
 
 ## 启动命令
 

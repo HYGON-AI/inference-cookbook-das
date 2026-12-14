@@ -4,10 +4,10 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | mlx | 144G | SP8 | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100144g-mlx-sp8-8x-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | mlx | 64G | TP2SP4 | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw100064g-mlx-tp2sp4-8x-sglang-0518) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | 144G | 8 | SP8 | mlx | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100144g-mlx-sp8-8x-sglang-0518) |
+|  | BF16 | 0.5.18 | BW1000 | 64G | 8 | TP2SP4 | mlx | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw100064g-mlx-tp2sp4-8x-sglang-0518) |
 
 
 ## 模型与场景

@@ -6,39 +6,39 @@ DeepSeek-V4 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V4 
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/DeepSeek-V4-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw10064g-mlx-dp8ep8-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0512) |
-| [hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-|  | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:CP8EP8·D:DP16EP16 | 24 | 1P1D | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-1p1d-bw1100144g-mlx-pcp8ep8ddp16ep16-24x-sglang-0518) |
-| [hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | CP8EP8 | 8 | IFB(CP8EP8) | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-cp8ep8-8x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB(DP8EP8) | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0512) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P:CP8EP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-1p1d-bw1100144g-mlx-pcp8ep8ddp8ep8-16x-sglang-0512) |
-|  | FP8 W8A8 | 0.5.12 | scaleX40 | shca | 144G | P:CP8EP8·D:DP8EP8 | 16 | PD | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-pd-scalex40144g-shca-pcp8ep8ddp8ep8-16x-sglang-0512) |
-| [hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518) |
-|  | INT8 W8A8 | 0.5.18 | BW1000 |  | 64G |  | 24 | 1P1D | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-1p1d-bw1000-24x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw10064g-mlx-dp8ep8-8x-sglang-0518) |
-| [hygon/DeepSeek-V4-Flash-0731-W4A8-INT4-Channel-Attn-W8A8-INT8-Channel](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-W4A8-INT4-Channel-Attn-W8A8-INT8-Channel) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518) |
-|  | INT4 W4A8 | 0.5.18 | BW1000 |  | 64G |  | 24 | 1P1D | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-1p1d-bw1000-24x-sglang-0518) |
-|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-ifb-bw10064g-mlx-dp8ep8-8x-sglang-0518) |
-| [hygon/DeepSeek-V4-Pro-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | PP2TP8 | 16 | IFB | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw1100144g-mlx-pp2tp8-16x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | PP4TP8 | 32 | IFB | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw100064g-mlx-pp4tp8-32x-sglang-0518) |
-| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | PP2TP8 | 16 | IFB | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw1100144g-mlx-pp2tp8-16x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | PP4TP8 | 32 | IFB | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw100064g-mlx-pp4tp8-32x-sglang-0512) |
-| [hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | PP2CP8EP8 | 16 | IFB | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-pp2cp8ep8-16x-sglang-0518) |
-| | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | PP2CP8EP8 | 16 | IFB(CP8EP8PP2) | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-pp2cp8ep8-16x-sglang-0512-cp8ep8pp2) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | PP2TP8 | 16 | IFB(TP8PP2) | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-pp2tp8-16x-sglang-0512-tp8pp2) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | DP16EP16 | 16 | IFB(EP16DP16) | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp16ep16-16x-sglang-0512-ep16dp16) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | DP16EP16 | 16 | IFB(EP16DP16-MTP314) | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp16ep16-16x-sglang-0512-ep16dp16-mtp314) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P:PP2CP8EP8·D:DP16EP16 | 32 | PD | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-bw1100144g-mlx-ppp2cp8ep8ddp16ep16-32x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:PP2CP8EP8·D:DP16EP16 | 32 | PD | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-scalex40-3g144g-shca-ppp2cp8ep8ddp16ep16-32x-sglang-0512) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/DeepSeek-V4-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw10064g-mlx-dp8ep8-8x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0512) |
+| [hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
+|  | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 24 | CP8EP8 + DP16EP16 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-1p1d-bw1100144g-mlx-pcp8ep8ddp16ep16-24x-sglang-0518) |
+| [hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-cp8ep8-8x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0512) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | CP8EP8 + DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-1p1d-bw1100144g-mlx-pcp8ep8ddp8ep8-16x-sglang-0512) |
+|  | FP8 W8A8 | 0.5.12 | scaleX40 | 144G | 16 | CP8EP8 + DP8EP8 | shca | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-pd-scalex40144g-shca-pcp8ep8ddp8ep8-16x-sglang-0512) |
+| [hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518) |
+|  | INT8 W8A8 | 0.5.18 | BW1000 | 64G | 24 |  |  | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-1p1d-bw1000-24x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw10064g-mlx-dp8ep8-8x-sglang-0518) |
+| [hygon/DeepSeek-V4-Flash-0731-W4A8-INT4-Channel-Attn-W8A8-INT8-Channel](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-W4A8-INT4-Channel-Attn-W8A8-INT8-Channel) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
+|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518) |
+|  | INT4 W4A8 | 0.5.18 | BW1000 | 64G | 24 |  |  | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-1p1d-bw1000-24x-sglang-0518) |
+|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-ifb-bw10064g-mlx-dp8ep8-8x-sglang-0518) |
+| [hygon/DeepSeek-V4-Pro-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw1100144g-mlx-pp2tp8-16x-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 32 | PP4TP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw100064g-mlx-pp4tp8-32x-sglang-0518) |
+| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw1100144g-mlx-pp2tp8-16x-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 32 | PP4TP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-ifb-bw100064g-mlx-pp4tp8-32x-sglang-0512) |
+| [hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 16 | PP2CP8EP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-pp2cp8ep8-16x-sglang-0518) |
+| | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | PP2CP8EP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-pp2cp8ep8-16x-sglang-0512-cp8ep8pp2) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-pp2tp8-16x-sglang-0512-tp8pp2) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp16ep16-16x-sglang-0512-ep16dp16) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp16ep16-16x-sglang-0512-ep16dp16-mtp314) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 32 | PP2CP8EP8 + DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-bw1100144g-mlx-ppp2cp8ep8ddp16ep16-32x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 32 | PP2CP8EP8 + DP16EP16 | shca | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-scalex40-3g144g-shca-ppp2cp8ep8ddp16ep16-32x-sglang-0512) |
 
 ## DeepEP 配置
 

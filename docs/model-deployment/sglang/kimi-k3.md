@@ -6,15 +6,15 @@ Kimi-K3 是 Moonshot AI 推出的 Kimi 系列模型，面向长上下文、工�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K3](https://www.modelscope.cn/models/moonshotai/Kimi-K3) | FP4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP16 | 16 | IFB | [**`>_`**](#kimi-k3-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
-| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | mlx | 144G | TP16 | 16 | IFB | [**`>_`**](#kimi-k3-int4-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
-| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | mlx | 144G | PP8TP4 | 32 | Prefill | [**`>_`**](#kimi-k3-int4-prefill-bw1100144g-mlx-pp8tp4-32x-sglang-0518) |
-| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 |  | 144G |  | 32 | Decode | [**`>_`**](#kimi-k3-int4-decode-bw1100-32x-sglang-0518) |
-| [hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8) | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | shca | 144G | PP8TP4 | 32 | Prefill | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-prefill-scalex40-3g144g-shca-pp8tp4-32x-sglang-0518) |
-|  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | shca | 144G | TP32DP16EP32 | 32 | Decode | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-decode-scalex40-3g144g-shca-tp32dp16ep32-32x-sglang-0518) |
-|  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | TP16DP2EP16 | 16 | IFB | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-ifb-bw1100144g-mlx-tp16dp2ep16-16x-sglang-0518) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [moonshotai/Kimi-K3](https://www.modelscope.cn/models/moonshotai/Kimi-K3) | FP4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#kimi-k3-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
+| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#kimi-k3-int4-ifb-bw1100144g-mlx-tp16-16x-sglang-0518) |
+| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | 144G | 32 | PP8TP4 | mlx | [**`>_`**](#kimi-k3-int4-prefill-bw1100144g-mlx-pp8tp4-32x-sglang-0518) |
+| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.5.18 | BW1100 | 144G | 32 |  |  | [**`>_`**](#kimi-k3-int4-decode-bw1100-32x-sglang-0518) |
+| [hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8) | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 32 | PP8TP4 | shca | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-prefill-scalex40-3g144g-shca-pp8tp4-32x-sglang-0518) |
+|  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | scaleX40-3G | 144G | 32 | TP32DP16EP32 | shca | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-decode-scalex40-3g144g-shca-tp32dp16ep32-32x-sglang-0518) |
+|  | INT4 W4A8 + INT8 W8A8 | 0.5.18 | BW1100 | 144G | 16 | TP16DP2EP16 | mlx | [**`>_`**](#kimi-k3-channel-w4a8-int4-w8a8-int8-ifb-bw1100144g-mlx-tp16dp2ep16-16x-sglang-0518) |
 
 ## 启动命令
 

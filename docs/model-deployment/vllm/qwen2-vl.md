@@ -6,22 +6,22 @@ Qwen2-VL 是阿里通义千问视觉语言模型系列，支持图像、视频�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen2-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-VL-2B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw110096g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw100064g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw10064g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-instruct-ifb-k100_ai64g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw1100144g-mlx-tp1-1x-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw100064g-mlx-tp1-1x-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-instruct-ifb-k100_ai64g-mlx-tp1-1x-vllm-021) |
-| [Qwen/Qwen2-VL-2B](https://www.modelscope.cn/models/Qwen/Qwen2-VL-2B) | BF16 | 0.28.1 | K100_AI | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-ifb-k100_ai64g-mlx-tp1-1x-vllm-0281) |
-|  | BF16 | 0.18 | BW1100 | mlx | 144G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-ifb-bw1100144g-mlx-tp1-1x-vllm-018) |
-|  | BF16 | 0.18 | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-ifb-bw100064g-mlx-tp1-1x-vllm-018) |
-|  | BF16 | 0.18 | K100_AI | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-ifb-k100_ai64g-mlx-tp1-1x-vllm-018) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | mlx | 144G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-ifb-bw1100144g-mlx-tp1-1x-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-ifb-bw100064g-mlx-tp1-1x-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen2-vl-2b-ifb-k100_ai64g-mlx-tp1-1x-vllm-018-hotfix) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [Qwen/Qwen2-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-VL-2B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw110096g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw100064g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw10064g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-ifb-k100_ai64g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw1100144g-mlx-tp1-1x-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-ifb-bw100064g-mlx-tp1-1x-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-ifb-k100_ai64g-mlx-tp1-1x-vllm-021) |
+| [Qwen/Qwen2-VL-2B](https://www.modelscope.cn/models/Qwen/Qwen2-VL-2B) | BF16 | 0.28.1 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-ifb-k100_ai64g-mlx-tp1-1x-vllm-0281) |
+|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-ifb-bw1100144g-mlx-tp1-1x-vllm-018) |
+|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-ifb-bw100064g-mlx-tp1-1x-vllm-018) |
+|  | BF16 | 0.18 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-ifb-k100_ai64g-mlx-tp1-1x-vllm-018) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-ifb-bw1100144g-mlx-tp1-1x-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-ifb-bw100064g-mlx-tp1-1x-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-ifb-k100_ai64g-mlx-tp1-1x-vllm-018-hotfix) |
 
 ## 启动命令
 

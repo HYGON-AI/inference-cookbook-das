@@ -6,18 +6,18 @@ DeepSeek V3.2 是深度求索公司于 2025 年底发布的大语言模型，基
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP16 | 16 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw110096g-mlx-tp16-16x-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
-|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
-| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP16 | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw110096g-mlx-tp16-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
-|  | INT8 W8A8 | 0.18.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0181) |
-|  | INT8 W8A8 | 0.15.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0151) |
+| 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw110096g-mlx-tp16-16x-vllm-0281) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
+|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
+| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw110096g-mlx-tp16-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
+|  | INT8 W8A8 | 0.18.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0181) |
+|  | INT8 W8A8 | 0.15.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0151) |
 
 
 ### 0.28.1 平台支持说明
