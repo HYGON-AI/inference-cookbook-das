@@ -7,13 +7,13 @@ Qwen3-TTS 基于 12 Hz 语音 tokenizer 生成 codec codes，再由 Code2Wav 解
 
 ## 模型列表
 
-| 模型权重 | 任务类型 | vLLM-Omni 版本 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [Qwen/Qwen3-TTS-12Hz-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 | 1 | 单卡场景服务 | [**`>_`**](#06b-base) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 | 1 | 单卡场景服务 | [**`>_`**](#17b-base) |
-| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 | 1 | 单卡场景服务 | [**`>_`**](#06b-customvoice) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 | 1 | 单卡场景服务 | [**`>_`**](#17b-customvoice) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | VoiceDesign，自然语言设计音色 | 0.21 | BW1000 / BW1100 | 1 | 单卡场景服务 | [**`>_`**](#17b-voicedesign) |
+| 模型权重 | 任务类型 | vLLM-Omni 版本 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 |  | 1 | 单卡场景服务 | [**`>_`**](#06b-base) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Base，参考音频音色复刻 | 0.21 | BW1000 / BW1100 |  | 1 | 单卡场景服务 | [**`>_`**](#17b-base) |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 |  | 1 | 单卡场景服务 | [**`>_`**](#06b-customvoice) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) | CustomVoice，预置音色 | 0.21 | BW1000 / BW1100 |  | 1 | 单卡场景服务 | [**`>_`**](#17b-customvoice) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) | VoiceDesign，自然语言设计音色 | 0.21 | BW1000 / BW1100 |  | 1 | 单卡场景服务 | [**`>_`**](#17b-voicedesign) |
 
 
 ## 部署准备
@@ -229,7 +229,6 @@ stages:
     temperature: 0.9
     top_k: 50
     max_tokens: 4096
-    seed: 42
     repetition_penalty: 1.05
   subtalker_sampling_params:
     do_sample: true
@@ -253,7 +252,6 @@ stages:
     top_p: 1.0
     top_k: -1
     max_tokens: 32768
-    seed: 42
     repetition_penalty: 1.0
 platforms:
   npu:
@@ -304,7 +302,6 @@ stages:
     temperature: 0.9
     top_k: 50
     max_tokens: 4096
-    seed: 42
     repetition_penalty: 1.05
   subtalker_sampling_params:
     do_sample: true
@@ -329,7 +326,6 @@ stages:
     top_p: 1.0
     top_k: -1
     max_tokens: 32768
-    seed: 42
     repetition_penalty: 1.0
 platforms:
   npu:
@@ -382,7 +378,6 @@ stages:
     temperature: 0.9
     top_k: 50
     max_tokens: 4096
-    seed: 42
     repetition_penalty: 1.05
   subtalker_sampling_params:
     do_sample: true
@@ -407,7 +402,6 @@ stages:
     top_p: 1.0
     top_k: -1
     max_tokens: 32768
-    seed: 42
     repetition_penalty: 1.0
 platforms:
   npu:

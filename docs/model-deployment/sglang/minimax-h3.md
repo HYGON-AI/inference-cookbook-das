@@ -4,10 +4,10 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100-8x-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1000-8x-sglang-0518) |
+| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | 144G | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100-8x-sglang-0518) |
+|  | BF16 | 0.5.18 | BW1000 | 64G | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1000-8x-sglang-0518) |
 
 
 ## 模型与场景
