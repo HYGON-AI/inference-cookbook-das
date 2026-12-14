@@ -10,7 +10,7 @@ MiniMax-M3 是采用 MoE 和 MiniMax Sparse Attention（MSA）的长上下文模
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
 | [MiniMax-M3-BF16](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.5.18 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#minimax-m3-bf16-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
 | [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + FP8 KV | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#minimax-m3-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + BF16 KV | 0.5.18 | BW1100 | mlx | 144G | EP8CP8 | 8 | Prefill | [**`>_`**](#minimax-m3-channel-fp8-w8a8-prefill-bw1100144g-mlx-ep8cp8-8x-sglang-0518) |
+| [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + BF16 KV | 0.5.18 | BW1100 | mlx | 144G | CP8EP8 | 8 | Prefill | [**`>_`**](#minimax-m3-channel-fp8-w8a8-prefill-bw1100144g-mlx-cp8ep8-8x-sglang-0518) |
 | [MiniMax-M3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M3-Channel-FP8-w8a8) | FP8 W8A8 + FP8 KV | 0.5.18 | BW1100 | mlx | 144G | DP8EP8 | 8 | Decode | [**`>_`**](#minimax-m3-channel-fp8-w8a8-decode-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
 
 ## DeepEP 配置
@@ -135,7 +135,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### MiniMax-M3-Channel-FP8-w8a8 Prefill BW1100(144G) mlx EP8CP8 8x SGLang 0.5.18
+### MiniMax-M3-Channel-FP8-w8a8 Prefill BW1100(144G) mlx CP8EP8 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_MODELSCOPE=1

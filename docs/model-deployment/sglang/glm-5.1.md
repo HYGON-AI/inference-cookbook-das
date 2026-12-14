@@ -9,9 +9,9 @@
 | | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-51-channel-int8-w8a8-ifb-bw100064g-mlx-tp16-16x-sglang-0512) |
 | [hygon/GLM-5.1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#glm-51-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518-tp8) |
-|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | EP8CP8 | 8 | IFB(tp8ep8cp8) | [**`>_`**](#glm-51-channel-fp8-w8a8-ifb-bw1100144g-mlx-ep8cp8-8x-sglang-0518-tp8ep8cp8) |
+|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | CP8EP8 | 8 | IFB(tp8ep8cp8) | [**`>_`**](#glm-51-channel-fp8-w8a8-ifb-bw1100144g-mlx-cp8ep8-8x-sglang-0518-tp8ep8cp8) |
 | | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB(tp8) | [**`>_`**](#glm-51-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512-tp8) |
-|                                                                                                 | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | EP8CP8 | 8 | IFB(tp8ep8cp8) | [**`>_`**](#glm-51-channel-fp8-w8a8-ifb-bw1100144g-mlx-ep8cp8-8x-sglang-0512-tp8ep8cp8) |
+|                                                                                                 | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | CP8EP8 | 8 | IFB(tp8ep8cp8) | [**`>_`**](#glm-51-channel-fp8-w8a8-ifb-bw1100144g-mlx-cp8ep8-8x-sglang-0512-tp8ep8cp8) |
 | [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
 |  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw100064g-mlx-tp8-8x-sglang-0518) |
 | | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-51-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
@@ -393,7 +393,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-FP8-w8a8 IFB BW1100(144G) mlx EP8CP8 8x SGLang 0.5.18 (tp8ep8cp8)
+### GLM-5.1-Channel-FP8-w8a8 IFB BW1100(144G) mlx CP8EP8 8x SGLang 0.5.18 (tp8ep8cp8)
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -517,7 +517,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-FP8-w8a8 IFB BW1100(144G) mlx EP8CP8 8x SGLang 0.5.12 (tp8ep8cp8)
+### GLM-5.1-Channel-FP8-w8a8 IFB BW1100(144G) mlx CP8EP8 8x SGLang 0.5.12 (tp8ep8cp8)
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1

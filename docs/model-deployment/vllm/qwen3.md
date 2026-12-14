@@ -166,8 +166,8 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 |  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | mlx | 64G | TP1 | 1 | IFB | [**`>_`**](#qwen3-30b-a3b-instruct-2507-w8a8-int8-ifb-bw100064g-mlx-tp1-1x-vllm-018-hotfix) |
 | [Qwen/Qwen3-235B-A22B-Instruct-2507](https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B-Instruct-2507) | BF16 | 0.28.1 | BW1100 | mlx | 144G | TP4EP4 | 4 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-ifb-bw1100144g-mlx-tp4ep4-4x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP8EP8PP2 | 16 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-kv-fp8_e5m2-tp8-pp2-ifb-bw100064g-mlx-tp8ep8pp2-16x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | TP8EP8PP2 | 16 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-ifb-k100_ai64g-mlx-tp8ep8pp2-16x-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-kv-fp8_e5m2-tp8-pp2-ifb-bw100064g-mlx-pp2tp8ep8-16x-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | mlx | 64G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-ifb-k100_ai64g-mlx-pp2tp8ep8-16x-vllm-0281) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP4 | 4 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-ifb-bw1100144g-mlx-tp4-4x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-ifb-bw100064g-mlx-tp8-8x-vllm-021) |
 |  | BF16 | [0.21](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-instruct-2507-ifb-k100_ai64g-mlx-tp8-8x-vllm-021) |
@@ -202,9 +202,9 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 |  | BF16 | [0.18](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-ifb-k100_ai64g-mlx-tp8-8x-vllm-018) |
 | [hygon/Qwen3-235B-A22B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3-235B-A22B-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP4 | 4 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw110096g-mlx-tp4-4x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP4EP4PP2 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw100064g-mlx-tp4ep4pp2-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | TP4EP4PP2 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw10064g-mlx-tp4ep4pp2-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | TP4EP4PP2 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp4ep4pp2-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | PP2TP4EP4 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw100064g-mlx-pp2tp4ep4-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | mlx | 64G | PP2TP4EP4 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw10064g-mlx-pp2tp4ep4-8x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | mlx | 64G | PP2TP4EP4 | 8 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-k100_ai64g-mlx-pp2tp4ep4-8x-vllm-0281) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP2 | 2 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw1100144g-mlx-tp2-2x-vllm-021) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-bw100064g-mlx-tp4-4x-vllm-021) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | mlx | 64G | TP4 | 4 | IFB | [**`>_`**](#qwen3-235b-a22b-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp4-4x-vllm-021) |
@@ -2478,7 +2478,7 @@ vllm serve Qwen/Qwen3-235B-A22B-Instruct-2507 \
   --max-num-seqs 64
 ```
 
-### Qwen3-235B-A22B-Instruct-2507 (KV fp8_e5m2 TP8 PP2) IFB BW1000(64G) mlx TP8EP8PP2 16x vLLM 0.28.1
+### Qwen3-235B-A22B-Instruct-2507 (KV fp8_e5m2 TP8 PP2) IFB BW1000(64G) mlx PP2TP8EP8 16x vLLM 0.28.1
 
 总计 16 卡，2 个节点，每个节点 8 卡；各节点执行对应 rank 命令，MASTER_ADDR 和 MASTER_PORT 在所有节点设置为相同值。
 
@@ -2537,7 +2537,7 @@ vllm serve Qwen/Qwen3-235B-A22B-Instruct-2507 \
   --headless
 ```
 
-### Qwen3-235B-A22B-Instruct-2507 IFB K100_AI(64G) mlx TP8EP8PP2 16x vLLM 0.28.1
+### Qwen3-235B-A22B-Instruct-2507 IFB K100_AI(64G) mlx PP2TP8EP8 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -3245,7 +3245,7 @@ vllm serve hygon/Qwen3-235B-A22B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3-235B-A22B-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP4EP4PP2 8x vLLM 0.28.1
+### Qwen3-235B-A22B-Channel-INT8-w8a8 IFB BW1000(64G) mlx PP2TP4EP4 8x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -3266,7 +3266,7 @@ vllm serve hygon/Qwen3-235B-A22B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3-235B-A22B-Channel-INT8-w8a8 IFB BW100(64G) mlx TP4EP4PP2 8x vLLM 0.28.1
+### Qwen3-235B-A22B-Channel-INT8-w8a8 IFB BW100(64G) mlx PP2TP4EP4 8x vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -3287,7 +3287,7 @@ vllm serve hygon/Qwen3-235B-A22B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3-235B-A22B-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TP4EP4PP2 8x vLLM 0.28.1
+### Qwen3-235B-A22B-Channel-INT8-w8a8 IFB K100_AI(64G) mlx PP2TP4EP4 8x vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
