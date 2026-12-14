@@ -9,43 +9,43 @@ Qwen3.6 模型相较于 Qwen3.5 模型，**在智能体编程能力、推理速�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1100-144g-tp2-mlx-2x-sglang-0518) |
-|                                                                       | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1000-64g-tp2-mlx-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw100-64g-tp2-mlx-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen36-27b-k100_ai-64g-tp4-mlx-4x-sglang-0518) |
-|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1100-144g-tp2-mlx-2x-sglang-0512) |
-|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1000-64g-tp2-mlx-2x-sglang-0512) |
-|                                                                       | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-k100_ai-64g-tp2-mlx-2x-sglang-0512) |
-| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | 0.5.10 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1100-144g-tp2-mlx-2x-sglang-0510) |
-| [hygon/Qwen3.6-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1100-144g-tp2-mlx-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1000-64g-tp2-mlx-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw100-64g-tp2-mlx-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-k100_ai-64g-tp4-mlx-4x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1100-144g-tp2-mlx-2x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1000-64g-tp2-mlx-2x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-k100_ai-64g-tp2-mlx-2x-sglang-0512) |
-| [hygon/Qwen3.6-27B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-fp8-w8a8-bw1100-144g-tp2-mlx-2x-sglang-0518) |
-| [Qwen/Qwen3.6-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen3.6-35B-A3B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1100-144g-tp2-mlx-2x-sglang-0518) |
-|                                                                                             | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1000-64g-tp2-mlx-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw100-64g-tp2-mlx-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-k100_ai-64g-tp2-mlx-2x-sglang-0518) |
-|                                                                                             | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1100-144g-tp2-mlx-2x-sglang-0512) |
-|                                                                                             | BF16 | 0.5.12 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1000-64g-tp2-mlx-2x-sglang-0512) |
-|                                                                                             | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-k100_ai-64g-tp2-mlx-2x-sglang-0512) |
-|                                                                       | BF16 | 0.5.10 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1100-144g-tp2-mlx-2x-sglang-0510) |
-| [hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1100-144g-tp2-mlx-2x-sglang-0518) |
-|                                                                                                                   | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1000-64g-tp2-mlx-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw100-64g-tp2-mlx-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp2-mlx-2x-sglang-0518) |
-|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1100-144g-tp2-mlx-2x-sglang-0512) |
-|                                                                                                                   | INT8 W8A8 | 0.5.12 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1000-64g-tp2-mlx-2x-sglang-0512) |
-|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp2-mlx-2x-sglang-0512) |
-| [hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp2-mlx-2x-sglang-0518) |
-|                                                                                                                  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp2-mlx-2x-sglang-0512) |
+| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1100-144g-tp2-mlx-sglang-0518) |
+|                                                                       | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1000-64g-tp2-mlx-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw100-64g-tp2-mlx-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen36-27b-k100_ai-64g-tp4-mlx-sglang-0518) |
+|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1100-144g-tp2-mlx-sglang-0512) |
+|                                                                       | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1000-64g-tp2-mlx-sglang-0512) |
+|                                                                       | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-k100_ai-64g-tp2-mlx-sglang-0512) |
+| [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | 0.5.10 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bw1100-144g-tp2-mlx-sglang-0510) |
+| [hygon/Qwen3.6-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1100-144g-tp2-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1000-64g-tp2-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw100-64g-tp2-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-k100_ai-64g-tp4-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1100-144g-tp2-mlx-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-bw1000-64g-tp2-mlx-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-k100_ai-64g-tp2-mlx-sglang-0512) |
+| [hygon/Qwen3.6-27B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-channel-fp8-w8a8-bw1100-144g-tp2-mlx-sglang-0518) |
+| [Qwen/Qwen3.6-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen3.6-35B-A3B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1100-144g-tp2-mlx-sglang-0518) |
+|                                                                                             | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1000-64g-tp2-mlx-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw100-64g-tp2-mlx-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-k100_ai-64g-tp2-mlx-sglang-0518) |
+|                                                                                             | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1100-144g-tp2-mlx-sglang-0512) |
+|                                                                                             | BF16 | 0.5.12 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1000-64g-tp2-mlx-sglang-0512) |
+|                                                                                             | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-k100_ai-64g-tp2-mlx-sglang-0512) |
+|                                                                       | BF16 | 0.5.10 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-bw1100-144g-tp2-mlx-sglang-0510) |
+| [hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1100-144g-tp2-mlx-sglang-0518) |
+|                                                                                                                   | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1000-64g-tp2-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw100-64g-tp2-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp2-mlx-sglang-0518) |
+|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1100-144g-tp2-mlx-sglang-0512) |
+|                                                                                                                   | INT8 W8A8 | 0.5.12 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-bw1000-64g-tp2-mlx-sglang-0512) |
+|                                                                                                                   | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp2-mlx-sglang-0512) |
+| [hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-35B-A3B-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp2-mlx-sglang-0518) |
+|                                                                                                                  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen36-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp2-mlx-sglang-0512) |
 
 ## 启动命令
 
-### Qwen3.6-27B BW1100 144G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-27B BW1100 144G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -72,7 +72,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B BW1000 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-27B BW1000 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -99,7 +99,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B BW100 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-27B BW100 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -125,7 +125,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B K100_AI 64G TP4 mlx 4x SGLang 0.5.18
+### Qwen3.6-27B K100_AI 64G TP4 mlx SGLang 0.5.18
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -152,7 +152,7 @@ sglang serve \
   --disable-custom-all-reduce
 ~~~
 
-### Qwen3.6-27B BW1100 144G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-27B BW1100 144G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -179,7 +179,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B BW1000 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-27B BW1000 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -205,7 +205,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B K100_AI 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-27B K100_AI 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -225,7 +225,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-27B BW1100 144G TP2 mlx 2x SGLang 0.5.10
+### Qwen3.6-27B BW1100 144G TP2 mlx SGLang 0.5.10
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -249,7 +249,7 @@ sglang serve --model-path Qwen/Qwen3.6-27B \
     --trust-remote-code
 ```
 
-### Qwen3.6-27B-Channel-INT8-w8a8 BW1100 144G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-27B-Channel-INT8-w8a8 BW1100 144G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -276,7 +276,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B-Channel-INT8-w8a8 BW1000 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-27B-Channel-INT8-w8a8 BW1000 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -303,7 +303,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B-Channel-INT8-w8a8 BW100 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-27B-Channel-INT8-w8a8 BW100 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -329,7 +329,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B-Channel-INT8-w8a8 K100_AI 64G TP4 mlx 4x SGLang 0.5.18
+### Qwen3.6-27B-Channel-INT8-w8a8 K100_AI 64G TP4 mlx SGLang 0.5.18
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -356,7 +356,7 @@ sglang serve \
   --disable-custom-all-reduce
 ~~~
 
-### Qwen3.6-27B-Channel-INT8-w8a8 BW1100 144G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-27B-Channel-INT8-w8a8 BW1100 144G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -383,7 +383,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B-Channel-INT8-w8a8 BW1000 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-27B-Channel-INT8-w8a8 BW1000 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -409,7 +409,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-27B-Channel-INT8-w8a8 K100_AI 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-27B-Channel-INT8-w8a8 K100_AI 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -429,7 +429,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-27B-Channel-FP8-w8a8 BW1100 144G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-27B-Channel-FP8-w8a8 BW1100 144G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_FUSED_TOPK_SOFTMAX=1
@@ -455,7 +455,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### Qwen3.6-35B-A3B BW1100 144G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B BW1100 144G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -486,7 +486,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B BW1000 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B BW1000 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -517,7 +517,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B BW100 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B BW100 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -547,7 +547,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B K100_AI 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B K100_AI 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_FUSED_TOPK_SOFTMAX=1
@@ -574,7 +574,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B BW1100 144G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-35B-A3B BW1100 144G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -607,7 +607,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B BW1000 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-35B-A3B BW1000 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -640,7 +640,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B K100_AI 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-35B-A3B K100_AI 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -669,7 +669,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B BW1100 144G TP2 mlx 2x SGLang 0.5.10
+### Qwen3.6-35B-A3B BW1100 144G TP2 mlx SGLang 0.5.10
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -696,7 +696,7 @@ sglang serve --model-path Qwen/Qwen3.6-35B-A3B \
     --chunked-prefill-size -1
 ```
 
-### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1100 144G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1100 144G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -728,7 +728,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -760,7 +760,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW100 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW100 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -791,7 +791,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_FUSED_TOPK_SOFTMAX=1
@@ -819,7 +819,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1100 144G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1100 144G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -854,7 +854,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -889,7 +889,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -922,7 +922,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP2 mlx 2x SGLang 0.5.18
+### Qwen3.6-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -954,7 +954,7 @@ sglang serve \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.6-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP2 mlx 2x SGLang 0.5.12
+### Qwen3.6-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP2 mlx SGLang 0.5.12
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1

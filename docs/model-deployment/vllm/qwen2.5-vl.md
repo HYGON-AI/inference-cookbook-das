@@ -8,41 +8,41 @@ Qwen2.5-VL 是阿里通义千问视觉语言模型系列，支持图像、视频
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen2.5-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-32B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-96g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw100-64g-tp2-mlx-2x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-4x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-144g-tp1-mlx-1x-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-2x-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-4x-vllm-021) |
-|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-144g-tp1-mlx-1x-vllm-018) |
-|  | BF16 | 0.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-2x-vllm-018) |
-|  | BF16 | 0.18 | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-4x-vllm-018) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-144g-tp1-mlx-1x-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-2x-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-4x-vllm-018-hotfix) |
-| [Qwen/Qwen2.5-VL-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-72B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100-96g-tp4-mlx-4x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000-64g-tp4-mlx-4x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw100-64g-tp4-mlx-4x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-k100_ai-64g-tp8-mlx-8x-vllm-0281) |
-|  | BF16 | 0.21 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100-144g-tp4-mlx-4x-vllm-021) |
-|  | BF16 | 0.21 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000-64g-tp4-mlx-4x-vllm-021) |
-|  | BF16 | 0.21 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-k100_ai-64g-tp8-mlx-8x-vllm-021) |
-|  | BF16 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100-144g-tp4-mlx-4x-vllm-018) |
-|  | BF16 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000-64g-tp4-mlx-4x-vllm-018) |
-|  | BF16 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-k100_ai-64g-tp8-mlx-8x-vllm-018) |
-| [hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8](https://www.modelscope.cn/models/hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1100-96g-tp1-mlx-1x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1000-64g-tp4-mlx-4x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw100-64g-tp4-mlx-4x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-k100_ai-64g-tp4-mlx-4x-vllm-0281) |
-|  | INT8 W8A8 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1100-144g-tp1-mlx-1x-vllm-021) |
-|  | INT8 W8A8 | 0.21 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1000-64g-tp4-mlx-4x-vllm-021) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1100-144g-tp4-mlx-4x-vllm-018) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1000-64g-tp4-mlx-4x-vllm-018) |
+| [Qwen/Qwen2.5-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-32B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw100-64g-tp2-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-144g-tp1-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-vllm-021) |
+|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-144g-tp1-mlx-vllm-018) |
+|  | BF16 | 0.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-vllm-018) |
+|  | BF16 | 0.18 | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-vllm-018) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100-144g-tp1-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000-64g-tp2-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-k100_ai-64g-tp4-mlx-vllm-018-hotfix) |
+| [Qwen/Qwen2.5-VL-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-72B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100-96g-tp4-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000-64g-tp4-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw100-64g-tp4-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-k100_ai-64g-tp8-mlx-vllm-0281) |
+|  | BF16 | 0.21 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100-144g-tp4-mlx-vllm-021) |
+|  | BF16 | 0.21 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000-64g-tp4-mlx-vllm-021) |
+|  | BF16 | 0.21 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-k100_ai-64g-tp8-mlx-vllm-021) |
+|  | BF16 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100-144g-tp4-mlx-vllm-018) |
+|  | BF16 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000-64g-tp4-mlx-vllm-018) |
+|  | BF16 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-k100_ai-64g-tp8-mlx-vllm-018) |
+| [hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8](https://www.modelscope.cn/models/hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1100-96g-tp1-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1000-64g-tp4-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw100-64g-tp4-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-k100_ai-64g-tp4-mlx-vllm-0281) |
+|  | INT8 W8A8 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1100-144g-tp1-mlx-vllm-021) |
+|  | INT8 W8A8 | 0.21 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1000-64g-tp4-mlx-vllm-021) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1100-144g-tp4-mlx-vllm-018) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-quantizedw8a8-bw1000-64g-tp4-mlx-vllm-018) |
 
 ## 启动命令
 
-### Qwen2.5-VL-32B-Instruct BW1100 96G TP1 mlx 1x vLLM 0.28.1
+### Qwen2.5-VL-32B-Instruct BW1100 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -61,7 +61,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx 2x vLLM 0.28.1
+### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -79,7 +79,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-32B-Instruct BW100 64G TP2 mlx 2x vLLM 0.28.1
+### Qwen2.5-VL-32B-Instruct BW100 64G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -97,7 +97,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx 4x vLLM 0.28.1
+### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -112,7 +112,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-32B-Instruct BW1100 144G TP1 mlx 1x vLLM 0.21
+### Qwen2.5-VL-32B-Instruct BW1100 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
@@ -123,7 +123,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --kv-cache-dtype fp8_e4m3 \
     --attention-backend FLASH_ATTN_CUSTOM
 ```
-### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx 2x vLLM 0.21
+### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
@@ -132,7 +132,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --max-model-len 32768 \
     --attention-backend FLASH_ATTN_CUSTOM
 ```
-### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx 4x vLLM 0.21
+### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -147,7 +147,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --max-model-len 32768 \
     --attention-backend TRITON_ATTN
 ```
-### Qwen2.5-VL-32B-Instruct BW1100 144G TP1 mlx 1x vLLM 0.18
+### Qwen2.5-VL-32B-Instruct BW1100 144G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1
@@ -160,7 +160,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --allowed-local-media-path /path-to/VL_data/ \
 ```
 
-### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx 2x vLLM 0.18
+### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1
@@ -172,7 +172,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --allowed-local-media-path /path-to/VL_data/ \
 ```
 
-### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx 4x vLLM 0.18
+### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -182,7 +182,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --trust-remote-code \
     --allowed-local-media-path /path-to/VL_data/ \
 ```
-### Qwen2.5-VL-32B-Instruct BW1100 144G TP1 mlx 1x vLLM 0.18-hotfix
+### Qwen2.5-VL-32B-Instruct BW1100 144G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_PD_SPLIT=1
@@ -197,7 +197,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx 2x vLLM 0.18-hotfix
+### Qwen2.5-VL-32B-Instruct BW1000 64G TP2 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_PD_SPLIT=1
@@ -209,7 +209,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx 4x vLLM 0.18-hotfix
+### Qwen2.5-VL-32B-Instruct K100_AI 64G TP4 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -220,7 +220,7 @@ vllm serve Qwen/Qwen2.5-VL-32B-Instruct \
     --allowed-local-media-path /path-to/VL_data/ \
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1100 96G TP4 mlx 4x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct BW1100 96G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -239,7 +239,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1000 64G TP4 mlx 4x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct BW1000 64G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -259,7 +259,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
 ```
 
 
-### Qwen2.5-VL-72B-Instruct BW100 64G TP4 mlx 4x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct BW100 64G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -279,7 +279,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
 ```
 
 
-### Qwen2.5-VL-72B-Instruct K100_AI 64G TP8 mlx 8x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct K100_AI 64G TP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -295,7 +295,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1100 144G TP4 mlx 4x vLLM 0.21
+### Qwen2.5-VL-72B-Instruct BW1100 144G TP4 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
@@ -307,7 +307,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1000 64G TP4 mlx 4x vLLM 0.21
+### Qwen2.5-VL-72B-Instruct BW1000 64G TP4 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
@@ -318,7 +318,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen2.5-VL-72B-Instruct K100_AI 64G TP8 mlx 8x vLLM 0.21
+### Qwen2.5-VL-72B-Instruct K100_AI 64G TP8 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -335,7 +335,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --attention-backend TRITON_ATTN
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1100 144G TP4 mlx 4x vLLM 0.18
+### Qwen2.5-VL-72B-Instruct BW1100 144G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1
@@ -351,7 +351,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --max-model-len 32768
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1000 64G TP4 mlx 4x vLLM 0.18
+### Qwen2.5-VL-72B-Instruct BW1000 64G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1
@@ -366,7 +366,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --max-model-len 32768
 ```
 
-### Qwen2.5-VL-72B-Instruct K100_AI 64G TP8 mlx 8x vLLM 0.18
+### Qwen2.5-VL-72B-Instruct K100_AI 64G TP8 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1
@@ -381,7 +381,7 @@ vllm serve Qwen/Qwen2.5-VL-72B-Instruct \
   --max-model-len 32768
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1100 96G TP1 mlx 1x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1100 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -401,7 +401,7 @@ vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1000 64G TP4 mlx 4x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1000 64G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -421,7 +421,7 @@ vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW100 64G TP4 mlx 4x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW100 64G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -441,7 +441,7 @@ vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 K100_AI 64G TP4 mlx 4x vLLM 0.28.1
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 K100_AI 64G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -459,7 +459,7 @@ vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1100 144G TP1 mlx 1x vLLM 0.21
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1100 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
@@ -471,7 +471,7 @@ vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1000 64G TP4 mlx 4x vLLM 0.21
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1000 64G TP4 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
@@ -484,7 +484,7 @@ vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
 
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1100 144G TP4 mlx 4x vLLM 0.18
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1100 144G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1
@@ -498,7 +498,7 @@ vllm serve hygon/Qwen2.5-VL-72B-Instruct-quantized.w8a8 \
   --allowed-local-media-path
 ```
 
-### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1000 64G TP4 mlx 4x vLLM 0.18
+### Qwen2.5-VL-72B-Instruct-quantized.w8a8 BW1000 64G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1

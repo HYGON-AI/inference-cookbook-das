@@ -8,32 +8,32 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [ZhipuAI/GLM-5.1](https://www.modelscope.cn/models/ZhipuAI/GLM-5.1) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 32 | TP32 | mlx | [**`>_`**](#glm-51-bw1100-96g-tp32-mlx-32x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 32 | TP32 | mlx | [**`>_`**](#glm-51-bw1000-64g-tp32-mlx-32x-vllm-0281) |
-| [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8ep8-mlx-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-96g-tp8ep8-mlx-8x-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp16ep16-mlx-16x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-k100_ai-64g-tp16ep16-mlx-16x-vllm-0281) |
-|  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-8x-vllm-021) |
-|  | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp8-mlx-8x-vllm-021) |
-|  | INT4 W4A8 | 0.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-8x-vllm-018) |
-|  | INT4 W4A8 | 0.18 | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-pp2tp8-mlx-16x-vllm-018) |
-|  | INT4 W4A8 | 0.15| BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-8x-vllm-015) |
-| [hygon/GLM-5.1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-96g-pp2tp8ep8-mlx-16x-vllm-0281) |
-|  | FP8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-021) |
-|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-018) |
-|  | FP8 W8A8 | 0.15| BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-015) |
-| [hygon/GLM-5.1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8ep8-mlx-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-96g-pp2tp8ep8-mlx-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp32ep32-mlx-32x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-k100_ai-64g-tp32ep32-mlx-32x-vllm-0281) |
-|  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-021) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-018) |
-|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-ptp8ddp16ep16-mlx-24x-vllm-018) |
-|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp16-mlx-16x-vllm-018) |
-|  | INT8 W8A8 | 0.15 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-vllm-015) |
-|  | INT8 W8A8 | 0.15 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-ptp8ddp16ep16-mlx-24x-vllm-015) |
+| [ZhipuAI/GLM-5.1](https://www.modelscope.cn/models/ZhipuAI/GLM-5.1) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 32 | TP32 | mlx | [**`>_`**](#glm-51-bw1100-96g-tp32-mlx-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1000 | 64G | 32 | TP32 | mlx | [**`>_`**](#glm-51-bw1000-64g-tp32-mlx-vllm-0281) |
+| [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8ep8-mlx-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-96g-tp8ep8-mlx-vllm-0281) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp16ep16-mlx-vllm-0281) |
+|  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-k100_ai-64g-tp16ep16-mlx-vllm-0281) |
+|  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-vllm-021) |
+|  | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp8-mlx-vllm-021) |
+|  | INT4 W4A8 | 0.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-vllm-018) |
+|  | INT4 W4A8 | 0.18 | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-pp2tp8-mlx-vllm-018) |
+|  | INT4 W4A8 | 0.15| BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-vllm-015) |
+| [hygon/GLM-5.1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-96g-pp2tp8ep8-mlx-vllm-0281) |
+|  | FP8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-vllm-021) |
+|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-vllm-018) |
+|  | FP8 W8A8 | 0.15| BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-vllm-015) |
+| [hygon/GLM-5.1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-96g-pp2tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp32ep32-mlx-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-k100_ai-64g-tp32ep32-mlx-vllm-0281) |
+|  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-vllm-021) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-vllm-018) |
+|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-ptp8ddp16ep16-mlx-vllm-018) |
+|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp16-mlx-vllm-018) |
+|  | INT8 W8A8 | 0.15 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-vllm-015) |
+|  | INT8 W8A8 | 0.15 | BW1100 | 144G | 24 | TP8 + DP16EP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-ptp8ddp16ep16-mlx-vllm-015) |
 
 
 ### 0.28.1 平台支持说明
@@ -42,7 +42,7 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### GLM-5.1 BW1100 96G TP32 mlx 32x vLLM 0.28.1
+### GLM-5.1 BW1100 96G TP32 mlx vLLM 0.28.1
 
 总计 32 卡，4 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
 
@@ -166,7 +166,7 @@ vllm serve ZhipuAI/GLM-5.1 \
   --headless
 ```
 
-### GLM-5.1 BW1000 64G TP32 mlx 32x vLLM 0.28.1
+### GLM-5.1 BW1000 64G TP32 mlx vLLM 0.28.1
 
 总计 32 卡，4 个节点，每个节点 8 卡。各节点均需能够访问完整模型权重，并保持相同的软件环境。`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`；先在各节点设置这两个环境变量，再执行对应命令。API 请求发往 rank 0 节点。
 
@@ -274,7 +274,7 @@ vllm serve ZhipuAI/GLM-5.1 \
 ```
 
 
-### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8EP8 mlx 8x vLLM 0.28.1
+### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -302,7 +302,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --max-num-seqs 64
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 BW1100 96G TP8EP8 mlx 8x vLLM 0.28.1
+### GLM-5.1-Channel-INT4-w4a8 BW1100 96G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -330,7 +330,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --max-num-seqs 64
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP16EP16 mlx 16x vLLM 0.28.1
+### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP16EP16 mlx vLLM 0.28.1
 
 总计 16 卡，2 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
 
@@ -400,7 +400,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --headless
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 K100_AI 64G TP16EP16 mlx 16x vLLM 0.28.1
+### GLM-5.1-Channel-INT4-w4a8 K100_AI 64G TP16EP16 mlx vLLM 0.28.1
 
 总计 16 卡，2 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
 
@@ -470,7 +470,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --headless
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx 8x vLLM 0.21
+### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx vLLM 0.21
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -495,7 +495,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --reasoning-parser glm45
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP8 mlx 8x vLLM 0.21
+### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP8 mlx vLLM 0.21
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -520,7 +520,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --reasoning-parser glm45
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx 8x vLLM 0.18
+### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx vLLM 0.18
 
 以下示例为单节点部署。
 
@@ -546,7 +546,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
     --kv-cache-dtype fp8_ds_mla
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 BW1000 64G PP2TP8 mlx 16x vLLM 0.18
+### GLM-5.1-Channel-INT4-w4a8 BW1000 64G PP2TP8 mlx vLLM 0.18
 
 以下示例为双节点PP+MTP部署。
 
@@ -599,7 +599,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
     --headless
 ```
 
-### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx 8x vLLM 0.15
+### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx vLLM 0.15
 
 ```bash
 
@@ -639,7 +639,7 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
   --speculative_config '{"method": "mtp", "num_speculative_tokens": 2, "quantization": "slimquant_w4a8_marlin"}'
 ```
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x vLLM 0.28.1
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx vLLM 0.28.1
 
 ```bash
 vllm serve hygon/GLM-5.1-Channel-FP8-w8a8 \
@@ -657,7 +657,7 @@ vllm serve hygon/GLM-5.1-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 96G PP2TP8EP8 mlx 16x vLLM 0.28.1
+### GLM-5.1-Channel-FP8-w8a8 BW1100 96G PP2TP8EP8 mlx vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -728,7 +728,7 @@ vllm serve hygon/GLM-5.1-Channel-FP8-w8a8 \
   --headless
 ```
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x vLLM 0.21
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx vLLM 0.21
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -755,7 +755,7 @@ vllm serve hygon/GLM-5.1-Channel-FP8-w8a8 \
   --reasoning-parser glm45
 ```
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x vLLM 0.18
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx vLLM 0.18
 
 以下示例为单节点部署。
 
@@ -782,7 +782,7 @@ vllm serve hygon/GLM-5.1-Channel-FP8-w8a8 \
     --kv-cache-dtype fp8_ds_mla
 ```
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x vLLM 0.15
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx vLLM 0.15
 
 ```bash
 
@@ -820,7 +820,7 @@ vllm serve hygon/GLM-5.1-Channel-FP8-w8a8 \
   --speculative_config '{"method": "mtp", "num_speculative_tokens": 2, "quantization": "slimquant_marlin"}'
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8EP8 mlx 8x vLLM 0.28.1
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -848,7 +848,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 96G PP2TP8EP8 mlx 16x vLLM 0.28.1
+### GLM-5.1-Channel-INT8-w8a8 BW1100 96G PP2TP8EP8 mlx vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -919,7 +919,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --headless
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP32EP32 mlx 32x vLLM 0.28.1
+### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP32EP32 mlx vLLM 0.28.1
 
 总计 32 卡，4 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
 
@@ -1052,7 +1052,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --headless
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 K100_AI 64G TP32EP32 mlx 32x vLLM 0.28.1
+### GLM-5.1-Channel-INT8-w8a8 K100_AI 64G TP32EP32 mlx vLLM 0.28.1
 
 总计 32 卡，4 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
 
@@ -1181,7 +1181,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --headless
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x vLLM 0.21
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx vLLM 0.21
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -1208,7 +1208,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --reasoning-parser glm45
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x vLLM 0.18
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx vLLM 0.18
 
 以下示例为单节点部署。
 
@@ -1236,7 +1236,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
 ```
 
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G P:TP8·D:DP16EP16 mlx 24x vLLM 0.18
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G P:TP8·D:DP16EP16 mlx vLLM 0.18
 
 以下示例中 `13.13.3.21` 为 P 节点，`13.13.3.25` 为 D node 0，`13.13.3.28` 为 D node 1，实际部署时请根据实际情况修改。
 
@@ -1373,7 +1373,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer"}' \
   --hf-overrides '{"use_index_cache": true, "index_topk_freq": 4}'
 ```
-### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP16 mlx 16x vLLM 0.18
+### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP16 mlx vLLM 0.18
 
 以下示例为双节点部署，请根据实际情况修改 `<node1_ip>`。
 
@@ -1434,7 +1434,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
     --headless
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x vLLM 0.15
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx vLLM 0.15
 
 ```bash
 
@@ -1472,7 +1472,7 @@ vllm serve hygon/GLM-5.1-Channel-INT8-w8a8 \
   --speculative_config '{"method": "mtp", "num_speculative_tokens": 2, "quantization": "slimquant_marlin"}'
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G P:TP8·D:DP16EP16 mlx 24x vLLM 0.15
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G P:TP8·D:DP16EP16 mlx vLLM 0.15
 
 以下示例中 `10.16.1.36` 为 P 节点，也是代理节点，`10.16.1.42` 是 D node 0 的主节点，实际部署时请根据实际情况修改。
 

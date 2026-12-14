@@ -4,22 +4,22 @@
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/GLM-5.1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp16-mlx-16x-sglang-0518) |
-| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp16-mlx-16x-sglang-0512) |
-| [hygon/GLM-5.1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
-|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-cp8ep8-mlx-8x-sglang-0518) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-8x-sglang-0512) |
-|                                                                                                 | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-cp8ep8-mlx-8x-sglang-0512) |
-| [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-8x-sglang-0518) |
-|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp8-mlx-8x-sglang-0518) |
-| | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-8x-sglang-0512) |
-|                                                                                                 | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp8-mlx-8x-sglang-0512) |
+| [hygon/GLM-5.1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp16-mlx-sglang-0518) |
+| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1100-144g-tp8-mlx-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-51-channel-int8-w8a8-bw1000-64g-tp16-mlx-sglang-0512) |
+| [hygon/GLM-5.1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-sglang-0518) |
+|  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-cp8ep8-mlx-sglang-0518) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-tp8-mlx-sglang-0512) |
+|                                                                                                 | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#glm-51-channel-fp8-w8a8-bw1100-144g-cp8ep8-mlx-sglang-0512) |
+| [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-sglang-0518) |
+|  | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp8-mlx-sglang-0518) |
+| | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1100-144g-tp8-mlx-sglang-0512) |
+|                                                                                                 | INT4 W4A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-bw1000-64g-tp8-mlx-sglang-0512) |
 
 ## 启动命令
  
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.18
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -80,7 +80,7 @@ sglang serve \
   --mem-fraction-static 0.8
 ```
 
-### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP16 mlx 16x SGLang 0.5.18
+### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP16 mlx SGLang 0.5.18
 
 #### Node 0
 
@@ -186,7 +186,7 @@ sglang serve \
   --custom-all-reduce-backend native
 ~~~
 
-### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.12
+### GLM-5.1-Channel-INT8-w8a8 BW1100 144G TP8 mlx SGLang 0.5.12
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -236,7 +236,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP16 mlx 16x SGLang 0.5.12
+### GLM-5.1-Channel-INT8-w8a8 BW1000 64G TP16 mlx SGLang 0.5.12
 
 #### node 0
 
@@ -342,7 +342,7 @@ sglang serve \
   --port <port1>
 ~~~
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.18
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx SGLang 0.5.18
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -393,7 +393,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G CP8EP8 mlx 8x SGLang 0.5.18
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G CP8EP8 mlx SGLang 0.5.18
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -467,7 +467,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx 8x SGLang 0.5.12
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G TP8 mlx SGLang 0.5.12
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -517,7 +517,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-FP8-w8a8 BW1100 144G CP8EP8 mlx 8x SGLang 0.5.12
+### GLM-5.1-Channel-FP8-w8a8 BW1100 144G CP8EP8 mlx SGLang 0.5.12
 
 ~~~bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -590,7 +590,7 @@ sglang serve \
   --chunked-prefill-size 16384
 ~~~
 
-### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx 8x SGLang 0.5.18
+### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx SGLang 0.5.18
 
 ~~~bash
 export NCCL_IB_GID_INDEX=3
@@ -642,7 +642,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP8 mlx 8x SGLang 0.5.18
+### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP8 mlx SGLang 0.5.18
 
 ~~~bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -723,7 +723,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx 8x SGLang 0.5.12
+### GLM-5.1-Channel-INT4-w4a8 BW1100 144G TP8 mlx SGLang 0.5.12
 
 ~~~bash
 export NCCL_IB_GID_INDEX=3
@@ -776,7 +776,7 @@ sglang serve \
   --custom-all-reduce-backend aiter
 ~~~
 
-### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP8 mlx 8x SGLang 0.5.12
+### GLM-5.1-Channel-INT4-w4a8 BW1000 64G TP8 mlx SGLang 0.5.12
 
 ~~~bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1

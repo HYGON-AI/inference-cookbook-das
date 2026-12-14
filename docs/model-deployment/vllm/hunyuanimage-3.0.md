@@ -8,11 +8,11 @@ HunyuanImage-3.0 是腾讯混元推出的原生多模态文生图（Text-to-Imag
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Tencent-Hunyuan/HunyuanImage-3.0](https://www.modelscope.cn/models/Tencent-Hunyuan/HunyuanImage-3.0) | BF16 | 0.21 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#hunyuanimage-30-bw1100-144g-tp4-mlx-4x-vllm-omni-021) |
+| [Tencent-Hunyuan/HunyuanImage-3.0](https://www.modelscope.cn/models/Tencent-Hunyuan/HunyuanImage-3.0) | BF16 | 0.21 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#hunyuanimage-30-bw1100-144g-tp4-mlx-vllm-omni-021) |
 
 ## 启动命令
 
-### HunyuanImage-3.0 BW1100 144G TP4 mlx 4x vLLM-Omni 0.21
+### HunyuanImage-3.0 BW1100 144G TP4 mlx vLLM-Omni 0.21
 
 本章节的离线推理与在线推理均使用 DiT 单阶段部署配置 `hunyuan_image3_dit.yaml`（tensor_parallel_size=4，共 4 卡），完整内容见 [YAML 配置](#yaml-配置)，请先将其保存到启动命令的工作目录。
 

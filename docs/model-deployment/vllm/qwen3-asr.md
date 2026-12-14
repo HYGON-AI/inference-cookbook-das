@@ -12,26 +12,26 @@
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen3-ASR-0.6B-hf](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-0.6B-hf) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-bw1100-96g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-bw1000-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-k100_ai-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-bw1100-144g-tp1-mlx-1x-vllm-021) |
-| [Qwen/Qwen3-ASR-1.7B-hf](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-1.7B-hf) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-bw1100-96g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-bw1000-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-k100_ai-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-bw1100-144g-tp1-mlx-1x-vllm-021) |
-| [Qwen/Qwen3-ASR-0.6B](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-0.6B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-bw1100-96g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-bw1000-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-k100_ai-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-bw1100-144g-tp1-mlx-1x-vllm-021) |
-| [Qwen/Qwen3-ASR-1.7B](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-1.7B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-bw1100-96g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-bw1000-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-k100_ai-64g-tp1-mlx-1x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-bw1100-144g-tp1-mlx-1x-vllm-021) |
+| [Qwen/Qwen3-ASR-0.6B-hf](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-0.6B-hf) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-bw1100-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-bw1000-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-k100_ai-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-hf-bw1100-144g-tp1-mlx-vllm-021) |
+| [Qwen/Qwen3-ASR-1.7B-hf](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-1.7B-hf) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-bw1100-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-bw1000-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-k100_ai-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-hf-bw1100-144g-tp1-mlx-vllm-021) |
+| [Qwen/Qwen3-ASR-0.6B](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-0.6B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-bw1100-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-bw1000-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-k100_ai-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-06b-bw1100-144g-tp1-mlx-vllm-021) |
+| [Qwen/Qwen3-ASR-1.7B](https://www.modelscope.cn/models/Qwen/Qwen3-ASR-1.7B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-bw1100-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-bw1000-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-k100_ai-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-asr-17b-bw1100-144g-tp1-mlx-vllm-021) |
 
 ## 启动命令
 
-### Qwen3-ASR-0.6B-hf BW1100 96G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-0.6B-hf BW1100 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -45,7 +45,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B-hf \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-0.6B-hf BW1000 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-0.6B-hf BW1000 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -59,7 +59,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B-hf \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-0.6B-hf K100_AI 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-0.6B-hf K100_AI 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -74,7 +74,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B-hf \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-0.6B-hf BW1100 144G TP1 mlx 1x vLLM 0.21
+### Qwen3-ASR-0.6B-hf BW1100 144G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_ROCM_USE_AITER=1
@@ -89,7 +89,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B-hf \
   --max-num-batched-tokens 8192
 ```
 
-### Qwen3-ASR-1.7B-hf BW1100 96G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-1.7B-hf BW1100 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -104,7 +104,7 @@ vllm serve Qwen/Qwen3-ASR-1.7B-hf \
 ```
 
 
-### Qwen3-ASR-1.7B-hf BW1000 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-1.7B-hf BW1000 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -118,7 +118,7 @@ vllm serve Qwen/Qwen3-ASR-1.7B-hf \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-1.7B-hf K100_AI 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-1.7B-hf K100_AI 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -133,7 +133,7 @@ vllm serve Qwen/Qwen3-ASR-1.7B-hf \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-1.7B-hf BW1100 144G TP1 mlx 1x vLLM 0.21
+### Qwen3-ASR-1.7B-hf BW1100 144G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_ROCM_USE_AITER=1
@@ -148,7 +148,7 @@ vllm serve Qwen/Qwen3-ASR-1.7B-hf \
   --max-num-batched-tokens 8192
 ```
 
-### Qwen3-ASR-0.6B BW1100 96G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-0.6B BW1100 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -162,7 +162,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-0.6B BW1000 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-0.6B BW1000 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -176,7 +176,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-0.6B K100_AI 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-0.6B K100_AI 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -191,7 +191,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-0.6B BW1100 144G TP1 mlx 1x vLLM 0.21
+### Qwen3-ASR-0.6B BW1100 144G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_ROCM_USE_AITER=1
@@ -206,7 +206,7 @@ vllm serve Qwen/Qwen3-ASR-0.6B \
   --max-num-batched-tokens 8192
 ```
 
-### Qwen3-ASR-1.7B BW1100 96G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-1.7B BW1100 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -220,7 +220,7 @@ vllm serve Qwen/Qwen3-ASR-1.7B \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-1.7B BW1000 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-1.7B BW1000 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 
@@ -234,7 +234,7 @@ vllm serve Qwen/Qwen3-ASR-1.7B \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-1.7B K100_AI 64G TP1 mlx 1x vLLM 0.28.1
+### Qwen3-ASR-1.7B K100_AI 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -249,7 +249,7 @@ vllm serve Qwen/Qwen3-ASR-1.7B \
   --max-num-seqs 64
 ```
 
-### Qwen3-ASR-1.7B BW1100 144G TP1 mlx 1x vLLM 0.21
+### Qwen3-ASR-1.7B BW1100 144G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_ROCM_USE_AITER=1

@@ -8,14 +8,14 @@ Step-3.7-Flash 是 Step 系列大语言模型，本文档提供其在 vLLM 上�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bw1100-96g-tp8ep8-mlx-8x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bw1000-64g-tp8ep8-mlx-8x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-k100_ai-64g-tp8ep8-mlx-8x-vllm-0281) |
-| [hygon/Step-3.7-Flash-FP8-Channel](https://www.modelscope.cn/models/hygon/Step-3.7-Flash-FP8-Channel) | FP8 Channel | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#step-37-flash-fp8-channel-bw1100-144g-tp8-mlx-8x-vllm-021) |
+| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bw1100-96g-tp8ep8-mlx-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bw1000-64g-tp8ep8-mlx-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-k100_ai-64g-tp8ep8-mlx-vllm-0281) |
+| [hygon/Step-3.7-Flash-FP8-Channel](https://www.modelscope.cn/models/hygon/Step-3.7-Flash-FP8-Channel) | FP8 Channel | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#step-37-flash-fp8-channel-bw1100-144g-tp8-mlx-vllm-021) |
 
 ## 启动命令
 
-### Step-3.7-Flash BW1100 96G TP8EP8 mlx 8x vLLM 0.28.1
+### Step-3.7-Flash BW1100 96G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -37,7 +37,7 @@ vllm serve stepfun-ai/Step-3.7-Flash \
   --max-num-seqs 64
 ```
 
-### Step-3.7-Flash BW1000 64G TP8EP8 mlx 8x vLLM 0.28.1
+### Step-3.7-Flash BW1000 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -59,7 +59,7 @@ vllm serve stepfun-ai/Step-3.7-Flash \
   --max-num-seqs 64
 ```
 
-### Step-3.7-Flash K100_AI 64G TP8EP8 mlx 8x vLLM 0.28.1
+### Step-3.7-Flash K100_AI 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -80,7 +80,7 @@ vllm serve stepfun-ai/Step-3.7-Flash \
   --max-num-seqs 64
 ```
 
-### Step-3.7-Flash-FP8-Channel BW1100 144G TP8 mlx 8x vLLM 0.21
+### Step-3.7-Flash-FP8-Channel BW1100 144G TP8 mlx vLLM 0.21
 
 ```bash
 export GPU_MAX_HW_QUEUES=4
