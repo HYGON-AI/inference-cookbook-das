@@ -6,18 +6,18 @@ DeepSeek V3.2 是深度求索公司于 2025 年底发布的大语言模型，基
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | ---- | -------- | -------- |
-| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | 16 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100-16x-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100-8x-vllm-021) |
-|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100-8x-vllm-018) |
-| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1000-16x-vllm-021) |
-|  | INT8 W8A8 | 0.18.1 | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100-8x-vllm-0181) |
-|  | INT8 W8A8 | 0.15.1 | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100-8x-vllm-0151) |
+| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
+| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 16 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw110096g-mlx-tp-16x-vllm-0281) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-021) |
+|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-018) |
+| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw110096g-mlx-tp-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TPEP | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tpep-16x-vllm-0281) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TPEP | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-k100_ai64g-mlx-tpep-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw100064g-mlx-tp-16x-vllm-021) |
+|  | INT8 W8A8 | 0.18.1 | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-0181) |
+|  | INT8 W8A8 | 0.15.1 | BW1100 | mlx | 144G | TP | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100144g-mlx-tp-8x-vllm-0151) |
 
 
 ### 0.28.1 平台支持说明
@@ -26,7 +26,7 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100 16x vLLM 0.28.1
+### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP 16x vLLM 0.28.1
 
 两台节点使用相同的 `MASTER_ADDR` 和 `MASTER_PORT`。
 
@@ -87,7 +87,7 @@ vllm serve hygon/DeepSeek-V3.2-Channel-FP8-w8a8 \
   --port 8000
 ```
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.21
+### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.21
 
 ```bash
 vllm serve hygon/DeepSeek-V3.2-Channel-FP8-w8a8 \
@@ -112,7 +112,7 @@ vllm serve hygon/DeepSeek-V3.2-Channel-FP8-w8a8 \
   --reasoning-parser deepseek_v3
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100 16x vLLM 0.28.1
+### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100(96G) mlx TP 16x vLLM 0.28.1
 
 两台节点使用相同的 `MASTER_ADDR` 和 `MASTER_PORT`。
 
@@ -173,7 +173,7 @@ vllm serve hygon/DeepSeek-V3.2-Channel-INT8-w8a8 \
   --port 8000
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000 16x vLLM 0.28.1
+### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TPEP 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -238,7 +238,7 @@ vllm serve hygon/DeepSeek-V3.2-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB K100_AI 16x vLLM 0.28.1
+### DeepSeek-V3.2-Channel-INT8-w8a8 IFB K100_AI(64G) mlx TPEP 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -301,7 +301,7 @@ vllm serve hygon/DeepSeek-V3.2-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100 8x vLLM 0.21
+### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.21
 
 ```bash
 vllm serve hygon/DeepSeek-V3.2-Channel-INT8-w8a8 \
@@ -328,7 +328,7 @@ vllm serve hygon/DeepSeek-V3.2-Channel-INT8-w8a8 \
 
 ## 启动命令
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000 16x vLLM 0.21
+### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP 16x vLLM 0.21
 
 #### Node 0
 
@@ -375,7 +375,7 @@ vllm serve hygon/DeepSeek-V3.2-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100 8x vLLM 0.18.1
+### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.18.1
 
 ```bash
 export VLLM_HCU_USE_FLASHMLA=1
@@ -393,7 +393,7 @@ vllm serve --model hygon/DeepSeek-V3.2-Channel-INT8 \
     --speculative_config '{"method": "deepseek_mtp", "num_speculative_tokens": 3, "quantization": "slimquant_marlin"}'
 ```
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.18
+### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.18
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -447,7 +447,7 @@ curl http://localhost:8000/v1/chat/completions \
     }'
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100 8x vLLM 0.15.1
+### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP 8x vLLM 0.15.1
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7     

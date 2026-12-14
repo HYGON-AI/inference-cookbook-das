@@ -6,13 +6,13 @@ Kimi-K2 是月之暗面（Moonshot AI）推出的新一代大语言模型，以�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K2-Instruct](https://www.modelscope.cn/models/moonshotai/Kimi-K2-Instruct) | FP8 W8A8 | 0.15 | BW1100 | mlx | 144G | 16 | IFB | [**`>_`**](#kimi-k2-instruct-ifb-bw1100-16x-vllm-015) |
+| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
+| [moonshotai/Kimi-K2-Instruct](https://www.modelscope.cn/models/moonshotai/Kimi-K2-Instruct) | FP8 W8A8 | 0.15 | BW1100 | mlx | 144G | TP | 16 | IFB | [**`>_`**](#kimi-k2-instruct-ifb-bw1100144g-mlx-tp-16x-vllm-015) |
 
 ## 启动命令
 
-### Kimi-K2-Instruct IFB BW1100 16x vLLM 0.15
+### Kimi-K2-Instruct IFB BW1100(144G) mlx TP 16x vLLM 0.15
 
 ```bash
 export VLLM_USE_MODELSCOPE=1

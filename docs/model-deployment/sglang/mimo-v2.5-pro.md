@@ -6,15 +6,15 @@ MiMo-V2.5-Pro 是小米推出的大规模 MoE（混合专家）语言模型，�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | ---- | -------- | -------- |
-| [hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 16x | IFB | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-ifb-bw1100-16x-sglang-0518) |
-| | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | 16x | IFB | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-ifb-bw1100-16x-sglang-0512) |
-| | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | 32x | 1P1D | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-1p1d-bw1100-32x-sglang-0512) |
+| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
+| [hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TPDPEP | 16x | IFB | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpdpep-16x-sglang-0518) |
+| | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | TPDPEP | 16x | IFB | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-tpdpep-16x-sglang-0512) |
+| | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P:TPDPEP·D:TPDPEP | 32x | 1P1D | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-tpdpepd-tpdpep-32x-sglang-0512) |
 
 ## 启动命令
 
-### MiMo-V2.5-Pro-Channel-FP8-w8a8 IFB BW1100 16x SGLang 0.5.18
+### MiMo-V2.5-Pro-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPDPEP 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -120,7 +120,7 @@ sglang serve \
     --tool-call-parser mimo
 ```
 
-### MiMo-V2.5-Pro-Channel-FP8-w8a8 IFB BW1100 16x SGLang 0.5.12
+### MiMo-V2.5-Pro-Channel-FP8-w8a8 IFB BW1100(144G) mlx TPDPEP 16x SGLang 0.5.12
 
 双机部署（2 nodes），每机 8 卡，ep=16 跨双机，dp=2。
 
@@ -259,7 +259,7 @@ sglang serve \
     --numa-node 0 0 0 0 1 1 1 1
 ```
 
-### MiMo-V2.5-Pro-Channel-FP8-w8a8 1P1D BW1100 32x SGLang 0.5.12
+### MiMo-V2.5-Pro-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-TPDPEP·D-TPDPEP 32x SGLang 0.5.12
 
 四机部署：2 台 Prefill（P）节点 + 2 台 Decode（D）节点，每机 8 卡，ep=16 跨双机
 

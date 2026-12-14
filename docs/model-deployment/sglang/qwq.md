@@ -6,19 +6,19 @@ QwQ 是 Qwen 系列的推理模型。本页提供 QwQ-32B 在 HCU 平台上的 S
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | --- | ---- | -------- | -------- |
-| [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1000-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw100-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai-4x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100-2x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | 4 | IFB | [**`>_`**](#qwq-32b-ifb-bw1000-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai-4x-sglang-0512) |
+| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
+| [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw10064g-mlx-tp-2x-sglang-0518) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp-4x-sglang-0518) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP | 2 | IFB | [**`>_`**](#qwq-32b-ifb-bw1100144g-mlx-tp-2x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP | 4 | IFB | [**`>_`**](#qwq-32b-ifb-bw100064g-mlx-tp-4x-sglang-0512) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP | 4 | IFB | [**`>_`**](#qwq-32b-ifb-k100_ai64g-mlx-tp-4x-sglang-0512) |
 
 ## 启动命令
 
-### QwQ-32B IFB BW1100 2x SGLang 0.5.18
+### QwQ-32B IFB BW1100(144G) mlx TP 2x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_FUSED_SPLIT_QKV_RMS_ROTARY_EMBEDDING=1
@@ -36,7 +36,7 @@ sglang serve \
   --kv-cache-dtype fp8_e4m3
 ```
 
-### QwQ-32B IFB BW1000 2x SGLang 0.5.18
+### QwQ-32B IFB BW1000(64G) mlx TP 2x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_FUSED_SPLIT_QKV_RMS_ROTARY_EMBEDDING=1
@@ -53,7 +53,7 @@ sglang serve \
   --reasoning-parser deepseek-r1
 ```
 
-### QwQ-32B IFB BW100 2x SGLang 0.5.18
+### QwQ-32B IFB BW100(64G) mlx TP 2x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_FUSED_SPLIT_QKV_RMS_ROTARY_EMBEDDING=1
@@ -70,7 +70,7 @@ sglang serve \
   --reasoning-parser deepseek-r1
 ```
 
-### QwQ-32B IFB K100_AI 4x SGLang 0.5.18
+### QwQ-32B IFB K100_AI(64G) mlx TP 4x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_FUSED_SPLIT_QKV_RMS_ROTARY_EMBEDDING=1
@@ -88,7 +88,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### QwQ-32B IFB BW1100 2x SGLang 0.5.12
+### QwQ-32B IFB BW1100(144G) mlx TP 2x SGLang 0.5.12
 
 ```bash
 export SGLANG_USE_FUSED_SPLIT_QKV_RMS_ROTARY_EMBEDDING=1
@@ -106,7 +106,7 @@ sglang serve \
   --kv-cache-dtype fp8_e4m3
 ```
 
-### QwQ-32B IFB BW1000 4x SGLang 0.5.12
+### QwQ-32B IFB BW1000(64G) mlx TP 4x SGLang 0.5.12
 
 ```bash
 export SGLANG_USE_FUSED_SPLIT_QKV_RMS_ROTARY_EMBEDDING=1
@@ -123,7 +123,7 @@ sglang serve \
   --reasoning-parser deepseek-r1
 ```
 
-### QwQ-32B IFB K100_AI 4x SGLang 0.5.12
+### QwQ-32B IFB K100_AI(64G) mlx TP 4x SGLang 0.5.12
 
 ```bash
 export SGLANG_USE_FUSED_SPLIT_QKV_RMS_ROTARY_EMBEDDING=1

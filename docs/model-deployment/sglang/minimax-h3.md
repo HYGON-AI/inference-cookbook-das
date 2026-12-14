@@ -4,10 +4,10 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | mlx | 144G | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100-8x-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | mlx | 64G | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1000-8x-sglang-0518) |
+| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | mlx | 144G | SP | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw1100144g-mlx-sp-8x-sglang-0518) |
+|  | BF16 | 0.5.18 | BW1000 | mlx | 64G | TPSP | 8 | IFB（online） | [**`>_`**](#minimax-h3-ifb-t2vafl2va-bw100064g-mlx-tpsp-8x-sglang-0518) |
 
 
 ## 模型与场景
@@ -28,7 +28,7 @@
 
 ## 启动 Server
 
-### MiniMax-H3 IFB T2VA/FL2VA BW1100 8x SGLang 0.5.18
+### MiniMax-H3 IFB T2VA/FL2VA BW1100(144G) mlx SP 8x SGLang 0.5.18
 T2VA 与 FL2VA 可以共用 `fl2va` Server；切换到 Ref2VA 时需要以 `ref2va` 重新启动 Server。
 ```bash
 export OMP_NUM_THREADS=32
@@ -94,7 +94,7 @@ sglang serve \
   --output-path ./outputs/minimax-h3
 ```
 
-### MiniMax-H3 IFB T2VA/FL2VA BW1000 8x SGLang 0.5.18
+### MiniMax-H3 IFB T2VA/FL2VA BW1000(64G) mlx TPSP 8x SGLang 0.5.18
 T2VA 与 FL2VA 可以共用 `fl2va` Server；切换到 Ref2VA 时需要以 `ref2va` 重新启动 Server。
 
 ```bash
