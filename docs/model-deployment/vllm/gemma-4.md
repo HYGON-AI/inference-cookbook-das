@@ -12,7 +12,7 @@ Gemma-4-31B-it 是 Gemma 系列指令模型，本文档提供其在 vLLM 上的�
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-bf16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-bf16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-bf16-vllm-021-bw1000-64g-1x-tp2-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#gemma-4-31b-it-bf16-vllm-021-bw1000-64g-2x-tp2-mlx) |
 
 ## 启动命令
 
@@ -83,7 +83,7 @@ vllm serve hygon/gemma-4-31B-it \
   --limit-mm-per-prompt '{"image":1,"video":0}'
 ```
 
-### Gemma-4-31B-it BF16 vLLM 0.21 BW1000 64G 1x TP2 mlx
+### Gemma-4-31B-it BF16 vLLM 0.21 BW1000 64G 2x TP2 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
