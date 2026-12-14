@@ -890,12 +890,13 @@ sglang serve \
 
 将 [DeepEP 配置文件 `ep_config.json`](./configs/glm-5.3-flash/ep_config.json) 放置在 Prefill 容器可读取的目录，并将 `--deepep-config` 设为该文件在 Prefill 容器内的实际路径。
 
+将各启动命令中的 `<MODEL_PATH>` 替换为对应容器内的模型权重目录。
+
 #### Encoder
 
 在 Encoder 节点执行。
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
@@ -950,15 +951,18 @@ export SGLANG_ENCODER_MAX_CONCURRENT_VIDEO=4
 export SGLANG_ENCODER_GLM_VIDEO_DECODE_WORKERS=4
 export SGLANG_VLM_MAX_PATCHES_PER_VIT=10000
 export SGLANG_VLM_MAX_IMAGES_PER_VIT=40
+export MOONCAKE_PROTOCOL=rdma
 export SGLANG_MC_RDMA_POOL_MAX_MB=4096
 export SGLANG_MC_RDMA_POOL_MAX_BUFFERS=16
 export MC_TCP_ENABLE_CONNECTION_POOL=true
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export GLM_ENABLE_ENCODER_SESSION_ID_HEADER=1
 export HIP_VISIBLE_DEVICES="0"
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}
 export GPU_MAX_HW_QUEUES=3
 sglang serve \
-  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
+  --model-path "<MODEL_PATH>" \
   --tp-size 1 \
   --served-model-name glm-vlm-epd \
   --host 0.0.0.0 \
@@ -985,7 +989,6 @@ sglang serve \
 在 Prefill 节点设置 `E_HOST` 为 Encoder IP、`P_HOST` 为本机 IP。Encoder 就绪后执行。
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
@@ -1000,6 +1003,8 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export HSA_ENABLE_COREDUMP=1
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTENFENCE=1
@@ -1021,10 +1026,15 @@ export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
 export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=1
 export HIP_GRAPH_USE_CMD_CACHE=0
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export MC_GID_INDEX=0
 export NCCL_IB_GID_INDEX=0
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export ROCSHMEM_IB_GID_INDEX=0
 export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export ROCSHMEM_HEAP_SIZE=3173741824
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
 export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
@@ -1059,6 +1069,7 @@ export HSA_USE_SVM=0
 export ROCSHMEM_PRINT_TOPO=1
 export USE_DCU_CUSTOM_ALLREDUCE=0
 export SGLANG_NSA_FUSE_TOPK=1
+export SGLANG_USE_MODELSCOPE=1
 export SGLANG_ENABLE_HCU_CONCAT_MLA_ABSORB_Q=1
 export SGLANG_ENABLE_JIT_DEEPGEMM=1
 export SGLANG_DSA_KPOOL_LIGHTOP_TOPK=1
@@ -1069,8 +1080,7 @@ export SGLANG_DSA_ENABLE_MTP_PRECOMPUTE_METADATA=0
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 export SGLANG_TIMEOUT_KEEP_ALIVE=120
 sglang serve \
-  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
-  --served-model-name GLM-5.3-Flash-Channel-FP8-w8a8 \
+  --model-path "<MODEL_PATH>" \
   --trust-remote-code \
   --host "${P_HOST}" \
   --port 8080 \
@@ -1129,7 +1139,6 @@ sglang serve \
 在 Decode rank 0 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为本机 IP。与 rank 1 配对启动。
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
@@ -1144,11 +1153,15 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
 export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_DEEPGEMM_MOE=1
@@ -1167,6 +1180,7 @@ export SGLANG_NSA_FUSE_TOPK=1
 export ROCSHMEM_HEAP_SIZE=4737418240
 export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
 export MC_TE_FILTERS="${IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_MAX_NUM_CONTEXTS=96
 export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
 export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
@@ -1174,6 +1188,8 @@ export SGLANG_GET_LAST_LOC=1
 export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export ROCSHMEM_IB_GID_INDEX="${ROCSHMEM_IB_GID_INDEX:-0}"
+export MC_GID_INDEX=0
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=1
 export SGLANG_CREATE_EXTEND_AFTER_DECODE_SPEC_INFO=1
 export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
@@ -1237,7 +1253,7 @@ sglang serve \
   --nnodes 2 \
   --node-rank 0 \
   --dist-init-addr "${D0_HOST}:20000" \
-  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
+  --model-path "<MODEL_PATH>" \
   --trust-remote-code \
   --language-only \
   --encoder-urls "http://${E_HOST}:18080" \
@@ -1295,7 +1311,6 @@ sglang serve \
 在 Decode rank 1 节点设置 `E_HOST` 为 Encoder IP、`D0_HOST` 为 rank 0 IP、`D1_HOST` 为本机 IP。与 rank 0 配对启动。
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
@@ -1310,11 +1325,15 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
 export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="${IB_DEVICES}"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_DEEPGEMM_MOE=1
@@ -1333,6 +1352,7 @@ export SGLANG_NSA_FUSE_TOPK=1
 export ROCSHMEM_HEAP_SIZE=4737418240
 export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
 export MC_TE_FILTERS="${IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
 export ROCSHMEM_MAX_NUM_CONTEXTS=96
 export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
 export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
@@ -1340,6 +1360,8 @@ export SGLANG_GET_LAST_LOC=1
 export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export ROCSHMEM_IB_GID_INDEX="${ROCSHMEM_IB_GID_INDEX:-0}"
+export MC_GID_INDEX=0
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=1
 export SGLANG_CREATE_EXTEND_AFTER_DECODE_SPEC_INFO=1
 export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
@@ -1403,7 +1425,7 @@ sglang serve \
   --nnodes 2 \
   --node-rank 1 \
   --dist-init-addr "${D0_HOST}:20000" \
-  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
+  --model-path "<MODEL_PATH>" \
   --trust-remote-code \
   --language-only \
   --encoder-urls "http://${E_HOST}:18080" \
@@ -1477,12 +1499,6 @@ python3 -m sglang_router.launch_router \
   --worker-startup-timeout-secs 3600 \
   --disable-retries \
   --max-payload-size 536870912
-```
-
-```bash
-curl http://127.0.0.1:31025/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model": "GLM-5.3-Flash-Channel-FP8-w8a8", "messages": [{"role": "user", "content": "你好"}], "max_tokens": 128}'
 ```
 
 ## API 调用
