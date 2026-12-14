@@ -8,7 +8,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型系列，面向复杂推理�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | BF16 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1100-144g-tp2-mlx-2x-sglang-0518) |
+| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | BF16 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1100-144g-tp2-mlx-sglang-0518) |
 |  | BF16 | 0.5.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1000-64g-tp2-mlx-2x-sglang-0518) |
 |  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1100-144g-tp2-mlx-2x-sglang-0512) |
 |  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1000-64g-tp4-mlx-4x-sglang-0512) |
@@ -34,7 +34,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型系列，面向复杂推理�
 
 ## 启动命令
 
-### DeepSeek-R1-Distill-Qwen-32B BW1100 144G TP2 mlx 2x SGLang 0.5.18
+### DeepSeek-R1-Distill-Qwen-32B BW1100 144G TP2 mlx SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_TRITON_VLLM_FA=1
