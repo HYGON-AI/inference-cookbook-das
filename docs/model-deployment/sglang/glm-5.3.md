@@ -884,8 +884,6 @@ sglang serve \
 
 ### GLM-5.3-Flash-Channel-FP8-w8a8 PD BW1100 25x SGLang 0.5.18
 
-使用 BW1100（96G）和 mlx 网卡。Encoder 用 1 卡，Prefill 用 8 卡，Decode 两个节点各用 8 卡，Router 与 Prefill 同机。
-
 #### 部署准备
 
 在各角色的 Bash 会话中设置命令引用的节点地址，`E_HOST` 对应 Encoder，`P_HOST` 对应 Prefill，`D0_HOST` 和 `D1_HOST` 分别对应 Decode rank 0 和 rank 1。
