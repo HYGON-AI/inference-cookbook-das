@@ -10,9 +10,9 @@ Hy3 是由腾讯混元团队开发的一款拥有 2950 亿参数的混合专家�
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/Hy3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x8-96g-tp8-mlx-vllm-0281) |
 |  | FP8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x8-144g-tp8-mlx-vllm-021) |
-|  | FP8 W8A8 | 0.21 | BW1100(风冷) | 144G | 24 | TP8EP8+DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x24风冷-144g-tp8ep8dp16ep16-mlx-vllm-021) |
-|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x16超节点-144g-dp16ep16-mlx-vllm-021) |
-|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 32 | TP8EP8+DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x32超节点-144g-tp8ep8dp16ep16-2p1d-mlx-vllm-021) |
+|  | FP8 W8A8 | 0.21 | BW1100(风冷) | 144G | 24 | TP8EP8+DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x24-144g-tp8ep8dp16ep16-mlx-vllm-021) |
+|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x16-144g-dp16ep16-mlx-vllm-021) |
+|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 32 | TP8EP8+DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-bw1100x32-144g-tp8ep8dp16ep16-mlx-vllm-021) |
 | [hygon/Hy3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-bw1100x4-144g-tp4-mlx-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-bw1100x4-96g-tp4-mlx-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-bw1000x8-64g-tp8ep8-mlx-vllm-0281) |
@@ -72,7 +72,7 @@ vllm serve hygon/Hy3-Channel-FP8-w8a8 \
   --served-model-name hy3-fp8
 ```
 
-### Hy3-Channel-FP8-w8a8 BW1100x24(风冷) 144G TP8EP8+DP16EP16 mlx vLLM 0.21
+### Hy3-Channel-FP8-w8a8 BW1100x24 144G TP8EP8+DP16EP16 mlx vLLM 0.21
 
 P node 使用服务端口 `8010`，D node 0 和 D node 1 使用服务端口 `8011`。Proxy 使用服务端口 `8518`。
 
@@ -176,7 +176,7 @@ python3 mooncake_connector_proxy.py \
   --port 8518
 ```
 
-### Hy3-Channel-FP8-w8a8 BW1100x16(超节点) 144G DP16EP16 mlx vLLM 0.21
+### Hy3-Channel-FP8-w8a8 BW1100x16 144G DP16EP16 mlx vLLM 0.21
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
@@ -206,7 +206,7 @@ vllm serve hygon/Hy3-Channel-FP8-w8a8 \
 ```
 
 
-### Hy3-Channel-FP8-w8a8 BW1100x32(超节点) 144G TP8EP8+DP16EP16 (2P1D) mlx vLLM 0.21
+### Hy3-Channel-FP8-w8a8 BW1100x32 144G TP8EP8+DP16EP16 mlx vLLM 0.21
 
 P node 0 和 P node 1 分别使用服务端口 `8010` 和 `8011`。
 

@@ -18,7 +18,7 @@ MiMo-V2-Flash 是小米推出的大规模 MoE（混合专家）语言模型，�
 |  | INT8 W8A8 | [0.5.10](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-bw1000x8-64g-tp8-mlx-sglang-0510) |
 | [hygon/MiMo-V2-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 8 | TP4DP2 | mlx | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-bw1100x8-144g-tp4dp2-mlx-sglang-0518) |
 | | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP4DP2 | mlx | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-bw1100x8-144g-tp4dp2-mlx-sglang-0512) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 20x | TP4DP2+TP4 | mlx | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-bw1100x20-144g-tp4dp2tp4-2p05d-mlx-sglang-0512) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 20x | TP4DP2+TP4 | mlx | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-bw1100x20-144g-tp4dp2tp4-mlx-sglang-0512) |
 |  | FP8 W8A8 | [0.5.10](../docker_images.md) | BW1100 | 144G | 8 | TP4DP2 | mlx | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-bw1100x8-144g-tp4dp2-mlx-sglang-0510) |
 
 ## 启动命令
@@ -357,7 +357,7 @@ sglang serve \
   --speculative-eagle-topk 1 \
   --speculative-num-draft-tokens 4
 ```
-### MiMo-V2-Flash-Channel-FP8-w8a8 BW1100x20 144G TP4DP2+TP4 (2P0.5D) mlx SGLang 0.5.12
+### MiMo-V2-Flash-Channel-FP8-w8a8 BW1100x20 144G TP4DP2+TP4 mlx SGLang 0.5.12
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 

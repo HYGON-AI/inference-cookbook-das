@@ -36,7 +36,7 @@ DeepSeek-V4 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V4 
 | | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | PP2CP8EP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-bw1100x16-144g-pp2cp8ep8-mlx-sglang-0512) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-bw1100x16-144g-pp2tp8-mlx-sglang-0512) |
 |  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-bw1100x16-144g-dp16ep16-mlx-sglang-0512) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-bw1100x16-144g-dp16ep16-mtp314-mlx-sglang-0512) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-bw1100x16-144g-dp16ep16-mlx-sglang-0512-1) |
 |  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 32 | PP2CP8EP8+DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-bw1100x32-144g-pp2cp8ep8dp16ep16-mlx-sglang-0512) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 32 | PP2CP8EP8+DP16EP16 | shca | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-scalex40-3gx32-144g-pp2cp8ep8dp16ep16-shca-sglang-0512) |
 
@@ -3964,7 +3964,7 @@ sglang serve \
   --port <port1>
 ```
 
-### DeepSeek-V4-Pro-Channel-FP8-w8a8 BW1100x16 144G DP16EP16 (MTP314) mlx SGLang 0.5.12
+### DeepSeek-V4-Pro-Channel-FP8-w8a8 BW1100x16 144G DP16EP16 mlx SGLang 0.5.12
 
 #### Node 0
 
