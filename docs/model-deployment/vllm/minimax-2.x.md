@@ -16,15 +16,15 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8x | IFB | [**``>_``**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-vllm-021) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-vllm-021) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | PP2TP4 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-pp2tp4-8x-vllm-018) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP4PP2 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-tp4pp2-8x-vllm-018) |
 |  | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-vllm-018) |
 |  | INT8 W8A8 | [0.18](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-vllm-018) |
-|  | INT8 W8A8 | 0.15.1 | BW1100 | mlx | 144G | PP2TP4 | 8x | IFB | [**``>_``**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-pp2tp4-8x-vllm-0151) |
+|  | INT8 W8A8 | 0.15.1 | BW1100 | mlx | 144G | TP4PP2 | 8x | IFB | [**``>_``**](#minimax-m25-channel-int8-w8a8-ifb-bw1100144g-mlx-tp4pp2-8x-vllm-0151) |
 |  | INT8 W8A8 | 0.15.1 | BW1000 | mlx | 64G | TP8 | 8x | IFB | [**``>_``**](#minimax-m25-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-vllm-0151) |
 | [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8 | 8 | IFB | [**`>_`**](#minimax-m25-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8-8x-vllm-0281) |
 |  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8x | IFB | [**``>_``**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
 |  | FP8 W8A8 | 0.18.1 | BW1100 | mlx | 144G | TP8 | 8x | IFB | [**``>_``**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0181) |
-|  | FP8 W8A8 | 0.15.1 | BW1100 | mlx | 144G | PP2TP4 | 8x | IFB | [**``>_``**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-pp2tp4-8x-vllm-0151) |
+|  | FP8 W8A8 | 0.15.1 | BW1100 | mlx | 144G | TP4PP2 | 8x | IFB | [**``>_``**](#minimax-m25-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4pp2-8x-vllm-0151) |
 | [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#minimax-m27-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
 | [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#minimax-m25-bf16-ifb-bw100064g-mlx-tp8ep8-8x-vllm-0281) |
@@ -199,7 +199,7 @@ vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
     --reasoning-parser minimax_m2
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx PP2TP4 8x vLLM 0.18
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP4PP2 8x vLLM 0.18
 
 ```bash
 export NCCL_MIN_NCHANNELS=16
@@ -338,7 +338,7 @@ vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
   --disable-cascade-attn
 ```
 
-### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx PP2TP4 8x vLLM 0.15.1
+### MiniMax-M2.5-Channel-INT8-w8a8 IFB BW1100(144G) mlx TP4PP2 8x vLLM 0.15.1
 
 ```bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -500,7 +500,7 @@ vllm serve hygon/MiniMax-M2.5-Channel-FP8-w8a8 \
   -q slimquant_marlin
 ```
 
-### MiniMax-M2.5-Channel-FP8-w8a8 IFB BW1100(144G) mlx PP2TP4 8x vLLM 0.15.1
+### MiniMax-M2.5-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP4PP2 8x vLLM 0.15.1
 
 ```bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1

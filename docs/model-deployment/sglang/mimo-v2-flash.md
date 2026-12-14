@@ -8,22 +8,22 @@ MiMo-V2-Flash 是小米推出的大规模 MoE（混合专家）语言模型，�
 
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
-| [XiaomiMiMo/MiMo-V2-Flash](https://www.modelscope.cn/models/XiaomiMiMo/MiMo-V2-Flash) | BLOCK FP8 | 0.5.18 | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#mimo-v2-flash-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0518) |
-|  | BLOCK FP8 | [0.5.10](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#mimo-v2-flash-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0510) |
+| [XiaomiMiMo/MiMo-V2-Flash](https://www.modelscope.cn/models/XiaomiMiMo/MiMo-V2-Flash) | BLOCK FP8 | 0.5.18 | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#mimo-v2-flash-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0518) |
+|  | BLOCK FP8 | [0.5.10](../docker_images.md) | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#mimo-v2-flash-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0510) |
 | [hygon/MiMo-V2-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0518) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw10064g-mlx-tp8-8x-sglang-0518) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-sglang-0518) |
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0512) |
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp8-8x-sglang-0512) |
 |  | INT8 W8A8 | [0.5.10](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-ifb-bw100064g-mlx-tp8-8x-sglang-0510) |
-| [hygon/MiMo-V2-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0518) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0512) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4/TP4 | 20x | 2P0.5D | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-2p05d-bw1100144g-mlx-dp2tp4tp4-20x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.10](../docker_images.md) | BW1100 | mlx | 144G | DP2TP4 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp4-8x-sglang-0510) |
+| [hygon/MiMo-V2-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0518) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0512) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP4DP2/TP4 | 20x | 2P0.5D | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-2p05d-bw1100144g-mlx-tp4dp2tp4-20x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.10](../docker_images.md) | BW1100 | mlx | 144G | TP4DP2 | 8 | IFB | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp4dp2-8x-sglang-0510) |
 
 ## 启动命令
 
-### MiMo-V2-Flash IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.18
+### MiMo-V2-Flash IFB BW1100(144G) mlx TP4DP2 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -57,7 +57,7 @@ sglang serve \
   --disable-radix-cache
 ```
 
-### MiMo-V2-Flash IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.10
+### MiMo-V2-Flash IFB BW1100(144G) mlx TP4DP2 8x SGLang 0.5.10
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -295,7 +295,7 @@ sglang serve \
     --speculative-num-draft-tokens 4
 ```
 
-### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.18
+### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP4DP2 8x SGLang 0.5.18
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -329,7 +329,7 @@ sglang serve \
   --disable-radix-cache
 ```
 
-### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.12
+### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP4DP2 8x SGLang 0.5.12
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -357,7 +357,7 @@ sglang serve \
   --speculative-eagle-topk 1 \
   --speculative-num-draft-tokens 4
 ```
-### MiMo-V2-Flash-Channel-FP8-w8a8 2P0.5D BW1100(144G) mlx DP2TP4/TP4 20x SGLang 0.5.12
+### MiMo-V2-Flash-Channel-FP8-w8a8 2P0.5D BW1100(144G) mlx TP4DP2/TP4 20x SGLang 0.5.12
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -520,7 +520,7 @@ python3 -m sglang_router.launch_router \
     --port $port
 ```
 
-### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(144G) mlx DP2TP4 8x SGLang 0.5.10
+### MiMo-V2-Flash-Channel-FP8-w8a8 IFB BW1100(144G) mlx TP4DP2 8x SGLang 0.5.10
 
 ```bash
 export SGLANG_USE_LIGHTOP=1

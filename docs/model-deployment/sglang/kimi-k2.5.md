@@ -9,9 +9,9 @@ Kimi K2.5 是一个开源的原生多模态智能体模型，在 Kimi-K2-Base �
 | 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
 | [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0518) |
-|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8 | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0518) |
+|  | INT4 W4A16 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | TP8PP2 | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-tp8pp2-16x-sglang-0518) |
 |  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
-|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8 | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-pp2tp8-16x-sglang-0512) |
+|  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8PP2 | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-tp8pp2-16x-sglang-0512) |
 |  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0510) |
 |  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | P:TP8·D:TP8 | 16 | 1P1D | [**`>_`**](#kimi-k25-1p1d-bw1100144g-mlx-ptp8dtp8-16x-sglang-0510) |
 
@@ -59,7 +59,7 @@ sglang serve \
   --context-length 131072
 ```
 
-### Kimi-K2.5 IFB BW1000(64G) mlx PP2TP8 16x SGLang 0.5.18
+### Kimi-K2.5 IFB BW1000(64G) mlx TP8PP2 16x SGLang 0.5.18
 
 #### Node 0
 
@@ -192,7 +192,7 @@ sglang serve \
   --context-length 65536
 ```
 
-### Kimi-K2.5 IFB BW1000(64G) mlx PP2TP8 16x SGLang 0.5.12
+### Kimi-K2.5 IFB BW1000(64G) mlx TP8PP2 16x SGLang 0.5.12
 
 #### node 0
 

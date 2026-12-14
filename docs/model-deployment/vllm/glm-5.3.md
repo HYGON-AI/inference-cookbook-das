@@ -11,15 +11,15 @@
 | [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | DP8EP8 | 8 | IFB | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-ifb-bw110096g-mlx-dp8ep8-8x-vllm-0281) |
 | | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 96G | P:EP8PCP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-1p1d-bw110096g-mlx-pep8pcp8ddp8ep8-16x-vllm-0281) |
 | [hygon/GLM-5.3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8PP2EP8 | 16 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8pp2ep8-16x-vllm-0281) |
 | [hygon/GLM-5.3-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
 |  | INT4 W4A8 | 0.28.1 | K100_AI | mlx | 64G | TP8EP8 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-k100_ai64g-mlx-tp8ep8-8x-vllm-0281) |
 | [hygon/GLM-5.3-Channel-INT4-w4a16](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT4-w4a16) | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | BW1000 | mlx | 64G | DP2TP8EP16 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-bw100064g-mlx-dp2tp8ep16-16x-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | K100_AI | mlx | 64G | DP2TP8EP16 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-k100_ai64g-mlx-dp2tp8ep16-16x-vllm-0281) |
+|  | INT4 W4A16 | 0.28.1 | BW1000 | mlx | 64G | TP8DP2EP16 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-bw100064g-mlx-tp8dp2ep16-16x-vllm-0281) |
+|  | INT4 W4A16 | 0.28.1 | K100_AI | mlx | 64G | TP8DP2EP16 | 16 | IFB | [**`>_`**](#glm-53-channel-int4-w4a16-ifb-k100_ai64g-mlx-tp8dp2ep16-16x-vllm-0281) |
 | [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8PP2EP8 | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw110096g-mlx-tp8pp2ep8-16x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw100064g-mlx-tp16ep16-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
 
@@ -129,7 +129,7 @@ vllm serve hygon/GLM-5.3-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### GLM-5.3-Channel-FP8-w8a8 IFB BW1100(96G) mlx PP2TP8EP8 16x vLLM 0.28.1
+### GLM-5.3-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP8PP2EP8 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -349,7 +349,7 @@ vllm serve hygon/GLM-5.3-Channel-INT4-w4a16 \
   --max-num-seqs 64
 ```
 
-### GLM-5.3-Channel-INT4-w4a16 IFB BW1000(64G) mlx DP2TP8EP16 16x vLLM 0.28.1
+### GLM-5.3-Channel-INT4-w4a16 IFB BW1000(64G) mlx TP8DP2EP16 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 和 `DATA_PARALLEL_ADDRESS` 均填写 rank 0 节点地址，`MASTER_PORT` 和 `DATA_PARALLEL_RPC_PORT` 分别使用两个不同的可用端口。每个变量的取值须在所有节点保持一致。
 
@@ -431,7 +431,7 @@ vllm serve hygon/GLM-5.3-Channel-INT4-w4a16 \
   --headless
 ```
 
-### GLM-5.3-Channel-INT4-w4a16 IFB K100_AI(64G) mlx DP2TP8EP16 16x vLLM 0.28.1
+### GLM-5.3-Channel-INT4-w4a16 IFB K100_AI(64G) mlx TP8DP2EP16 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -525,7 +525,7 @@ vllm serve hygon/GLM-5.3-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### GLM-5.3-Channel-INT8-w8a8 IFB BW1100(96G) mlx PP2TP8EP8 16x vLLM 0.28.1
+### GLM-5.3-Channel-INT8-w8a8 IFB BW1100(96G) mlx TP8PP2EP8 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 

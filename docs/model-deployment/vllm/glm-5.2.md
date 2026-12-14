@@ -18,16 +18,16 @@ GLM-5.2 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 |  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
 |  | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw100064g-mlx-tp16-16x-vllm-021) |
 |  | INT4 W4A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
-|  | INT4 W4A8 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8 | 16 | PP2+TP8 | [**`>_`**](#glm-52-channel-int4-w4a8-pp2tp8-bw100064g-mlx-pp2tp8-16x-vllm-018) |
+|  | INT4 W4A8 | [0.18](../docker_images.md) | BW1000 | mlx | 64G | TP8PP2 | 16 | PP2+TP8 | [**`>_`**](#glm-52-channel-int4-w4a8-pp2tp8-bw100064g-mlx-tp8pp2-16x-vllm-018) |
 |  | INT4 W4A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int4-w4a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
 | [hygon/GLM-5.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8PP2EP8 | 16 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8pp2ep8-16x-vllm-0281) |
 |  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
 |  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | P:TP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#glm-52-channel-fp8-w8a8-1p1d-bw1100144g-mlx-ptp8ddp8ep8-16x-vllm-021) |
 |  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-018) |
 |  | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-015) |
 | [hygon/GLM-5.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.2-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | PP2TP8EP8 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw110096g-mlx-pp2tp8ep8-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8PP2EP8 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw110096g-mlx-tp8pp2ep8-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | BW1000 | mlx | 64G | TP32EP32 | 32 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw100064g-mlx-tp32ep32-32x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TP16EP16 | 16 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16ep16-16x-vllm-0281) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-52-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-021) |
@@ -699,7 +699,7 @@ vllm serve hygon/GLM-5.2-Channel-INT4-w4a8 \
     --kv-cache-dtype fp8_ds_mla
 ```
 
-### GLM-5.2-Channel-INT4-w4a8 PP2+TP8 BW1000(64G) mlx PP2TP8 16x vLLM 0.18
+### GLM-5.2-Channel-INT4-w4a8 PP2+TP8 BW1000(64G) mlx TP8PP2 16x vLLM 0.18
 
 以下示例为双节点PP+MTP部署。
 
@@ -817,7 +817,7 @@ vllm serve hygon/GLM-5.2-Channel-FP8-w8a8 \
 ```
 
 
-### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(96G) mlx PP2TP8EP8 16x vLLM 0.28.1
+### GLM-5.2-Channel-FP8-w8a8 IFB BW1100(96G) mlx TP8PP2EP8 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -1085,7 +1085,7 @@ vllm serve hygon/GLM-5.2-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### GLM-5.2-Channel-INT8-w8a8 IFB BW1100(96G) mlx PP2TP8EP8 16x vLLM 0.28.1
+### GLM-5.2-Channel-INT8-w8a8 IFB BW1100(96G) mlx TP8PP2EP8 16x vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 

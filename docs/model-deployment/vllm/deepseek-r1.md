@@ -67,7 +67,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 |                                                                                              | INT4 W4A8 | 0.18 | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-w4a8-v2_6-ifb-bw100064g-mlx-tp8-8x-vllm-018) |
 | [hygon/DeepSeek-R1-0528-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP16 | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw110096g-mlx-tp16-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | PP2TP8 | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw100064g-mlx-pp2tp8-16x-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP8PP2 | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-bw100064g-mlx-tp8pp2-16x-vllm-0281) |
 |  | INT8 W8A8 | 0.28.1 | K100_AI | mlx | 64G | TP16 | 16 | IFB | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-ifb-k100_ai64g-mlx-tp16-16x-vllm-0281) |
 | [hygon/DeepSeek-R1-0528-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-W4A8-V2) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw110096g-mlx-tp8-8x-vllm-0281) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | mlx | 64G | TP8 | 8 | IFB | [**`>_`**](#deepseek-r1-0528-w4a8-v2-ifb-bw100064g-mlx-tp8-8x-vllm-0281) |
@@ -1752,7 +1752,7 @@ vllm serve hygon/DeepSeek-R1-0528-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-R1-0528-Channel-INT8-w8a8 IFB BW1000(64G) mlx PP2TP8 16x vLLM 0.28.1
+### DeepSeek-R1-0528-Channel-INT8-w8a8 IFB BW1000(64G) mlx TP8PP2 16x vLLM 0.28.1
 
 总计 16 卡，2 个节点，每个节点 8 卡，采用 PP2×TP8（流水线并行 2、张量并行 8）。在各节点分别设置 `MASTER_ADDR` 和 `MASTER_PORT` 后执行对应命令；`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`。rank 0 提供 API，rank 1 使用 `--headless`。
 
