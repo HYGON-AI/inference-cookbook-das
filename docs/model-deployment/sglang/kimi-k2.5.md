@@ -13,7 +13,7 @@ Kimi K2.5 是一个开源的原生多模态智能体模型，在 Kimi-K2-Base �
 |  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0512) |
 |  | INT4 W4A16 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | TP8PP2 | 16 | IFB | [**`>_`**](#kimi-k25-ifb-bw100064g-mlx-tp8pp2-16x-sglang-0512) |
 |  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#kimi-k25-ifb-bw1100144g-mlx-tp8-8x-sglang-0510) |
-|  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | P-TP8·D-TP8 | 16 | 1P1D | [**`>_`**](#kimi-k25-1p1d-bw1100144g-mlx-p-tp8d-tp8-16x-sglang-0510) |
+|  | INT4 W4A16 | 0.5.10 | BW1100 | mlx | 144G | P:TP8·D:TP8 | 16 | 1P1D | [**`>_`**](#kimi-k25-1p1d-bw1100144g-mlx-ptp8dtp8-16x-sglang-0510) |
 
 ## 启动命令
 
@@ -326,7 +326,7 @@ python3 -m sglang.launch_server \
   --context-length 65536
 ```
 
-### Kimi-K2.5 1P1D BW1100(144G) mlx P-TP8·D-TP8 16x SGLang 0.5.10
+### Kimi-K2.5 1P1D BW1100(144G) mlx P:TP8·D:TP8 16x SGLang 0.5.10
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 

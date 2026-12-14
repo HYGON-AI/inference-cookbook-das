@@ -9,7 +9,7 @@
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 网卡类型 | 硬件显存 | 并行配置 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | --- | --- | ---- | -------- | -------- |
 | [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | DP8EP8 | 8 | IFB | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-ifb-bw110096g-mlx-dp8ep8-8x-vllm-0281) |
-| | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 96G | P-EP8PCP8·D-DP8EP8 | 16 | 1P1D | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-1p1d-bw110096g-mlx-p-ep8pcp8d-dp8ep8-16x-vllm-0281) |
+| | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 96G | P:EP8PCP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-1p1d-bw110096g-mlx-pep8pcp8ddp8ep8-16x-vllm-0281) |
 | [hygon/GLM-5.3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | mlx | 144G | TP8 | 8 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8-8x-vllm-0281) |
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8PP2 | 16 | IFB | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw110096g-mlx-tp8ep8pp2-16x-vllm-0281) |
 | [hygon/GLM-5.3-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | mlx | 96G | TP8EP8 | 8 | IFB | [**`>_`**](#glm-53-channel-int4-w4a8-ifb-bw110096g-mlx-tp8ep8-8x-vllm-0281) |
@@ -55,7 +55,7 @@ vllm serve hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --compilation-config '{"cudagraph_mode":"FULL_AND_PIECEWISE"}'
 ```
 
-### GLM-5.3-Flash-Channel-FP8-w8a8 1P1D BW1100(96G) mlx P-EP8PCP8·D-DP8EP8 16x vLLM 0.28.1
+### GLM-5.3-Flash-Channel-FP8-w8a8 1P1D BW1100(96G) mlx P:EP8PCP8·D:DP8EP8 16x vLLM 0.28.1
 
 #### P node
 
