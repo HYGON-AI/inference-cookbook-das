@@ -5,7 +5,7 @@
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-pd分离-bw1000x48-64g-pp2cp8ep8dcp4dp8ep16-sglang-0518) |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-pd分离-bw1000x48-64g-pp2cp8ep8dcp4dp8ep16-sglang-0518-1) |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-pd分离-bw1000x48-64g-pp2cp8ep8dcp4dp8ep16-hicache-sglang-0518) |
 
 ## 启动命令
 
@@ -1314,7 +1314,7 @@ sglang serve \
 python -m sglang_router.launch_router     --pd-disaggregation     --policy round_robin     --host 0.0.0.0     --port 8000     --prefill http://<P_node_ip>:30000     --decode http://<D_node_ip>:30001
 ```
 
-### Hy4-preview-Channel-INT4-w4a8 PD分离 BW1000x48 64G PP2CP8EP8+DCP4DP8EP16 SGLang 0.5.18
+### Hy4-preview-Channel-INT4-w4a8 PD分离 BW1000x48 64G PP2CP8EP8+DCP4DP8EP16 (HiCache) SGLang 0.5.18
 
 > 占位符说明：`<node0_ip>` / `<node1_ip>` … 请替换为该集群对应节点的实际内网 IP；`--dist-init-addr` 中的地址指向 0 号节点。Router 中的 `<P_node_ip>` / `<D_node_ip>` 分别替换为 P1、D1 节点 IP。
 
