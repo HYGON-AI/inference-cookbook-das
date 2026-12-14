@@ -8,14 +8,14 @@
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1100-144g-tp8-mlx-vllm-0281) |
-|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1100-96g-tp8-mlx-vllm-0281) |
-|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k27-code-bw1000-64g-tp16ep16-mlx-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k27-code-k100_ai-64g-tp16ep16-mlx-vllm-0281) |
+| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1100x8-144g-tp8-mlx-vllm-0281) |
+|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-bw1100x8-96g-tp8-mlx-vllm-0281) |
+|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k27-code-bw1000x16-64g-tp16ep16-mlx-vllm-0281) |
+|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k27-code-k100_aix16-64g-tp16ep16-mlx-vllm-0281) |
 
 ## 启动命令
 
-### Kimi-K2.7-Code BW1100 144G TP8 mlx vLLM 0.28.1
+### Kimi-K2.7-Code BW1100x8 144G TP8 mlx vLLM 0.28.1
 
 ```bash
 vllm serve moonshotai/Kimi-K2.7-Code \
@@ -32,7 +32,7 @@ vllm serve moonshotai/Kimi-K2.7-Code \
   --max-num-seqs 64
 ```
 
-### Kimi-K2.7-Code BW1100 96G TP8 mlx vLLM 0.28.1
+### Kimi-K2.7-Code BW1100x8 96G TP8 mlx vLLM 0.28.1
 
 ```bash
 vllm serve moonshotai/Kimi-K2.7-Code \
@@ -50,7 +50,7 @@ vllm serve moonshotai/Kimi-K2.7-Code \
   --gpu-memory-utilization 0.92
 ```
 
-### Kimi-K2.7-Code BW1000 64G TP16EP16 mlx vLLM 0.28.1
+### Kimi-K2.7-Code BW1000x16 64G TP16EP16 mlx vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -121,7 +121,7 @@ vllm serve moonshotai/Kimi-K2.7-Code \
   --headless
 ```
 
-### Kimi-K2.7-Code K100_AI 64G TP16EP16 mlx vLLM 0.28.1
+### Kimi-K2.7-Code K100_AIx16 64G TP16EP16 mlx vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 

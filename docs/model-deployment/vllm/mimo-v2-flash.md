@@ -8,17 +8,17 @@
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/MiMo-V2-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-bw1100-96g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-bw1000-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-bw100-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-k100_ai-64g-tp8ep8-mlx-vllm-0281) |
-| [hygon/MiMo-V2-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-bw1100-96g-tp8-mlx-vllm-0281) |
+| [hygon/MiMo-V2-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-bw1100x8-96g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-bw1000x8-64g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-bw100x8-64g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-int8-w8a8-k100_aix8-64g-tp8ep8-mlx-vllm-0281) |
+| [hygon/MiMo-V2-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#mimo-v2-flash-channel-fp8-w8a8-bw1100x8-96g-tp8-mlx-vllm-0281) |
 
 第二批平台支持：BW1000 不支持以下 FP8 权重模型，仅提供 BW1100 命令：`hygon/MiMo-V2-Flash-Channel-FP8-w8a8`。
 
 ## 启动命令
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 BW1100 96G TP8EP8 mlx vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 BW1100x8 96G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -41,7 +41,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 BW1000 64G TP8EP8 mlx vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 BW1000x8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -65,7 +65,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 BW100 64G TP8EP8 mlx vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 BW100x8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -89,7 +89,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-INT8-w8a8 K100_AI 64G TP8EP8 mlx vLLM 0.28.1
+### MiMo-V2-Flash-Channel-INT8-w8a8 K100_AIx8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -112,7 +112,7 @@ vllm serve hygon/MiMo-V2-Flash-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### MiMo-V2-Flash-Channel-FP8-w8a8 BW1100 96G TP8 mlx vLLM 0.28.1
+### MiMo-V2-Flash-Channel-FP8-w8a8 BW1100x8 96G TP8 mlx vLLM 0.28.1
 
 ```bash
 

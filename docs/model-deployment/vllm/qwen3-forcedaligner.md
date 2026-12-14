@@ -12,12 +12,12 @@
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen3-ForcedAligner-0.6B](https://www.modelscope.cn/models/Qwen/Qwen3-ForcedAligner-0.6B) | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-forcedaligner-06b-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-forcedaligner-06b-bw1100-144g-tp1-mlx-vllm-021) |
+| [Qwen/Qwen3-ForcedAligner-0.6B](https://www.modelscope.cn/models/Qwen/Qwen3-ForcedAligner-0.6B) | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-forcedaligner-06b-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-forcedaligner-06b-bw1100x1-144g-tp1-mlx-vllm-021) |
 
 ## 启动命令
 
-### Qwen3-ForcedAligner-0.6B BW1100 96G TP1 mlx vLLM 0.28.1
+### Qwen3-ForcedAligner-0.6B BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 pooling token classification 对齐任务，保留模型架构覆盖；原配置仅完成服务启动验证，对齐推理与精度仍需验证。
 
@@ -36,7 +36,7 @@ vllm serve Qwen/Qwen3-ForcedAligner-0.6B \
 ```
 
 
-### Qwen3-ForcedAligner-0.6B BW1100 144G TP1 mlx vLLM 0.21
+### Qwen3-ForcedAligner-0.6B BW1100x1 144G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_ROCM_USE_AITER=1

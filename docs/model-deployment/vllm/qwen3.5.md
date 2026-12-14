@@ -8,136 +8,136 @@ Qwen3.5 是 Qwen3 系列的增强版本，在推理能力、代码生成、多�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen3.5-0.8B](https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-bw1000-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-bw100-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-k100_ai-64g-tp1-mlx-vllm-0281) |
-| [Qwen/Qwen3.5-4B](https://www.modelscope.cn/models/Qwen/Qwen3.5-4B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw100-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_ai-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100-144g-tp1-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000-64g-tp1-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_ai-64g-tp1-mlx-vllm-021) |
-|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100-144g-tp1-mlx-vllm-018) |
-|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000-64g-tp1-mlx-vllm-018) |
-|  | BF16 | 0.18 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_ai-64g-tp1-mlx-vllm-018) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100-144g-tp1-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000-64g-tp1-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_ai-64g-tp1-mlx-vllm-018-hotfix) |
-| [Qwen/Qwen3.5-9B](https://www.modelscope.cn/models/Qwen/Qwen3.5-9B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw100-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_ai-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100-144g-tp1-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000-64g-tp1-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_ai-64g-tp1-mlx-vllm-021) |
-|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100-144g-tp1-mlx-vllm-018) |
-|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000-64g-tp1-mlx-vllm-018) |
-|  | BF16 | 0.18 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_ai-64g-tp1-mlx-vllm-018) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100-144g-tp1-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000-64g-tp1-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_ai-64g-tp1-mlx-vllm-018-hotfix) |
-| [Qwen/Qwen3.5-27B](https://www.modelscope.cn/models/Qwen/Qwen3.5-27B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000-64g-tp2-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw100-64g-tp2-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_ai-64g-tp2-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100-144g-tp1-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000-64g-tp2-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_ai-64g-tp2-mlx-vllm-021) |
-|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100-144g-tp1-mlx-vllm-018) |
-|  | BF16 | 0.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000-64g-tp2-mlx-vllm-018) |
-|  | BF16 | 0.18 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_ai-64g-tp2-mlx-vllm-018) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100-144g-tp1-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000-64g-tp2-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_ai-64g-tp2-mlx-vllm-018-hotfix) |
-| [hygon/Qwen3.5-27B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.5-27B-Channel-FP8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-channel-fp8-bw1100-96g-tp2-mlx-vllm-0281) |
-| [Qwen/Qwen3.5-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen3.5-35B-A3B) | BF16 | 0.28.1 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100-144g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100-96g-tp2-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000-64g-tp2ep2-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw100-64g-tp2ep2-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_ai-64g-tp2ep2-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100-144g-tp1-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000-64g-tp2-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_ai-64g-tp2-mlx-vllm-021) |
-|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100-144g-tp1-mlx-vllm-018) |
-|  | BF16 | 0.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000-64g-tp2-mlx-vllm-018) |
-|  | BF16 | 0.18 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_ai-64g-tp2-mlx-vllm-018) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100-144g-tp1-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000-64g-tp2-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_ai-64g-tp2-mlx-vllm-018-hotfix) |
-| [hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000-64g-tp1-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw100-64g-tp1-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp1-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100-144g-tp1-mlx-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000-64g-tp1-mlx-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp1-mlx-vllm-021) |
-|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100-144g-tp1-mlx-vllm-018) |
-|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000-64g-tp1-mlx-vllm-018) |
-|  | INT8 W8A8 | 0.18 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp1-mlx-vllm-018) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100-144g-tp1-mlx-vllm-018-hotfix) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000-64g-tp1-mlx-vllm-018-hotfix) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_ai-64g-tp1-mlx-vllm-018-hotfix) |
-| [hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp1-mlx-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100-96g-tp2-mlx-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp1-mlx-vllm-021) |
-|  | FP8 W8A8 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp1-mlx-vllm-018) |
-|  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100-144g-tp1-mlx-vllm-018-hotfix) |
-| [Qwen/Qwen3.5-122B-A10B](https://www.modelscope.cn/models/Qwen/Qwen3.5-122B-A10B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100-96g-tp4ep4-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000-64g-tp8ep8-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw100-64g-tp8ep8-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_ai-64g-tp8ep8-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100-144g-tp4-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000-64g-tp8-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_ai-64g-tp8-mlx-vllm-021) |
-|  | BF16 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100-144g-tp4-mlx-vllm-018) |
-|  | BF16 | [0.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000-64g-tp8-mlx-vllm-018) |
-|  | BF16 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_ai-64g-tp8-mlx-vllm-018) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100-144g-tp4-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000-64g-tp8-mlx-vllm-018-hotfix) |
-|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_ai-64g-tp8-mlx-vllm-018-hotfix) |
-| [hygon/Qwen3.5-122B-A10B-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-122B-A10B-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100-96g-tp2ep2-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000-64g-tp4ep4-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw100-64g-tp4ep4-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_ai-64g-tp4ep4-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100-144g-tp2-mlx-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000-64g-tp4-mlx-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_ai-64g-tp4-mlx-vllm-021) |
-|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100-144g-tp2-mlx-vllm-018) |
-|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000-64g-tp4-mlx-vllm-018) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_ai-64g-tp4-mlx-vllm-018) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100-144g-tp2-mlx-vllm-018-hotfix) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000-64g-tp4-mlx-vllm-018-hotfix) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_ai-64g-tp4-mlx-vllm-018-hotfix) |
-| [hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100-96g-tp4-mlx-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100-144g-tp4-mlx-vllm-021) |
-|  | FP8 W8A8 | 0.18 | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100-144g-tp4-mlx-vllm-018) |
-|  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100-144g-tp4-mlx-vllm-018-hotfix) |
-| [Qwen/Qwen3.5-397B-A17B](https://www.modelscope.cn/models/Qwen/Qwen3.5-397B-A17B) | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1100-144g-tp8-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1100-96g-tp16-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1000-64g-tp16-mlx-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-k100_ai-64g-tp16-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1100-144g-tp8-mlx-vllm-021) |
-|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1000-64g-tp16-mlx-vllm-021) |
-| [hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw1100-96g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw1000-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw100-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-k100_ai-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1100-144g-tp8-mlx-vllm-021) |
-|  | INT8 W8A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1000-64g-tp8-mlx-vllm-021) |
-|  | INT8 W8A8 | 0.21 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-k100_ai-64g-tp8-mlx-vllm-021) |
-|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1000-64g-tp8-mlx-vllm-018) |
-|  | INT8 W8A8 | 0.18 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-k100_ai-64g-tp8-mlx-vllm-018) |
-|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1100-144g-tp8-mlx-vllm-018) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1100-144g-tp8-mlx-vllm-018-hotfix) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1000-64g-tp8-mlx-vllm-018-hotfix) |
-|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-k100_ai-64g-tp8-mlx-vllm-018-hotfix) |
-| [hygon/Qwen3.5-397B-A17B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-FP8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-144g-tp4-mlx-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-96g-tp8-mlx-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-144g-tp4-mlx-vllm-021) |
-|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-144g-tp4-mlx-vllm-018) |
-|  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100-144g-tp4-mlx-vllm-018-hotfix) |
+| [Qwen/Qwen3.5-0.8B](https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-bw1000x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-bw100x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-08b-k100_aix1-64g-tp1-mlx-vllm-0281) |
+| [Qwen/Qwen3.5-4B](https://www.modelscope.cn/models/Qwen/Qwen3.5-4B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw100x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_aix1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100x1-144g-tp1-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000x1-64g-tp1-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_aix1-64g-tp1-mlx-vllm-021) |
+|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100x1-144g-tp1-mlx-vllm-018) |
+|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000x1-64g-tp1-mlx-vllm-018) |
+|  | BF16 | 0.18 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_aix1-64g-tp1-mlx-vllm-018) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1100x1-144g-tp1-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-bw1000x1-64g-tp1-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-4b-k100_aix1-64g-tp1-mlx-vllm-018-hotfix) |
+| [Qwen/Qwen3.5-9B](https://www.modelscope.cn/models/Qwen/Qwen3.5-9B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw100x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_aix1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100x1-144g-tp1-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000x1-64g-tp1-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_aix1-64g-tp1-mlx-vllm-021) |
+|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100x1-144g-tp1-mlx-vllm-018) |
+|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000x1-64g-tp1-mlx-vllm-018) |
+|  | BF16 | 0.18 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_aix1-64g-tp1-mlx-vllm-018) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1100x1-144g-tp1-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-bw1000x1-64g-tp1-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-9b-k100_aix1-64g-tp1-mlx-vllm-018-hotfix) |
+| [Qwen/Qwen3.5-27B](https://www.modelscope.cn/models/Qwen/Qwen3.5-27B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000x2-64g-tp2-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw100x2-64g-tp2-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_aix2-64g-tp2-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100x1-144g-tp1-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000x2-64g-tp2-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_aix2-64g-tp2-mlx-vllm-021) |
+|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100x1-144g-tp1-mlx-vllm-018) |
+|  | BF16 | 0.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000x2-64g-tp2-mlx-vllm-018) |
+|  | BF16 | 0.18 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_aix2-64g-tp2-mlx-vllm-018) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-27b-bw1100x1-144g-tp1-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-bw1000x2-64g-tp2-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-k100_aix2-64g-tp2-mlx-vllm-018-hotfix) |
+| [hygon/Qwen3.5-27B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.5-27B-Channel-FP8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#qwen35-27b-channel-fp8-bw1100x2-96g-tp2-mlx-vllm-0281) |
+| [Qwen/Qwen3.5-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen3.5-35B-A3B) | BF16 | 0.28.1 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100x1-144g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100x2-96g-tp2-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000x2-64g-tp2ep2-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw100x2-64g-tp2ep2-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_aix2-64g-tp2ep2-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100x1-144g-tp1-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000x2-64g-tp2-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_aix2-64g-tp2-mlx-vllm-021) |
+|  | BF16 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100x1-144g-tp1-mlx-vllm-018) |
+|  | BF16 | 0.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000x2-64g-tp2-mlx-vllm-018) |
+|  | BF16 | 0.18 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_aix2-64g-tp2-mlx-vllm-018) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1100x1-144g-tp1-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-bw1000x2-64g-tp2-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-k100_aix2-64g-tp2-mlx-vllm-018-hotfix) |
+| [hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000x1-64g-tp1-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw100x1-64g-tp1-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_aix1-64g-tp1-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100x1-144g-tp1-mlx-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000x1-64g-tp1-mlx-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_aix1-64g-tp1-mlx-vllm-021) |
+|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100x1-144g-tp1-mlx-vllm-018) |
+|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000x1-64g-tp1-mlx-vllm-018) |
+|  | INT8 W8A8 | 0.18 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_aix1-64g-tp1-mlx-vllm-018) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1100x1-144g-tp1-mlx-vllm-018-hotfix) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-bw1000x1-64g-tp1-mlx-vllm-018-hotfix) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-int8-w8a8-k100_aix1-64g-tp1-mlx-vllm-018-hotfix) |
+| [hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100x1-144g-tp1-mlx-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100x2-96g-tp2-mlx-vllm-0281) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100x1-144g-tp1-mlx-vllm-021) |
+|  | FP8 W8A8 | 0.18 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100x1-144g-tp1-mlx-vllm-018) |
+|  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen35-35b-a3b-channel-fp8-w8a8-bw1100x1-144g-tp1-mlx-vllm-018-hotfix) |
+| [Qwen/Qwen3.5-122B-A10B](https://www.modelscope.cn/models/Qwen/Qwen3.5-122B-A10B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100x4-96g-tp4ep4-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000x8-64g-tp8ep8-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw100x8-64g-tp8ep8-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_aix8-64g-tp8ep8-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100x4-144g-tp4-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000x8-64g-tp8-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_aix8-64g-tp8-mlx-vllm-021) |
+|  | BF16 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100x4-144g-tp4-mlx-vllm-018) |
+|  | BF16 | [0.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000x8-64g-tp8-mlx-vllm-018) |
+|  | BF16 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_aix8-64g-tp8-mlx-vllm-018) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1100x4-144g-tp4-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-bw1000x8-64g-tp8-mlx-vllm-018-hotfix) |
+|  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-122b-a10b-k100_aix8-64g-tp8-mlx-vllm-018-hotfix) |
+| [hygon/Qwen3.5-122B-A10B-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-122B-A10B-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100x2-96g-tp2ep2-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000x4-64g-tp4ep4-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw100x4-64g-tp4ep4-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4EP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_aix4-64g-tp4ep4-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100x2-144g-tp2-mlx-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000x4-64g-tp4-mlx-vllm-021) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_aix4-64g-tp4-mlx-vllm-021) |
+|  | INT8 W8A8 | 0.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100x2-144g-tp2-mlx-vllm-018) |
+|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000x4-64g-tp4-mlx-vllm-018) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_aix4-64g-tp4-mlx-vllm-018) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1100x2-144g-tp2-mlx-vllm-018-hotfix) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-bw1000x4-64g-tp4-mlx-vllm-018-hotfix) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-k100_aix4-64g-tp4-mlx-vllm-018-hotfix) |
+| [hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100x4-96g-tp4-mlx-vllm-0281) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100x2-144g-tp4-mlx-vllm-021) |
+|  | FP8 W8A8 | 0.18 | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100x2-144g-tp4-mlx-vllm-018) |
+|  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-bw1100x2-144g-tp4-mlx-vllm-018-hotfix) |
+| [Qwen/Qwen3.5-397B-A17B](https://www.modelscope.cn/models/Qwen/Qwen3.5-397B-A17B) | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1100x8-144g-tp8-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1100x16-96g-tp16-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1000x16-64g-tp16-mlx-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-k100_aix16-64g-tp16-mlx-vllm-0281) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1100x8-144g-tp8-mlx-vllm-021) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bw1000x16-64g-tp16-mlx-vllm-021) |
+| [hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw1100x8-96g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw1000x8-64g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-bw100x8-64g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-int8-w8a8-k100_aix8-64g-tp8ep8-mlx-vllm-0281) |
+|  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1100x8-144g-tp8-mlx-vllm-021) |
+|  | INT8 W8A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1000x8-64g-tp8-mlx-vllm-021) |
+|  | INT8 W8A8 | 0.21 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-k100_aix8-64g-tp8-mlx-vllm-021) |
+|  | INT8 W8A8 | 0.18 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1000x8-64g-tp8-mlx-vllm-018) |
+|  | INT8 W8A8 | 0.18 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-k100_aix8-64g-tp8-mlx-vllm-018) |
+|  | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1100x8-144g-tp8-mlx-vllm-018) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1100x8-144g-tp8-mlx-vllm-018-hotfix) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-bw1000x8-64g-tp8-mlx-vllm-018-hotfix) |
+|  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-k100_aix8-64g-tp8-mlx-vllm-018-hotfix) |
+| [hygon/Qwen3.5-397B-A17B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-FP8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100x4-144g-tp4-mlx-vllm-0281) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100x8-96g-tp8-mlx-vllm-0281) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100x4-144g-tp4-mlx-vllm-021) |
+|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100x4-144g-tp4-mlx-vllm-018) |
+|  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-bw1100x4-144g-tp4-mlx-vllm-018-hotfix) |
 
 
 ### 0.28.1 平台支持说明
@@ -148,7 +148,7 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### Qwen3.5-0.8B BW1100 96G TP1 mlx vLLM 0.28.1
+### Qwen3.5-0.8B BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -166,26 +166,7 @@ vllm serve Qwen/Qwen3.5-0.8B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-0.8B BW1000 64G TP1 mlx vLLM 0.28.1
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-
-vllm serve Qwen/Qwen3.5-0.8B \
-  --trust-remote-code \
-  --tensor-parallel-size 1 \
-  --attention-backend FLASH_ATTN \
-  --enable-prefix-caching \
-  --mamba-cache-mode align \
-  --prefix-match-unit 64 \
-  --enable-mamba-fine-grained-prefix-cache \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64 \
-  --gpu-memory-utilization 0.85
-```
-
-### Qwen3.5-0.8B BW100 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-0.8B BW1000x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -204,7 +185,26 @@ vllm serve Qwen/Qwen3.5-0.8B \
   --gpu-memory-utilization 0.85
 ```
 
-### Qwen3.5-0.8B K100_AI 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-0.8B BW100x1 64G TP1 mlx vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3.5-0.8B \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --mamba-cache-mode align \
+  --prefix-match-unit 64 \
+  --enable-mamba-fine-grained-prefix-cache \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.85
+```
+
+### Qwen3.5-0.8B K100_AIx1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -221,7 +221,7 @@ vllm serve Qwen/Qwen3.5-0.8B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-4B BW1100 96G TP1 mlx vLLM 0.28.1
+### Qwen3.5-4B BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -242,7 +242,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-4B BW1000 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-4B BW1000x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -263,7 +263,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-4B BW100 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-4B BW100x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -284,7 +284,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-4B K100_AI 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-4B K100_AIx1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -304,7 +304,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-4B BW1100 144G TP1 mlx vLLM 0.21
+### Qwen3.5-4B BW1100x1 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-4B \
@@ -321,7 +321,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-4B BW1000 64G TP1 mlx vLLM 0.21
+### Qwen3.5-4B BW1000x1 64G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-4B \
@@ -337,7 +337,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-4B K100_AI 64G TP1 mlx vLLM 0.21
+### Qwen3.5-4B K100_AIx1 64G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -360,7 +360,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-4B BW1100 144G TP1 mlx vLLM 0.18
+### Qwen3.5-4B BW1100x1 144G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -374,7 +374,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-4B BW1000 64G TP1 mlx vLLM 0.18
+### Qwen3.5-4B BW1000x1 64G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -388,7 +388,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-4B K100_AI 64G TP1 mlx vLLM 0.18
+### Qwen3.5-4B K100_AIx1 64G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -402,7 +402,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-4B BW1100 144G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-4B BW1100x1 144G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-4B \
@@ -415,7 +415,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-4B BW1000 64G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-4B BW1000x1 64G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-4B \
@@ -427,7 +427,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-4B K100_AI 64G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-4B K100_AIx1 64G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -441,7 +441,7 @@ vllm serve Qwen/Qwen3.5-4B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-9B BW1100 96G TP1 mlx vLLM 0.28.1
+### Qwen3.5-9B BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -463,31 +463,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-9B BW1000 64G TP1 mlx vLLM 0.28.1
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-
-vllm serve Qwen/Qwen3.5-9B \
-  --trust-remote-code \
-  --tensor-parallel-size 1 \
-  --attention-backend FLASH_ATTN \
-  --kv-cache-dtype fp8_e5m2 \
-  --enable-prefix-caching \
-  --mamba-cache-mode align \
-  --prefix-match-unit 64 \
-  --enable-mamba-fine-grained-prefix-cache \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64 \
-  --gpu-memory-utilization 0.85
-```
-
-
-### Qwen3.5-9B BW100 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-9B BW1000x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -511,7 +487,31 @@ vllm serve Qwen/Qwen3.5-9B \
 ```
 
 
-### Qwen3.5-9B K100_AI 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-9B BW100x1 64G TP1 mlx vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3.5-9B \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --mamba-cache-mode align \
+  --prefix-match-unit 64 \
+  --enable-mamba-fine-grained-prefix-cache \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
+  --reasoning-parser qwen3 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.85
+```
+
+
+### Qwen3.5-9B K100_AIx1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -531,7 +531,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-9B BW1100 144G TP1 mlx vLLM 0.21
+### Qwen3.5-9B BW1100x1 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-9B \
@@ -548,7 +548,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-9B BW1000 64G TP1 mlx vLLM 0.21
+### Qwen3.5-9B BW1000x1 64G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-9B \
@@ -564,7 +564,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-9B K100_AI 64G TP1 mlx vLLM 0.21
+### Qwen3.5-9B K100_AIx1 64G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -587,7 +587,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-9B BW1100 144G TP1 mlx vLLM 0.18
+### Qwen3.5-9B BW1100x1 144G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -601,7 +601,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-9B BW1000 64G TP1 mlx vLLM 0.18
+### Qwen3.5-9B BW1000x1 64G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -615,7 +615,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-9B K100_AI 64G TP1 mlx vLLM 0.18
+### Qwen3.5-9B K100_AIx1 64G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -629,7 +629,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-9B BW1100 144G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-9B BW1100x1 144G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-9B \
@@ -642,7 +642,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-9B BW1000 64G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-9B BW1000x1 64G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-9B \
@@ -654,7 +654,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-9B K100_AI 64G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-9B K100_AIx1 64G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -668,7 +668,7 @@ vllm serve Qwen/Qwen3.5-9B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-27B BW1100 96G TP1 mlx vLLM 0.28.1
+### Qwen3.5-27B BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -690,7 +690,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-27B BW1000 64G TP2 mlx vLLM 0.28.1
+### Qwen3.5-27B BW1000x2 64G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -712,7 +712,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-27B BW100 64G TP2 mlx vLLM 0.28.1
+### Qwen3.5-27B BW100x2 64G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -734,7 +734,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-27B K100_AI 64G TP2 mlx vLLM 0.28.1
+### Qwen3.5-27B K100_AIx2 64G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -754,7 +754,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-27B BW1100 144G TP1 mlx vLLM 0.21
+### Qwen3.5-27B BW1100x1 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-27B \
@@ -771,7 +771,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-27B BW1000 64G TP2 mlx vLLM 0.21
+### Qwen3.5-27B BW1000x2 64G TP2 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-27B \
@@ -787,7 +787,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-27B K100_AI 64G TP2 mlx vLLM 0.21
+### Qwen3.5-27B K100_AIx2 64G TP2 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -810,7 +810,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-27B BW1100 144G TP1 mlx vLLM 0.18
+### Qwen3.5-27B BW1100x1 144G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -824,7 +824,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-27B BW1000 64G TP2 mlx vLLM 0.18
+### Qwen3.5-27B BW1000x2 64G TP2 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -838,7 +838,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-27B K100_AI 64G TP2 mlx vLLM 0.18
+### Qwen3.5-27B K100_AIx2 64G TP2 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -852,7 +852,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-27B BW1100 144G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-27B BW1100x1 144G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-27B \
@@ -865,7 +865,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-27B BW1000 64G TP2 mlx vLLM 0.18-hotfix
+### Qwen3.5-27B BW1000x2 64G TP2 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-27B \
@@ -877,7 +877,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-27B K100_AI 64G TP2 mlx vLLM 0.18-hotfix
+### Qwen3.5-27B K100_AIx2 64G TP2 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -891,7 +891,7 @@ vllm serve Qwen/Qwen3.5-27B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-27B-Channel-FP8 BW1100 96G TP2 mlx vLLM 0.28.1
+### Qwen3.5-27B-Channel-FP8 BW1100x2 96G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -913,7 +913,7 @@ vllm serve hygon/Qwen3.5-27B-Channel-FP8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B BW1100 144G TP1 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B BW1100x1 144G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -936,7 +936,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B BW1100 96G TP2 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B BW1100x2 96G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -959,34 +959,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B BW1000 64G TP2EP2 mlx vLLM 0.28.1
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-
-vllm serve Qwen/Qwen3.5-35B-A3B \
-  --trust-remote-code \
-  --tensor-parallel-size 2 \
-  --enable-expert-parallel \
-  --dtype bfloat16 \
-  --safetensors-load-strategy prefetch \
-  --attention-backend FLASH_ATTN \
-  --moe-backend aiter \
-  --kv-cache-dtype fp8_e5m2 \
-  --enable-prefix-caching \
-  --mamba-cache-mode align \
-  --prefix-match-unit 64 \
-  --enable-mamba-fine-grained-prefix-cache \
-  --speculative-config.method mtp \
-  --speculative-config.num_speculative_tokens 3 \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-### Qwen3.5-35B-A3B BW100 64G TP2EP2 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B BW1000x2 64G TP2EP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1013,7 +986,34 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B K100_AI 64G TP2EP2 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B BW100x2 64G TP2EP2 mlx vLLM 0.28.1
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3.5-35B-A3B \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --mamba-cache-mode align \
+  --prefix-match-unit 64 \
+  --enable-mamba-fine-grained-prefix-cache \
+  --speculative-config.method mtp \
+  --speculative-config.num_speculative_tokens 3 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
+  --reasoning-parser qwen3 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen3.5-35B-A3B K100_AIx2 64G TP2EP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -1038,7 +1038,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B BW1100 144G TP1 mlx vLLM 0.21
+### Qwen3.5-35B-A3B BW1100x1 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-35B-A3B \
@@ -1056,7 +1056,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-35B-A3B BW1000 64G TP2 mlx vLLM 0.21
+### Qwen3.5-35B-A3B BW1000x2 64G TP2 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-35B-A3B \
@@ -1073,7 +1073,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-35B-A3B K100_AI 64G TP2 mlx vLLM 0.21
+### Qwen3.5-35B-A3B K100_AIx2 64G TP2 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1097,7 +1097,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-35B-A3B BW1100 144G TP1 mlx vLLM 0.18
+### Qwen3.5-35B-A3B BW1100x1 144G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1114,7 +1114,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-35B-A3B BW1000 64G TP2 mlx vLLM 0.18
+### Qwen3.5-35B-A3B BW1000x2 64G TP2 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1131,7 +1131,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-35B-A3B K100_AI 64G TP2 mlx vLLM 0.18
+### Qwen3.5-35B-A3B K100_AIx2 64G TP2 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1145,7 +1145,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-35B-A3B BW1100 144G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-35B-A3B BW1100x1 144G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-35B-A3B \
@@ -1159,7 +1159,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --moe-backend aiter
 ```
 
-### Qwen3.5-35B-A3B BW1000 64G TP2 mlx vLLM 0.18-hotfix
+### Qwen3.5-35B-A3B BW1000x2 64G TP2 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-35B-A3B \
@@ -1172,7 +1172,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --moe-backend aiter
 ```
 
-### Qwen3.5-35B-A3B K100_AI 64G TP2 mlx vLLM 0.18-hotfix
+### Qwen3.5-35B-A3B K100_AIx2 64G TP2 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1186,7 +1186,7 @@ vllm serve Qwen/Qwen3.5-35B-A3B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100 96G TP1 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1209,7 +1209,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1232,7 +1232,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW100 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW100x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1255,7 +1255,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP1 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AIx1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -1276,7 +1276,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100 144G TP1 mlx vLLM 0.21
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100x1 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
@@ -1295,7 +1295,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP1 mlx vLLM 0.21
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000x1 64G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
@@ -1313,7 +1313,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP1 mlx vLLM 0.21
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AIx1 64G TP1 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1337,7 +1337,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100 144G TP1 mlx vLLM 0.18
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100x1 144G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1353,7 +1353,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP1 mlx vLLM 0.18
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000x1 64G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1369,7 +1369,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP1 mlx vLLM 0.18
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AIx1 64G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1383,7 +1383,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100 144G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1100x1 144G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
@@ -1398,7 +1398,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000 64G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 BW1000x1 64G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
@@ -1412,7 +1412,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AI 64G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-35B-A3B-Channel-INT8-w8a8 K100_AIx1 64G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1426,7 +1426,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-INT8-w8a8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP1 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100x1 144G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1449,7 +1449,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100 96G TP2 mlx vLLM 0.28.1
+### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100x2 96G TP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1472,7 +1472,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP1 mlx vLLM 0.21
+### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100x1 144G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8 \
@@ -1491,7 +1491,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP1 mlx vLLM 0.18
+### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100x1 144G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1507,7 +1507,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100 144G TP1 mlx vLLM 0.18-hotfix
+### Qwen3.5-35B-A3B-Channel-FP8-w8a8 BW1100x1 144G TP1 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8 \
@@ -1522,7 +1522,7 @@ vllm serve hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-122B-A10B BW1100 96G TP4EP4 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B BW1100x4 96G TP4EP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1546,7 +1546,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B BW1000 64G TP8EP8 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B BW1000x8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1570,7 +1570,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B BW100 64G TP8EP8 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B BW100x8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1594,7 +1594,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B K100_AI 64G TP8EP8 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B K100_AIx8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -1616,7 +1616,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B BW1100 144G TP4 mlx vLLM 0.21
+### Qwen3.5-122B-A10B BW1100x4 144G TP4 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-122B-A10B \
@@ -1634,7 +1634,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B BW1000 64G TP8 mlx vLLM 0.21
+### Qwen3.5-122B-A10B BW1000x8 64G TP8 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-122B-A10B \
@@ -1651,7 +1651,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B K100_AI 64G TP8 mlx vLLM 0.21
+### Qwen3.5-122B-A10B K100_AIx8 64G TP8 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1675,7 +1675,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B BW1100 144G TP4 mlx vLLM 0.18
+### Qwen3.5-122B-A10B BW1100x4 144G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1692,7 +1692,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-122B-A10B BW1000 64G TP8 mlx vLLM 0.18
+### Qwen3.5-122B-A10B BW1000x8 64G TP8 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1709,7 +1709,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-122B-A10B K100_AI 64G TP8 mlx vLLM 0.18
+### Qwen3.5-122B-A10B K100_AIx8 64G TP8 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1723,7 +1723,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-122B-A10B BW1100 144G TP4 mlx vLLM 0.18-hotfix
+### Qwen3.5-122B-A10B BW1100x4 144G TP4 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-122B-A10B \
@@ -1737,7 +1737,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --moe-backend aiter
 ```
 
-### Qwen3.5-122B-A10B BW1000 64G TP8 mlx vLLM 0.18-hotfix
+### Qwen3.5-122B-A10B BW1000x8 64G TP8 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-122B-A10B \
@@ -1750,7 +1750,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --moe-backend aiter
 ```
 
-### Qwen3.5-122B-A10B K100_AI 64G TP8 mlx vLLM 0.18-hotfix
+### Qwen3.5-122B-A10B K100_AIx8 64G TP8 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1764,7 +1764,7 @@ vllm serve Qwen/Qwen3.5-122B-A10B \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1100 96G TP2EP2 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1100x2 96G TP2EP2 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1788,7 +1788,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1000 64G TP4EP4 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1000x4 64G TP4EP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1812,7 +1812,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW100 64G TP4EP4 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B-W8A8-INT8 BW100x4 64G TP4EP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -1836,7 +1836,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 K100_AI 64G TP4EP4 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B-W8A8-INT8 K100_AIx4 64G TP4EP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -1858,7 +1858,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1100 144G TP2 mlx vLLM 0.21
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1100x2 144G TP2 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
@@ -1876,7 +1876,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1000 64G TP4 mlx vLLM 0.21
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1000x4 64G TP4 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
@@ -1894,7 +1894,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 K100_AI 64G TP4 mlx vLLM 0.21
+### Qwen3.5-122B-A10B-W8A8-INT8 K100_AIx4 64G TP4 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1918,7 +1918,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1100 144G TP2 mlx vLLM 0.18
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1100x2 144G TP2 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1934,7 +1934,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1000 64G TP4 mlx vLLM 0.18
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1000x4 64G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -1950,7 +1950,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 K100_AI 64G TP4 mlx vLLM 0.18
+### Qwen3.5-122B-A10B-W8A8-INT8 K100_AIx4 64G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1964,7 +1964,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1100 144G TP2 mlx vLLM 0.18-hotfix
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1100x2 144G TP2 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
@@ -1979,7 +1979,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 BW1000 64G TP4 mlx vLLM 0.18-hotfix
+### Qwen3.5-122B-A10B-W8A8-INT8 BW1000x4 64G TP4 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
@@ -1993,7 +1993,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-122B-A10B-W8A8-INT8 K100_AI 64G TP4 mlx vLLM 0.18-hotfix
+### Qwen3.5-122B-A10B-W8A8-INT8 K100_AIx4 64G TP4 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -2007,7 +2007,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-w8a8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100 96G TP4 mlx vLLM 0.28.1
+### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100x4 96G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -2030,7 +2030,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100 144G TP4 mlx vLLM 0.21
+### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100x2 144G TP4 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8 \
@@ -2049,7 +2049,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100 144G TP4 mlx vLLM 0.18
+### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100x2 144G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -2065,7 +2065,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100 144G TP4 mlx vLLM 0.18-hotfix
+### Qwen3.5-122B-A10B-Channel-FP8-w8a8 BW1100x2 144G TP4 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8 \
@@ -2080,7 +2080,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-397B-A17B BW1100 144G TP8 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B BW1100x8 144G TP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -2103,7 +2103,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-397B-A17B BW1100 96G TP16 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B BW1100x16 96G TP16 mlx vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -2164,7 +2164,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
   --headless
 ```
 
-### Qwen3.5-397B-A17B BW1000 64G TP16 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B BW1000x16 64G TP16 mlx vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -2227,7 +2227,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
   --headless
 ```
 
-### Qwen3.5-397B-A17B K100_AI 64G TP16 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B K100_AIx16 64G TP16 mlx vLLM 0.28.1
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -2284,7 +2284,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
   --headless
 ```
 
-### Qwen3.5-397B-A17B BW1100 144G TP8 mlx vLLM 0.21
+### Qwen3.5-397B-A17B BW1100x8 144G TP8 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-397B-A17B \
@@ -2301,7 +2301,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
   --moe-backend triton
 ```
 
-### Qwen3.5-397B-A17B BW1000 64G TP16 mlx vLLM 0.21
+### Qwen3.5-397B-A17B BW1000x16 64G TP16 mlx vLLM 0.21
 
 #### Node 0
 
@@ -2346,7 +2346,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
   --headless
 ```
 
-### Qwen3.5-397B-A17B-Channel-INT8-w8a8 BW1100 96G TP8EP8 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B-Channel-INT8-w8a8 BW1100x8 96G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -2370,7 +2370,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-397B-A17B-Channel-INT8-w8a8 BW1000 64G TP8EP8 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B-Channel-INT8-w8a8 BW1000x8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -2394,7 +2394,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-397B-A17B-Channel-INT8-w8a8 BW100 64G TP8EP8 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B-Channel-INT8-w8a8 BW100x8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -2418,7 +2418,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-397B-A17B-Channel-INT8-w8a8 K100_AI 64G TP8EP8 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B-Channel-INT8-w8a8 K100_AIx8 64G TP8EP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -2441,7 +2441,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 BW1100 144G TP8 mlx vLLM 0.21
+### Qwen3.5-397B-A17B-W8A8-INT8 BW1100x8 144G TP8 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
@@ -2460,7 +2460,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 BW1000 64G TP8 mlx vLLM 0.21
+### Qwen3.5-397B-A17B-W8A8-INT8 BW1000x8 64G TP8 mlx vLLM 0.21
 
 ```bash
 vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
@@ -2478,7 +2478,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 K100_AI 64G TP8 mlx vLLM 0.21
+### Qwen3.5-397B-A17B-W8A8-INT8 K100_AIx8 64G TP8 mlx vLLM 0.21
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -2503,7 +2503,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 BW1000 64G TP8 mlx vLLM 0.18
+### Qwen3.5-397B-A17B-W8A8-INT8 BW1000x8 64G TP8 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -2519,7 +2519,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 K100_AI 64G TP8 mlx vLLM 0.18
+### Qwen3.5-397B-A17B-W8A8-INT8 K100_AIx8 64G TP8 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -2533,7 +2533,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 BW1100 144G TP8 mlx vLLM 0.18
+### Qwen3.5-397B-A17B-W8A8-INT8 BW1100x8 144G TP8 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -2549,7 +2549,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 BW1100 144G TP8 mlx vLLM 0.18-hotfix
+### Qwen3.5-397B-A17B-W8A8-INT8 BW1100x8 144G TP8 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
@@ -2564,7 +2564,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 BW1000 64G TP8 mlx vLLM 0.18-hotfix
+### Qwen3.5-397B-A17B-W8A8-INT8 BW1000x8 64G TP8 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
@@ -2578,7 +2578,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### Qwen3.5-397B-A17B-W8A8-INT8 K100_AI 64G TP8 mlx vLLM 0.18-hotfix
+### Qwen3.5-397B-A17B-W8A8-INT8 K100_AIx8 64G TP8 mlx vLLM 0.18-hotfix
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -2592,7 +2592,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8 BW1100 144G TP4 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B-Channel-FP8 BW1100x4 144G TP4 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -2615,7 +2615,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8 BW1100 96G TP8 mlx vLLM 0.28.1
+### Qwen3.5-397B-A17B-Channel-FP8 BW1100x8 96G TP8 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -2638,7 +2638,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
   --max-num-seqs 64
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8 BW1100 144G TP4 mlx vLLM 0.21
+### Qwen3.5-397B-A17B-Channel-FP8 BW1100x4 144G TP4 mlx vLLM 0.21
 
 ```bash
 vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
@@ -2657,7 +2657,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8 BW1100 144G TP4 mlx vLLM 0.18
+### Qwen3.5-397B-A17B-Channel-FP8 BW1100x4 144G TP4 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -2673,7 +2673,7 @@ vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
   --speculative-config.quantization "slimquant_marlin"
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8 BW1100 144G TP4 mlx vLLM 0.18-hotfix
+### Qwen3.5-397B-A17B-Channel-FP8 BW1100x4 144G TP4 mlx vLLM 0.18-hotfix
 
 ```bash
 vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \

@@ -6,8 +6,8 @@
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | 144G | 8 | SP8 | mlx | [**`>_`**](#minimax-h3-bw1100-144g-t2vafl2va-sp8-mlx-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | 64G | 8 | TP2SP4 | mlx | [**`>_`**](#minimax-h3-bw1000-64g-t2vafl2va-tp2sp4-mlx-sglang-0518) |
+| [MiniMax/MiniMax-H3](https://www.modelscope.cn/models/MiniMax/MiniMax-H3) | BF16 | 0.5.18 | BW1100 | 144G | 8 | SP8 | mlx | [**`>_`**](#minimax-h3-bw1100x8-144g-t2vafl2va-sp8-mlx-sglang-0518) |
+|  | BF16 | 0.5.18 | BW1000 | 64G | 8 | TP2SP4 | mlx | [**`>_`**](#minimax-h3-bw1000x8-64g-t2vafl2va-tp2sp4-mlx-sglang-0518) |
 
 
 ## 模型与场景
@@ -28,7 +28,7 @@
 
 ## 启动 Server
 
-### MiniMax-H3 BW1100 144G T2VA/FL2VA SP8 mlx SGLang 0.5.18
+### MiniMax-H3 BW1100x8 144G T2VA/FL2VA SP8 mlx SGLang 0.5.18
 T2VA 与 FL2VA 可以共用 `fl2va` Server；切换到 Ref2VA 时需要以 `ref2va` 重新启动 Server。
 ```bash
 export OMP_NUM_THREADS=32
@@ -94,7 +94,7 @@ sglang serve \
   --output-path ./outputs/minimax-h3
 ```
 
-### MiniMax-H3 BW1000 64G T2VA/FL2VA TP2SP4 mlx SGLang 0.5.18
+### MiniMax-H3 BW1000x8 64G T2VA/FL2VA TP2SP4 mlx SGLang 0.5.18
 T2VA 与 FL2VA 可以共用 `fl2va` Server；切换到 Ref2VA 时需要以 `ref2va` 重新启动 Server。
 
 ```bash

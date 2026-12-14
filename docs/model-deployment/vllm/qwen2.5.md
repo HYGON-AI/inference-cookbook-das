@@ -8,19 +8,19 @@ Qwen2.5 是阿里通义千问开源大语言模型系列，支持中英文、多
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen2.5-14B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bw1000-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bw100-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-k100_ai-64g-tp1-mlx-vllm-0281) |
+| [Qwen/Qwen2.5-14B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bw1000x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bw100x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-k100_aix1-64g-tp1-mlx-vllm-0281) |
 
-| [Qwen/Qwen2.5-14B](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-bw1100-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-bw1000-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-bw100-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-k100_ai-vllm-0281) |
+| [Qwen/Qwen2.5-14B](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-bw1100x1-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-bw1000x1-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-bw100x1-vllm-0281) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | IFB | [**`>_`**](#qwen25-14b-ifb-k100_aix1-vllm-0281) |
 
 ## 启动命令
 
-### Qwen2.5-14B-Instruct BW1100 96G TP1 mlx vLLM 0.28.1
+### Qwen2.5-14B-Instruct BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 ```bash
 vllm serve Qwen/Qwen2.5-14B-Instruct \
@@ -34,7 +34,7 @@ vllm serve Qwen/Qwen2.5-14B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-14B-Instruct BW1000 64G TP1 mlx vLLM 0.28.1
+### Qwen2.5-14B-Instruct BW1000x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 vllm serve Qwen/Qwen2.5-14B-Instruct \
@@ -48,7 +48,7 @@ vllm serve Qwen/Qwen2.5-14B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-14B-Instruct BW100 64G TP1 mlx vLLM 0.28.1
+### Qwen2.5-14B-Instruct BW100x1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 vllm serve Qwen/Qwen2.5-14B-Instruct \
@@ -62,7 +62,7 @@ vllm serve Qwen/Qwen2.5-14B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-14B-Instruct K100_AI 64G TP1 mlx vLLM 0.28.1
+### Qwen2.5-14B-Instruct K100_AIx1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -78,7 +78,7 @@ vllm serve Qwen/Qwen2.5-14B-Instruct \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-14B IFB BW1100 vLLM 0.28.1
+### Qwen2.5-14B IFB BW1100x1 vLLM 0.28.1
 
 ```bash
 vllm serve Qwen/Qwen2.5-14B \
@@ -92,7 +92,7 @@ vllm serve Qwen/Qwen2.5-14B \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-14B IFB BW1000 vLLM 0.28.1
+### Qwen2.5-14B IFB BW1000x1 vLLM 0.28.1
 
 ```bash
 vllm serve Qwen/Qwen2.5-14B \
@@ -106,7 +106,7 @@ vllm serve Qwen/Qwen2.5-14B \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-14B IFB BW100 vLLM 0.28.1
+### Qwen2.5-14B IFB BW100x1 vLLM 0.28.1
 
 ```bash
 vllm serve Qwen/Qwen2.5-14B \
@@ -120,7 +120,7 @@ vllm serve Qwen/Qwen2.5-14B \
   --max-num-seqs 64
 ```
 
-### Qwen2.5-14B IFB K100_AI vLLM 0.28.1
+### Qwen2.5-14B IFB K100_AIx1 vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0

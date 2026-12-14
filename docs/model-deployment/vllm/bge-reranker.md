@@ -8,15 +8,15 @@ bge-reranker-v2-m3 是 BAAI 发布的 reranker 模型，基于 M3 架构，用�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [BAAI/bge-reranker-v2-m3](https://www.modelscope.cn/models/BAAI/bge-reranker-v2-m3) | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1100-96g-tp1-mlx-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1000-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-k100_ai-64g-tp1-mlx-vllm-0281) |
-|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1000-64g-tp1-mlx-vllm-021) |
-|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1000-64g-tp1-mlx-vllm-018) |
+| [BAAI/bge-reranker-v2-m3](https://www.modelscope.cn/models/BAAI/bge-reranker-v2-m3) | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1100x1-96g-tp1-mlx-vllm-0281) |
+|  | BF16 | 0.28.1 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1000x1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | 0.28.1 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-k100_aix1-64g-tp1-mlx-vllm-0281) |
+|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1000x1-64g-tp1-mlx-vllm-021) |
+|  | BF16 | 0.18 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#bge-reranker-v2-m3-bw1000x1-64g-tp1-mlx-vllm-018) |
 
 ## 启动命令
 
-### bge-reranker-v2-m3 BW1100 96G TP1 mlx vLLM 0.28.1
+### bge-reranker-v2-m3 BW1100x1 96G TP1 mlx vLLM 0.28.1
 
 重排序 pooling 任务；模型有效输入长度上限按 8192 配置。
 
@@ -33,7 +33,7 @@ vllm serve BAAI/bge-reranker-v2-m3 \
 ```
 
 
-### bge-reranker-v2-m3 BW1000 64G TP1 mlx vLLM 0.28.1
+### bge-reranker-v2-m3 BW1000x1 64G TP1 mlx vLLM 0.28.1
 
 重排序 pooling 任务；模型有效输入长度上限按 8192 配置。
 
@@ -50,7 +50,7 @@ vllm serve BAAI/bge-reranker-v2-m3 \
 ```
 
 
-### bge-reranker-v2-m3 K100_AI 64G TP1 mlx vLLM 0.28.1
+### bge-reranker-v2-m3 K100_AIx1 64G TP1 mlx vLLM 0.28.1
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -65,13 +65,13 @@ vllm serve BAAI/bge-reranker-v2-m3 \
   --max-num-seqs 64
 ```
 
-### bge-reranker-v2-m3 BW1000 64G TP1 mlx vLLM 0.21
+### bge-reranker-v2-m3 BW1000x1 64G TP1 mlx vLLM 0.21
 
 ```bash
 vllm serve BAAI/bge-reranker-v2-m3 --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### bge-reranker-v2-m3 BW1000 64G TP1 mlx vLLM 0.18
+### bge-reranker-v2-m3 BW1000x1 64G TP1 mlx vLLM 0.18
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_FLASH_ATTN=1

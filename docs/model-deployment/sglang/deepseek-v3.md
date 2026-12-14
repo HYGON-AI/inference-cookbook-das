@@ -8,14 +8,14 @@ DeepSeek-V3-0324 是 DeepSeek V3 系列的 MoE 大模型版本，适用于对话
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1100-144g-tp8-mlx-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1000-64g-tp16-mlx-sglang-0518) |
-| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 144GB | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1100-144g-tp8-mlx-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 64GB | 64G | 16 |  | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1000-64g-mlx-sglang-0512) |
+| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-sglang-0518) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1000x16-64g-tp16-mlx-sglang-0518) |
+| | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 144GB | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-sglang-0512) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 64GB | 64G | 16 |  | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-bw1000x16-64g-mlx-sglang-0512) |
 
 ## 启动命令
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1100 144G TP8 mlx SGLang 0.5.18
+### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1100x8 144G TP8 mlx SGLang 0.5.18
 
 须按本机 GPU 与 NUMA 亲和性设置 `--numa-node`。
 
@@ -61,7 +61,7 @@ sglang serve \
   --attention-backend hcu_mla
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1000 64G TP16 mlx SGLang 0.5.18
+### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1000x16 64G TP16 mlx SGLang 0.5.18
 
 须按本机 GPU 与 NUMA 亲和性设置 `--numa-node`。
 
@@ -163,7 +163,7 @@ sglang serve \
   --host '<node1_ip>'
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1100 144G TP8 mlx SGLang 0.5.12
+### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1100x8 144G TP8 mlx SGLang 0.5.12
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -209,7 +209,7 @@ sglang serve \
   --attention-backend hcu_mla
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1000 64G mlx SGLang 0.5.12
+### DeepSeek-V3-0324-Channel-INT8-w8a8 BW1000x16 64G mlx SGLang 0.5.12
 
 
 #### Node 0
