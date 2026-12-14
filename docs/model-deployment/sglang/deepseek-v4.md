@@ -14,12 +14,12 @@ DeepSeek-V4 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V4 
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0512) |
 |  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0512) |
 | [hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
-|  | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P:EP8CP8·D:DP16EP16 | 24 | 1P1D | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-1p1d-bw1100144g-mlx-pep8cp8ddp16ep16-24x-sglang-0518) |
+|  | FP8 W8A8 | 0.5.18 | BW1100 | mlx | 144G | P-EP8CP8·D-DP16EP16 | 24 | 1P1D | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-ep8cp8d-dp16ep16-24x-sglang-0518) |
 | [hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
 |  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | EP8CP8 | 8 | IFB(CP8EP8) | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-ep8cp8-8x-sglang-0512) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB(DP8EP8) | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0512) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P:EP8CP8·D:DP8EP8 | 16 | 1P1D | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-1p1d-bw1100144g-mlx-pep8cp8ddp8ep8-16x-sglang-0512) |
-|  | FP8 W8A8 | 0.5.12 | scaleX40 | shca |  | P:EP8CP8·D:DP8EP8 | 16 | PD | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-pd-scalex40-shca-pep8cp8ddp8ep8-16x-sglang-0512) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P-EP8CP8·D-DP8EP8 | 16 | 1P1D | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-ep8cp8d-dp8ep8-16x-sglang-0512) |
+|  | FP8 W8A8 | 0.5.12 | scaleX40 | shca |  | P-EP8CP8·D-DP8EP8 | 16 | PD | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-pd-scalex40-shca-p-ep8cp8d-dp8ep8-16x-sglang-0512) |
 | [hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw1100144g-mlx-dp8ep8-8x-sglang-0518) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | mlx | 64G | DP8EP8 | 8 | IFB | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-ifb-bw100064g-mlx-dp8ep8-8x-sglang-0518) |
 |  | INT8 W8A8 | 0.5.18 | BW1000 |  | 64G |  | 24 | 1P1D | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-1p1d-bw1000-24x-sglang-0518) |
@@ -37,8 +37,8 @@ DeepSeek-V4 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V4 
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | mlx | 144G | TP8PP2 | 16 | IFB(TP8PP2) | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-tp8pp2-16x-sglang-0512-tp8pp2) |
 |  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | DP16EP16 | 16 | IFB(EP16DP16) | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp16ep16-16x-sglang-0512-ep16dp16) |
 |  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | DP16EP16 | 16 | IFB(EP16DP16-MTP314) | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp16ep16-16x-sglang-0512-ep16dp16-mtp314) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P:EP8PP2CP8·D:DP16EP16 | 32 | PD | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-bw1100144g-mlx-pep8pp2cp8ddp16ep16-32x-sglang-0512) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P:EP8PP2CP8·D:DP16EP16 | 32 | PD | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-scalex40-3g144g-shca-pep8pp2cp8ddp16ep16-32x-sglang-0512) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P-EP8PP2CP8·D-DP16EP16 | 32 | PD | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-bw1100144g-mlx-p-ep8pp2cp8d-dp16ep16-32x-sglang-0512) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | shca | 144G | P-EP8PP2CP8·D-DP16EP16 | 32 | PD | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-pd-scalex40-3g144g-shca-p-ep8pp2cp8d-dp16ep16-32x-sglang-0512) |
 
 ## DeepEP 配置
 
@@ -474,7 +474,7 @@ sglang serve \
   --disable-radix-cache
 ```
 
-### DeepSeek-V4-Flash-0731-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:EP8CP8·D:DP16EP16 24x SGLang 0.5.18
+### DeepSeek-V4-Flash-0731-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-EP8CP8·D-DP16EP16 24x SGLang 0.5.18
 
 网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
@@ -998,7 +998,7 @@ sglang serve \
   --kv-cache-dtype bfloat16
 ```
 
-### DeepSeek-V4-Flash-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:EP8CP8·D:DP8EP8 16x SGLang 0.5.12
+### DeepSeek-V4-Flash-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-EP8CP8·D-DP8EP8 16x SGLang 0.5.12
 
 以下示例为 1P1D 部署，P、D 节点各使用 8 张卡。节点 IP、网卡等请按实际环境填写。
 
@@ -1179,7 +1179,7 @@ python3 -m sglang_router.launch_router \
   --port <router_port>
 ```
 
-### DeepSeek-V4-Flash-Channel-FP8-w8a8 PD scaleX40 shca P:EP8CP8·D:DP8EP8 16x SGLang 0.5.12
+### DeepSeek-V4-Flash-Channel-FP8-w8a8 PD scaleX40 shca P-EP8CP8·D-DP8EP8 16x SGLang 0.5.12
 
 #### P node 0
 
@@ -4158,7 +4158,7 @@ sglang serve \
   --port <port1>
 ```
 
-### DeepSeek-V4-Pro-Channel-FP8-w8a8 PD BW1100(144G) mlx P:EP8PP2CP8·D:DP16EP16 32x SGLang 0.5.12
+### DeepSeek-V4-Pro-Channel-FP8-w8a8 PD BW1100(144G) mlx P-EP8PP2CP8·D-DP16EP16 32x SGLang 0.5.12
 
 
 以下示例为 PD 部署：P 集群和 D 集群各由 2 个节点组成，每个节点使用 8 张卡，总计 32 张卡。请将节点 IP、网卡名称、DeepEP 配置和 EPLB 文件路径等替换为实际值。
@@ -4654,7 +4654,7 @@ python3 -m sglang_router.launch_router \
   --port 30001
 ```
 
-### DeepSeek-V4-Pro-Channel-FP8-w8a8 PD scaleX40-3G(144G) shca P:EP8PP2CP8·D:DP16EP16 32x SGLang 0.5.12
+### DeepSeek-V4-Pro-Channel-FP8-w8a8 PD scaleX40-3G(144G) shca P-EP8PP2CP8·D-DP16EP16 32x SGLang 0.5.12
 
 #### P node 0
 

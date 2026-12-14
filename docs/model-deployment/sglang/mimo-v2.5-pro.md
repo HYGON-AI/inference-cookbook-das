@@ -10,7 +10,7 @@ MiMo-V2.5-Pro 是小米推出的大规模 MoE（混合专家）语言模型，�
 | -------- | -------- | ----------- | -------- | --- | --- | --- | ---- | -------- | -------- |
 | [hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiMo-V2.5-Pro-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | DP2TP16EP16 | 16x | IFB | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp16ep16-16x-sglang-0518) |
 | | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | DP2TP16EP16 | 16x | IFB | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-ifb-bw1100144g-mlx-dp2tp16ep16-16x-sglang-0512) |
-| | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P:DP2TP16EP16·D:DP2TP16EP16 | 32x | 1P1D | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-1p1d-bw1100144g-mlx-pdp2tp16ep16ddp2tp16ep16-32x-sglang-0512) |
+| | FP8 W8A8 | 0.5.12 | BW1100 | mlx | 144G | P-DP2TP16EP16·D-DP2TP16EP16 | 32x | 1P1D | [**`>_`**](#mimo-v25-pro-channel-fp8-w8a8-1p1d-bw1100144g-mlx-p-dp2tp16ep16d-dp2tp16ep16-32x-sglang-0512) |
 
 ## 启动命令
 
@@ -259,7 +259,7 @@ sglang serve \
     --numa-node 0 0 0 0 1 1 1 1
 ```
 
-### MiMo-V2.5-Pro-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P:DP2TP16EP16·D:DP2TP16EP16 32x SGLang 0.5.12
+### MiMo-V2.5-Pro-Channel-FP8-w8a8 1P1D BW1100(144G) mlx P-DP2TP16EP16·D-DP2TP16EP16 32x SGLang 0.5.12
 
 四机部署：2 台 Prefill（P）节点 + 2 台 Decode（D）节点，每机 8 卡，ep=16 跨双机
 
