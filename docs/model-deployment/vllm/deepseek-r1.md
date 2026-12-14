@@ -8,77 +8,77 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | 0.28.1 | BW1100 | 144G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-bf16-bw1100x16-144g-tp16ep16-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bw1100x32-96g-tp32ep32-mlx-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bw1000x32-64g-tp32ep32-mlx-vllm-0281) |
-| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | FP16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1100x1-96g-tp1-mlx-vllm-0281) |
-|  | FP16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1000x4-64g-tp4-mlx-vllm-0281) |
-|  | FP16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw100x4-64g-tp4-mlx-vllm-0281) |
-|  | FP16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-k100_aix4-64g-tp4-mlx-vllm-0281) |
-|  | FP16 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1100x2-144g-tp2-mlx-vllm-021) |
-|                                                                                                                   | FP16 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1000x4-64g-tp4-mlx-vllm-021) |
-|                                                                                                                   | FP16 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-k100_aix4-64g-tp4-mlx-vllm-021) |
-|                                                                                                                   | FP16 | [0.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1100x2-144g-tp2-mlx-vllm-018) |
-|                                                                                                                   | FP16 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bw1000x4-64g-tp4-mlx-vllm-018) |
-|                                                                                                                   | FP16 | [0.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-k100_aix4-64g-tp4-mlx-vllm-018) |
-| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bw1100x2-96g-tp2-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bw1000x4-64g-tp4-mlx-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bw100x4-64g-tp4-mlx-vllm-0281) |
-|  | FP16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-k100_aix4-64g-tp4-mlx-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bw1100x2-144g-tp2-mlx-vllm-021) |
-|                                                                                                                     | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bw1000x4-64g-tp4-mlx-vllm-021) |
-|                                                                                                                     | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-k100_aix8-64g-tp8-mlx-vllm-021) |
-|                                                                                                                     | BF16 | [0.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bw1100x2-144g-tp2-mlx-vllm-018) |
-|                                                                                                                     | BF16 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bw1000x4-64g-tp4-mlx-vllm-018) |
-|                                                                                                                     | BF16 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-k100_aix8-64g-tp8-mlx-vllm-018) |
-| [hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-bw1100x2-96g-tp2-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-bw1000x4-64g-tp4-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-bw100x4-64g-tp4-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-k100_aix4-64g-tp4-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-bw1100x2-144g-tp2-mlx-vllm-021) |
-|                                                                                                                                             | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-bw1000x4-64g-tp4-mlx-vllm-021) |
-|                                                                                                                                             | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-k100_aix8-64g-tp8-mlx-vllm-021) |
-|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-bw1100x2-144g-tp2-mlx-vllm-018) |
-|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-bw1000x4-64g-tp4-mlx-vllm-018) |
-|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-k100_aix8-64g-tp8-mlx-vllm-018) |
-| [hygon/DeepSeek-R1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1100x8-144g-tp8ep8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1100x16-96g-tp16ep16-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1000x16-64g-tp16ep16-mlx-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-k100_aix16-64g-tp16ep16-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-vllm-021) |
-|                                                                                                              | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1000x16-64g-tp16-mlx-vllm-021) |
-|                                                                                                              | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-vllm-018) |
-|                                                                                                              | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1000x16-64g-tp16-mlx-vllm-018) |
-|                                                                                                              | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-vllm-015) |
-|                                                                                                              | INT8 W8A8 | [0.15](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-bw1000x16-64g-tp16-mlx-vllm-015) |
-| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-bw1100x8-144g-tp8-mlx-vllm-0281) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-bw1100x16-96g-tp16-mlx-vllm-0281) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-bw1100x8-144g-tp8-mlx-vllm-021) |
-|                                                                                                             | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-bw1100x8-144g-tp8-mlx-vllm-018) |
-|                                                                                                             | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-bw1100x8-144g-tp8-mlx-vllm-015) |
-| [hygon/DeepSeek-R1-W4A8-V2_6](https://www.modelscope.cn/models/hygon/DeepSeek-R1-W4A8-V2_6) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-bw1100x8-96g-tp8-mlx-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-bw1000x8-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-bw100x8-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-k100_aix8-64g-tp8ep8-mlx-vllm-0281) |
-|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-bw1100x8-144g-tp8-mlx-vllm-021) |
-|                                                                                              | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-bw1000x8-64g-tp8-mlx-vllm-021) |
-|                                                                                              | INT4 W4A8 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-k100_aix8-64g-tp8-mlx-vllm-021) |
-|                                                                                              | INT4 W4A8 | 0.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-bw1100x8-144g-tp8-mlx-vllm-018) |
-|                                                                                              | INT4 W4A8 | 0.18 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-bw1000x8-64g-tp8-mlx-vllm-018) |
-| [hygon/DeepSeek-R1-0528-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-bw1100x8-144g-tp8-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-bw1100x16-96g-tp16-mlx-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-bw1000x16-64g-pp2tp8-mlx-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-k100_aix16-64g-tp16-mlx-vllm-0281) |
-| [hygon/DeepSeek-R1-0528-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-W4A8-V2) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-bw1100x8-96g-tp8-mlx-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-bw1000x8-64g-tp8-mlx-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-bw100x8-64g-tp8-mlx-vllm-0281) |
-|  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-k100_aix8-64g-tp8-mlx-vllm-0281) |
-|  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-bw1100x8-144g-tp8-mlx-vllm-021) |
-|                                      | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-bw1000x8-64g-tp8-mlx-vllm-021) |
-|                                      | INT4 W4A8 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-bw1100x4-144g-tp4-mlx-vllm-018) |
-|                                      | INT4 W4A8 | [0.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-bw1000x8-64g-tp8-mlx-vllm-018) |
-|  | W4A8 | [0.15] | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-bw1100x8-144g-tp8-mlx-vllm-015) |
-|  | W4A8 | [0.15] | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-bw1000x8-64g-tp8-mlx-vllm-015) |
+| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | 0.28.1 | BW1100 | 144G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1100-144g-16x-tp16ep16-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1100-96g-32x-tp32ep32-mlx) |
+|  | BF16 | 0.28.1 | BW1000 | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1000-64g-32x-tp32ep32-mlx) |
+| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | FP16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | FP16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-0281-bw1000-64g-4x-tp4-mlx) |
+|  | FP16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-0281-bw100-64g-4x-tp4-mlx) |
+|  | FP16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-0281-k100_ai-64g-4x-tp4-mlx) |
+|  | FP16 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-021-bw1100-144g-2x-tp2-mlx) |
+|                                                                                                                   | FP16 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-021-bw1000-64g-4x-tp4-mlx) |
+|                                                                                                                   | FP16 | [0.21](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-021-k100_ai-64g-4x-tp4-mlx) |
+|                                                                                                                   | FP16 | [0.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-018-bw1100-144g-2x-tp2-mlx) |
+|                                                                                                                   | FP16 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-018-bw1000-64g-4x-tp4-mlx) |
+|                                                                                                                   | FP16 | [0.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-018-k100_ai-64g-4x-tp4-mlx) |
+| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-0281-bw1100-96g-2x-tp2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-0281-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-0281-bw100-64g-4x-tp4-mlx) |
+|  | FP16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-fp16-vllm-0281-k100_ai-64g-4x-tp4-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-021-bw1100-144g-2x-tp2-mlx) |
+|                                                                                                                     | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-021-bw1000-64g-4x-tp4-mlx) |
+|                                                                                                                     | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-021-k100_ai-64g-8x-tp8-mlx) |
+|                                                                                                                     | BF16 | [0.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-018-bw1100-144g-2x-tp2-mlx) |
+|                                                                                                                     | BF16 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-018-bw1000-64g-4x-tp4-mlx) |
+|                                                                                                                     | BF16 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-vllm-018-k100_ai-64g-8x-tp8-mlx) |
+| [hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-0281-bw1100-96g-2x-tp2-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-0281-bw1000-64g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-0281-bw100-64g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-0281-k100_ai-64g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-021-bw1100-144g-2x-tp2-mlx) |
+|                                                                                                                                             | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-021-bw1000-64g-4x-tp4-mlx) |
+|                                                                                                                                             | INT8 W8A8 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-021-k100_ai-64g-8x-tp8-mlx) |
+|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-018-bw1100-144g-2x-tp2-mlx) |
+|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-018-bw1000-64g-4x-tp4-mlx) |
+|                                                                                                                                             | INT8 W8A8 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-quantizedw8a8-int8-w8a8-vllm-018-k100_ai-64g-8x-tp8-mlx) |
+| [hygon/DeepSeek-R1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-16x-tp16ep16-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|                                                                                                              | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-021-bw1000-64g-16x-tp16-mlx) |
+|                                                                                                              | INT8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-018-bw1100-144g-8x-tp8-mlx) |
+|                                                                                                              | INT8 W8A8 | [0.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-018-bw1000-64g-16x-tp16-mlx) |
+|                                                                                                              | INT8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-015-bw1100-144g-8x-tp8-mlx) |
+|                                                                                                              | INT8 W8A8 | [0.15](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-015-bw1000-64g-16x-tp16-mlx) |
+| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-144g-8x-tp8-mlx) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-16x-tp16-mlx) |
+|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|                                                                                                             | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-vllm-018-bw1100-144g-8x-tp8-mlx) |
+|                                                                                                             | FP8 W8A8 | [0.15](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-vllm-015-bw1100-144g-8x-tp8-mlx) |
+| [hygon/DeepSeek-R1-W4A8-V2_6](https://www.modelscope.cn/models/hygon/DeepSeek-R1-W4A8-V2_6) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-0281-k100_ai-64g-8x-tp8ep8-mlx) |
+|  | INT4 W4A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|                                                                                              | INT4 W4A8 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-021-bw1000-64g-8x-tp8-mlx) |
+|                                                                                              | INT4 W4A8 | [0.21](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-021-k100_ai-64g-8x-tp8-mlx) |
+|                                                                                              | INT4 W4A8 | 0.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-018-bw1100-144g-8x-tp8-mlx) |
+|                                                                                              | INT4 W4A8 | 0.18 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-v2_6-int4-w4a8-vllm-018-bw1000-64g-8x-tp8-mlx) |
+| [hygon/DeepSeek-R1-0528-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-144g-8x-tp8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-16x-tp16-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-16x-pp2tp8-mlx) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-0528-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-16x-tp16-mlx) |
+| [hygon/DeepSeek-R1-0528-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-R1-0528-W4A8-V2) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-0281-bw100-64g-8x-tp8-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-0281-k100_ai-64g-8x-tp8-mlx) |
+|  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|                                      | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-021-bw1000-64g-8x-tp8-mlx) |
+|                                      | INT4 W4A8 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-018-bw1100-144g-4x-tp4-mlx) |
+|                                      | INT4 W4A8 | [0.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-0528-w4a8-v2-int4-w4a8-vllm-018-bw1000-64g-8x-tp8-mlx) |
+|  | W4A8 | [0.15] | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-w4a8-vllm-015-bw1100-144g-8x-tp8-mlx) |
+|  | W4A8 | [0.15] | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-w4a8-w4a8-vllm-015-bw1000-64g-8x-tp8-mlx) |
 
 
 ### 0.28.1 平台支持说明
@@ -87,7 +87,7 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### DeepSeek-R1-BF16 BW1100x16 144G TP16EP16 mlx vLLM 0.28.1
+### DeepSeek-R1-BF16 BF16 vLLM 0.28.1 BW1100 144G 16x TP16EP16 mlx
 
 总计 16 卡，2 个节点，每个节点 8 卡。两个节点均需能够访问完整模型权重，并保持相同的软件环境。`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`；先在各节点设置这两个环境变量，再执行对应命令。rank 0 提供 API，其他节点使用 `--headless`。
 
@@ -148,7 +148,7 @@ vllm serve unsloth/DeepSeek-R1-BF16 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-BF16 BW1100x32 96G TP32EP32 mlx vLLM 0.28.1
+### DeepSeek-R1-BF16 BF16 vLLM 0.28.1 BW1100 96G 32x TP32EP32 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -267,7 +267,7 @@ vllm serve unsloth/DeepSeek-R1-BF16 \
   --headless
 ```
 
-### DeepSeek-R1-BF16 BW1000x32 64G TP32EP32 mlx vLLM 0.28.1
+### DeepSeek-R1-BF16 BF16 vLLM 0.28.1 BW1000 64G 32x TP32EP32 mlx
 
 总计 32 卡，4 个节点，每个节点 8 卡。四个节点均需能够访问完整模型权重，并保持相同的软件环境。`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`；先在各节点设置这两个环境变量，再执行对应命令。API 请求发往 rank 0 节点。
 
@@ -386,7 +386,7 @@ vllm serve unsloth/DeepSeek-R1-BF16 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B BW1100x1 96G TP1 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.28.1 BW1100 96G 1x TP1 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -403,7 +403,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B BW1000x4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.28.1 BW1000 64G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -420,7 +420,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B BW100x4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.28.1 BW100 64G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -437,7 +437,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B K100_AIx4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.28.1 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -453,7 +453,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B BW1100x2 144G TP2 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.21 BW1100 144G 2x TP2 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
@@ -465,7 +465,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B BW1000x4 64G TP4 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.21 BW1000 64G 4x TP4 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
@@ -477,7 +477,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B K100_AIx4 64G TP4 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.21 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -495,7 +495,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --max-num-seqs 1024
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B BW1100x2 144G TP2 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.18 BW1100 144G 2x TP2 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
@@ -509,7 +509,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B BW1000x4 64G TP4 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.18 BW1000 64G 4x TP4 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
@@ -523,7 +523,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B K100_AIx4 64G TP4 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Qwen-32B FP16 vLLM 0.18 K100_AI 64G 4x TP4 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
@@ -537,7 +537,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Llama-70B BW1100x2 96G TP2 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.28.1 BW1100 96G 2x TP2 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -555,7 +555,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Llama-70B BW1000x4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.28.1 BW1000 64G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -573,7 +573,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Llama-70B BW100x4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.28.1 BW100 64G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -591,7 +591,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Llama-70B K100_AIx4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B FP16 vLLM 0.28.1 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -607,7 +607,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Llama-70B BW1100x2 144G TP2 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.21 BW1100 144G 2x TP2 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
@@ -619,7 +619,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### DeepSeek-R1-Distill-Llama-70B BW1000x4 64G TP4 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.21 BW1000 64G 4x TP4 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
@@ -631,7 +631,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### DeepSeek-R1-Distill-Llama-70B K100_AIx8 64G TP8 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.21 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -649,7 +649,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --max-num-seqs 1024
 ```
 
-### DeepSeek-R1-Distill-Llama-70B BW1100x2 144G TP2 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.18 BW1100 144G 2x TP2 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
@@ -663,7 +663,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Llama-70B BW1000x4 64G TP4 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.18 BW1000 64G 4x TP4 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
@@ -677,7 +677,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Llama-70B K100_AIx8 64G TP8 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Llama-70B BF16 vLLM 0.18 K100_AI 64G 8x TP8 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
@@ -691,7 +691,7 @@ vllm serve deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 BW1100x2 96G TP2 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 96G 2x TP2 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -708,7 +708,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 BW1000x4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -726,7 +726,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
 ```
 
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 BW100x4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.28.1 BW100 64G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -744,7 +744,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
 ```
 
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 K100_AIx4 64G TP4 mlx vLLM 0.28.1
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.28.1 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -760,7 +760,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 BW1100x2 144G TP2 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.21 BW1100 144G 2x TP2 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
@@ -772,7 +772,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 BW1000x4 64G TP4 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.21 BW1000 64G 4x TP4 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
@@ -784,7 +784,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --attention-backend FLASH_ATTN_CUSTOM
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 K100_AIx8 64G TP8 mlx vLLM 0.21
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.21 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -802,7 +802,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --max-num-seqs 1024
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 BW1100x2 144G TP2 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.18 BW1100 144G 2x TP2 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
@@ -816,7 +816,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 BW1000x4 64G TP4 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.18 BW1000 64G 4x TP4 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
@@ -830,7 +830,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 K100_AIx8 64G TP8 mlx vLLM 0.18
+### DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 INT8 W8A8 vLLM 0.18 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -847,7 +847,7 @@ vllm serve hygon/DeepSeek-R1-Distill-Llama-70B-quantized.w8a8 \
   --disable-cascade-attn
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1100x8 144G TP8EP8 mlx vLLM 0.28.1
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 144G 8x TP8EP8 mlx
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -874,7 +874,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1100x16 96G TP16EP16 mlx vLLM 0.28.1
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 96G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -941,7 +941,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1000x16 64G TP16EP16 mlx vLLM 0.28.1
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -1008,7 +1008,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 K100_AIx16 64G TP16EP16 mlx vLLM 0.28.1
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 K100_AI 64G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -1073,7 +1073,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.21
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
@@ -1090,7 +1090,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --attention-backend FLASHMLA
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1000x16 64G TP16 mlx vLLM 0.21
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.21 BW1000 64G 16x TP16 mlx
 
 #### Master node
 
@@ -1138,7 +1138,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --no-async-scheduling \
   --headless
 ```
-### DeepSeek-R1-Channel-INT8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.18
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -1164,7 +1164,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --kv-cache-dtype fp8_e4m3
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1000x16 64G TP16 mlx vLLM 0.18
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.18 BW1000 64G 16x TP16 mlx
 
 #### 主节点
 
@@ -1225,7 +1225,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --master-port 30000
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.15
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.15 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -1266,7 +1266,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --kv-cache-dtype fp8_e4m3
 ```
 
-### DeepSeek-R1-Channel-INT8-w8a8 BW1000x16 64G TP16 mlx vLLM 0.15
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.15 BW1000 64G 16x TP16 mlx
 ray方式启动，示例如下：
 
 ray start --head --node-ip-address=xx.xx.xx.xx  --port=6570 --num-gpus=8 --num-cpus=16
@@ -1316,7 +1316,7 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
   --speculative_config '{"method": "deepseek_mtp", "num_speculative_tokens": 2,"quantization": "slimquant_marlin"}'
 ```
 
-### DeepSeek-R1-Channel-FP8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 144G 8x TP8 mlx
 
 ```bash
 
@@ -1335,7 +1335,7 @@ vllm serve hygon/DeepSeek-R1-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-Channel-FP8-w8a8 BW1100x16 96G TP16 mlx vLLM 0.28.1
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 16x TP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -1388,7 +1388,7 @@ vllm serve hygon/DeepSeek-R1-Channel-FP8-w8a8 \
     --headless
 ```
 
-### DeepSeek-R1-Channel-FP8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.21
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-R1-Channel-FP8-w8a8 \
@@ -1405,7 +1405,7 @@ vllm serve hygon/DeepSeek-R1-Channel-FP8-w8a8 \
   --attention-backend FLASHMLA
 ```
 
-### DeepSeek-R1-Channel-FP8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.18
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -1429,7 +1429,7 @@ vllm serve hygon/DeepSeek-R1-Channel-FP8-w8a8 \
   --kv-cache-dtype fp8_e4m3
 ```
 
-### DeepSeek-R1-Channel-FP8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.15
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.15 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -1470,7 +1470,7 @@ vllm serve hygon/DeepSeek-R1-Channel-FP8-w8a8 \
   --kv-cache-dtype fp8_e4m3
 ```
 
-### DeepSeek-R1-W4A8-V2_6 BW1100x8 96G TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
 
 ```bash
 
@@ -1491,7 +1491,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-W4A8-V2_6 BW1000x8 64G TP8EP8 mlx vLLM 0.28.1
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.28.1 BW1000 64G 8x TP8EP8 mlx
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -1519,7 +1519,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-W4A8-V2_6 BW100x8 64G TP8EP8 mlx vLLM 0.28.1
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.28.1 BW100 64G 8x TP8EP8 mlx
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -1547,7 +1547,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-W4A8-V2_6 K100_AIx8 64G TP8EP8 mlx vLLM 0.28.1
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.28.1 K100_AI 64G 8x TP8EP8 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -1574,7 +1574,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-W4A8-V2_6 BW1100x8 144G TP8 mlx vLLM 0.21
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1595,7 +1595,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --moe-backend aiter
 ```
 
-### DeepSeek-R1-W4A8-V2_6 BW1000x8 64G TP8 mlx vLLM 0.21
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.21 BW1000 64G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1615,7 +1615,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --moe-backend aiter
 ```
 
-### DeepSeek-R1-W4A8-V2_6 K100_AIx8 64G TP8 mlx vLLM 0.21
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.21 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_QUANTIZATION_GEMM=0
@@ -1639,7 +1639,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --moe-backend aiter
 ```
 
-### DeepSeek-R1-W4A8-V2_6 BW1100x8 144G TP8 mlx vLLM 0.18
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1660,7 +1660,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --speculative_config '{"method":"deepseek_mtp","num_speculative_tokens":2}'
 ```
 
-### DeepSeek-R1-W4A8-V2_6 BW1000x8 64G TP8 mlx vLLM 0.18
+### DeepSeek-R1-W4A8-V2_6 INT4 W4A8 vLLM 0.18 BW1000 64G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1680,7 +1680,7 @@ vllm serve hygon/DeepSeek-R1-W4A8-V2_6 \
   --speculative_config '{"method":"deepseek_mtp","num_speculative_tokens":2}'
 ```
 
-### DeepSeek-R1-0528-Channel-INT8-w8a8 BW1100x8 144G TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 144G 8x TP8 mlx
 
 ```bash
 
@@ -1699,7 +1699,7 @@ vllm serve hygon/DeepSeek-R1-0528-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-0528-Channel-INT8-w8a8 BW1100x16 96G TP16 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 96G 16x TP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -1752,7 +1752,7 @@ vllm serve hygon/DeepSeek-R1-0528-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-R1-0528-Channel-INT8-w8a8 BW1000x16 64G PP2TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 16x PP2TP8 mlx
 
 总计 16 卡，2 个节点，每个节点 8 卡，采用 PP2×TP8（流水线并行 2、张量并行 8）。在各节点分别设置 `MASTER_ADDR` 和 `MASTER_PORT` 后执行对应命令；`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`。rank 0 提供 API，rank 1 使用 `--headless`。
 
@@ -1813,7 +1813,7 @@ vllm serve hygon/DeepSeek-R1-0528-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-0528-Channel-INT8-w8a8 K100_AIx16 64G TP16 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 K100_AI 64G 16x TP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -1872,7 +1872,7 @@ vllm serve hygon/DeepSeek-R1-0528-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 BW1100x8 96G TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -1892,7 +1892,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 BW1000x8 64G TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.28.1 BW1000 64G 8x TP8 mlx
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -1911,7 +1911,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 BW100x8 64G TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.28.1 BW100 64G 8x TP8 mlx
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -1930,7 +1930,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 K100_AIx8 64G TP8 mlx vLLM 0.28.1
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.28.1 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1
@@ -1949,7 +1949,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 BW1100x8 144G TP8 mlx vLLM 0.21
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1970,7 +1970,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --moe-backend aiter
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 BW1000x8 64G TP8 mlx vLLM 0.21
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.21 BW1000 64G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -1990,7 +1990,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --moe-backend aiter
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 BW1100x4 144G TP4 mlx vLLM 0.18
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.18 BW1100 144G 4x TP4 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -2011,7 +2011,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --speculative_config '{"method":"deepseek_mtp","num_speculative_tokens":2}'
 ```
 
-### DeepSeek-R1-0528-W4A8-V2 BW1000x8 64G TP8 mlx vLLM 0.18
+### DeepSeek-R1-0528-W4A8-V2 INT4 W4A8 vLLM 0.18 BW1000 64G 8x TP8 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -2033,7 +2033,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --speculative_config '{"method":"deepseek_mtp","num_speculative_tokens":2}'
 ```
 
-### DeepSeek-R1-W4A8 BW1100x8 144G TP8 mlx vLLM 0.15
+### DeepSeek-R1-W4A8 W4A8 vLLM 0.15 BW1100 144G 8x TP8 mlx
 
 ```bash
 rm -rf ~/.cache
@@ -2072,7 +2072,7 @@ vllm serve hygon/DeepSeek-R1-0528-W4A8-V2 \
   --speculative_config '{"method": "mtp", "num_speculative_tokens": 3, "quantization": "slimquant_w4a8_marlin"}'
 ```
 
-### DeepSeek-R1-W4A8 BW1000x8 64G TP8 mlx vLLM 0.15
+### DeepSeek-R1-W4A8 W4A8 vLLM 0.15 BW1000 64G 8x TP8 mlx
 
 ```bash
 rm -rf ~/.cache

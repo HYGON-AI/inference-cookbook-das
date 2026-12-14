@@ -8,13 +8,13 @@ Kimi-K3 是 Moonshot AI 推出的 Kimi 系列模型，面向长上下文、工�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8) | INT4 W4A8 / INT8 W8A8 | 0.28.1 | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#kimi-k3-channel-int4-w4a8-int8-w8a8-bw1100x16-144g-tp16-mlx-vllm-0281) |
-|  | INT4 W4A8 / INT8 W8A8 | 0.28.1 | BW1100 | 96G | 32 | TP32 | mlx | [**`>_`**](#kimi-k3-channel-int4-w4a8-int8-w8a8-bw1100x32-96g-tp32-mlx-vllm-0281) |
-| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.28.1 | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#kimi-k3-int4-bw1100x16-96g-tp16-mlx-vllm-0281) |
+| [hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8](https://www.modelscope.cn/models/hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8) | INT4 W4A8 / INT8 W8A8 | 0.28.1 | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#kimi-k3-channel-int4-w4a8-int8-w8a8-int4-w4a8--int8-w8a8-vllm-0281-bw1100-144g-16x-tp16-mlx) |
+|  | INT4 W4A8 / INT8 W8A8 | 0.28.1 | BW1100 | 96G | 32 | TP32 | mlx | [**`>_`**](#kimi-k3-channel-int4-w4a8-int8-w8a8-int4-w4a8--int8-w8a8-vllm-0281-bw1100-96g-32x-tp32-mlx) |
+| [hygon/kimi-k3-INT4](https://www.modelscope.cn/models/hygon/kimi-k3-INT4) | INT4 W4A8 | 0.28.1 | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#kimi-k3-int4-int4-w4a8-vllm-0281-bw1100-96g-16x-tp16-mlx) |
 
 ## 启动命令
 
-### Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 BW1100x16 144G TP16 mlx vLLM 0.28.1
+### Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 INT4 W4A8 / INT8 W8A8 vLLM 0.28.1 BW1100 144G 16x TP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。请从 [Inferact/Kimi-K3-DSpark](https://www.modelscope.cn/models/Inferact/Kimi-K3-DSpark) 下载模型，将 `DSPARK_MODEL` 替换为容器内实际绝对路径，并确保两个节点均可通过该路径访问完整模型文件。
 
@@ -79,7 +79,7 @@ vllm serve hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 BW1100x32 96G TP32 mlx vLLM 0.28.1
+### Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 INT4 W4A8 / INT8 W8A8 vLLM 0.28.1 BW1100 96G 32x TP32 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。请从 [Inferact/Kimi-K3-DSpark](https://www.modelscope.cn/models/Inferact/Kimi-K3-DSpark) 下载模型，将 `DSPARK_MODEL` 设置为容器内实际绝对路径，并确保四个节点均可通过该路径访问完整模型文件。
 
@@ -204,7 +204,7 @@ vllm serve hygon/Kimi-K3-Channel-INT4-w4a8-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### kimi-k3-INT4 BW1100x16 96G TP16 mlx vLLM 0.28.1
+### kimi-k3-INT4 INT4 W4A8 vLLM 0.28.1 BW1100 96G 16x TP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。请从 [Inferact/Kimi-K3-DSpark](https://www.modelscope.cn/models/Inferact/Kimi-K3-DSpark) 下载模型，将命令中的 `${DSPARK_MODEL}` 替换为容器内实际绝对路径，并确保两个节点均可通过该路径访问完整模型文件。
 

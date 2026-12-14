@@ -8,19 +8,19 @@ Qwen2.5-VL 是通义千问视觉语言模型系列，覆盖多种参数规模和
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen2.5-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-32B-Instruct) | BF16 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100x2-144g-tp2-mlx-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000x4-64g-tp4-mlx-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1100x2-144g-tp2-mlx-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bw1000x4-64g-tp4-mlx-sglang-0512) |
-| [Qwen/Qwen2.5-VL-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-72B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100x4-144g-tp4-mlx-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000x8-64g-tp8-mlx-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw100x8-64g-tp8-mlx-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1100x4-144g-tp4-mlx-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bw1000x8-64g-tp8-mlx-sglang-0512) |
+| [Qwen/Qwen2.5-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-32B-Instruct) | BF16 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bf16-sglang-0518-bw1100-144g-2x-tp2-mlx) |
+|  | BF16 | 0.5.18 | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bf16-sglang-0518-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bf16-sglang-0512-bw1100-144g-2x-tp2-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-32b-instruct-bf16-sglang-0512-bw1000-64g-4x-tp4-mlx) |
+| [Qwen/Qwen2.5-VL-72B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-VL-72B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bf16-sglang-0518-bw1100-144g-4x-tp4-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bf16-sglang-0518-bw1000-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bf16-sglang-0518-bw100-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bf16-sglang-0512-bw1100-144g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen25-vl-72b-instruct-bf16-sglang-0512-bw1000-64g-8x-tp8-mlx) |
 
 ## 启动命令
 
-### Qwen2.5-VL-32B-Instruct BW1100x2 144G TP2 mlx SGLang 0.5.18
+### Qwen2.5-VL-32B-Instruct BF16 SGLang 0.5.18 BW1100 144G 2x TP2 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -73,7 +73,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen2.5-VL-32B-Instruct BW1000x4 64G TP4 mlx SGLang 0.5.18
+### Qwen2.5-VL-32B-Instruct BF16 SGLang 0.5.18 BW1000 64G 4x TP4 mlx
 
 #### BMZ
 
@@ -183,7 +183,7 @@ sglang serve \
   --tool-call-parser qwen25
 ```
 
-### Qwen2.5-VL-32B-Instruct BW1100x2 144G TP2 mlx SGLang 0.5.12
+### Qwen2.5-VL-32B-Instruct BF16 SGLang 0.5.12 BW1100 144G 2x TP2 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -237,7 +237,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen2.5-VL-32B-Instruct BW1000x4 64G TP4 mlx SGLang 0.5.12
+### Qwen2.5-VL-32B-Instruct BF16 SGLang 0.5.12 BW1000 64G 4x TP4 mlx
 
 #### BMZ
 
@@ -349,7 +349,7 @@ sglang serve \
   --tool-call-parser qwen25
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1100x4 144G TP4 mlx SGLang 0.5.18
+### Qwen2.5-VL-72B-Instruct BF16 SGLang 0.5.18 BW1100 144G 4x TP4 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -392,7 +392,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1000x8 64G TP8 mlx SGLang 0.5.18
+### Qwen2.5-VL-72B-Instruct BF16 SGLang 0.5.18 BW1000 64G 8x TP8 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -434,7 +434,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen2.5-VL-72B-Instruct BW100x8 64G TP8 mlx SGLang 0.5.18
+### Qwen2.5-VL-72B-Instruct BF16 SGLang 0.5.18 BW100 64G 8x TP8 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -476,7 +476,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1100x4 144G TP4 mlx SGLang 0.5.12
+### Qwen2.5-VL-72B-Instruct BF16 SGLang 0.5.12 BW1100 144G 4x TP4 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -520,7 +520,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen2.5-VL-72B-Instruct BW1000x8 64G TP8 mlx SGLang 0.5.12
+### Qwen2.5-VL-72B-Instruct BF16 SGLang 0.5.12 BW1000 64G 8x TP8 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1

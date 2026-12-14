@@ -9,11 +9,11 @@ Wan2.2-I2V-A14B-4steps-Diffusers-bf16 是基于Wan2.2-I2V-A14B-Diffusers 架构�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16](https://www.modelscope.cn/models/hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16) | BF16 | 0.18 | BW1000 | 64G | 8 | TP2SP4VAE8 | mlx | [**`>_`**](#wan22-i2v-a14b-4steps-diffusers-bf16-bw1000x8-64g--bw1100x8-144g-tp2sp4vae8-mlx-vllm-018) |
-| | BF16 | 0.18 | BW1100 | 144G | 8 | TP2SP4VAE8 | mlx | [**`>_`**](#wan22-i2v-a14b-4steps-diffusers-bf16-bw1000x8-64g--bw1100x8-144g-tp2sp4vae8-mlx-vllm-018) |
+| [hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16](https://www.modelscope.cn/models/hygon/Wan2.2-I2V-A14B-4steps-Diffusers-bf16) | BF16 | 0.18 | BW1000 | 64G | 8 | TP2SP4VAE8 | mlx | [**`>_`**](#wan22-i2v-a14b-4steps-diffusers-bf16-bf16-vllm-018-bw1000--bw1100-64g--144g-8x-tp2sp4vae8-mlx) |
+| | BF16 | 0.18 | BW1100 | 144G | 8 | TP2SP4VAE8 | mlx | [**`>_`**](#wan22-i2v-a14b-4steps-diffusers-bf16-bf16-vllm-018-bw1000--bw1100-64g--144g-8x-tp2sp4vae8-mlx) |
 
 ## 启动命令
-### Wan2.2-I2V-A14B-4steps-Diffusers-bf16 BW1000x8 64G / BW1100x8 144G TP2SP4VAE8 mlx vLLM 0.18
+### Wan2.2-I2V-A14B-4steps-Diffusers-bf16 BF16 vLLM 0.18 BW1000 / BW1100 64G / 144G 8x TP2SP4VAE8 mlx
 ### 离线推理(Offline Inference)
 ```bash
 

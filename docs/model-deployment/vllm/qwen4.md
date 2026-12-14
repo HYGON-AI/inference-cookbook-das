@@ -8,22 +8,22 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-bw1100x1-96g-mlx-vllm-033) |
-|  | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen4-35b-a3b-bw1000x2-64g-tp2-mlx-vllm-033) |
-| [Qwen/Qwen4-35B-A3B-FP8](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B-FP8) | FP8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-bw1100x1-96g-mlx-vllm-033) |
-|  | FP8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 |  | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-bw1000x2-64g-mlx-vllm-033) |
-| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-bw1100x1-96g-mlx-vllm-033) |
-|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-bw1000x2-64g-dp2ep2-mlx-vllm-033) |
+| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-bf16-vllm-033-bw1100-96g-1x-mlx) |
+|  | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen4-35b-a3b-bf16-vllm-033-bw1000-64g-2x-tp2-mlx) |
+| [Qwen/Qwen4-35B-A3B-FP8](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B-FP8) | FP8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-fp8-vllm-033-bw1100-96g-1x-mlx) |
+|  | FP8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 |  | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-fp8-vllm-033-bw1000-64g-2x-mlx) |
+| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 |  | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1100-96g-1x-mlx) |
+|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-2x-dp2ep2-mlx) |
 
 ## 启动命令
 
-### Qwen4-35B-A3B BW1100x1 96G mlx vLLM 0.33
+### Qwen4-35B-A3B BF16 vLLM 0.33 BW1100 96G 1x mlx
 
 ```bash
 
 ```
 
-### Qwen4-35B-A3B BW1000x2 64G TP2 mlx vLLM 0.33
+### Qwen4-35B-A3B BF16 vLLM 0.33 BW1000 64G 2x TP2 mlx
 
 ```bash
 vllm serve Qwen/Qwen4-35B-A3B \
@@ -46,23 +46,23 @@ vllm serve Qwen/Qwen4-35B-A3B \
   --max-num-batched-tokens 10240
 ```
 
-### Qwen4-35B-A3B-FP8 BW1100x1 96G mlx vLLM 0.33
+### Qwen4-35B-A3B-FP8 FP8 vLLM 0.33 BW1100 96G 1x mlx
 
 ```bash
 
 ```
 
-### Qwen4-35B-A3B-FP8 BW1000x2 64G mlx vLLM 0.33
+### Qwen4-35B-A3B-FP8 FP8 vLLM 0.33 BW1000 64G 2x mlx
 ```bash
 
 ```
 
-### Qwen4-35B-A3B-W8A8 BW1100x1 96G mlx vLLM 0.33
+### Qwen4-35B-A3B-W8A8 W8A8 vLLM 0.33 BW1100 96G 1x mlx
 ```bash
 
 ```
 
-### Qwen4-35B-A3B-W8A8 BW1000x2 64G DP2EP2 mlx vLLM 0.33
+### Qwen4-35B-A3B-W8A8 W8A8 vLLM 0.33 BW1000 64G 2x DP2EP2 mlx
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1

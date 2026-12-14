@@ -8,17 +8,17 @@ Kimi-K2.5 是月之暗面（Moonshot AI）推出的新一代大语言模型，�
 
 | 模型 | 量化方式 | 框架版本 | DCU型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-bw1100x8-144g-tp8ep8-mlx-vllm-0281) |
-|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-bw1100x8-96g-tp8ep8-mlx-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-bw1000x16-64g-tp16ep16-mlx-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-k100_aix16-64g-tp16ep16-mlx-vllm-0281) |
-|  | INT4 W4A16 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-bw1100x8-144g-tp8-mlx-vllm-021) |
-|  | INT4 W4A16 | 0.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-bw1100x8-144g-tp8-mlx-vllm-015) |
-|  | INT4 W4A16 | 0.15 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-bw1100x8-144g-tp8-mlx-vllm-015) |
+| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
+|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
+|  | INT4 W4A16 | 0.28.1 | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
+|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
+|  | INT4 W4A16 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|  | INT4 W4A16 | 0.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-018-bw1100-144g-8x-tp8-mlx) |
+|  | INT4 W4A16 | 0.15 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-015-bw1100-144g-8x-tp8-mlx) |
 
 ## 启动命令
 
-### Kimi-K2.5 BW1100x8 144G TP8EP8 mlx vLLM 0.28.1
+### Kimi-K2.5 INT4 W4A16 vLLM 0.28.1 BW1100 144G 8x TP8EP8 mlx
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -45,7 +45,7 @@ vllm serve moonshotai/Kimi-K2.5 \
   --max-num-seqs 64
 ```
 
-### Kimi-K2.5 BW1100x8 96G TP8EP8 mlx vLLM 0.28.1
+### Kimi-K2.5 INT4 W4A16 vLLM 0.28.1 BW1100 96G 8x TP8EP8 mlx
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -74,7 +74,7 @@ vllm serve moonshotai/Kimi-K2.5 \
   --gpu-memory-utilization 0.92
 ```
 
-### Kimi-K2.5 BW1000x16 64G TP16EP16 mlx vLLM 0.28.1
+### Kimi-K2.5 INT4 W4A16 vLLM 0.28.1 BW1000 64G 16x TP16EP16 mlx
 
 双节点部署，每个节点 8 卡，总计 16 卡。两个节点使用相同的 `MASTER_ADDR` 和 `MASTER_PORT`，分别执行对应 rank 命令。
 
@@ -135,7 +135,7 @@ vllm serve moonshotai/Kimi-K2.5 \
   --headless
 ```
 
-### Kimi-K2.5 K100_AIx16 64G TP16EP16 mlx vLLM 0.28.1
+### Kimi-K2.5 INT4 W4A16 vLLM 0.28.1 K100_AI 64G 16x TP16EP16 mlx
 
 双节点部署，每个节点 8 卡，总计 16 卡。两个节点使用相同的 `MASTER_ADDR` 和 `MASTER_PORT`，分别执行对应 rank 命令。
 
@@ -204,7 +204,7 @@ vllm serve moonshotai/Kimi-K2.5 \
   --headless
 ```
 
-### Kimi-K2.5 BW1100x8 144G TP8 mlx vLLM 0.21
+### Kimi-K2.5 INT4 W4A16 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 vllm serve moonshotai/Kimi-K2.5 \
@@ -219,7 +219,7 @@ vllm serve moonshotai/Kimi-K2.5 \
     --moe-backend aiter
 ```
 
-### Kimi-K2.5 IFB BW1100x8 vLLM 0.18
+### Kimi-K2.5 INT4 W4A16 vLLM 0.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 rm -rf ~/.cache
@@ -237,7 +237,7 @@ vllm serve moonshotai/Kimi-K2.5 \
     --kv-cache-dtype fp8_e4m3
 ```
 
-### Kimi-K2.5 BW1100x8 144G TP8 mlx vLLM 0.15
+### Kimi-K2.5 INT4 W4A16 vLLM 0.15 BW1100 144G 8x TP8 mlx
 
 ```bash
 rm -rf ~/.cache
