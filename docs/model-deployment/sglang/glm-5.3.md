@@ -960,7 +960,7 @@ sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --tp-size 1 \
   --served-model-name glm-vlm-epd \
-  --host "<E_bind_ip>" \
+  --host 0.0.0.0 \
   --port "<E_PORT>" \
   --trust-remote-code \
   --encoder-only \
@@ -1463,7 +1463,7 @@ export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
 export NO_PROXY='*'
 export no_proxy='*'
 python3 -m sglang_router.launch_router \
-  --host "<Router_bind_ip>" \
+  --host "0.0.0.0" \
   --port "<ROUTER_PORT>" \
   --prometheus-port "<ROUTER_PROM_PORT>" \
   --pd-disaggregation \
