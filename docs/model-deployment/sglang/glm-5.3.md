@@ -978,14 +978,15 @@ sglang serve \
 
 #### Prefill
 
-Encoder 就绪后，在同一节点启动 Prefill。`drop_caches` 会清理整机的文件缓存，需要相应权限。
-
 ```bash
-set -eo pipefail
 # 在P端容器内，每次启动Prefill前清缓存。
 sync
 echo 3 > /proc/sys/vm/drop_caches
+```
 
+Encoder 就绪后，在同一节点启动 Prefill。`drop_caches` 会清理整机的文件缓存，需要相应权限。
+
+```bash
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
 export GLOO_SOCKET_IFNAME=roce01
