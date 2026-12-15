@@ -896,6 +896,7 @@ Encoder 和 Prefill 使用 INT8 权重，Decode 使用 INT4 权重。启动前�
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="ens19f0"
 export GLOO_SOCKET_IFNAME="ens19f0"
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -980,6 +981,7 @@ Encoder 就绪后，在 Prefill 节点启动。
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="ens19f0"
 export GLOO_SOCKET_IFNAME="ens19f0"
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -1118,6 +1120,7 @@ sglang serve \
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PD_IB_DEVICES="${IB_DEVICES}"
 export NCCL_SOCKET_IFNAME="ens19f0"
 export GLOO_SOCKET_IFNAME="ens19f0"
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
