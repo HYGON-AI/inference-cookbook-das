@@ -4,8 +4,8 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-sglang-0518-bw1000-64g-48x-pp2cp8ep8dcp4dp8ep16) |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-sglang-0518-bw1000-64g-48x-pp2cp8ep8dcp4dp8ep16-hicache) |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | 0.5.18 | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-sglang-0518-bw1000-64g-48x-pp2cp8ep8dcp4dp8ep16) |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | 0.5.18 | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-sglang-0518-bw1000-64g-48x-pp2cp8ep8dcp4dp8ep16-hicache) |
 
 ## 启动命令
 
