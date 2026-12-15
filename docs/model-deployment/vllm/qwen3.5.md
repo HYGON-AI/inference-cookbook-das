@@ -112,7 +112,7 @@ Qwen3.5 是 Qwen3 系列的增强版本，在推理能力、代码生成、多�
 |  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-w8a8-int8-int8-w8a8-vllm-018-hotfix-k100_ai-64g-4x-tp4-mlx) |
 | [hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-4x-tp4-mlx) |
 |  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-2x-tp4-mlx) |
-|  | FP8 W8A8 | 0.18 | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-fp8-w8a8-vllm-018-bw1100-144g-2x-tp4-mlx) |
+|  | FP8 W8A8 | 0.18 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-fp8-w8a8-vllm-018-bw1100-144g-4x-tp4-mlx) |
 |  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 2 | TP4 | mlx | [**`>_`**](#qwen35-122b-a10b-channel-fp8-w8a8-fp8-w8a8-vllm-018-hotfix-bw1100-144g-2x-tp4-mlx) |
 | [Qwen/Qwen3.5-397B-A17B](https://www.modelscope.cn/models/Qwen/Qwen3.5-397B-A17B) | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-bf16-vllm-0281-bw1100-144g-8x-tp8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#qwen35-397b-a17b-bf16-vllm-0281-bw1100-96g-16x-tp16-mlx) |
@@ -2049,7 +2049,7 @@ vllm serve hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8 \
   --reasoning-parser qwen3
 ```
 
-### Qwen3.5-122B-A10B-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.18 BW1100 144G 2x TP4 mlx
+### Qwen3.5-122B-A10B-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.18 BW1100 144G 4x TP4 mlx
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
