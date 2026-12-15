@@ -35,8 +35,8 @@ DeepSeek-V4 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V4 
 | [hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 16 | PP2CP8EP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-16x-pp2cp8ep8-mlx) |
 | | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | PP2CP8EP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-16x-pp2cp8ep8-mlx) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-16x-pp2tp8-mlx) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-16x-dp16ep16-mlx) |
-|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-16x-dp16ep16-mlx-1) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-16x-dp16ep16-mlx-mttp-212) |
+|  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-16x-dp16ep16-mlx-mttp-314) |
 |  | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 32 | PP2CP8EP8+DP16EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-32x-pp2cp8ep8dp16ep16-mlx) |
 |  | FP8 W8A8 | [0.5.12](../docker_images.md) | scaleX40-3G | 144G | 32 | PP2CP8EP8+DP16EP16 | shca | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-w8a8-sglang-0512-scalex40-3g-144g-32x-pp2cp8ep8dp16ep16-shca) |
 
@@ -3772,7 +3772,7 @@ sglang serve \
   --port <port1>
 ```
 
-### DeepSeek-V4-Pro-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 16x DP16EP16 mlx
+### DeepSeek-V4-Pro-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 16x DP16EP16 mlx [MTTP 212]
 
 #### Node 0
 
@@ -3964,7 +3964,7 @@ sglang serve \
   --port <port1>
 ```
 
-### DeepSeek-V4-Pro-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 16x DP16EP16 mlx
+### DeepSeek-V4-Pro-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 16x DP16EP16 mlx [MTTP 314]
 
 #### Node 0
 
