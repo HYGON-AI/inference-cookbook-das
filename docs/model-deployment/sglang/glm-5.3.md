@@ -11,7 +11,7 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB(TP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-tp8) |
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB(DP8EP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-dp8ep8) |
 | [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100-8x-sglang-0518) |
-| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | bw1300LC | mlx | 144G | 25 | EPD | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-pd-bw1300lc-25x-sglang-0518) |
+| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | YH32 | mlx | 144G | 25 | EPD | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-pd-yh32-25x-sglang-0518) |
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 96G | 8 | IFB | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
 
 ## 启动命令
@@ -883,7 +883,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ```
 
-### GLM-5.3-Flash-Channel-FP8-w8a8 PD bw1300LC 25x SGLang 0.5.18
+### GLM-5.3-Flash-Channel-FP8-w8a8 PD YH32 25x SGLang 0.5.18
 
 #### 部署准备
 
@@ -1024,7 +1024,6 @@ NUMA_NODES=(0 0 0 0 0 0 0 0)
 export NCCL_IB_DISABLE=0
 export UCX_NET_DEVICES="mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_6:1,mlx5_7:1,mlx5_8:1,mlx5_9:1,mlx5_10:1,mlx5_11:1,mlx5_12:1,mlx5_13:1,mlx5_14:1,mlx5_15:1"
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_6,mlx5_7,mlx5_8,mlx5_9,mlx5_10,mlx5_11,mlx5_12,mlx5_13,mlx5_14,mlx5_15"
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_6,mlx5_7,mlx5_8,mlx5_9,mlx5_10,mlx5_11,mlx5_12,mlx5_13,mlx5_14,mlx5_15"
 export SGLANG_ENABLE_SPEC_V2=1
 export HSA_ENABLE_COREDUMP=1
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -1203,7 +1202,6 @@ export ROCSHMEM_HEAP_SIZE=4737418240
 export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=128
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MC_TE_FILTERS="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_6,mlx5_7,mlx5_8,mlx5_9,mlx5_10,mlx5_11,mlx5_12,mlx5_13,mlx5_14,mlx5_15"
-export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_6,mlx5_7,mlx5_8,mlx5_9,mlx5_10,mlx5_11,mlx5_12,mlx5_13,mlx5_14,mlx5_15"
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export ROCSHMEM_MAX_NUM_CONTEXTS=48
 export SGLANG_SET_CPU_AFFINITY=1
