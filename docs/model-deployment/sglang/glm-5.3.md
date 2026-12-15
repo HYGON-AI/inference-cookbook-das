@@ -884,9 +884,11 @@ sglang serve \
 
 ### GLM-5.3-Flash-W8A8-INT8 PD BW1000 25x SGLang 0.5.18 (mlx)
 
-Mooncake 拓扑配置参考 [Mooncake RDMA 拓扑标定](../../optimization/mooncake-topology-calibration.md)。
+#### Mooncake 拓扑配置参考：[topo_mooncake.json 生成方法](../../optimization/mooncake-topology-calibration.md#生成拓扑配置)
 
-将生成的 `topo_mooncake.json` 和 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 Prefill 节点的配置目录。按实际环境替换 IP、端口和配置目录，调整 NUMA 与网卡。参见 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
+Mooncake Store 使用标定生成的拓扑配置，Prefill 使用 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。将配置文件放在对应容器的 `<CONFIG_DIR>` 下。
+
+统一替换同名 IP 和端口占位符，按节点调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。
 
 在 Encoder、Prefill 和 Decode 的启动环境中设置 `SGLANG_USE_MODELSCOPE=1`。Master、Store 和 Prefill 在 node1，两个 Decode rank 在 node2 和 node3，Encoder 和 Router 在 node4。
 
