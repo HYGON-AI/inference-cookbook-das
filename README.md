@@ -279,7 +279,7 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-channel-fp8-w8a8-pd-bw1100-25x-sglang-0518">✅</a></td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#模型列表">✅</a></td>
     </tr>
     <tr>
       <td rowspan="2">GLM-4-32B-0414</td>
