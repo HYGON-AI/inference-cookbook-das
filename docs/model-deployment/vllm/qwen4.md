@@ -111,7 +111,6 @@ export VLLM_HCU_PLE_PREFETCH_STREAM=1
 export VLLM_HCU_QWEN4_DMTP=1
 export VLLM_HCU_DMTP_FP8_ATTN=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
-export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
 export VLLM_HCU_PREFILL_EP_IDLE=1
 export VLLM_HCU_PREFILL_DELAYER=1
 export VLLM_HCU_PREFILL_DELAYER_MAX_WAIT_MS=30
@@ -155,7 +154,6 @@ export VLLM_HCU_PLE_PREFETCH_STREAM=1
 export VLLM_HCU_QWEN4_DMTP=1
 export VLLM_HCU_DMTP_FP8_ATTN=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
-export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
 
 vllm serve Qwen4-35B-A3B-W8A8 \
   -tp 1 \
@@ -189,10 +187,12 @@ vllm serve Qwen4-35B-A3B-W8A8 \
 
 #### Mooncake Connector Proxy
 
-P、D 服务就绪后启动代理：
+P、D 服务就绪后启动 HCU 版代理（位于 `vllm-plugin-das` 仓库）：
 
 ```bash
-python3 "<vllm_source_dir>/examples/disaggregated/mooncake_connector/mooncake_connector_proxy.py" \
+export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
+
+python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/mooncake_connector_proxy_hcu.py" \
   --host 0.0.0.0 \
   --port 9645 \
   --prefill "http://<p_node_ip>:8010" 18990 \
