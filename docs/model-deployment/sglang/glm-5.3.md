@@ -886,9 +886,9 @@ sglang serve \
 
 #### 部署准备
 
-按实际环境替换 IP 和端口占位符，同名占位符取值一致。根据节点配置调整 `SOCKET_IFNAME` 和 `--numa-node`，并将各环境变量和 `--disaggregation-ib-device` 中的网卡列表替换为本机可用的 IB 网卡。参见 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
+统一替换同名 IP 和端口占位符，按节点调整网口 `ens19f0`、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)（含 `--disaggregation-ib-device`）和 `--numa-node`。
 
-将 `--deepep-config` 指向 Prefill 容器内可读的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)，并在 Encoder、Prefill 和 Decode 的启动环境中设置 `SGLANG_USE_MODELSCOPE=1`。
+Encoder、Prefill 和 Decode 均设置 `SGLANG_USE_MODELSCOPE=1`，Prefill 用 `--deepep-config` 指定容器内的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
 
 #### Encoder
 
@@ -896,9 +896,8 @@ sglang serve \
 
 ```bash
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export SOCKET_IFNAME=ens19f0
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_IB_GID_INDEX=0
@@ -958,8 +957,6 @@ export MC_TCP_ENABLE_CONNECTION_POOL=true
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export GLM_ENABLE_ENCODER_SESSION_ID_HEADER=1
 export HIP_VISIBLE_DEVICES="0"
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}
 export GPU_MAX_HW_QUEUES=3
 sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
@@ -990,9 +987,8 @@ Encoder 就绪后，在 Prefill 节点执行。
 
 ```bash
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export SOCKET_IFNAME=ens19f0
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_IB_GID_INDEX=0
@@ -1003,8 +999,6 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export HSA_ENABLE_COREDUMP=1
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTENFENCE=1
@@ -1031,7 +1025,7 @@ export MC_GID_INDEX=0
 export NCCL_IB_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export ROCSHMEM_IB_GID_INDEX=0
-export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME=ens19f0
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export ROCSHMEM_HEAP_SIZE=3173741824
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -1142,9 +1136,8 @@ sglang serve \
 
 ```bash
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export SOCKET_IFNAME=ens19f0
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_IB_GID_INDEX=0
@@ -1155,14 +1148,12 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
-export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
@@ -1316,9 +1307,8 @@ sglang serve \
 
 ```bash
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
-export SOCKET_IFNAME=ens19f0
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_IB_GID_INDEX=0
@@ -1329,14 +1319,12 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export NCCL_IB_DISABLE=0
 export NCCL_IB_GID_INDEX=0
-export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export ROCSHMEM_BOOTSTRAP_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export SGLANG_USE_LIGHTOP=1
