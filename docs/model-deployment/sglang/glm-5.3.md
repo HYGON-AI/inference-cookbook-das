@@ -11,6 +11,7 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB(TP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-tp8) |
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB(DP8EP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-dp8ep8) |
 | [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100-8x-sglang-0518) |
+| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
 
 ## 启动命令
 
@@ -879,6 +880,102 @@ sglang serve \
   --speculative-num-draft-tokens 4 \
   --quantization slimquant_marlin \
   --mem-fraction-static 0.9
+```
+
+### GLM-5.3-Flash-Channel-FP8-w8a8 IFB BW1100 8x SGLang 0.5.18
+
+```bash
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
+export SGLANG_DSA_FUSE_TOPK=1
+unset SGLANG_KERNEL_API_LOGLEVEL
+unset SGLANG_KERNEL_API_LOGDEST
+export HSA_ENABLE_COREDUMP=0
+export USE_DCU_CUSTOM_ALLREDUCE=0
+export SGLANG_USE_AITER_AR=0
+export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
+export ALLREDUCE_STREAM_WITH_COMPUTE=1
+export HIP_KERNEL_EVENT_SYSTENFENCE=1
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
+export HIP_KERNEL_BATCH_CEILING=100
+export GPU_FORCE_BLIT_COPY_SIZE=16
+export HSA_KERNARG_POOL_SIZE=8388608
+export ROC_AQL_QUEUE_SIZE=131072
+export SGLANG_USE_LIGHTOP=1
+export SGLANG_ROCM_USE_AITER_MOE=0
+export W8A8_SUPPORT_METHODS=3
+export SGLANG_KVALLOC_KERNEL=1
+export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
+export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
+export SGLANG_GET_LAST_LOC=1
+export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
+export HIP_GRAPH_ACCUMULATE_DISPATCH=0
+export HIP_GRAPH_USE_CMD_CACHE=0
+export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
+export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
+export SGLANG_OPT_USE_TILELANG_MHC_POST=1
+export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
+unset PRINT_MOE_ARGS
+export SGLANG_OPT_SWIGLU_CLAMP_FUSION=0
+unset ROCSHMEM_DISABLE_HDP_FLUSH
+export GPU_MAX_HW_QUEUES=3
+export SGLANG_USE_DEEPGEMM_MOE=1
+export SGLANG_USE_FUSED_RMS_QUANT=1
+export SGLANG_USE_FUSED_SILU_MUL_QUANT=1
+export SGLANG_DSA_KPOOL_LIGHTOP_TOPK=1
+export SGLANG_USE_LIGHTOP_PREFILL_DEQUANT=1
+export SGLANG_DSA_HCU_USE_LIGHTOP_DECODE_GATHER=1
+export SGLANG_USE_AITER_CHUNK_GATED_DELTA_H_HIP=1
+export SGLANG_USE_FUSED_SILU_MUL_CLAMP_QUANT=1
+export TOKENIZERS_PARALLELISM=false
+export RAYON_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
+export HSA_USE_SVM=0
+export ROCBLAS_TENSILE_LIBPATH=/opt/dtk/tuning/IFB-fp8/library_gpu6
+export SGLANG_USE_FP8_W8A8_MOE=1
+export LIGHTOP_MQA_LOGITS_BETA=1
+
+sglang serve \
+  --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --random-seed 648620208 \
+  --chunked-prefill-size 8192 \
+  --max-prefill-tokens 32768 \
+  --host 0.0.0.0 \
+  --max-running-requests 32 \
+  --disable-shared-experts-fusion \
+  --disable-piecewise-cuda-graph \
+  --disable-chunked-prefix-cache \
+  --mem-fraction-static 0.80 \
+  --context-length 1048576 \
+  --page-size 64 \
+  --dtype bfloat16 \
+  --max-mamba-cache-size 320 \
+  --mamba-scheduler-strategy extra_buffer \
+  --tp-size 8 \
+  --cuda-graph-max-bs-decode 40 \
+  --cuda-graph-bs-decode 1 2 3 4 5 6 7 8 12 16 24 32 \
+  --attention-backend nsa \
+  --nsa-prefill-backend flashmla_auto \
+  --nsa-decode-backend flashmla_kv \
+  --kv-cache-dtype fp8_e4m3 \
+  --speculative-algorithm EAGLE \
+  --speculative-num-steps 2 \
+  --speculative-eagle-topk 1 \
+  --speculative-num-draft-tokens 3 \
+  --reasoning-parser glm45 \
+  --tool-call-parser glm47 \
+  --grammar-backend xgrammar \
+  --glm-adaptive-max-tokens \
+  --enable-cache-report \
+  --enable-metrics \
+  --tokenizer-worker-num=8 \
+  --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
+  --enable-kda-replayssm-spec
 ```
 
 ## API 调用
