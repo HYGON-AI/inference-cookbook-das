@@ -11,53 +11,53 @@ Qwen3 是阿里通义千问第三代大语言模型，支持 0.6B ~ 235B 多种�
 | [Qwen/Qwen3-0.6B](https://www.modelscope.cn/models/Qwen/Qwen3-0.6B) | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-06b-bf16-sglang-0518-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-06b-bf16-sglang-0518-bw100-64g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-06b-bf16-sglang-0518-k100_ai-64g-1x-tp1-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-06b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
-|                                                                         | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-06b-bf16-sglang-0512-bw1000-64g-1x-tp1-mlx) |
-|                                                                         | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-06b-bf16-sglang-0512-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-06b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
+|                                                                         | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-06b-bf16-sglang-0512-bw1000-64g-1x-tp1-mlx) |
+|                                                                         | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-06b-bf16-sglang-0512-k100_ai-64g-1x-tp1-mlx) |
 | [Qwen/Qwen3-4B](https://www.modelscope.cn/models/Qwen/Qwen3-4B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-bf16-sglang-0518-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-bf16-sglang-0518-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-bf16-sglang-0518-bw100-64g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-bf16-sglang-0518-k100_ai-64g-1x-tp1-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-4b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
-|                                                                     | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-4b-bf16-sglang-0512-bw1000-64g-1x-tp1-mlx) |
-|                                                                     | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-4b-bf16-sglang-0512-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
+|                                                                     | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-bf16-sglang-0512-bw1000-64g-1x-tp1-mlx) |
+|                                                                     | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-bf16-sglang-0512-k100_ai-64g-1x-tp1-mlx) |
 | [Qwen/Qwen3-4B-Thinking-2507](https://www.modelscope.cn/models/Qwen/Qwen3-4B-Thinking-2507) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-thinking-2507-bf16-sglang-0518-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-thinking-2507-bf16-sglang-0518-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-thinking-2507-bf16-sglang-0518-k100_ai-64g-1x-tp1-mlx) |
 | | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-4b-thinking-2507-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
-| [Qwen/Qwen3-8B](https://www.modelscope.cn/models/Qwen/Qwen3-8B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-8b-bf16-sglang-0518-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-8b-bf16-sglang-0518-bw1000-64g-1x-tp1-mlx) |
+| [Qwen/Qwen3-8B](https://www.modelscope.cn/models/Qwen/Qwen3-8B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-bf16-sglang-0518-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-bf16-sglang-0518-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-bf16-sglang-0518-bw100-64g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-bf16-sglang-0518-k100_ai-64g-1x-tp1-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-8b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**\`>_\`**](#qwen3-8b-bf16-sglang-0512-bw1000-64g-1x-tp1-mlx) |
-|  | BF16 | 0.5.10 | BW1000 | 64G | 1x | TP1 | mlx | [**\`>_\`**](#qwen3-8b-bf16-sglang-0510-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-bf16-sglang-0512-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.5.10 | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-8b-bf16-sglang-0510-bw1000-64g-1x-tp1-mlx) |
 | [hygon/Qwen3-8B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3-8B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1100-144g-1x-tp1-mlx) |
 |  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-8b-channel-int8-w8a8-int8-w8a8-sglang-0518-k100_ai-64g-1x-tp1-mlx) |
 | [Qwen/Qwen3-30B-A3B](https://www.modelscope.cn/models/Qwen/Qwen3-30B-A3B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-30b-a3b-bf16-sglang-0518-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-30b-a3b-bf16-sglang-0518-bw1000-64g-2x-tp2-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-30b-a3b-bf16-sglang-0518-bw100-64g-2x-tp2-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-30b-a3b-bf16-sglang-0518-k100_ai-64g-2x-tp2-mlx) |
-|   | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**\`>_\`**](#qwen3-30b-a3b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**\`>_\`**](#qwen3-30b-a3b-bf16-sglang-0512-bw1000-64g-2x-tp2-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**\`>_\`**](#qwen3-30b-a3b-bf16-sglang-0512-k100_ai-64g-2x-tp2-mlx) |
-| [hygon/Qwen3-30B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3-30B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**\`>_\`**](#qwen3-30b-a3b-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1100-144g-1x-tp1-mlx) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**\`>_\`**](#qwen3-30b-a3b-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1000-64g-1x-tp1-mlx) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**\`>_\`**](#qwen3-30b-a3b-channel-int8-w8a8-int8-w8a8-sglang-0512-k100_ai-64g-1x-tp1-mlx) |
+|   | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-30b-a3b-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-30b-a3b-bf16-sglang-0512-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-30b-a3b-bf16-sglang-0512-k100_ai-64g-2x-tp2-mlx) |
+| [hygon/Qwen3-30B-A3B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3-30B-A3B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-30b-a3b-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1100-144g-1x-tp1-mlx) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-30b-a3b-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1000-64g-1x-tp1-mlx) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-30b-a3b-channel-int8-w8a8-int8-w8a8-sglang-0512-k100_ai-64g-1x-tp1-mlx) |
 | [Qwen/Qwen3-32B](https://www.modelscope.cn/models/Qwen/Qwen3-32B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen3-32b-bf16-sglang-0518-bw1100-144g-2x-tp2-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-32b-bf16-sglang-0518-bw1000-64g-4x-tp4-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-32b-bf16-sglang-0518-bw100-64g-4x-tp4-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-32b-bf16-sglang-0518-k100_ai-64g-4x-tp4-mlx) |
-| | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2x | TP2 | mlx | [**\`>_\`**](#qwen3-32b-bf16-sglang-0512-bw1100-144g-2x-tp2-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4x | TP4 | mlx | [**\`>_\`**](#qwen3-32b-bf16-sglang-0512-bw1000-64g-4x-tp4-mlx) |
-|  | BF16 | 0.5.10 | BW1100 | 144G | 2x | TP2 | mlx | [**\`>_\`**](#qwen3-32b-bf16-sglang-0510-bw1100-144g-2x-tp2-mlx) |
-| [Qwen/Qwen3-235B-A22B](https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#qwen3-235b-a22b-bf16-sglang-0518-bw1100-144g-8x-tp8-mlx) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**\`>_\`**](#qwen3-235b-a22b-bf16-sglang-0518-bw1000-64g-8x-tp8-mlx) |
-|  | BF16 | 0.5.18 | K100_AI | 64G | 8 | TP8 | mlx | [**\`>_\`**](#qwen3-235b-a22b-bf16-sglang-0518-k100_ai-64g-8x-tp8-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#qwen3-235b-a22b-bf16-sglang-0512-bw1100-144g-8x-tp8-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**\`>_\`**](#qwen3-235b-a22b-bf16-sglang-0512-bw1000-64g-8x-tp8-mlx) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**\`>_\`**](#qwen3-235b-a22b-bf16-sglang-0512-k100_ai-64g-8x-tp8-mlx) |
-|  | BF16 | 0.5.10 | BW1100 | 144G | 4x | TP4 | mlx | [**\`>_\`**](#qwen3-235b-a22b-bf16-sglang-0510-bw1100-144g-4x-tp4-mlx) |
+| | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2x | TP2 | mlx | [**`>_`**](#qwen3-32b-bf16-sglang-0512-bw1100-144g-2x-tp2-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4x | TP4 | mlx | [**`>_`**](#qwen3-32b-bf16-sglang-0512-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | 0.5.10 | BW1100 | 144G | 2x | TP2 | mlx | [**`>_`**](#qwen3-32b-bf16-sglang-0510-bw1100-144g-2x-tp2-mlx) |
+| [Qwen/Qwen3-235B-A22B](https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-bf16-sglang-0518-bw1100-144g-8x-tp8-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-bf16-sglang-0518-bw1000-64g-8x-tp8-mlx) |
+|  | BF16 | 0.5.18 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-bf16-sglang-0518-k100_ai-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-bf16-sglang-0512-bw1100-144g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-bf16-sglang-0512-bw1000-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-bf16-sglang-0512-k100_ai-64g-8x-tp8-mlx) |
+|  | BF16 | 0.5.10 | BW1100 | 144G | 4x | TP4 | mlx | [**`>_`**](#qwen3-235b-a22b-bf16-sglang-0510-bw1100-144g-4x-tp4-mlx) |
 | [Qwen/Qwen3-235B-A22B-Instruct-2507](https://www.modelscope.cn/models/Qwen/Qwen3-235B-A22B-Instruct-2507) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-instruct-2507-bf16-sglang-0518-bw1100-144g-8x-tp8-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-instruct-2507-bf16-sglang-0518-bw1000-64g-8x-tp8-mlx) |
 |  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen3-235b-a22b-instruct-2507-bf16-sglang-0518-k100_ai-64g-8x-tp8-mlx) |
