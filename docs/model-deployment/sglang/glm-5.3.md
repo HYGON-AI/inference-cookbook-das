@@ -982,6 +982,10 @@ Encoder 就绪后，在同一节点启动 Prefill。`drop_caches` 会清理整�
 
 ```bash
 set -eo pipefail
+# 在P端容器内，每次启动Prefill前清缓存。
+sync
+echo 3 > /proc/sys/vm/drop_caches
+
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
 export GLOO_SOCKET_IFNAME=roce01
@@ -1041,9 +1045,6 @@ export SGLANG_MC_RDMA_POOL_MAX_BUFFERS=16
 export SGLANG_UVICORN_WORKER_STARTUP_TIMEOUT=1800
 export SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT=600
 export SGLANG_TIMEOUT_KEEP_ALIVE=120
-test -r "<CONFIG_DIR>/ep_config.json"
-sync
-echo 3 > /proc/sys/vm/drop_caches
 sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
