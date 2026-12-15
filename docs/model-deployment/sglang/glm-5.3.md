@@ -1181,6 +1181,7 @@ export ROCBLAS_TENSILE_LIBPATH=/opt/dtk/tuning/scalex40-fp8/library_gpu6
 export HIPBLASLT_TUNING_OVERRIDE_FILE=/opt/dtk/tuning/scalex40-fp8/hipblaslt.config
 test -d "/opt/dtk/tuning/scalex40-fp8/library_gpu6"
 test -s "/opt/dtk/tuning/scalex40-fp8/hipblaslt.config"
+
 sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
