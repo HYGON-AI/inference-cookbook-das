@@ -895,7 +895,9 @@ Encoder、Prefill 和 Decode 均设置 `SGLANG_USE_MODELSCOPE=1`，Prefill 用 `
 在 Encoder 节点执行。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME=ens19f0
 export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -957,6 +959,8 @@ export MC_TCP_ENABLE_CONNECTION_POOL=true
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export GLM_ENABLE_ENCODER_SESSION_ID_HEADER=1
 export HIP_VISIBLE_DEVICES="0"
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export GPU_MAX_HW_QUEUES=3
 sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
@@ -986,7 +990,9 @@ sglang serve \
 Encoder 就绪后，在 Prefill 节点执行。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME=ens19f0
 export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -999,6 +1005,8 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export HSA_ENABLE_COREDUMP=1
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTENFENCE=1
@@ -1135,7 +1143,9 @@ sglang serve \
 在 Decode rank 0 节点执行，与 rank 1 配对启动。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME=ens19f0
 export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -1148,6 +1158,8 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
@@ -1306,7 +1318,9 @@ sglang serve \
 在 Decode rank 1 节点执行，与 rank 0 配对启动。
 
 ```bash
+export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export SOCKET_IFNAME=ens19f0
 export NCCL_SOCKET_IFNAME=ens19f0
 export GLOO_SOCKET_IFNAME=ens19f0
 export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -1319,6 +1333,8 @@ export MOONCAKE_PROTOCOL=rdma
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-fp8-pycache
+export NCCL_SOCKET_IFNAME=ens19f0
+export GLOO_SOCKET_IFNAME=ens19f0
 export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
