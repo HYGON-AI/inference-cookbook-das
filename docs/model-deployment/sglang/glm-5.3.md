@@ -895,14 +895,12 @@ Encoder 和 Prefill 使用 INT8 权重，Decode 使用 INT4 权重。启动前�
 在 Encoder 节点启动。
 
 ```bash
-export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
-export SOCKET_IFNAME=ens19f0
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="${IB_DEVICES}"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export NCCL_SOCKET_IFNAME="ens19f0"
+export GLOO_SOCKET_IFNAME="ens19f0"
+export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_IB_GID_INDEX=0
-export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
@@ -954,7 +952,6 @@ export SGLANG_VLM_MAX_PATCHES_PER_VIT=10000
 export SGLANG_VLM_MAX_IMAGES_PER_VIT=40
 export SGLANG_MC_RDMA_POOL_MAX_MB=4096
 export MC_TCP_ENABLE_CONNECTION_POOL=true
-export GLOO_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME}
 
 sglang serve \
   --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
@@ -965,7 +962,7 @@ sglang serve \
   --trust-remote-code \
   --encoder-only \
   --encoder-transfer-backend "mooncake" \
-  --disaggregation-ib-device "${IB_DEVICES}" \
+  --disaggregation-ib-device "mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9" \
   --dtype bfloat16 \
   --enable-metrics \
   --mm-attention-backend fa3 \
@@ -981,14 +978,12 @@ sglang serve \
 Encoder 就绪后，在 Prefill 节点启动。
 
 ```bash
-export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
-export SOCKET_IFNAME=ens19f0
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="${IB_DEVICES}"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export NCCL_SOCKET_IFNAME="ens19f0"
+export GLOO_SOCKET_IFNAME="ens19f0"
+export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_IB_GID_INDEX=0
-export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
@@ -1071,7 +1066,7 @@ sglang serve \
   --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
   --disaggregation-mode prefill \
   --disaggregation-transfer-backend mooncake \
-  --disaggregation-ib-device "${IB_DEVICES}" \
+  --disaggregation-ib-device "mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9" \
   --mem-fraction-static "0.85" \
   --mamba-full-memory-ratio 0.9 \
   --max-running-requests 16 \
@@ -1120,14 +1115,12 @@ sglang serve \
 在 Decode 节点启动 EP8 服务。
 
 ```bash
-export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
-export SOCKET_IFNAME=ens19f0
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="${IB_DEVICES}"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export NCCL_SOCKET_IFNAME="ens19f0"
+export GLOO_SOCKET_IFNAME="ens19f0"
+export NCCL_IB_HCA="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export ROCSHMEM_IB_GID_INDEX=0
-export MC_ALLOWED_IBV_DEVICES="${IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export MC_GID_INDEX=0
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
@@ -1242,7 +1235,7 @@ sglang serve \
   --kv-cache-dtype fp8_e4m3 \
   --quantization slimquant_w4a8 \
   --disaggregation-transfer-backend mooncake \
-  --disaggregation-ib-device "${IB_DEVICES}" \
+  --disaggregation-ib-device "mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9" \
   --disaggregation-mode decode \
   --speculative-algorithm EAGLE \
   --speculative-num-steps 5 \
