@@ -4,20 +4,25 @@ Mooncake Store 可通过 `topo_mooncake.json` 为各 CPU NUMA 节点和 HIP 设�
 
 ## 标定准备
 
-将 [calibrate_mooncake_topology.py](../model-deployment/sglang/scripts/calibrate_mooncake_topology.py) 放到源端和目标端的部署容器中。确认两端可以通过 RDMA 数据面互通，并使用一致的 CPU NUMA 编号、HIP 设备编号和网卡名称。将两端用于标定的 RDMA 网卡名称以逗号分隔，填入 `<RDMA_DEVICES>`。
+将 [calibrate_mooncake_topology.py](../model-deployment/sglang/scripts/calibrate_mooncake_topology.py) 放到两端的部署容器中。用 `ls /sys/class/infiniband` 查看网卡名，选出两端都能使用的 RDMA 网卡。两端应使用一致的 CPU NUMA 编号、HIP 设备编号和网卡列表。
 
 ## 生成拓扑配置
 
-在目标端启动标定服务，保持运行。
+在目标端进入脚本所在目录，复制以下命令。按提示输入网卡名，例如 `mlx5_0,mlx5_1`。看到「目标端已就绪」后保持终端运行。
 
 ```bash
-MC_TE_FILTERS="<RDMA_DEVICES>" python3 calibrate_mooncake_topology.py
+read -r -p '参与标定的 RDMA 网卡（逗号分隔）: ' rdma_devices &&
+  [ -n "$rdma_devices" ] &&
+  MC_TE_FILTERS="$rdma_devices" python3 calibrate_mooncake_topology.py
 ```
 
-在源端运行标定。将 `<TARGET_IP>` 替换为目标端的数据面 IP，并使用尚未创建的结果目录。
+在源端进入脚本所在目录，复制以下命令。输入和目标端相同的网卡列表，再输入目标端的 RDMA 数据面 IP。`mc-results` 须为新目录。
 
 ```bash
-MC_TE_FILTERS="<RDMA_DEVICES>" python3 calibrate_mooncake_topology.py "<TARGET_IP>" -o ./mc-results && \
+read -r -p '参与标定的 RDMA 网卡（逗号分隔）: ' rdma_devices &&
+  read -r -p '目标端的 RDMA 数据面 IP: ' target_ip &&
+  [ -n "$rdma_devices" ] && [ -n "$target_ip" ] &&
+  MC_TE_FILTERS="$rdma_devices" python3 calibrate_mooncake_topology.py "$target_ip" -o ./mc-results &&
   cp ./mc-results/topology-best.json ./topo_mooncake.json
 ```
 
