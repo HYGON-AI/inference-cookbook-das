@@ -354,9 +354,9 @@ export SGLANG_ENABLE_ATTN_TP_USE_AITER_CUSTOM_COMM=1
 export SGLANG_K3_DENSE_MLP_ATTN_TP=1
 export GPU_FORCE_BLIT_COPY_SIZE=16777218
 export SGLANG_PREBUILT_ASYNC_TOKEN_H2D=1
-export SGLANG_SIMULATE_ACC_LEN=5
-export SGLANG_SIMULATE_ACC_METHOD=match-expected
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+
+export AITER_AR_TRANSPORT=fabric        
 
 sglang serve \
   --model-path hygon/Kimi-K3-Channel-W4A8-INT4-W8A8-INT8 \
@@ -385,7 +385,6 @@ sglang serve \
   --mamba-ssm-dtype bfloat16 \
   --disaggregation-mode decode \
   --disaggregation-ib-device shca_1,shca_2,shca_3,shca_4 \
-  --disaggregation-transfer-backend fake \
   --disaggregation-decode-extra-slots 0 \
   --speculative-algorithm DSPARK \
   --speculative-draft-model-path /public/opendas/DL_DATA/llm-models/Kimi-K3-DSpark \
