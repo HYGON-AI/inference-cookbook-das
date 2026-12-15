@@ -1046,6 +1046,7 @@ export SGLANG_MC_RDMA_POOL_MAX_BUFFERS=16
 export SGLANG_UVICORN_WORKER_STARTUP_TIMEOUT=1800
 export SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT=600
 export SGLANG_TIMEOUT_KEEP_ALIVE=120
+
 sglang serve \
   --model-path hygon/GLM-5.3-Flash-Channel-FP8-w8a8 \
   --trust-remote-code \
@@ -1107,7 +1108,7 @@ sglang serve \
 
 #### Decode
 
-在 Decode 节点启动服务，先确认容器内的 DTK 调优文件可用。
+在 Decode 节点启动。
 
 ```bash
 set -eo pipefail
