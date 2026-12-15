@@ -11,7 +11,7 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB(TP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-tp8) |
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB(DP8EP8) | [**`>_`**](#glm-53-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518-dp8ep8) |
 | [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 144G | 8 | IFB | [**`>_`**](#glm-53-channel-int8-w8a8-ifb-bw1100-8x-sglang-0518) |
-| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | scaleX40-3G | mlx | 144G | 25 | EPD | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-pd-scalex40-3g-25x-sglang-0518) |
+| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | bw1300LC | mlx | 144G | 25 | EPD | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-pd-bw1300lc-25x-sglang-0518) |
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | mlx | 96G | 8 | IFB | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
 
 ## 启动命令
@@ -883,7 +883,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ```
 
-### GLM-5.3-Flash-Channel-FP8-w8a8 PD scaleX40-3G 25x SGLang 0.5.18
+### GLM-5.3-Flash-Channel-FP8-w8a8 PD bw1300LC 25x SGLang 0.5.18
 
 #### 部署准备
 
