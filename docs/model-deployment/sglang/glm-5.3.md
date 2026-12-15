@@ -897,20 +897,6 @@ sglang serve \
 
 ```bash
 set -eo pipefail
-export P0_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export ENCODER_HOST="<P_node0_ip>"
-export P_MASTER_IP="<P_node0_ip>"
-export D_MASTER_IP="<D_node0_ip>"
-export PREFILL_PORT="<P_PORT>"
-export DECODE_PORT="<D_PORT>"
-export ENCODER_PORT="<E_PORT>"
-export P_DIST_PORT="<P_DIST_PORT>"
-export D_DIST_PORT="<D_DIST_PORT>"
-export BOOTSTRAP_PORT="<BOOTSTRAP_PORT>"
-export PREFILL_NCCL_PORT="<PREFILL_NCCL_PORT>"
-export MODEL_PATH=hygon/GLM-5.3-Flash-Channel-FP8-w8a8
-export EP_CONFIG="<CONFIG_DIR>/ep_config.json"
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
 export GLOO_SOCKET_IFNAME=roce01
@@ -998,20 +984,6 @@ Encoder 就绪后，在同一节点启动 Prefill。`drop_caches` 会清理整�
 
 ```bash
 set -eo pipefail
-export P0_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export ENCODER_HOST="<P_node0_ip>"
-export P_MASTER_IP="<P_node0_ip>"
-export D_MASTER_IP="<D_node0_ip>"
-export PREFILL_PORT="<P_PORT>"
-export DECODE_PORT="<D_PORT>"
-export ENCODER_PORT="<E_PORT>"
-export P_DIST_PORT="<P_DIST_PORT>"
-export D_DIST_PORT="<D_DIST_PORT>"
-export BOOTSTRAP_PORT="<BOOTSTRAP_PORT>"
-export PREFILL_NCCL_PORT="<PREFILL_NCCL_PORT>"
-export MODEL_PATH=hygon/GLM-5.3-Flash-Channel-FP8-w8a8
-export EP_CONFIG="<CONFIG_DIR>/ep_config.json"
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
 export GLOO_SOCKET_IFNAME=roce01
@@ -1139,20 +1111,6 @@ sglang serve \
 
 ```bash
 set -eo pipefail
-export P0_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export ENCODER_HOST="<P_node0_ip>"
-export P_MASTER_IP="<P_node0_ip>"
-export D_MASTER_IP="<D_node0_ip>"
-export PREFILL_PORT="<P_PORT>"
-export DECODE_PORT="<D_PORT>"
-export ENCODER_PORT="<E_PORT>"
-export P_DIST_PORT="<P_DIST_PORT>"
-export D_DIST_PORT="<D_DIST_PORT>"
-export BOOTSTRAP_PORT="<BOOTSTRAP_PORT>"
-export PREFILL_NCCL_PORT="<PREFILL_NCCL_PORT>"
-export MODEL_PATH=hygon/GLM-5.3-Flash-Channel-FP8-w8a8
-export EP_CONFIG="<CONFIG_DIR>/ep_config.json"
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
 export GLOO_SOCKET_IFNAME=roce01
@@ -1284,20 +1242,6 @@ Prefill 和 Decode 就绪后，在 Prefill 节点启动 Router。
 
 ```bash
 set -euo pipefail
-export P0_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export ENCODER_HOST="<P_node0_ip>"
-export P_MASTER_IP="<P_node0_ip>"
-export D_MASTER_IP="<D_node0_ip>"
-export PREFILL_PORT="<P_PORT>"
-export DECODE_PORT="<D_PORT>"
-export ENCODER_PORT="<E_PORT>"
-export P_DIST_PORT="<P_DIST_PORT>"
-export D_DIST_PORT="<D_DIST_PORT>"
-export BOOTSTRAP_PORT="<BOOTSTRAP_PORT>"
-export PREFILL_NCCL_PORT="<PREFILL_NCCL_PORT>"
-export MODEL_PATH=hygon/GLM-5.3-Flash-Channel-FP8-w8a8
-export EP_CONFIG="<CONFIG_DIR>/ep_config.json"
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
 export GLOO_SOCKET_IFNAME=roce01
