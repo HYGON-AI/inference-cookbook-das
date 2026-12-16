@@ -11,7 +11,7 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-53-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
 |  | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#glm-53-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-8x-dp8ep8-mlx) |
 | [hygon/GLM-5.3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-53-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
-| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../custome_docker_images.md#sglang-0518-glm-53-flash) | BW1100 | 96G | 25 | CP8EP8+DP16EP16 | mlx | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx) |
+| [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../custome_docker_images.md) | BW1100 | 96G | 25 | CP8EP8+DP16EP16 | mlx | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx) |
 
 ## 启动命令
 
@@ -886,9 +886,9 @@ sglang serve \
 
 #### 部署准备
 
-统一替换同名 IP 和端口占位符，按节点调整网口 `ens19f0`、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)（含 `--disaggregation-ib-device`）和 `--numa-node`。
+同名 IP 和端口填写一致。按节点调整网口 `ens19f0`、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)（含 `--disaggregation-ib-device`）和 `--numa-node`。
 
-Encoder、Prefill 和 Decode 均设置 `SGLANG_USE_MODELSCOPE=1`，Prefill 用 `--deepep-config` 指定容器内的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
+Encoder、Prefill 和 Decode 设置 `SGLANG_USE_MODELSCOPE=1` 从 ModelScope 加载权重。Prefill 的 `--deepep-config` 指向容器内的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
 
 #### Encoder
 
