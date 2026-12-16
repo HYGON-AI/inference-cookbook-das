@@ -443,7 +443,7 @@ vllm serve Qwen/Qwen3.5-4B \
 
 ### Qwen3.5-9B BF16 vLLM 0.28.1 BW1100 96G 1x TP1 mlx
 
-> 使用 Qwen3.5-9B 处理视频输入时，请在启动 vLLM 服务前执行 `python3 -m pip install transformers==5.22.0 --no-deps`，将 Transformers 降级至 5.22.0，以正常生成视频的文字描述。
+> 将 Transformers 降级至 5.22.0 后可正常生成文字描述
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -467,7 +467,7 @@ vllm serve Qwen/Qwen3.5-9B \
 
 ### Qwen3.5-9B BF16 vLLM 0.28.1 BW1000 64G 1x TP1 mlx
 
-> 使用 Qwen3.5-9B 处理视频输入时，请在启动 vLLM 服务前执行 `python3 -m pip install transformers==5.22.0 --no-deps`，将 Transformers 降级至 5.22.0，以正常生成视频的文字描述。
+> 将 Transformers 降级至 5.22.0 后可正常生成文字描述
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -493,7 +493,7 @@ vllm serve Qwen/Qwen3.5-9B \
 
 ### Qwen3.5-9B BF16 vLLM 0.28.1 BW100 64G 1x TP1 mlx
 
-> 使用 Qwen3.5-9B 处理视频输入时，请在启动 vLLM 服务前执行 `python3 -m pip install transformers==5.22.0 --no-deps`，将 Transformers 降级至 5.22.0，以正常生成视频的文字描述。
+> 将 Transformers 降级至 5.22.0 后可正常生成文字描述
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -519,7 +519,7 @@ vllm serve Qwen/Qwen3.5-9B \
 
 ### Qwen3.5-9B BF16 vLLM 0.28.1 K100_AI 64G 1x TP1 mlx
 
-> 使用 Qwen3.5-9B 处理视频输入时，请在启动 vLLM 服务前执行 `python3 -m pip install transformers==5.22.0 --no-deps`，将 Transformers 降级至 5.22.0，以正常生成视频的文字描述。
+> 将 Transformers 降级至 5.22.0 后可正常生成文字描述
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
