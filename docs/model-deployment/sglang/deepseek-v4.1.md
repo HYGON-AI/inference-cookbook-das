@@ -16,33 +16,18 @@
 
 ## 环境准备
 
-- 使用 HCU 版 SGLang 0.5.22，配套 Ubuntu 22.04、DTK 26.10 和 Python 3.12。沿用镜像内的 PyTorch、LightOp、FlashMLA 和 DeepGEMM。
-- 两张 Engram 表常驻主机内存，合计约 189 GiB。权重加载和服务进程还需要额外内存。
-- 1214 版对 `wo_a`、`mtp.2.markov_head.head` 和 `head` 使用 FP8 量化，`mtp.2.markov_head.embed` 保留 BF16。插件会根据权重文件头自动识别量化格式。
+- 使用 HCU 版 SGLang 0.5.22 镜像（Ubuntu 22.04、DTK 26.10、Python 3.12）。
+- 创建容器时添加 `--cap-add SYS_NICE`，允许 Engram 查询 NUMA 内存策略。两张 Engram 表共占用约 189 GiB 主机内存，权重加载和服务进程还需额外内存。
+- 1214 版对 `wo_a`、`mtp.2.markov_head.head` 和 `head` 使用 FP8 量化，`mtp.2.markov_head.embed` 保留 BF16。
 - 按本机[网卡配置](../../troubleshooting/common-issues.md#ib网卡)修改 `NCCL_SOCKET_IFNAME`、`GLOO_SOCKET_IFNAME` 和 `NCCL_IB_HCA`。
-
-在容器内的同一工作目录下准备权重和两个源码仓库。启动命令通过 `PYTHONPATH` 加载适配代码，并从本地读取权重。请确保 `hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8/` 下的配置、分词器、权重索引和 48 个分片均可读。已有完整权重时可跳过下载。
-
-```bash
-modelscope download hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8 \
-  --local-dir hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8
-
-git clone --no-checkout -b proj/deepseek4.1 https://github.com/HYGON-AI/sglang-plugin-das.git
-git -C sglang-plugin-das checkout --detach cea0fca0fc908e1f2b58755d17016d727c10e0ac
-
-git clone --no-checkout -b release/sglang_v0.5.22 https://github.com/HYGON-AI/adapter-das.git
-git -C adapter-das checkout --detach 69cd04ba8b9e3fae7ff3ff1d1988c4af52ea6316
-```
 
 ## 启动命令
 
-在上述工作目录执行所选命令。切换配置时，先停止当前服务，再打开新的终端进入同一目录。
+在容器工作目录中任选一套命令执行。请确保 `hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8/` 下的配置、分词器、权重索引和 48 个分片均可读。切换配置前先停服，再用新终端进入同一目录。
 
 ### DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.22 BW1100 144G 8x CP8EP8 mlx
 
 ```bash
-unset ROCR_VISIBLE_DEVICES NCCL_TOPO_FILE SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD
-export PYTHONPATH="$PWD/sglang-plugin-das:$PWD/adapter-das${PYTHONPATH:+:$PYTHONPATH}"
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export OMP_NUM_THREADS=4
 export HF_HUB_OFFLINE=1
@@ -117,8 +102,6 @@ sglang serve \
 ### DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.22 BW1100 144G 8x DP8EP8 mlx
 
 ```bash
-unset ROCR_VISIBLE_DEVICES NCCL_TOPO_FILE SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD
-export PYTHONPATH="$PWD/sglang-plugin-das:$PWD/adapter-das${PYTHONPATH:+:$PYTHONPATH}"
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export OMP_NUM_THREADS=4
 export HF_HUB_OFFLINE=1
