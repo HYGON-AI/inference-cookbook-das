@@ -21,6 +21,7 @@ DeepSeek-V3 是由深度求索推出的基于MoE架构的高性能开源大语�
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-021-bw1000-64g-16x-tp16-mlx) |
 | [hygon/DeepSeek-V3-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-V3-W4A8-V2) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-w4a8-v2-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-w4a8-v2-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8 | shca(sf_b075) | [**`>_`**](#deepseek-v3-w4a8-v2-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8-shcasf_b075) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-w4a8-v2-int4-w4a8-vllm-0281-k100_ai-64g-8x-tp8-mlx) |
 
 ## 启动命令
@@ -473,6 +474,28 @@ vllm serve hygon/DeepSeek-V3-W4A8-V2 \
 ```
 
 ### DeepSeek-V3-W4A8-V2 INT4 W4A8 vLLM 0.28.1 BW1000 64G 8x TP8 mlx
+
+```bash
+export LMSLIM_USE_GLOBAL_MOE_CACHE=1
+export VLLM_HCU_USE_CAT_MLA=0
+
+vllm serve hygon/DeepSeek-V3-W4A8-V2 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_v3 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### DeepSeek-V3-W4A8-V2 INT4 W4A8 vLLM 0.28.1 BW1000 64G 8x TP8 shca(sf_b075)
 
 ```bash
 export LMSLIM_USE_GLOBAL_MOE_CACHE=1

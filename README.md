@@ -87,7 +87,7 @@
     <tr>
       <td rowspan="2">Qwen3-VL</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3-vl.md#qwen3-vl-4b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3-vl.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -96,7 +96,7 @@
     <tr>
       <td rowspan="2">Qwen3-Coder</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3.md#qwen3-8b-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -105,7 +105,7 @@
     <tr>
       <td rowspan="2">Qwen3</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3.md#qwen3-8b-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -211,7 +211,7 @@
     <tr>
       <td rowspan="2">DeepSeek-V3</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a><br/><a href="docs/model-deployment/vllm/deepseek-v3.md#deepseek-v3-w4a8-v2-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8-shcasf_b075">shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/vllm/deepseek-v3.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -294,7 +294,7 @@
     <tr>
       <td rowspan="2">Hy3</td>
       <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a><br/><a href="docs/model-deployment/vllm/hy3.md#hy3-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075">shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/vllm/hy3.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
