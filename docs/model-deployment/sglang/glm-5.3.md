@@ -888,7 +888,7 @@ sglang serve \
 
 统一替换同名 IP 和端口占位符，按节点调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。将 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 Prefill 容器内的 `<CONFIG_DIR>` 下。
 
-在 Encoder、Prefill 和 Decode 的启动环境中设置 `SGLANG_USE_MODELSCOPE=1`。Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
+Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点。
 
 #### Encoder
 
