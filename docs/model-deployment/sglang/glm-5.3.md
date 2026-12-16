@@ -886,9 +886,53 @@ sglang serve \
 
 #### 部署准备
 
-将节点地址填入 [config.sh](./configs/glm-5.3-flash/bw1000-mlx-ep16/config.sh)，再把同一份配置复制到各节点的启动目录。在 Prefill 的启动目录中同时放置 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
+将下方公共配置保存为 [config.sh](./configs/glm-5.3-flash/bw1000-mlx-ep16/config.sh)，填写四个节点的实际 IP，再把同一份文件放到各节点的启动目录。在 Prefill 的启动目录中同时放置 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
 
-在对应节点的启动目录中执行下方命令，按实际环境调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
+在对应节点的启动目录中执行命令，按实际环境调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
+
+#### 公共配置
+
+```bash
+#!/usr/bin/env bash
+
+export E_HOST="<E_node0_ip>"
+export P_HOST="<P_node0_ip>"
+export D0_HOST="<D_node0_ip>"
+export D1_HOST="<D_node1_ip>"
+
+export E_PORT=18080
+export P_PORT=8080
+export D_PORT=8080
+export DIST_PORT=20000
+export BOOTSTRAP_PORT=8998
+export ROUTER_PORT=31025
+export ROUTER_HOST="${E_HOST}"
+
+export MODEL_PATH=hygon/GLM-5.3-Flash-W4A8-INT4
+export PREFILL_MODEL_PATH=hygon/GLM-5.3-Flash-W8A8-INT8
+export ENCODER_MODEL_PATH="${PREFILL_MODEL_PATH}"
+export SGLANG_USE_MODELSCOPE=1
+export EP_CONFIG="./ep_config.json"
+
+export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
+export NCCL_IB_HCA="=${IB_DEVICES//,/:1,}:1"
+export ROCSHMEM_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export ROCSHMEM_IB_GID_INDEX=3
+export MC_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export MC_GID_INDEX=3
+export MC_IB_GID_INDEX=3
+export NCCL_IB_GID_INDEX=3
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MOONCAKE_PROTOCOL=rdma
+export PYTHONUNBUFFERED=1
+export PYTHONPYCACHEPREFIX=/tmp/glm53-int4-pycache
+export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
+export NCCL_ASYNC_ERROR_HANDLING=1
+export GPU_MAX_HW_QUEUES=3
+unset ROCBLAS_TENSILE_LIBPATH HIPBLASLT_TUNING_OVERRIDE_FILE
+unset ROCSHMEM_TOPO_FILE_FORCE MC_CUSTOM_TOPO_JSON
+```
 
 #### Encoder
 
