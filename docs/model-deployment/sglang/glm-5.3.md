@@ -884,7 +884,7 @@ sglang serve \
 
 ### GLM-5.3-Flash-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.18 BW1100 96G 25x CP8EP8+DP16EP16 mlx
 
-同名 IP、端口取值一致。按节点调整 `ens19f0`、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)（含 `--disaggregation-ib-device`）和 `--numa-node`。Prefill 的 `--deepep-config` 填容器内 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 的路径。
+按节点调整 `ens19f0`、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)（含 `--disaggregation-ib-device`）和 `--numa-node`。Prefill 的 `--deepep-config` 填容器内 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 的路径。
 
 #### Encoder
 
