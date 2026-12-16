@@ -888,12 +888,11 @@ sglang serve \
 
 统一替换同名 IP 和端口占位符，按节点调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。将 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 Prefill 容器内的 `<CONFIG_DIR>` 下。
 
-Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
+在 Encoder、Prefill 和 Decode 的启动环境中设置 `SGLANG_USE_MODELSCOPE=1`。Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
 
 #### Encoder
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens66f0np0
 export IB_DEVICES=mlx5_2,mlx5_4,mlx5_6,mlx5_8
 export PD_IB_DEVICES=mlx5_2
@@ -982,7 +981,6 @@ sglang serve \
 #### Prefill
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens61f0np0
 export IB_DEVICES=mlx5_0,mlx5_2,mlx5_4,mlx5_8
 export PD_IB_DEVICES=mlx5_0
@@ -1125,7 +1123,6 @@ sglang serve \
 #### Decode rank 0
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens61f0np0
 export IB_DEVICES=mlx5_0,mlx5_2,mlx5_4,mlx5_8
 export PD_IB_DEVICES=mlx5_0
@@ -1272,7 +1269,6 @@ sglang serve \
 #### Decode rank 1
 
 ```bash
-export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens61f0np0
 export IB_DEVICES=mlx5_0,mlx5_2,mlx5_4,mlx5_8
 export PD_IB_DEVICES=mlx5_0
