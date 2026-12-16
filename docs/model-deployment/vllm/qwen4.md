@@ -6,16 +6,16 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
-| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1100-1x-vllm-033) |
-|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-2x-vllm-033) |
-|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#qwen4-35b-a3b-w8a8-1p1d-bw1000-4x-vllm-033) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen4-35b-a3b-bf16-vllm-033-bw1000-64g-2x-tp2-mlx) |
+| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1100-96g-1x-tp1-mlx) |
+|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-2x-dp2ep2-mlx) |
+|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-mlx) |
 
 ## 启动命令
 
-### Qwen4-35B-A3B IFB BW1000 2x vLLM 0.33
+### Qwen4-35B-A3B BF16 vLLM 0.33 BW1000 64G 2x TP2 mlx
 
 ```bash
 vllm serve Qwen/Qwen4-35B-A3B \
@@ -38,7 +38,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
   --max-num-batched-tokens 10240
 ```
 
-### Qwen4-35B-A3B-W8A8 IFB BW1100 1x vLLM 0.33
+### Qwen4-35B-A3B-W8A8 W8A8 vLLM 0.33 BW1100 96G 1x TP1 mlx
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
@@ -63,7 +63,7 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen4-35B-A3B-W8A8 IFB BW1000 2x vLLM 0.33
+### Qwen4-35B-A3B-W8A8 W8A8 vLLM 0.33 BW1000 64G 2x DP2EP2 mlx
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
@@ -93,7 +93,7 @@ vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
   --all2all-backend allgather_reducescatter
 ```
 
-### Qwen4-35B-A3B-W8A8 1P1D BW1000 4x vLLM 0.33
+### Qwen4-35B-A3B-W8A8 W8A8 vLLM 0.33 BW1000 64G 4x DP2EP2+DP2EP2 mlx
 
 > - DMTP 投机解码权重下载：[piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)
 > - 同机 1P1D（P 占 2 卡，D 占 2 卡）默认使用 Mooncake HIP IPC 传递 KV（`MC_USE_HIP_IPC=1`、`mooncake_protocol=hip`）；跨机部署时去掉 `MC_USE_HIP_IPC=1` 并将 `mooncake_protocol` 改为 `rdma`。

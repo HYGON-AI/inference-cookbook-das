@@ -6,18 +6,18 @@ Hy3 是由腾讯混元团队开发的一款拥有 2950 亿参数的混合专家�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [hygon/Hy3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | FP8 W8A8 | 0.21 | BW1100 | 144G | 8 | IFB | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100-8x-vllm-021) |
-|  | FP8 W8A8 | 0.21 | BW1100(风冷) | 144G | 24 | 1P1D | [**`>_`**](#hy3-channel-fp8-w8a8-1p1d-bw1100-24x-vllm-021) |
-|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 16 | IFB | [**`>_`**](#hy3-channel-fp8-w8a8-ifb-bw1100-16x-vllm-021) |
-|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 32 | 2P1D | [**`>_`**](#hy3-channel-fp8-w8a8-2p1d-bw1100-32x-vllm-021) |
-| [hygon/Hy3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 4 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1100-4x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw110096g-4x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw1000-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-bw100-8x-vllm-0281) |
-|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | IFB | [**`>_`**](#hy3-channel-int8-w8a8-ifb-k100_ai-8x-vllm-0281) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/Hy3-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | FP8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|  | FP8 W8A8 | 0.21 | BW1100(风冷) | 144G | 24 | TP8EP8+DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-24x-tp8ep8dp16ep16-mlx) |
+|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 16 | DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-16x-dp16ep16-mlx) |
+|  | FP8 W8A8 | 0.21 | BW1100(超节点) | 144G | 32 | TP8EP8+DP16EP16 | mlx | [**`>_`**](#hy3-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-32x-tp8ep8dp16ep16-mlx) |
+| [hygon/Hy3-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Hy3-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-144g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-int8-w8a8-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#hy3-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-8x-tp8ep8-mlx) |
 
 
 ### 0.28.1 平台支持说明
@@ -26,7 +26,7 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### Hy3-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.28.1
+### Hy3-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -47,7 +47,7 @@ vllm serve hygon/Hy3-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Hy3-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.21
+### Hy3-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 以下示例为单节点部署。
 
@@ -72,7 +72,7 @@ vllm serve hygon/Hy3-Channel-FP8-w8a8 \
   --served-model-name hy3-fp8
 ```
 
-### Hy3-Channel-FP8-w8a8 1P1D BW1100 24x vLLM 0.21
+### Hy3-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.21 BW1100 144G 24x TP8EP8+DP16EP16 mlx
 
 P node 使用服务端口 `8010`，D node 0 和 D node 1 使用服务端口 `8011`。Proxy 使用服务端口 `8518`。
 
@@ -176,7 +176,7 @@ python3 mooncake_connector_proxy.py \
   --port 8518
 ```
 
-### Hy3-Channel-FP8-w8a8 IFB BW1100 16x vLLM 0.21
+### Hy3-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.21 BW1100 144G 16x DP16EP16 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
@@ -206,7 +206,7 @@ vllm serve hygon/Hy3-Channel-FP8-w8a8 \
 ```
 
 
-### Hy3-Channel-FP8-w8a8 2P1D BW1100 32x vLLM 0.21
+### Hy3-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.21 BW1100 144G 32x TP8EP8+DP16EP16 mlx
 
 P node 0 和 P node 1 分别使用服务端口 `8010` 和 `8011`。
 
@@ -318,7 +318,7 @@ vllm serve hygon/Hy3-Channel-FP8-w8a8 \
   --eplb-config '{"expert_map_path":"/path/to/eplb.json", "num_redundant_experts":16, "step_interval":100000000000, "log_balancedness":true, "log_balancedness_interval":100, "use_async":false}'
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1100 4x vLLM 0.28.1
+### Hy3-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 144G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -338,7 +338,7 @@ vllm serve hygon/Hy3-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1100（96G） 4x vLLM 0.28.1
+### Hy3-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 96G 4x TP4 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -359,7 +359,7 @@ vllm serve hygon/Hy3-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW1000 8x vLLM 0.28.1
+### Hy3-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 8x TP8EP8 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -383,7 +383,7 @@ vllm serve hygon/Hy3-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB BW100 8x vLLM 0.28.1
+### Hy3-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW100 64G 8x TP8EP8 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -407,7 +407,7 @@ vllm serve hygon/Hy3-Channel-INT8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Hy3-Channel-INT8-w8a8 IFB K100_AI 8x vLLM 0.28.1
+### Hy3-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 K100_AI 64G 8x TP8EP8 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0

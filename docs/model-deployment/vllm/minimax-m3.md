@@ -6,16 +6,16 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#minimax-m3-ifb-bw1100-8x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | IFB | [**`>_`**](#minimax-m3-ifb-bw110096g-16x-vllm-0281) |
-|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#minimax-m3-ifb-bw1000-16x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#minimax-m3-ifb-k100_ai-16x-vllm-0281) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1100-96g-16x-tp16ep16-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
+|  | BF16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
 
 ## 启动命令
 
-### MiniMax-M3 IFB BW1100 8x vLLM 0.28.1
+### MiniMax-M3 BF16 vLLM 0.28.1 BW1100 144G 8x TP8EP8 mlx
 
 ```bash
 export NCCL_GRAPH_MIXING_SUPPORT=1
@@ -45,7 +45,7 @@ vllm serve MiniMax/MiniMax-M3 \
   --max-num-seqs 64
 ```
 
-### MiniMax-M3 IFB BW1100（96G） 16x vLLM 0.28.1
+### MiniMax-M3 BF16 vLLM 0.28.1 BW1100 96G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -118,7 +118,7 @@ vllm serve MiniMax/MiniMax-M3 \
   --headless
 ```
 
-### MiniMax-M3 IFB BW1000 16x vLLM 0.28.1
+### MiniMax-M3 BF16 vLLM 0.28.1 BW1000 64G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -191,7 +191,7 @@ vllm serve MiniMax/MiniMax-M3 \
   --headless
 ```
 
-### MiniMax-M3 IFB K100_AI 16x vLLM 0.28.1
+### MiniMax-M3 BF16 vLLM 0.28.1 K100_AI 64G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 

@@ -6,14 +6,14 @@ Ling-1T-FP8 是 inclusionAI 发布的 Ling 系列模型。
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
-| [inclusionAI/Ling-1T-FP8](https://www.modelscope.cn/models/inclusionAI/Ling-1T-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#ling-1t-fp8-ifb-bw1100-8x-sglang-0518) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | IFB | [**`>_`**](#ling-1t-fp8-ifb-bw1100-8x-sglang-0512) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [inclusionAI/Ling-1T-FP8](https://www.modelscope.cn/models/inclusionAI/Ling-1T-FP8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#ling-1t-fp8-fp8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#ling-1t-fp8-fp8-w8a8-sglang-0512-bw1100-144g-8x-tp8-mlx) |
 
 ## 启动命令
 
-### Ling-1T-FP8 IFB BW1100 8x SGLang 0.5.18
+### Ling-1T-FP8 FP8 W8A8 SGLang 0.5.18 BW1100 144G 8x TP8 mlx
 
 须按本机 GPU 与 NUMA 亲和性设置 `--numa-node`。
 
@@ -45,7 +45,7 @@ sglang serve \
   --mem-fraction-static 0.9
 ```
 
-### Ling-1T-FP8 IFB BW1100 8x SGLang 0.5.12
+### Ling-1T-FP8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 8x TP8 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1

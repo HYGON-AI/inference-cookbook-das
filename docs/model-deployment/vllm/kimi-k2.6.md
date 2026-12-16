@@ -6,16 +6,16 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K2.6](https://www.modelscope.cn/models/moonshotai/Kimi-K2.6) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#kimi-k26-ifb-bw1100-8x-vllm-0281) |
-|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#kimi-k26-ifb-bw110096g-8x-vllm-0281) |
-|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#kimi-k26-ifb-bw1000-16x-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#kimi-k26-ifb-k100_ai-16x-vllm-0281) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [moonshotai/Kimi-K2.6](https://www.modelscope.cn/models/moonshotai/Kimi-K2.6) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-int4-w4a16-vllm-0281-bw1100-144g-8x-tp8-mlx) |
+|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#kimi-k26-int4-w4a16-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k26-int4-w4a16-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
+|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k26-int4-w4a16-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
 
 ## 启动命令
 
-### Kimi-K2.6 IFB BW1100 8x vLLM 0.28.1
+### Kimi-K2.6 INT4 W4A16 vLLM 0.28.1 BW1100 144G 8x TP8 mlx
 
 ```bash
 
@@ -32,7 +32,7 @@ vllm serve moonshotai/Kimi-K2.6 \
   --max-num-seqs 64
 ```
 
-### Kimi-K2.6 IFB BW1100（96G） 8x vLLM 0.28.1
+### Kimi-K2.6 INT4 W4A16 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
 
 ```bash
 vllm serve moonshotai/Kimi-K2.6 \
@@ -50,7 +50,7 @@ vllm serve moonshotai/Kimi-K2.6 \
   --gpu-memory-utilization 0.92
 ```
 
-### Kimi-K2.6 IFB BW1000 16x vLLM 0.28.1
+### Kimi-K2.6 INT4 W4A16 vLLM 0.28.1 BW1000 64G 16x TP16EP16 mlx
 
 双节点部署，每个节点 8 卡，总计 16 卡。两个节点使用相同的 `MASTER_ADDR` 和 `MASTER_PORT`，分别执行对应 rank 命令。
 
@@ -113,7 +113,7 @@ vllm serve moonshotai/Kimi-K2.6 \
   --headless
 ```
 
-### Kimi-K2.6 IFB K100_AI 16x vLLM 0.28.1
+### Kimi-K2.6 INT4 W4A16 vLLM 0.28.1 K100_AI 64G 16x TP16EP16 mlx
 
 双节点部署，每个节点 8 卡，总计 16 卡。两个节点使用相同的 `MASTER_ADDR` 和 `MASTER_PORT`，分别执行对应 rank 命令。
 

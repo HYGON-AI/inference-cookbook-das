@@ -6,32 +6,32 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型，支持文�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw100-4x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1100-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-bw1000-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-4b-instruct-ifb-k100_ai-4x-sglang-0512) |
-| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1100-1x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1000-2x-sglang-0518) |
-| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1x | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1100-1x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2x | IFB | [**`>_`**](#qwen3-vl-30b-a3b-thinking-ifb-bw1000-2x-sglang-0512) |
-| [Qwen/Qwen3-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-bw1100-2x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-bw1000-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-bw100-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-k100_ai-4x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-bw1100-2x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-bw1000-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen3-vl-32b-instruct-ifb-k100_ai-4x-sglang-0512) |
-| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1000-16x-sglang-0518) |
-|   | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1100-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-bw1000-8x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 8x | IFB | [**`>_`**](#qwen3-vl-235b-a22b-instruct-ifb-k100_ai-8x-sglang-0512) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-sglang-0518-bw100-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-sglang-0512-bw1100-144g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-sglang-0512-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-sglang-0512-k100_ai-64g-4x-tp4-mlx) |
+| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-sglang-0518-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-sglang-0518-bw1000-64g-2x-tp2-mlx) |
+| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-sglang-0512-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-sglang-0512-bw1000-64g-2x-tp2-mlx) |
+| [Qwen/Qwen3-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-sglang-0518-bw1100-144g-2x-tp2-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-sglang-0518-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-sglang-0518-bw100-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-sglang-0518-k100_ai-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-sglang-0512-bw1100-144g-2x-tp2-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-sglang-0512-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-sglang-0512-k100_ai-64g-4x-tp4-mlx) |
+| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-sglang-0518-bw1100-144g-4x-tp4-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-sglang-0518-bw1000-64g-16x-tp16-mlx) |
+|   | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4x | TP4 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-sglang-0512-bw1100-144g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8x | TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-sglang-0512-bw1000-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 8x | TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-sglang-0512-k100_ai-64g-8x-tp8-mlx) |
 
 ## 启动命令
 
-### Qwen3-VL-4B-Instruct IFB BW100 4x SGLang 0.5.18
+### Qwen3-VL-4B-Instruct BF16 SGLang 0.5.18 BW100 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -79,7 +79,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-4B-Instruct IFB BW1100 4x SGLang 0.5.12
+### Qwen3-VL-4B-Instruct BF16 SGLang 0.5.12 BW1100 144G 4x TP4 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -127,7 +127,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-4B-Instruct IFB BW1000 4x SGLang 0.5.12
+### Qwen3-VL-4B-Instruct BF16 SGLang 0.5.12 BW1000 64G 4x TP4 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -175,7 +175,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-4B-Instruct IFB K100_AI 4x SGLang 0.5.12
+### Qwen3-VL-4B-Instruct BF16 SGLang 0.5.12 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -224,7 +224,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### Qwen3-VL-30B-A3B-Thinking IFB BW1100 1x SGLang 0.5.18
+### Qwen3-VL-30B-A3B-Thinking BF16 SGLang 0.5.18 BW1100 144G 1x TP1 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -273,7 +273,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### Qwen3-VL-30B-A3B-Thinking IFB BW1000 2x SGLang 0.5.18
+### Qwen3-VL-30B-A3B-Thinking BF16 SGLang 0.5.18 BW1000 64G 2x TP2 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -322,7 +322,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### Qwen3-VL-30B-A3B-Thinking IFB BW1100 1x SGLang 0.5.12
+### Qwen3-VL-30B-A3B-Thinking BF16 SGLang 0.5.12 BW1100 144G 1x TP1 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -372,7 +372,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### Qwen3-VL-30B-A3B-Thinking IFB BW1000 2x SGLang 0.5.12
+### Qwen3-VL-30B-A3B-Thinking BF16 SGLang 0.5.12 BW1000 64G 2x TP2 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -422,7 +422,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### Qwen3-VL-32B-Instruct IFB BW1100 2x SGLang 0.5.18
+### Qwen3-VL-32B-Instruct BF16 SGLang 0.5.18 BW1100 144G 2x TP2 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -466,7 +466,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-32B-Instruct IFB BW1000 4x SGLang 0.5.18
+### Qwen3-VL-32B-Instruct BF16 SGLang 0.5.18 BW1000 64G 4x TP4 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -510,7 +510,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-32B-Instruct IFB BW100 4x SGLang 0.5.18
+### Qwen3-VL-32B-Instruct BF16 SGLang 0.5.18 BW100 64G 4x TP4 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -553,7 +553,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-32B-Instruct IFB K100_AI 4x SGLang 0.5.18
+### Qwen3-VL-32B-Instruct BF16 SGLang 0.5.18 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -597,7 +597,7 @@ sglang serve \
   --tool-call-parser qwen
 ```
 
-### Qwen3-VL-32B-Instruct IFB BW1100 2x SGLang 0.5.12
+### Qwen3-VL-32B-Instruct BF16 SGLang 0.5.12 BW1100 144G 2x TP2 mlx
 
 ```bash
 set -e
@@ -643,7 +643,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-32B-Instruct IFB BW1000 4x SGLang 0.5.12
+### Qwen3-VL-32B-Instruct BF16 SGLang 0.5.12 BW1000 64G 4x TP4 mlx
 
 ```bash
 set -e
@@ -689,7 +689,7 @@ sglang serve \
   --mm-attention-backend fa3
 ```
 
-### Qwen3-VL-32B-Instruct IFB K100_AI 4x SGLang 0.5.12
+### Qwen3-VL-32B-Instruct BF16 SGLang 0.5.12 K100_AI 64G 4x TP4 mlx
 
 ```bash
 set -e
@@ -735,7 +735,7 @@ sglang serve \
   --tool-call-parser qwen
 ```
 
-### Qwen3-VL-235B-A22B-Instruct IFB BW1100 4x SGLang 0.5.18
+### Qwen3-VL-235B-A22B-Instruct BF16 SGLang 0.5.18 BW1100 144G 4x TP4 mlx
 
 ```bash
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
@@ -784,7 +784,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### Qwen3-VL-235B-A22B-Instruct IFB BW1000 16x SGLang 0.5.18
+### Qwen3-VL-235B-A22B-Instruct BF16 SGLang 0.5.18 BW1000 64G 16x TP16 mlx
 
 #### Node 0
 
@@ -894,7 +894,7 @@ sglang serve \
   --dist-init-addr "<node0_ip>:5000"
 ```
 
-### Qwen3-VL-235B-A22B-Instruct IFB BW1100 4x SGLang 0.5.12
+### Qwen3-VL-235B-A22B-Instruct BF16 SGLang 0.5.12 BW1100 144G 4x TP4 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -944,7 +944,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### Qwen3-VL-235B-A22B-Instruct IFB BW1000 8x SGLang 0.5.12
+### Qwen3-VL-235B-A22B-Instruct BF16 SGLang 0.5.12 BW1000 64G 8x TP8 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
@@ -995,7 +995,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### Qwen3-VL-235B-A22B-Instruct IFB K100_AI 8x SGLang 0.5.12
+### Qwen3-VL-235B-A22B-Instruct BF16 SGLang 0.5.12 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1

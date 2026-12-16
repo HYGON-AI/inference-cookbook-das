@@ -6,16 +6,16 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw1100-8x-vllm-0281) |
-|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw110096g-8x-vllm-0281) |
-|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | IFB | [**`>_`**](#kimi-k27-code-ifb-bw1000-16x-vllm-0281) |
-|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | IFB | [**`>_`**](#kimi-k27-code-ifb-k100_ai-16x-vllm-0281) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [moonshotai/Kimi-K2.7-Code](https://www.modelscope.cn/models/moonshotai/Kimi-K2.7-Code) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-int4-w4a16-vllm-0281-bw1100-144g-8x-tp8-mlx) |
+|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#kimi-k27-code-int4-w4a16-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k27-code-int4-w4a16-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
+|  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k27-code-int4-w4a16-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
 
 ## 启动命令
 
-### Kimi-K2.7-Code IFB BW1100 8x vLLM 0.28.1
+### Kimi-K2.7-Code INT4 W4A16 vLLM 0.28.1 BW1100 144G 8x TP8 mlx
 
 ```bash
 vllm serve moonshotai/Kimi-K2.7-Code \
@@ -32,7 +32,7 @@ vllm serve moonshotai/Kimi-K2.7-Code \
   --max-num-seqs 64
 ```
 
-### Kimi-K2.7-Code IFB BW1100（96G） 8x vLLM 0.28.1
+### Kimi-K2.7-Code INT4 W4A16 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
 
 ```bash
 vllm serve moonshotai/Kimi-K2.7-Code \
@@ -50,7 +50,7 @@ vllm serve moonshotai/Kimi-K2.7-Code \
   --gpu-memory-utilization 0.92
 ```
 
-### Kimi-K2.7-Code IFB BW1000 16x vLLM 0.28.1
+### Kimi-K2.7-Code INT4 W4A16 vLLM 0.28.1 BW1000 64G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
@@ -121,7 +121,7 @@ vllm serve moonshotai/Kimi-K2.7-Code \
   --headless
 ```
 
-### Kimi-K2.7-Code IFB K100_AI 16x vLLM 0.28.1
+### Kimi-K2.7-Code INT4 W4A16 vLLM 0.28.1 K100_AI 64G 16x TP16EP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
 
