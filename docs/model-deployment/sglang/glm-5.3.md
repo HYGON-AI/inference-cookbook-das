@@ -884,13 +884,11 @@ sglang serve \
 
 ### GLM-5.3-Flash-W4A8-INT4 PD BW1000 25x SGLang 0.5.18 (mlx, Decode EP16)
 
-将公共配置 [config.sh](./configs/glm-5.3-flash/bw1000-mlx-ep16/config.sh) 放到各角色的启动目录，并在该目录执行下方命令。
+#### 部署准备
 
-统一替换同名 IP 和端口占位符，按节点调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。
+将节点地址填入 [config.sh](./configs/glm-5.3-flash/bw1000-mlx-ep16/config.sh)，再把同一份配置复制到各节点的启动目录。在 Prefill 的启动目录中同时放置 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
 
-Encoder 和 Prefill 使用 INT8 权重，Decode 使用 INT4 权重。启动前设置 `SGLANG_USE_MODELSCOPE=1`，并将 Prefill 的 `--deepep-config` 指向容器内可读的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
-
-Encoder 与 Router 同节点。Encoder、Prefill 和两个 Decode rank 就绪后启动 Router。
+在对应节点的启动目录中执行下方命令，按实际环境调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
 
 #### Encoder
 
@@ -944,11 +942,11 @@ export SGLANG_MC_RDMA_POOL_MAX_MB=4096
 export MC_TCP_ENABLE_CONNECTION_POOL=true
 
 sglang serve \
-  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
+  --model-path "${ENCODER_MODEL_PATH}" \
   --tp-size "1" \
   --served-model-name "glm-vlm-epd" \
   --host 0.0.0.0 \
-  --port "<E_PORT>" \
+  --port "${E_PORT}" \
   --trust-remote-code \
   --encoder-only \
   --encoder-transfer-backend "mooncake" \
@@ -1027,13 +1025,13 @@ export SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT=600
 export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 
 sglang serve \
-  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
+  --model-path "${PREFILL_MODEL_PATH}" \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-urls "http://${E_HOST}:${E_PORT}" \
   --encoder-transfer-backend mooncake \
-  --host "<P_node0_ip>" \
-  --port "<P_PORT>" \
+  --host "${P_HOST}" \
+  --port "${P_PORT}" \
   --random-seed 42 \
   --context-length 1048576 \
   --chunked-prefill-size 32768 \
@@ -1041,7 +1039,7 @@ sglang serve \
   --disable-shared-experts-fusion \
   --cuda-graph-backend-prefill disabled \
   --disable-chunked-prefix-cache \
-  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
+  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
   --disaggregation-mode prefill \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-ib-device "mlx5_0" \
@@ -1085,7 +1083,7 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=8 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --deepep-config "<CONFIG_DIR>/ep_config.json"
+  --deepep-config "${EP_CONFIG}"
 ```
 
 #### Decode rank 0
@@ -1163,15 +1161,15 @@ export HSA_USE_SVM=0
 sglang serve \
   --nnodes 2 \
   --node-rank 0 \
-  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
-  --model-path hygon/GLM-5.3-Flash-W4A8-INT4 \
+  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
+  --model-path "${MODEL_PATH}" \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-urls "http://${E_HOST}:${E_PORT}" \
   --encoder-transfer-backend mooncake \
   --random-seed 648620208 \
-  --host "<D_node0_ip>" \
-  --port "<D_PORT>" \
+  --host "${D0_HOST}" \
+  --port "${D_PORT}" \
   --max-running-requests 128 \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph \
@@ -1292,15 +1290,15 @@ export HSA_USE_SVM=0
 sglang serve \
   --nnodes 2 \
   --node-rank 1 \
-  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
-  --model-path hygon/GLM-5.3-Flash-W4A8-INT4 \
+  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
+  --model-path "${MODEL_PATH}" \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-urls "http://${E_HOST}:${E_PORT}" \
   --encoder-transfer-backend mooncake \
   --random-seed 648620208 \
-  --host "<D_node1_ip>" \
-  --port "<D_PORT>" \
+  --host "${D1_HOST}" \
+  --port "${D_PORT}" \
   --max-running-requests 128 \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph \
@@ -1359,10 +1357,10 @@ export no_proxy='*'
 
 python3 -m sglang_router.launch_router \
   --pd-disaggregation \
-  --prefill "http://<P_node0_ip>:<P_PORT>" "<BOOTSTRAP_PORT>" \
-  --decode "http://<D_node0_ip>:<D_PORT>" \
-  --host "<E_node0_ip>" \
-  --port "<ROUTER_PORT>" \
+  --prefill "http://${P_HOST}:${P_PORT}" "${BOOTSTRAP_PORT}" \
+  --decode "http://${D0_HOST}:${D_PORT}" \
+  --host "${ROUTER_HOST}" \
+  --port "${ROUTER_PORT}" \
   --request-timeout-secs 64000 \
   --policy round_robin \
   --pool-idle-timeout-secs 4

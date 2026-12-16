@@ -1,5 +1,24 @@
 #!/usr/bin/env bash
 
+export E_HOST="<E_node0_ip>"
+export P_HOST="<P_node0_ip>"
+export D0_HOST="<D_node0_ip>"
+export D1_HOST="<D_node1_ip>"
+
+export E_PORT=18080
+export P_PORT=8080
+export D_PORT=8080
+export DIST_PORT=20000
+export BOOTSTRAP_PORT=8998
+export ROUTER_PORT=31025
+export ROUTER_HOST="${E_HOST}"
+
+export MODEL_PATH=hygon/GLM-5.3-Flash-W4A8-INT4
+export PREFILL_MODEL_PATH=hygon/GLM-5.3-Flash-W8A8-INT8
+export ENCODER_MODEL_PATH="${PREFILL_MODEL_PATH}"
+export SGLANG_USE_MODELSCOPE=1
+export EP_CONFIG="./ep_config.json"
+
 export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
 export NCCL_IB_HCA="=${IB_DEVICES//,/:1,}:1"
