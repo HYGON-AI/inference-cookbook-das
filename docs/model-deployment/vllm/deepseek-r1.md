@@ -11,6 +11,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 | [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | 0.28.1 | BW1100 | 144G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1100-144g-16x-tp16ep16-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1100-96g-32x-tp32ep32-mlx) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1000-64g-32x-tp32ep32-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 32 | TP32EP32 | shca(sf_b075) | [**`>_`**](#deepseek-r1-bf16-bf16-vllm-0281-bw1000-64g-32x-tp32ep32-shcasf_b075) |
 | [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | FP16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | FP16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-0281-bw1000-64g-4x-tp4-mlx) |
 |  | FP16 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-fp16-vllm-0281-bw100-64g-4x-tp4-mlx) |
@@ -44,6 +45,7 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型，面向复杂推理、数�
 | [hygon/DeepSeek-R1-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-16x-tp16ep16-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | shca(sf_b075) | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075) |
 |  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |                                                                                                              | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-channel-int8-w8a8-int8-w8a8-vllm-021-bw1000-64g-16x-tp16-mlx) |
@@ -268,6 +270,125 @@ vllm serve unsloth/DeepSeek-R1-BF16 \
 ```
 
 ### DeepSeek-R1-BF16 BF16 vLLM 0.28.1 BW1000 64G 32x TP32EP32 mlx
+
+总计 32 卡，4 个节点，每个节点 8 卡。四个节点均需能够访问完整模型权重，并保持相同的软件环境。`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`；先在各节点设置这两个环境变量，再执行对应命令。API 请求发往 rank 0 节点。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve unsloth/DeepSeek-R1-BF16 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_e5m2 \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --reasoning-parser deepseek_r1 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve unsloth/DeepSeek-R1-BF16 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_e5m2 \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --reasoning-parser deepseek_r1 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+#### rank 2
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve unsloth/DeepSeek-R1-BF16 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 2 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_e5m2 \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --reasoning-parser deepseek_r1 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+#### rank 3
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve unsloth/DeepSeek-R1-BF16 \
+  --trust-remote-code \
+  --tensor-parallel-size 32 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 4 \
+  --node-rank 3 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_e5m2 \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --reasoning-parser deepseek_r1 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### DeepSeek-R1-BF16 BF16 vLLM 0.28.1 BW1000 64G 32x TP32EP32 shca(sf_b075)
 
 总计 32 卡，4 个节点，每个节点 8 卡。四个节点均需能够访问完整模型权重，并保持相同的软件环境。`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`；先在各节点设置这两个环境变量，再执行对应命令。API 请求发往 rank 0 节点。
 
@@ -942,6 +1063,73 @@ vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
 ```
 
 ### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 16x TP16EP16 mlx
+
+在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_e5m2 \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_r1 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-R1-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --dtype bfloat16 \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_e5m2 \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_r1 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### DeepSeek-R1-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 16x TP16EP16 shca(sf_b075)
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 

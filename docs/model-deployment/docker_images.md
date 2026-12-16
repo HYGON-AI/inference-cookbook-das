@@ -11,4 +11,6 @@
 | SGLang | 0.5.12 | scaleX40-3G | shca | `docker pull harbor.sourcefind.cn:5443/hcu/admin/base/sglang:0.5.12-ubuntu22.04-dtk26041-py3.10-scalex40-sf_b020` |
 | SGLang | 0.5.18 | BW1100 / BW1000 / BW100 / K100_AI | mlx | `docker pull harbor.sourcefind.cn:5443/hcu/admin/base/sglang:0.5.18-ubuntu22.04-dtk26041-py3.10` |
 
+*注：sf_b075 代指 Scalafabric 软件版本 b075*
+
 > **Tips：** 更多镜像获取可见：[SourceFind 开发者平台](https://developer.sourcefind.cn/servicelist)
