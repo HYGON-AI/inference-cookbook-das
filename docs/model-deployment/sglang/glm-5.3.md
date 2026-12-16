@@ -888,8 +888,6 @@ sglang serve \
 
 #### Encoder
 
-在 Encoder 节点执行。
-
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -976,8 +974,6 @@ sglang serve \
 ```
 
 #### Prefill
-
-Encoder 就绪后，在 Prefill 节点执行。
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
@@ -1120,8 +1116,6 @@ sglang serve \
 ```
 
 #### Decode rank 0
-
-在 Decode rank 0 节点执行，与 rank 1 配对启动。
 
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
@@ -1286,8 +1280,6 @@ sglang serve \
 
 #### Decode rank 1
 
-在 Decode rank 1 节点执行，与 rank 0 配对启动。
-
 ```bash
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
@@ -1450,8 +1442,6 @@ sglang serve \
 ```
 
 #### Router
-
-Prefill 和 Decode 就绪后，在 Prefill 节点启动 Router。
 
 ```bash
 export PYTHONUNBUFFERED=1
