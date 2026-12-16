@@ -886,42 +886,23 @@ sglang serve \
 
 #### 部署准备
 
-在下方各角色的命令中填写四个节点的实际 IP，同名地址和端口使用相同的值。在 Prefill 的启动目录中放置 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
+统一替换同名 IP 和端口占位符，按节点调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。将 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 Prefill 容器内的 `<CONFIG_DIR>` 下。
 
-按实际环境调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 `--numa-node`。Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
+Encoder 和 Prefill 使用 INT8 权重，两个 Decode rank 使用 INT4 权重。Router 与 Encoder 同节点，等其余角色就绪后启动。
 
 #### Encoder
 
 ```bash
+export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens66f0np0
 export IB_DEVICES=mlx5_2,mlx5_4,mlx5_6,mlx5_8
 export PD_IB_DEVICES=mlx5_2
-
-export E_HOST="<E_node0_ip>"
-export P_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export D1_HOST="<D_node1_ip>"
-
-export E_PORT=18080
-export P_PORT=8080
-export D_PORT=8080
-export DIST_PORT=20000
-export BOOTSTRAP_PORT=8998
-export ROUTER_PORT=31025
-export ROUTER_HOST="${E_HOST}"
-
-export MODEL_PATH=hygon/GLM-5.3-Flash-W4A8-INT4
-export PREFILL_MODEL_PATH=hygon/GLM-5.3-Flash-W8A8-INT8
-export ENCODER_MODEL_PATH="${PREFILL_MODEL_PATH}"
-export SGLANG_USE_MODELSCOPE=1
-export EP_CONFIG="./ep_config.json"
-
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="=${IB_DEVICES//,/:1,}:1"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export NCCL_SOCKET_IFNAME=ens66f0np0
+export GLOO_SOCKET_IFNAME=ens66f0np0
+export NCCL_IB_HCA="=mlx5_2:1,mlx5_4:1,mlx5_6:1,mlx5_8:1"
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_2
 export ROCSHMEM_IB_GID_INDEX=3
-export MC_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES=mlx5_2
 export MC_GID_INDEX=3
 export MC_IB_GID_INDEX=3
 export NCCL_IB_GID_INDEX=3
@@ -934,7 +915,6 @@ export NCCL_ASYNC_ERROR_HANDLING=1
 export GPU_MAX_HW_QUEUES=3
 unset ROCBLAS_TENSILE_LIBPATH HIPBLASLT_TUNING_OVERRIDE_FILE
 unset ROCSHMEM_TOPO_FILE_FORCE MC_CUSTOM_TOPO_JSON
-
 export HIP_VISIBLE_DEVICES="1"
 export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 ulimit -s 67108864
@@ -980,11 +960,11 @@ export SGLANG_MC_RDMA_POOL_MAX_MB=4096
 export MC_TCP_ENABLE_CONNECTION_POOL=true
 
 sglang serve \
-  --model-path "${ENCODER_MODEL_PATH}" \
+  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
   --tp-size "1" \
   --served-model-name "glm-vlm-epd" \
   --host 0.0.0.0 \
-  --port "${E_PORT}" \
+  --port "<E_PORT>" \
   --trust-remote-code \
   --encoder-only \
   --encoder-transfer-backend "mooncake" \
@@ -1002,40 +982,22 @@ sglang serve \
 #### Prefill
 
 ```bash
+export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens61f0np0
 export IB_DEVICES=mlx5_0,mlx5_2,mlx5_4,mlx5_8
 export PD_IB_DEVICES=mlx5_0
-
-export E_HOST="<E_node0_ip>"
-export P_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export D1_HOST="<D_node1_ip>"
-
-export E_PORT=18080
-export P_PORT=8080
-export D_PORT=8080
-export DIST_PORT=20000
-export BOOTSTRAP_PORT=8998
-export ROUTER_PORT=31025
-export ROUTER_HOST="${E_HOST}"
-
-export MODEL_PATH=hygon/GLM-5.3-Flash-W4A8-INT4
-export PREFILL_MODEL_PATH=hygon/GLM-5.3-Flash-W8A8-INT8
-export ENCODER_MODEL_PATH="${PREFILL_MODEL_PATH}"
-export SGLANG_USE_MODELSCOPE=1
-export EP_CONFIG="./ep_config.json"
-
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="=${IB_DEVICES//,/:1,}:1"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_2:1,mlx5_4:1,mlx5_8:1"
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_0
 export ROCSHMEM_IB_GID_INDEX=3
-export MC_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES=mlx5_0
 export MC_GID_INDEX=3
 export MC_IB_GID_INDEX=3
 export NCCL_IB_GID_INDEX=3
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-int4-pycache
 export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
@@ -1043,8 +1005,6 @@ export NCCL_ASYNC_ERROR_HANDLING=1
 export GPU_MAX_HW_QUEUES=3
 unset ROCBLAS_TENSILE_LIBPATH HIPBLASLT_TUNING_OVERRIDE_FILE
 unset ROCSHMEM_TOPO_FILE_FORCE MC_CUSTOM_TOPO_JSON
-
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export SGLANG_ENABLE_SPEC_V2=1
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 ulimit -s 67108864
@@ -1101,13 +1061,13 @@ export SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT=600
 export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 
 sglang serve \
-  --model-path "${PREFILL_MODEL_PATH}" \
+  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://${E_HOST}:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
   --encoder-transfer-backend mooncake \
-  --host "${P_HOST}" \
-  --port "${P_PORT}" \
+  --host "<P_node0_ip>" \
+  --port "<P_PORT>" \
   --random-seed 42 \
   --context-length 1048576 \
   --chunked-prefill-size 32768 \
@@ -1115,7 +1075,7 @@ sglang serve \
   --disable-shared-experts-fusion \
   --cuda-graph-backend-prefill disabled \
   --disable-chunked-prefix-cache \
-  --disaggregation-bootstrap-port "${BOOTSTRAP_PORT}" \
+  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
   --disaggregation-mode prefill \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-ib-device "mlx5_0" \
@@ -1159,46 +1119,28 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=8 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --deepep-config "${EP_CONFIG}"
+  --deepep-config "<CONFIG_DIR>/ep_config.json"
 ```
 
 #### Decode rank 0
 
 ```bash
+export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens61f0np0
 export IB_DEVICES=mlx5_0,mlx5_2,mlx5_4,mlx5_8
 export PD_IB_DEVICES=mlx5_0
-
-export E_HOST="<E_node0_ip>"
-export P_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export D1_HOST="<D_node1_ip>"
-
-export E_PORT=18080
-export P_PORT=8080
-export D_PORT=8080
-export DIST_PORT=20000
-export BOOTSTRAP_PORT=8998
-export ROUTER_PORT=31025
-export ROUTER_HOST="${E_HOST}"
-
-export MODEL_PATH=hygon/GLM-5.3-Flash-W4A8-INT4
-export PREFILL_MODEL_PATH=hygon/GLM-5.3-Flash-W8A8-INT8
-export ENCODER_MODEL_PATH="${PREFILL_MODEL_PATH}"
-export SGLANG_USE_MODELSCOPE=1
-export EP_CONFIG="./ep_config.json"
-
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="=${IB_DEVICES//,/:1,}:1"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_2:1,mlx5_4:1,mlx5_8:1"
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_0
 export ROCSHMEM_IB_GID_INDEX=3
-export MC_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES=mlx5_0
 export MC_GID_INDEX=3
 export MC_IB_GID_INDEX=3
 export NCCL_IB_GID_INDEX=3
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-int4-pycache
 export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
@@ -1206,8 +1148,6 @@ export NCCL_ASYNC_ERROR_HANDLING=1
 export GPU_MAX_HW_QUEUES=3
 unset ROCBLAS_TENSILE_LIBPATH HIPBLASLT_TUNING_OVERRIDE_FILE
 unset ROCSHMEM_TOPO_FILE_FORCE MC_CUSTOM_TOPO_JSON
-
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1275,15 +1215,15 @@ export HSA_USE_SVM=0
 sglang serve \
   --nnodes 2 \
   --node-rank 0 \
-  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
-  --model-path "${MODEL_PATH}" \
+  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
+  --model-path hygon/GLM-5.3-Flash-W4A8-INT4 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://${E_HOST}:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
   --encoder-transfer-backend mooncake \
   --random-seed 648620208 \
-  --host "${D0_HOST}" \
-  --port "${D_PORT}" \
+  --host "<D_node0_ip>" \
+  --port "<D_PORT>" \
   --max-running-requests 128 \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph \
@@ -1332,40 +1272,22 @@ sglang serve \
 #### Decode rank 1
 
 ```bash
+export SGLANG_USE_MODELSCOPE=1
 export SOCKET_IFNAME=ens61f0np0
 export IB_DEVICES=mlx5_0,mlx5_2,mlx5_4,mlx5_8
 export PD_IB_DEVICES=mlx5_0
-
-export E_HOST="<E_node0_ip>"
-export P_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export D1_HOST="<D_node1_ip>"
-
-export E_PORT=18080
-export P_PORT=8080
-export D_PORT=8080
-export DIST_PORT=20000
-export BOOTSTRAP_PORT=8998
-export ROUTER_PORT=31025
-export ROUTER_HOST="${E_HOST}"
-
-export MODEL_PATH=hygon/GLM-5.3-Flash-W4A8-INT4
-export PREFILL_MODEL_PATH=hygon/GLM-5.3-Flash-W8A8-INT8
-export ENCODER_MODEL_PATH="${PREFILL_MODEL_PATH}"
-export SGLANG_USE_MODELSCOPE=1
-export EP_CONFIG="./ep_config.json"
-
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="=${IB_DEVICES//,/:1,}:1"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_2:1,mlx5_4:1,mlx5_8:1"
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_0
 export ROCSHMEM_IB_GID_INDEX=3
-export MC_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES=mlx5_0
 export MC_GID_INDEX=3
 export MC_IB_GID_INDEX=3
 export NCCL_IB_GID_INDEX=3
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-int4-pycache
 export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
@@ -1373,8 +1295,6 @@ export NCCL_ASYNC_ERROR_HANDLING=1
 export GPU_MAX_HW_QUEUES=3
 unset ROCBLAS_TENSILE_LIBPATH HIPBLASLT_TUNING_OVERRIDE_FILE
 unset ROCSHMEM_TOPO_FILE_FORCE MC_CUSTOM_TOPO_JSON
-
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1442,15 +1362,15 @@ export HSA_USE_SVM=0
 sglang serve \
   --nnodes 2 \
   --node-rank 1 \
-  --dist-init-addr "${D0_HOST}:${DIST_PORT}" \
-  --model-path "${MODEL_PATH}" \
+  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
+  --model-path hygon/GLM-5.3-Flash-W4A8-INT4 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://${E_HOST}:${E_PORT}" \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
   --encoder-transfer-backend mooncake \
   --random-seed 648620208 \
-  --host "${D1_HOST}" \
-  --port "${D_PORT}" \
+  --host "<D_node1_ip>" \
+  --port "<D_PORT>" \
   --max-running-requests 128 \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph \
@@ -1502,37 +1422,18 @@ sglang serve \
 export SOCKET_IFNAME=ens66f0np0
 export IB_DEVICES=mlx5_2,mlx5_4,mlx5_6,mlx5_8
 export PD_IB_DEVICES=mlx5_2
-
-export E_HOST="<E_node0_ip>"
-export P_HOST="<P_node0_ip>"
-export D0_HOST="<D_node0_ip>"
-export D1_HOST="<D_node1_ip>"
-
-export E_PORT=18080
-export P_PORT=8080
-export D_PORT=8080
-export DIST_PORT=20000
-export BOOTSTRAP_PORT=8998
-export ROUTER_PORT=31025
-export ROUTER_HOST="${E_HOST}"
-
-export MODEL_PATH=hygon/GLM-5.3-Flash-W4A8-INT4
-export PREFILL_MODEL_PATH=hygon/GLM-5.3-Flash-W8A8-INT8
-export ENCODER_MODEL_PATH="${PREFILL_MODEL_PATH}"
-export SGLANG_USE_MODELSCOPE=1
-export EP_CONFIG="./ep_config.json"
-
-export NCCL_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export GLOO_SOCKET_IFNAME="${SOCKET_IFNAME}"
-export NCCL_IB_HCA="=${IB_DEVICES//,/:1,}:1"
-export ROCSHMEM_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export NCCL_SOCKET_IFNAME=ens66f0np0
+export GLOO_SOCKET_IFNAME=ens66f0np0
+export NCCL_IB_HCA="=mlx5_2:1,mlx5_4:1,mlx5_6:1,mlx5_8:1"
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_2
 export ROCSHMEM_IB_GID_INDEX=3
-export MC_ALLOWED_IBV_DEVICES="${PD_IB_DEVICES}"
+export MC_ALLOWED_IBV_DEVICES=mlx5_2
 export MC_GID_INDEX=3
 export MC_IB_GID_INDEX=3
 export NCCL_IB_GID_INDEX=3
 export MC_ENABLE_DEST_DEVICE_AFFINITY=1
 export MOONCAKE_PROTOCOL=rdma
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export PYTHONUNBUFFERED=1
 export PYTHONPYCACHEPREFIX=/tmp/glm53-int4-pycache
 export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
@@ -1540,17 +1441,15 @@ export NCCL_ASYNC_ERROR_HANDLING=1
 export GPU_MAX_HW_QUEUES=3
 unset ROCBLAS_TENSILE_LIBPATH HIPBLASLT_TUNING_OVERRIDE_FILE
 unset ROCSHMEM_TOPO_FILE_FORCE MC_CUSTOM_TOPO_JSON
-
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export NO_PROXY='*'
 export no_proxy='*'
 
 python3 -m sglang_router.launch_router \
   --pd-disaggregation \
-  --prefill "http://${P_HOST}:${P_PORT}" "${BOOTSTRAP_PORT}" \
-  --decode "http://${D0_HOST}:${D_PORT}" \
-  --host "${ROUTER_HOST}" \
-  --port "${ROUTER_PORT}" \
+  --prefill "http://<P_node0_ip>:<P_PORT>" "<BOOTSTRAP_PORT>" \
+  --decode "http://<D_node0_ip>:<D_PORT>" \
+  --host "<E_node0_ip>" \
+  --port "<ROUTER_PORT>" \
   --request-timeout-secs 64000 \
   --policy round_robin \
   --pool-idle-timeout-secs 4
