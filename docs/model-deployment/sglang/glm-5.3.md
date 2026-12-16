@@ -888,7 +888,7 @@ sglang serve \
 
 同名 IP 和端口填写一致。按节点调整网口 `ens19f0`、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)（含 `--disaggregation-ib-device`）和 `--numa-node`。
 
-Encoder、Prefill 和 Decode 设置 `SGLANG_USE_MODELSCOPE=1` 从 ModelScope 加载权重。Prefill 的 `--deepep-config` 指向容器内的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
+Prefill 的 `--deepep-config` 指向容器内的 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
 
 #### Encoder
 
