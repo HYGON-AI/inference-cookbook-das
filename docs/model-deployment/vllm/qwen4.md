@@ -8,20 +8,12 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1100-1x-vllm-033) |
-|  | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
-| [Qwen/Qwen4-35B-A3B-FP8](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B-FP8) | FP8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-fp8-ifb-bw1100-1x-vllm-033) |
-|  | FP8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-fp8-ifb-bw1000-2x-vllm-033) |
+| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
 | Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1100-1x-vllm-033) |
 |  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-2x-vllm-033) |
+|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#qwen4-35b-a3b-w8a8-1p1d-bw1000-4x-vllm-033) |
 
 ## 启动命令
-
-### Qwen4-35B-A3B IFB BW1100 1x vLLM 0.33
-
-```bash
-
-```
 
 ### Qwen4-35B-A3B IFB BW1000 2x vLLM 0.33
 
@@ -46,20 +38,29 @@ vllm serve Qwen/Qwen4-35B-A3B \
   --max-num-batched-tokens 10240
 ```
 
-### Qwen4-35B-A3B-FP8 IFB BW1100 1x vLLM 0.33
-
-```bash
-
-```
-
-### Qwen4-35B-A3B-FP8 IFB BW1000 2x vLLM 0.33
-```bash
-
-```
-
 ### Qwen4-35B-A3B-W8A8 IFB BW1100 1x vLLM 0.33
 ```bash
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
 
+vllm serve Qwen4-35B-A3B-W8A8 \
+  -tp 1 \
+  --moe-backend aiter \
+  --gdn-prefill-backend hcu-ck \
+  --served-model-name qwen4 \
+  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --trust-remote-code \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 10240 \
+  --gpu-memory-utilization 0.95 \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
+  --speculative-config.method mtp \
+  --speculative-config.num_speculative_tokens 3
 ```
 
 ### Qwen4-35B-A3B-W8A8 IFB BW1000 2x vLLM 0.33
@@ -73,7 +74,7 @@ vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
   --enable-expert-parallel \
   --enable-ep-weight-filter \
   --moe-backend aiter \
-  --gdn-prefill-backend hcu-aiter \
+  --gdn-prefill-backend hcu-ck \
   --served-model-name qwen4 \
   --default-chat-template-kwargs '{"enable_thinking": false}' \
   --enable-prefix-caching \
@@ -92,6 +93,111 @@ vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
   --all2all-backend allgather_reducescatter
 ```
 
+### Qwen4-35B-A3B-W8A8 1P1D BW1000 4x vLLM 0.33
+
+> - DMTP 投机解码权重下载：[piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)
+> - 同机 1P1D（P 占 2 卡，D 占 2 卡）默认使用 Mooncake HIP IPC 传递 KV（`MC_USE_HIP_IPC=1`、`mooncake_protocol=hip`）；跨机部署时去掉 `MC_USE_HIP_IPC=1` 并将 `mooncake_protocol` 改为 `rdma`。
+
+#### P node
+
+```bash
+export HIP_VISIBLE_DEVICES=0,1
+export VLLM_HOST_IP=<p_node_ip>
+export VLLM_MOONCAKE_BOOTSTRAP_PORT=18990
+export VLLM_DP_MASTER_PORT=29500
+export MC_USE_HIP_IPC=1
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_QWEN4_DMTP=1
+export VLLM_HCU_DMTP_FP8_ATTN=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
+export VLLM_HCU_PREFILL_EP_IDLE=1
+export VLLM_HCU_PREFILL_DELAYER=1
+export VLLM_HCU_PREFILL_DELAYER_MAX_WAIT_MS=30
+
+vllm serve Qwen4-35B-A3B-W8A8 \
+  -tp 1 \
+  -dp 2 \
+  --enable-expert-parallel \
+  --enable-ep-weight-filter \
+  --engram-config.embedding_across_dp=true \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --gdn-prefill-backend hcu-ck \
+  --host 0.0.0.0 \
+  --port 8010 \
+  --served-model-name qwen4 \
+  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --trust-remote-code \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e5m2 \
+  --max-model-len 262144 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 10240 \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"hip"}}'
+```
+
+#### D node
+
+```bash
+export HIP_VISIBLE_DEVICES=2,3
+export VLLM_HOST_IP=<d_node_ip>
+export VLLM_MOONCAKE_BOOTSTRAP_PORT=18999
+export VLLM_DP_MASTER_PORT=29600
+export MC_USE_HIP_IPC=1
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_QWEN4_DMTP=1
+export VLLM_HCU_DMTP_FP8_ATTN=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
+
+vllm serve Qwen4-35B-A3B-W8A8 \
+  -tp 1 \
+  -dp 2 \
+  --data-parallel-rpc-port 29650 \
+  --prefill-context-parallel-size 1 \
+  --enable-expert-parallel \
+  --enable-ep-weight-filter \
+  --all2all-backend allgather_reducescatter \
+  --engram-config.embedding_across_dp=true \
+  --moe-backend aiter \
+  --gdn-prefill-backend hcu-ck \
+  --host 0.0.0.0 \
+  --port 8011 \
+  --served-model-name qwen4 \
+  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --trust-remote-code \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e5m2 \
+  --max-model-len 262144 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 256 \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256],"max_cudagraph_capture_size":256}' \
+  --gpu-memory-utilization 0.95 \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"hip"}}'
+```
+
+#### Mooncake Connector Proxy
+
+P、D 服务就绪后启动 HCU 版代理（位于 `vllm-plugin-das` 仓库）：
+
+```bash
+export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
+
+python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/mooncake_connector_proxy_hcu.py" \
+  --host 0.0.0.0 \
+  --port 9645 \
+  --prefill "http://<p_node_ip>:8010" 18990 \
+  --decode "http://<d_node_ip>:8011"
+```
 
 ## API 调用
 
