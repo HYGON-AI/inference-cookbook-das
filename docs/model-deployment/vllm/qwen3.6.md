@@ -10,6 +10,7 @@ Qwen3.6 模型相较于 Qwen3.5 模型，**在智能体编程能力、推理速�
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [Qwen/Qwen3.6-27B](https://www.modelscope.cn/models/Qwen/Qwen3.6-27B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen36-27b-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bf16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwen36-27b-bf16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bf16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen36-27b-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
@@ -23,6 +24,7 @@ Qwen3.6 模型相较于 Qwen3.5 模型，**在智能体编程能力、推理速�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen36-27b-bf16-vllm-018-hotfix-k100_ai-64g-2x-tp2-mlx) |
 | [hygon/Qwen3.6-27B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/Qwen3.6-27B-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-1x-tp1-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen36-27b-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-int8-w8a8-vllm-0281-bw100-64g-1x-tp1-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen36-27b-channel-int8-w8a8-int8-w8a8-vllm-021-bw1100-144g-1x-tp1-mlx) |
@@ -88,6 +90,28 @@ vllm serve Qwen/Qwen3.6-27B \
 ```
 
 ### Qwen3.6-27B BF16 vLLM 0.28.1 BW1000 64G 2x TP2 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen3.6-27B \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --mamba-cache-mode align \
+  --prefix-match-unit 64 \
+  --enable-mamba-fine-grained-prefix-cache \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
+  --reasoning-parser qwen3 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen3.6-27B BF16 vLLM 0.28.1 BW1000 64G 2x TP2 shca(sf_b075)
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -876,6 +900,30 @@ vllm serve hygon/Qwen3.6-27B-Channel-INT8-w8a8 \
 ```
 
 ### Qwen3.6-27B-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 1x TP1 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/Qwen3.6-27B-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --mamba-cache-mode align \
+  --prefix-match-unit 64 \
+  --enable-mamba-fine-grained-prefix-cache \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
+  --reasoning-parser qwen3 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+  --max-model-len 131072 \
+  --gpu-memory-utilization 0.85
+```
+
+### Qwen3.6-27B-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 1x TP1 shca(sf_b075)
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND

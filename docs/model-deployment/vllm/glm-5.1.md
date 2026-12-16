@@ -13,6 +13,7 @@ GLM-5.1 是智谱 AI 推出的新一代大语言模型，在中文理解、长�
 | [hygon/GLM-5.1-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/GLM-5.1-Channel-INT4-w4a8) | INT4 W4A8 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
+|  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | shca(sf_b075) | [**`>_`**](#glm-51-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075) |
 |  | INT4 W4A8 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-int4-w4a8-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
 |  | INT4 W4A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-int4-w4a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | INT4 W4A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-51-channel-int4-w4a8-int4-w4a8-vllm-021-bw1000-64g-8x-tp8-mlx) |
@@ -331,6 +332,76 @@ vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
 ```
 
 ### GLM-5.1-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.28.1 BW1000 64G 16x TP16EP16 mlx
+
+总计 16 卡，2 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --host 0.0.0.0
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/GLM-5.1-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --all2all-backend allgather_reducescatter \
+  --kv-cache-dtype fp8_ds_mla \
+  --block-size 64 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":false}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47 \
+  --reasoning-parser glm47 \
+  --no-async-scheduling \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+### GLM-5.1-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.28.1 BW1000 64G 16x TP16EP16 shca(sf_b075)
 
 总计 16 卡，2 个节点，每个节点 8 卡。各节点设置相同的 `MASTER_ADDR` 和 `MASTER_PORT`，rank 0 提供 API，其他节点使用 `--headless`。
 

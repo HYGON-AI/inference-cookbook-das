@@ -10,6 +10,7 @@ Qwen2.5 是阿里通义千问开源大语言模型系列，支持中英文、多
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [Qwen/Qwen2.5-14B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen25-14b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen25-14b-instruct-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 | [Qwen/Qwen2.5-14B](https://www.modelscope.cn/models/Qwen/Qwen2.5-14B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 |  | [**`>_`**](#qwen25-14b-bf16-vllm-0281-bw1100-96g-1x-tp1) |
@@ -34,6 +35,20 @@ vllm serve Qwen/Qwen2.5-14B-Instruct \
 ```
 
 ### Qwen2.5-14B-Instruct BF16 vLLM 0.28.1 BW1000 64G 1x TP1 mlx
+
+```bash
+vllm serve Qwen/Qwen2.5-14B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --dtype bfloat16 \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype bfloat16 \
+  --enable-prefix-caching \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Qwen2.5-14B-Instruct BF16 vLLM 0.28.1 BW1000 64G 1x TP1 shca(sf_b075)
 
 ```bash
 vllm serve Qwen/Qwen2.5-14B-Instruct \

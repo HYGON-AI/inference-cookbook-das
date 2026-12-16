@@ -10,6 +10,7 @@ GLM-4-32B-0414 是智谱 AI 推出的 32B 参数稠密大语言模型，支持�
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
@@ -36,6 +37,22 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
 ```
 
 ### GLM-4-32B-0414 BF16 vLLM 0.28.1 BW1000 64G 2x TP2 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve ZhipuAI/GLM-4-32B-0414 \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
+### GLM-4-32B-0414 BF16 vLLM 0.28.1 BW1000 64G 2x TP2 shca(sf_b075)
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
