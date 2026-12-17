@@ -9,10 +9,14 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1100-96g-8x-tp8-mlx) |
 | [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
+| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
+| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-k100_ai-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-021-bw1000-64g-8x-tp8-mlx) |
@@ -22,15 +26,21 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 |  | INT8 W8A8 | [0.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-018-k100_ai-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | 0.15.1 | BW1100 | 144G | 8x | PP2TP4 | mlx | [**``>_``**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0151-bw1100-144g-8x-pp2tp4-mlx) |
 |  | INT8 W8A8 | 0.15.1 | BW1000 | 64G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0151-bw1000-64g-8x-tp8-mlx) |
+| [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0330-bw1100-96g-8x-tp8-mlx) |
 | [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
 |  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | FP8 W8A8 | 0.18.1 | BW1100 | 144G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0181-bw1100-144g-8x-tp8-mlx) |
 |  | FP8 W8A8 | 0.15.1 | BW1100 | 144G | 8x | PP2TP4 | mlx | [**``>_``**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0151-bw1100-144g-8x-pp2tp4-mlx) |
+| [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m27-channel-fp8-w8a8-fp8-w8a8-vllm-0330-bw1100-96g-8x-tp8ep8-mlx) |
 | [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m27-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
+| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1100-96g-8x-tp8ep8-mlx) |
 | [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
+| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
+| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
+| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-k100_ai-64g-8x-tp8ep8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-k100_ai-64g-8x-tp8ep8-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-021-bw1000-64g-8x-tp8-mlx) |
@@ -40,6 +50,25 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 |  | BF16 | 0.15.1 | BW1000 | 64G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-bf16-bf16-vllm-0151-bw1000-64g-8x-tp8-mlx) |
 
 ## 启动命令
+
+### MiniMax-M2.5-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.33.0 BW1100 96G 8x TP8 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 65536 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
 
 ### MiniMax-M2.5-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
 
@@ -51,6 +80,31 @@ vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
   --tensor-parallel-size 8 \
   --attention-backend FLASH_ATTN \
   --moe-backend aiter \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 65536 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.33.0 BW1000 64G 8x TP8EP8 mlx
+
+Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
   --enable-prefix-caching \
   --enable-auto-tool-choice \
   --tool-call-parser minimax_m2 \
@@ -73,6 +127,31 @@ vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
   --enable-expert-parallel \
   --dtype bfloat16 \
   --quantization slimquant_marlin \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 65536 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.33.0 BW1000 64G 8x TP8EP8 shca(sf_b075)
+
+Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
   --safetensors-load-strategy prefetch \
   --attention-backend FLASH_ATTN \
   --moe-backend aiter \
@@ -133,6 +212,26 @@ vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
   --enable-auto-tool-choice \
   --tool-call-parser minimax_m2 \
   --reasoning-parser minimax_m2 \
+  --max-model-len 65536 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.33.0 K100_AI 64G 8x TP8 mlx
+
+```bash
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/MiniMax-M2.5-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --attention-backend TRITON_ATTN \
+  --moe-backend triton \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --compilation-config '{"pass_config":{"fuse_act_quant":false},"cudagraph_mode":"FULL","custom_ops":["all"]}' \
   --max-model-len 65536 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
@@ -464,6 +563,29 @@ vllm serve hygon/MiniMax-M2.5-W8A8 \
   --disable-cascade-attn 
 ```
 
+### MiniMax-M2.5-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.33.0 BW1100 96G 8x TP8 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --quantization slimquant_marlin \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e4m3 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --compilation-config '{"pass_config":{"fuse_act_quant":false},"cudagraph_mode":"FULL_AND_PIECEWISE","custom_ops":["all"]}' \
+  --max-model-len 65536 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
 ### MiniMax-M2.5-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
 
 ```bash
@@ -575,6 +697,29 @@ vllm serve hygon/MiniMax-M2.5-Channel-FP8-w8a8 \
 
 ```
 
+### MiniMax-M2.7-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.33.0 BW1100 96G 8x TP8EP8 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.7-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --quantization slimquant_marlin \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e4m3 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --compilation-config '{"pass_config":{"fuse_act_quant":false},"cudagraph_mode":"FULL_AND_PIECEWISE","custom_ops":["all"]}' \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64
+```
+
 ### MiniMax-M2.7-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 8x TP8EP8 mlx
 
 ```bash
@@ -595,6 +740,31 @@ vllm serve hygon/MiniMax-M2.7-Channel-FP8-w8a8 \
   --compilation-config '{"pass_config":{"fuse_act_quant":false},"cudagraph_mode":"FULL_AND_PIECEWISE","custom_ops":["all"]}' \
   --max-model-len -1 \
   --max-num-batched-tokens 8192 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-bf16 BF16 vLLM 0.33.0 BW1100 96G 8x TP8EP8 mlx
+
+Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-bf16 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e4m3 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
   --max-num-seqs 64
 ```
 
@@ -623,7 +793,57 @@ vllm serve hygon/MiniMax-M2.5-bf16 \
   --max-num-seqs 64
 ```
 
+### MiniMax-M2.5-bf16 BF16 vLLM 0.33.0 BW1000 64G 8x TP8EP8 mlx
+
+Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-bf16 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
 ### MiniMax-M2.5-bf16 BF16 vLLM 0.28.1 BW1000 64G 8x TP8EP8 mlx
+
+Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve hygon/MiniMax-M2.5-bf16 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-bf16 BF16 vLLM 0.33.0 BW1000 64G 8x TP8EP8 shca(sf_b075)
 
 Eagle3 草稿权重需提前准备到命令指定的本地路径；两平台使用相同的草稿模型。
 
@@ -689,6 +909,28 @@ vllm serve hygon/MiniMax-M2.5-bf16 \
   --attention-backend FLASH_ATTN \
   --moe-backend aiter \
   --kv-cache-dtype fp8_e5m2 \
+  --enable-prefix-caching \
+  --enable-auto-tool-choice \
+  --tool-call-parser minimax_m2 \
+  --reasoning-parser minimax_m2 \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### MiniMax-M2.5-bf16 BF16 vLLM 0.33.0 K100_AI 64G 8x TP8EP8 mlx
+
+```bash
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/MiniMax-M2.5-bf16 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend TRITON_ATTN \
+  --moe-backend triton \
   --enable-prefix-caching \
   --enable-auto-tool-choice \
   --tool-call-parser minimax_m2 \
