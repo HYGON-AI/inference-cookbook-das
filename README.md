@@ -279,7 +279,7 @@
     </tr>
     <tr>
       <td>SGLang</td>
-      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1000-64g-17x-cp8ep8dp8ep8-shcasf_b075">✅ shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx">✅</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1100-96g-17x-cp8ep8dp8ep8-mlx">INT4 EP8</a></td>
+      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1000-64g-17x-cp8ep8dp8ep8-shcasf_b075">✅ shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx">✅</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1100-144g-8x-dp8ep8-mlx">INT8 IFB</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1100-96g-17x-cp8ep8dp8ep8-mlx">INT4 EP8</a></td>
     </tr>
     <tr>
       <td rowspan="2">GLM-4-32B-0414</td>
