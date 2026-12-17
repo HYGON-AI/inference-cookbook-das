@@ -893,6 +893,9 @@ Encoder、Prefill 和 Router 同节点，Encoder 使用 8 号卡，Prefill 使�
 #### Encoder
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 set -eo pipefail
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
@@ -981,6 +984,9 @@ echo 3 > /proc/sys/vm/drop_caches
 ```
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
 export GLOO_SOCKET_IFNAME=roce01
@@ -1103,6 +1109,9 @@ sglang serve \
 #### Decode
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 set -eo pipefail
 export SOCKET_IFNAME=roce01
 export NCCL_SOCKET_IFNAME=roce01
@@ -1260,6 +1269,9 @@ python3 -m sglang_router.launch_router \
 ### GLM-5.3-Flash-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.18 BW1100 96G 8x TP8 mlx
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 export SGLANG_DSA_FUSE_TOPK=1
@@ -1358,6 +1370,9 @@ sglang serve \
 #### Encoder
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export SOCKET_IFNAME=ens19f0
@@ -1444,6 +1459,9 @@ sglang serve \
 #### Prefill
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export SOCKET_IFNAME=ens19f0
@@ -1585,6 +1603,9 @@ sglang serve \
 #### Decode rank 0
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export SOCKET_IFNAME=ens19f0
@@ -1747,6 +1768,9 @@ sglang serve \
 #### Decode rank 1
 
 ```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
 export IB_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
 export PD_IB_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
 export SOCKET_IFNAME=ens19f0
