@@ -10,6 +10,7 @@ Qwen2-VL 是阿里通义千问视觉语言模型系列，支持图像、视频�
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [Qwen/Qwen2-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-VL-2B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
@@ -43,6 +44,24 @@ vllm serve Qwen/Qwen2-VL-2B-Instruct \
 ```
 
 ### Qwen2-VL-2B-Instruct BF16 vLLM 0.28.1 BW1000 64G 1x TP1 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-VL-2B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --chat-template-content-format openai \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
+### Qwen2-VL-2B-Instruct BF16 vLLM 0.28.1 BW1000 64G 1x TP1 shca(sf_b075)
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
