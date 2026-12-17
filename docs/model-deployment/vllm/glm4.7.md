@@ -8,26 +8,26 @@ GLM-4.7 是智谱 AI 推出的大语言模型，支持长上下文和高效推�
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-47-bf16-vllm-0281-bw1100-144g-8x-tp8-mlx) |
 | [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.33.0 | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0330-bw1100-96g-16x-tp16-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0330-bw1000-64g-16x-tp16-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16 | shca(sf_b075) | [**`>_`**](#glm-47-bf16-vllm-0330-bw1000-64g-16x-tp16-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0330-k100_ai-64g-16x-tp16-mlx) |
+|  | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-47-bf16-vllm-0281-bw1100-144g-8x-tp8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0281-bw1100-96g-16x-tp16-mlx) |
-| [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0330-bw1000-64g-16x-tp16-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0281-bw1000-64g-16x-tp16-mlx) |
-| [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16 | shca(sf_b075) | [**`>_`**](#glm-47-bf16-vllm-0330-bw1000-64g-16x-tp16-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16 | shca(sf_b075) | [**`>_`**](#glm-47-bf16-vllm-0281-bw1000-64g-16x-tp16-shcasf_b075) |
-| [ZhipuAI/GLM-4.7](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7) | BF16 | 0.33.0 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0330-k100_ai-64g-16x-tp16-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#glm-47-bf16-vllm-0281-k100_ai-64g-16x-tp16-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-47-bf16-vllm-021-bw1100-144g-8x-tp8-mlx) |
 | [ZhipuAI/GLM-4.7-FP8](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-FP8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#glm-47-fp8-fp8-w8a8-vllm-0330-bw1100-96g-8x-tp8-mlx) |
-| [ZhipuAI/GLM-4.7-FP8](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-FP8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#glm-47-fp8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#glm-47-fp8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
 | [hygon/GLM-4.7-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-4.7-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1100-96g-8x-tp8-mlx) |
-| [hygon/GLM-4.7-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-4.7-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
-| [hygon/GLM-4.7-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-4.7-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8-mlx) |
+|  | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8-mlx) |
+|  | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8 | shca(sf_b075) | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8-shcasf_b075) |
+|  | INT8 W8A8 | 0.33.0 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0330-k100_ai-64g-8x-tp8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8-mlx) |
-| [hygon/GLM-4.7-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-4.7-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8 | shca(sf_b075) | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8 | shca(sf_b075) | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0281-bw100-64g-8x-tp8-mlx) |
-| [hygon/GLM-4.7-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/GLM-4.7-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0330-k100_ai-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**``>_``**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | INT8 W8A8 | 0.21 | BW1000 | 64G | 8 | TP8 | mlx | [**``>_``**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-021-bw1000-64g-8x-tp8-mlx) |
@@ -36,13 +36,13 @@ GLM-4.7 是智谱 AI 推出的大语言模型，支持长上下文和高效推�
 |  | INT8 W8A8 | 0.18 | BW1000 | 64G | 8 | TP8 | mlx | [**``>_``**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-018-bw1000-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | 0.18 | K100_AI | 64G | 8 | TP8 | mlx | [**``>_``**](#glm-47-channel-int8-w8a8-int8-w8a8-vllm-018-k100_ai-64g-8x-tp8-mlx) |
 | [ZhipuAI/GLM-4.7-Flash](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-Flash) | BF16 | 0.33.0 | BW1100 | 96G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0330-bw1100-96g-2x-tp2ep2-mlx) |
-| [ZhipuAI/GLM-4.7-Flash](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-Flash) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0281-bw1100-96g-2x-tp2ep2-mlx) |
-| [ZhipuAI/GLM-4.7-Flash](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-Flash) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | shca(sf_b075) | [**`>_`**](#glm-47-flash-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0330-k100_ai-64g-2x-tp2ep2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0281-bw1100-96g-2x-tp2ep2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0281-bw1000-64g-2x-tp2ep2-mlx) |
-| [ZhipuAI/GLM-4.7-Flash](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-Flash) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | shca(sf_b075) | [**`>_`**](#glm-47-flash-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2EP2 | shca(sf_b075) | [**`>_`**](#glm-47-flash-bf16-vllm-0281-bw1000-64g-2x-tp2ep2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0281-bw100-64g-2x-tp2ep2-mlx) |
-| [ZhipuAI/GLM-4.7-Flash](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-Flash) | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0330-k100_ai-64g-2x-tp2ep2-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#glm-47-flash-bf16-vllm-0281-k100_ai-64g-2x-tp2ep2-mlx) |
 
 ## 启动命令

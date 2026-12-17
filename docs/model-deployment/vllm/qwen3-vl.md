@@ -21,13 +21,13 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [Qwen/Qwen3-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-021-bw1000-64g-1x-tp1-mlx) |
@@ -39,15 +39,15 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-018-hotfix-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-bf16-vllm-018-hotfix-k100_ai-64g-1x-tp1-mlx) |
 | [hygon/Qwen3-VL-2B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Instruct-Channel-FP8) | FP8 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-channel-fp8-fp8-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [hygon/Qwen3-VL-2B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Instruct-Channel-FP8) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 | [Qwen/Qwen3-VL-2B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Thinking) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Thinking) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-2B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-2B-Thinking) | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-021-bw1000-64g-1x-tp1-mlx) |
@@ -59,15 +59,15 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-018-hotfix-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-bf16-vllm-018-hotfix-k100_ai-64g-1x-tp1-mlx) |
 | [hygon/Qwen3-VL-2B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Thinking-Channel-FP8) | FP8 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-channel-fp8-fp8-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [hygon/Qwen3-VL-2B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-2B-Thinking-Channel-FP8) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-2b-thinking-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 | [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-021-bw1000-64g-1x-tp1-mlx) |
@@ -79,15 +79,15 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-018-hotfix-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-bf16-vllm-018-hotfix-k100_ai-64g-1x-tp1-mlx) |
 | [hygon/Qwen3-VL-4B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Instruct-Channel-FP8) | FP8 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-channel-fp8-fp8-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [hygon/Qwen3-VL-4B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Instruct-Channel-FP8) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 | [Qwen/Qwen3-VL-4B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Thinking) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Thinking) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-4B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-4B-Thinking) | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-021-bw1000-64g-1x-tp1-mlx) |
@@ -99,10 +99,10 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-018-hotfix-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-bf16-vllm-018-hotfix-k100_ai-64g-1x-tp1-mlx) |
 | [Qwen/Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | 0.28.1 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-8B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | 0.21 | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | 0.21 | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-021-bw1000-64g-1x-tp1-mlx) |
@@ -114,15 +114,15 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-018-hotfix-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-bf16-vllm-018-hotfix-k100_ai-64g-1x-tp1-mlx) |
 | [hygon/Qwen3-VL-8B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Instruct-Channel-FP8) | FP8 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-channel-fp8-fp8-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [hygon/Qwen3-VL-8B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Instruct-Channel-FP8) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 | [Qwen/Qwen3-VL-8B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-8B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-8B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-8B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-8B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-0281-k100_ai-64g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-021-bw1000-64g-1x-tp1-mlx) |
@@ -134,15 +134,15 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-018-hotfix-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-bf16-vllm-018-hotfix-k100_ai-64g-1x-tp1-mlx) |
 | [hygon/Qwen3-VL-8B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Thinking-Channel-FP8) | FP8 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-channel-fp8-fp8-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [hygon/Qwen3-VL-8B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-8B-Thinking-Channel-FP8) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-8b-thinking-channel-fp8-fp8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 | [Qwen/Qwen3-VL-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0330-k100_ai-64g-2x-tp2ep2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0281-bw1000-64g-2x-tp2ep2-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2EP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2ep2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2EP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0281-bw1000-64g-2x-tp2ep2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0281-bw100-64g-2x-tp2ep2-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0330-k100_ai-64g-2x-tp2ep2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2EP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-0281-k100_ai-64g-2x-tp2ep2-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-021-bw1000-64g-2x-tp2-mlx) |
@@ -154,13 +154,13 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-018-hotfix-bw1000-64g-2x-tp2-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-instruct-bf16-vllm-018-hotfix-k100_ai-64g-2x-tp2-mlx) |
 | [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0330-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0330-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0330-bw1000-64g-2x-tp2-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0330-k100_ai-64g-2x-tp2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0330-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
-| [Qwen/Qwen3-VL-30B-A3B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0330-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-021-bw1000-64g-2x-tp2-mlx) |
@@ -171,15 +171,15 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-018-hotfix-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-018-hotfix-bw1000-64g-2x-tp2-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-30b-a3b-thinking-bf16-vllm-018-hotfix-k100_ai-64g-2x-tp2-mlx) |
-| [Qwen/Qwen3-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | BF16 | 0.28.1 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0281-bw1100-144g-1x-tp1-mlx) |
 | [Qwen/Qwen3-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0330-k100_ai-64g-2x-tp2-mlx) |
+|  | BF16 | 0.28.1 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0281-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [Qwen/Qwen3-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
-| [Qwen/Qwen3-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0330-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
-| [Qwen/Qwen3-VL-32B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0330-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-021-bw1000-64g-2x-tp2-mlx) |
@@ -191,12 +191,12 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-018-hotfix-bw1000-64g-2x-tp2-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#qwen3-vl-32b-instruct-bf16-vllm-018-hotfix-k100_ai-64g-2x-tp2-mlx) |
 | [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | 0.33.0 | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0330-bw1100-96g-8x-tp8-mlx) |
-| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0281-bw1100-96g-8x-tp8-mlx) |
-| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0330-bw1000-64g-16x-pp2tp8-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0330-bw1000-64g-16x-pp2tp8-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 16 | PP2TP8 | shca(sf_b075) | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0330-bw1000-64g-16x-pp2tp8-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0330-k100_ai-64g-16x-pp2tp8-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0281-bw1100-96g-8x-tp8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0281-bw1000-64g-16x-pp2tp8-mlx) |
-| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | 0.33.0 | BW1000 | 64G | 16 | PP2TP8 | shca(sf_b075) | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0330-bw1000-64g-16x-pp2tp8-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | PP2TP8 | shca(sf_b075) | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0281-bw1000-64g-16x-pp2tp8-shcasf_b075) |
-| [Qwen/Qwen3-VL-235B-A22B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Instruct) | BF16 | 0.33.0 | K100_AI | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0330-k100_ai-64g-16x-pp2tp8-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-0281-k100_ai-64g-16x-pp2tp8-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8x | TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 16x | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-021-bw1000-64g-16x-pp2tp8-mlx) |
@@ -208,12 +208,12 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 16x | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-018-hotfix-bw1000-64g-16x-pp2tp8-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 16x | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-bf16-vllm-018-hotfix-k100_ai-64g-16x-pp2tp8-mlx) |
 | [hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8) | FP8 | 0.33.0 | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-channel-fp8-fp8-vllm-0330-bw1100-96g-4x-tp4-mlx) |
-| [hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-235B-A22B-Instruct-Channel-FP8) | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-4x-tp4-mlx) |
+|  | FP8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 4 | TP4 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-instruct-channel-fp8-fp8-vllm-0281-bw1100-96g-4x-tp4-mlx) |
 | [Qwen/Qwen3-VL-235B-A22B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Thinking) | BF16 | 0.33.0 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0330-bw1100-96g-8x-tp8ep8-mlx) |
-| [Qwen/Qwen3-VL-235B-A22B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Thinking) | BF16 | 0.28.1 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
-| [Qwen/Qwen3-VL-235B-A22B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Thinking) | BF16 | 0.33.0 | BW1000 | 64G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0330-bw1000-64g-16x-pp2tp8ep8-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0330-bw1000-64g-16x-pp2tp8ep8-mlx) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0330-k100_ai-64g-16x-pp2tp8ep8-mlx) |
+|  | BF16 | 0.28.1 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0281-bw1000-64g-16x-pp2tp8ep8-mlx) |
-| [Qwen/Qwen3-VL-235B-A22B-Thinking](https://www.modelscope.cn/models/Qwen/Qwen3-VL-235B-A22B-Thinking) | BF16 | 0.33.0 | K100_AI | 64G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0330-k100_ai-64g-16x-pp2tp8ep8-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | PP2TP8EP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-0281-k100_ai-64g-16x-pp2tp8ep8-mlx) |
 |  | BF16 | 0.21 | BW1100 | 144G | 8x | TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | BF16 | 0.21 | BW1000 | 64G | 16x | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-021-bw1000-64g-16x-pp2tp8-mlx) |
@@ -225,7 +225,7 @@ Qwen3-VL 是阿里云推出的新一代多模态视觉语言模型（Vision-Lang
 |  | BF16 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 16x | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-018-hotfix-bw1000-64g-16x-pp2tp8-mlx) |
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 16x | PP2TP8 | mlx | [**`>_`**](#qwen3-vl-235b-a22b-thinking-bf16-vllm-018-hotfix-k100_ai-64g-16x-pp2tp8-mlx) |
 | [hygon/Qwen3-VL-4B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Thinking-Channel-FP8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-channel-fp8-fp8-w8a8-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [hygon/Qwen3-VL-4B-Thinking-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3-VL-4B-Thinking-Channel-FP8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-channel-fp8-fp8-w8a8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen3-vl-4b-thinking-channel-fp8-fp8-w8a8-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 ---
 
 ### 0.28.1 平台支持说明

@@ -8,12 +8,12 @@ Kimi-K2.5 是月之暗面（Moonshot AI）推出的新一代大语言模型，�
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
 | [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.33.0 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0330-bw1100-96g-8x-tp8ep8-mlx) |
+|  | INT4 W4A16 | 0.33.0 | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0330-bw1000-64g-16x-tp16ep16-mlx) |
+|  | INT4 W4A16 | 0.33.0 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0330-k100_ai-64g-16x-tp16ep16-mlx) |
+|  | INT4 W4A16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
 |  | INT4 W4A16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
-| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.33.0 | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0330-bw1000-64g-16x-tp16ep16-mlx) |
 |  | INT4 W4A16 | 0.28.1 | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
-| [moonshotai/Kimi-K2.5](https://www.modelscope.cn/models/moonshotai/Kimi-K2.5) | INT4 W4A16 | 0.33.0 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0330-k100_ai-64g-16x-tp16ep16-mlx) |
 |  | INT4 W4A16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
 |  | INT4 W4A16 | 0.21 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | INT4 W4A16 | 0.18 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#kimi-k25-int4-w4a16-vllm-018-bw1100-144g-8x-tp8-mlx) |

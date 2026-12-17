@@ -10,13 +10,13 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1100-96g-8x-tp8-mlx) |
-| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
-| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
+|  | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
+|  | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8ep8-shcasf_b075) |
+|  | INT8 W8A8 | 0.33.0 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-k100_ai-64g-8x-tp8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
-| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
-| [hygon/MiniMax-M2.5-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-INT8-w8a8) | INT8 W8A8 | 0.33.0 | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0330-k100_ai-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-021-bw1000-64g-8x-tp8-mlx) |
@@ -27,20 +27,20 @@ MiniMax-2.x 是 MiniMax 推出的大规模 MoE（混合专家）语言模型系�
 |  | INT8 W8A8 | 0.15.1 | BW1100 | 144G | 8x | PP2TP4 | mlx | [**``>_``**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0151-bw1100-144g-8x-pp2tp4-mlx) |
 |  | INT8 W8A8 | 0.15.1 | BW1000 | 64G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-int8-w8a8-int8-w8a8-vllm-0151-bw1000-64g-8x-tp8-mlx) |
 | [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0330-bw1100-96g-8x-tp8-mlx) |
-| [hygon/MiniMax-M2.5-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
 |  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | FP8 W8A8 | 0.18.1 | BW1100 | 144G | 8x | TP8 | mlx | [**``>_``**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0181-bw1100-144g-8x-tp8-mlx) |
 |  | FP8 W8A8 | 0.15.1 | BW1100 | 144G | 8x | PP2TP4 | mlx | [**``>_``**](#minimax-m25-channel-fp8-w8a8-fp8-w8a8-vllm-0151-bw1100-144g-8x-pp2tp4-mlx) |
 | [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m27-channel-fp8-w8a8-fp8-w8a8-vllm-0330-bw1100-96g-8x-tp8ep8-mlx) |
-| [hygon/MiniMax-M2.7-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/MiniMax-M2.7-Channel-FP8-w8a8) | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m27-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m27-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
 | [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1100-96g-8x-tp8ep8-mlx) |
-| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
-| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-k100_ai-64g-8x-tp8ep8-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
-| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
-| [hygon/MiniMax-M2.5-bf16](https://www.modelscope.cn/models/hygon/MiniMax-M2.5-bf16) | BF16 | 0.33.0 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0330-k100_ai-64g-8x-tp8ep8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-0281-k100_ai-64g-8x-tp8ep8-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-021-bw1100-144g-8x-tp8-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#minimax-m25-bf16-bf16-vllm-021-bw1000-64g-8x-tp8-mlx) |

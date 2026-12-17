@@ -9,20 +9,20 @@ GLM-4-32B-0414 是智谱 AI 推出的 32B 参数稠密大语言模型，支持�
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
-| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
-| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0330-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0330-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0330-bw1000-64g-2x-tp2-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0330-k100_ai-64g-2x-tp2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
-| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | 0.33.0 | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0330-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
-| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | 0.33.0 | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0330-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
-|                                                                               | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-bw1000-64g-2x-tp2-mlx) |
-|                                                                               | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-k100_ai-64g-2x-tp2-mlx) |
-|                                                                               | BF16 | [0.18](../docker_images.md)  | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-bw1100-144g-1x-tp1-mlx) |
-|                                                                               | BF16 | 0.18 | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-bw1000-64g-2x-tp2-mlx) |
-|                                                                               | BF16 | 0.18 | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-k100_ai-64g-2x-tp2-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-k100_ai-64g-2x-tp2-mlx) |
+|  | BF16 | [0.18](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | 0.18 | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | 0.18 | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-k100_ai-64g-2x-tp2-mlx) |
 
 ## 启动命令
 

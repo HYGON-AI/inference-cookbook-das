@@ -9,10 +9,10 @@ Step-3.7-Flash 是 Step 系列大语言模型，本文档提供其在 vLLM 上�
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.33.0 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0330-bw1100-96g-8x-tp8ep8-mlx) |
-| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.28.1 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
-| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0330-bw1000-64g-8x-tp8ep8-mlx) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0330-k100_ai-64g-8x-tp8ep8-mlx) |
+|  | BF16 | 0.28.1 | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
 |  | BF16 | 0.28.1 | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
-| [stepfun-ai/Step-3.7-Flash](https://www.modelscope.cn/models/stepfun-ai/Step-3.7-Flash) | BF16 | 0.33.0 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0330-k100_ai-64g-8x-tp8ep8-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#step-37-flash-bf16-vllm-0281-k100_ai-64g-8x-tp8ep8-mlx) |
 | [hygon/Step-3.7-Flash-FP8-Channel](https://www.modelscope.cn/models/hygon/Step-3.7-Flash-FP8-Channel) | FP8 Channel | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#step-37-flash-fp8-channel-fp8-channel-vllm-021-bw1100-144g-8x-tp8-mlx) |
 

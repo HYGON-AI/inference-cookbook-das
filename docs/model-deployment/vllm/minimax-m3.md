@@ -8,14 +8,14 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
 | [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.33.0 | BW1100 | 96G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0330-bw1100-96g-16x-tp16ep16-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0330-bw1000-64g-16x-tp16ep16-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16EP16 | shca(sf_b075) | [**`>_`**](#minimax-m3-bf16-vllm-0330-bw1000-64g-16x-tp16ep16-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0330-k100_ai-64g-16x-tp16ep16-mlx) |
+|  | BF16 | 0.28.1 | BW1100 | 144G | 8 | TP8EP8 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1100-144g-8x-tp8ep8-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1100-96g-16x-tp16ep16-mlx) |
-| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0330-bw1000-64g-16x-tp16ep16-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1000-64g-16x-tp16ep16-mlx) |
-| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.33.0 | BW1000 | 64G | 16 | TP16EP16 | shca(sf_b075) | [**`>_`**](#minimax-m3-bf16-vllm-0330-bw1000-64g-16x-tp16ep16-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16EP16 | shca(sf_b075) | [**`>_`**](#minimax-m3-bf16-vllm-0281-bw1000-64g-16x-tp16ep16-shcasf_b075) |
-| [MiniMax/MiniMax-M3](https://www.modelscope.cn/models/MiniMax/MiniMax-M3) | BF16 | 0.33.0 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0330-k100_ai-64g-16x-tp16ep16-mlx) |
 |  | BF16 | 0.28.1 | K100_AI | 64G | 16 | TP16EP16 | mlx | [**`>_`**](#minimax-m3-bf16-vllm-0281-k100_ai-64g-16x-tp16ep16-mlx) |
 
 ## 启动命令
