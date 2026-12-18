@@ -33,7 +33,7 @@
   </tr>
   <tbody>
     <tr>
-      <td rowspan="28" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40"/><br/>Qwen</td>
+      <td rowspan="30" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40"/><br/>Qwen</td>
       <td rowspan="2">Qwen3.8</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen3.8.md#qwen38-flash-next-bf16-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075">shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
@@ -156,6 +156,15 @@
       <td rowspan="2">Qwen2-72B</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a><br/><a href="docs/model-deployment/vllm/qwen2.md#qwen2-05b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075">shca(sf_b075)</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen2.md">✅</a></td>
+    </tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
+    </tr>
+    <tr>
+      <td rowspan="2">Qwen4-35B-A3B</td>
+      <td>vLLM</td>
+      <td align="center">-</td><td align="center">-</td><td align="center"><a href="docs/model-deployment/vllm/qwen4.md">✅</a></td><td align="center"><a href="docs/model-deployment/vllm/qwen4.md">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
