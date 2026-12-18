@@ -9,9 +9,9 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
-| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1100-1x-vllm-033) |
-|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-2x-vllm-033) |
-|  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#qwen4-35b-a3b-w8a8-1p1d-bw1000-4x-vllm-033) |
+| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](#w8a8-部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1100-1x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-2x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#qwen4-35b-a3b-w8a8-1p1d-bw1000-4x-vllm-033) |
 
 ## 启动命令
 
@@ -38,7 +38,27 @@ vllm serve Qwen/Qwen4-35B-A3B \
   --max-num-batched-tokens 10240
 ```
 
+### W8A8 部署准备
+
+以下步骤适用于 Qwen4-35B-A3B-W8A8 的单卡 IFB、双卡 IFB 和 1P1D 部署。
+
+按节点类型在宿主机上拉取 vLLM 0.33.0 镜像：
+
+| 节点 | Docker 镜像拉取命令 |
+| --- | --- |
+| 811 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261217-2231` |
+| 其他 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261217-2231` |
+
+启动服务前，在每个运行 vLLM 的容器内替换 `vllm-plugin-das`。如果 P、D 使用不同容器，两边都要执行：
+
+```bash
+pip uninstall hcu-vllm-das-plugin -y && pip install  https://pypi.sourcefind.cn/packages/customer/dtk2610/c2f/3f90e5966294c/hcu_vllm_das_plugin-0.33.0%2Bhcu.2612161618.gb2d3b1-py3-none-any.whl --no-deps
+```
+
 ### Qwen4-35B-A3B-W8A8 IFB BW1100 1x vLLM 0.33
+
+启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
+
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
@@ -48,7 +68,7 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
   --served-model-name qwen4 \
-  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --default-chat-template-kwargs '{"enable_thinking": true}' \
   --enable-prefix-caching \
   --prefix-match-unit 32 \
   --enable-mamba-shared-prefix-checkpoint \
@@ -64,6 +84,9 @@ vllm serve Qwen4-35B-A3B-W8A8 \
 ```
 
 ### Qwen4-35B-A3B-W8A8 IFB BW1000 2x vLLM 0.33
+
+启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
+
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
@@ -76,7 +99,7 @@ vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
   --served-model-name qwen4 \
-  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --default-chat-template-kwargs '{"enable_thinking": true}' \
   --enable-prefix-caching \
   --prefix-match-unit 32 \
   --enable-mamba-shared-prefix-checkpoint \
@@ -94,6 +117,8 @@ vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
 ```
 
 ### Qwen4-35B-A3B-W8A8 1P1D BW1000 4x vLLM 0.33
+
+启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
 
 > - DMTP 投机解码权重下载：[piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)
 > - 同机 1P1D（P 占 2 卡，D 占 2 卡）默认使用 Mooncake HIP IPC 传递 KV（`MC_USE_HIP_IPC=1`、`mooncake_protocol=hip`）；跨机部署时去掉 `MC_USE_HIP_IPC=1` 并将 `mooncake_protocol` 改为 `rdma`。
@@ -127,7 +152,7 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --host 0.0.0.0 \
   --port 8010 \
   --served-model-name qwen4 \
-  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --default-chat-template-kwargs '{"enable_thinking": true}' \
   --trust-remote-code \
   --engram-config.cpu_offload=true \
   --kv-cache-dtype fp8_e5m2 \
@@ -169,7 +194,7 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --host 0.0.0.0 \
   --port 8011 \
   --served-model-name qwen4 \
-  --default-chat-template-kwargs '{"enable_thinking": false}' \
+  --default-chat-template-kwargs '{"enable_thinking": true}' \
   --trust-remote-code \
   --engram-config.cpu_offload=true \
   --kv-cache-dtype fp8_e5m2 \
