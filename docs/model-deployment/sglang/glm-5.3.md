@@ -2097,25 +2097,13 @@ Mooncake 拓扑配置参考 [Mooncake RDMA 拓扑标定](./configs/glm-5.3-flash
 #### Mooncake Master
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
-export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
-export BASE_URL="http://<D_node0_ip>:<ROUTER_PORT>"
-export RESULT_DIR="${WORK_DIR}/log"
-mkdir -p "$RESULT_DIR"
-export RUN_TS="${RUN_TS:-$(date +%Y%m%d_%H%M%S)}"
-mkdir -p "${RESULT_DIR}/master"
-command -v mooncake_master >/dev/null 2>&1 || {
-  echo "mooncake_master was not found in PATH" >&2
-  exit 1
-}
 
-exec mooncake_master \
+mooncake_master \
   --rpc_address="<P_node0_ip>" \
   --rpc_port="<MASTER_RPC_PORT>" \
   --metrics_port="<MASTER_METRICS_PORT>" \
@@ -2124,39 +2112,26 @@ exec mooncake_master \
   --http_metadata_server_port="<MASTER_METADATA_PORT>" \
   --client_ttl="60" \
   --logtostderr=true \
-  --minloglevel=0 \
-  2>&1 | tee -a "${RESULT_DIR}/mooncake_master.log"
+  --minloglevel=0
 ```
 
 #### Mooncake Store
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
-export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
-export BASE_URL="http://<D_node0_ip>:<ROUTER_PORT>"
-export RESULT_DIR="${WORK_DIR}/log"
-mkdir -p "$RESULT_DIR"
 export MOONCAKE_PROTOCOL="rdma"
 export MC_ALLOWED_IBV_DEVICES="shca_0,shca_1,shca_2,shca_3"
 export MC_ENABLE_DEST_DEVICE_AFFINITY="1"
 export MC_IB_GID_INDEX="0"
 export MC_IB_PCI_RELAXED_ORDERING="0"
-export RUN_TS="${RUN_TS:-$(date +%Y%m%d_%H%M%S)}"
 export MC_MS_AUTO_DISC=1
 export MC_CUSTOM_TOPO_JSON="${_CFG_DIR}/topo_mooncake.json"
-mkdir -p "${RESULT_DIR}/store/prefill"
-command -v mooncake_client >/dev/null 2>&1 || {
-  echo "mooncake_client was not found in PATH" >&2
-  exit 1
-}
 
-exec env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
+env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
   --host="<P_node0_ip>" \
   --port="<STORE_PORT>" \
   --master_server_address="<P_node0_ip>:<MASTER_RPC_PORT>" \
@@ -2165,26 +2140,20 @@ exec env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
   --device_names="shca_0,shca_1,shca_2,shca_3" \
   --global_segment_size="100gb" \
   --enable_http_server=true \
-  --http_port="<STORE_HTTP_PORT>" \
-  2>&1 | tee -a "${RESULT_DIR}/mooncake_store.log"
+  --http_port="<STORE_HTTP_PORT>"
 ```
 
 #### Encoder
 
 ```bash
-#!/usr/bin/env bash
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
-export BASE_URL="http://<D_node0_ip>:<ROUTER_PORT>"
-export RESULT_DIR="${WORK_DIR}/log"
-mkdir -p "$RESULT_DIR"
 export HIP_VISIBLE_DEVICES="0"
 export PYTHONPYCACHEPREFIX=/tmp/glm53-encoder-pycache
-set -eo pipefail
 ulimit -s 67108864
 export SGLANG_ENABLE_SPEC_V2=1
 export HSA_ENABLE_COREDUMP=1
@@ -2249,23 +2218,17 @@ sglang serve \
   --watchdog-timeout 3600000 \
   --disable-radix-cache \
   --enable-prefix-mm-cache \
-  --image-processor-backend=pil \
-  2>&1 | tee -a "${RESULT_DIR}/encoder.log"
+  --image-processor-backend=pil
 ```
 
 #### Prefill
 
 ```bash
-#!/usr/bin/env bash
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
-export BASE_URL="http://<D_node0_ip>:<ROUTER_PORT>"
-export RESULT_DIR="${WORK_DIR}/log"
-mkdir -p "$RESULT_DIR"
-set -eo pipefail
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 ulimit -s 67108864
 unset NCCL_MIN_NCHANNELS
@@ -2389,23 +2352,17 @@ sglang serve \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
   --deepep-config "${_CFG_DIR}/ep_config.json" \
   --enable-unified-cache-external-linker \
-  --unified-cache-external-linker-backend mooncake \
-  2>&1 | tee -a "${RESULT_DIR}/prefill.log"
+  --unified-cache-external-linker-backend mooncake
 ```
 
 #### Decode rank 0
 
 ```bash
-#!/usr/bin/env bash
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
-export BASE_URL="http://<D_node0_ip>:<ROUTER_PORT>"
-export RESULT_DIR="${WORK_DIR}/log"
-mkdir -p "$RESULT_DIR"
-set -eo pipefail
 export PYTHONPYCACHEPREFIX=/tmp/glm53-pycache-fixed4
 export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
@@ -2530,23 +2487,17 @@ sglang serve \
   --tokenizer-worker-num=16 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
   --numa-node 0 3 2 1 4 7 6 5 \
-  --enable-kda-replayssm-spec \
-  2>&1 | tee -a "${RESULT_DIR}/decode1.log"
+  --enable-kda-replayssm-spec
 ```
 
 #### Decode rank 1
 
 ```bash
-#!/usr/bin/env bash
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
-export BASE_URL="http://<D_node0_ip>:<ROUTER_PORT>"
-export RESULT_DIR="${WORK_DIR}/log"
-mkdir -p "$RESULT_DIR"
-set -eo pipefail
 export PYTHONPYCACHEPREFIX=/tmp/glm53-pycache-fixed4
 export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
@@ -2671,28 +2622,21 @@ sglang serve \
   --tokenizer-worker-num=16 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
   --numa-node 0 3 2 1 4 7 6 5 \
-  --enable-kda-replayssm-spec \
-  2>&1 | tee -a "${RESULT_DIR}/decode2.log"
+  --enable-kda-replayssm-spec
 ```
 
 #### Router
 
 ```bash
-#!/usr/bin/env bash
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
-export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
-export BASE_URL="http://<D_node0_ip>:<ROUTER_PORT>"
-export RESULT_DIR="${WORK_DIR}/log"
-mkdir -p "$RESULT_DIR"
-set -euo pipefail
 export NO_PROXY='*'
 export no_proxy='*'
 
-exec python3 -m sglang_router.launch_router \
+python3 -m sglang_router.launch_router \
   --host "<D_node0_ip>" \
   --port "<ROUTER_PORT>" \
   --prometheus-port "<ROUTER_PROM_PORT>" \
