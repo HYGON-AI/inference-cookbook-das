@@ -649,7 +649,7 @@
     </tr>
     <tr>
       <td align="center">Black Forest Labs</td>
-      <td>FLUX.2 Klein 9B (BF16 / FP8)</td>
+      <td>FLUX.2 Klein 9B (BF16 / FP8)<br><a href="docs/model-deployment/sglang/flux2-klein-9b.md#fp8-fa-online-bw1101-1x">BW1101 单卡 FP8 FA</a></td>
       <td>SGLang Diffusion</td>
       <td align="center">-</td><td align="center">-</td><td align="center">-</td><td align="center">-</td>
       <td align="center"><a href="docs/model-deployment/sglang/flux2-klein-9b.md">🚧</a></td>

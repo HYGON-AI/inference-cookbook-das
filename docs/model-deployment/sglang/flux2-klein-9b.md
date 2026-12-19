@@ -1,6 +1,6 @@
 # FLUX.2 Klein 9B on SGLang Diffusion
 
-`black-forest-labs/FLUX.2-klein-9B` 是四步蒸馏版图像模型。本页在 K150（gfx92a，64 GiB）单卡验证了 BF16 文生图、单参考图编辑，以及官方 FP8 DiT 权重的文生图。DiT、文本编码器和 VAE 均常驻 GPU。
+`black-forest-labs/FLUX.2-klein-9B` 是四步蒸馏版图像模型。本页在 K150（gfx92a，64 GiB）单卡验证了 BF16 文生图、单参考图编辑，以及官方 FP8 DiT 权重的文生图。BW1101（gfx938）单卡验证了官方 FP8 DiT 权重搭配 FP8 FlashAttention 的文生图。两套配置的 DiT、文本编码器和 VAE 均常驻 GPU。
 
 ## 模型列表
 
@@ -8,8 +8,22 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [black-forest-labs/FLUX.2-klein-9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B) | BF16 | HCU 0.5.18 | K150 | 1 | Online | [**`>_`**](#bf16-online-k150-1x) |
 | [black-forest-labs/FLUX.2-klein-9b-fp8](https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8) | DiT FP8 W8A8，文本编码器/VAE BF16 | HCU 0.5.18 + FLUX.2 FP8 loader | K150 | 1 | Online | [**`>_`**](#fp8-online-k150-1x) |
+| [black-forest-labs/FLUX.2-klein-9b-fp8](https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8) | DiT FP8 W8A8 + FP8 FA，文本编码器/VAE BF16 | 1.0.0 + HCU 插件 | BW1101 | 1 | Online | [**`>_`**](#fp8-fa-online-bw1101-1x) |
 
 ## 环境与依赖
+
+### BW1101 单卡
+
+使用 Python 3.12、SGLang 1.0.0、HCU PyTorch 2.13.0、HCU Adapter 0.5.0 和支持 E4M3FN 输入、BF16 输出的海光 flash-attn 2.8.4。实测 flash-attn 构建为 `2.8.4+dtk2610.torch2130.2612151946.gc4d69b`。在已安装这些依赖并提供 `hipcc` 的海光环境中，安装包含此开关的 [HCU 插件版本](https://github.com/FrankXu0908/sglang-plugin-das/tree/36490c59bc6fcb03b1cb800122efb748b6ecc84a)。
+
+```bash
+python -m pip install --no-deps --force-reinstall \
+  'git+https://github.com/FrankXu0908/sglang-plugin-das.git@36490c59bc6fcb03b1cb800122efb748b6ecc84a'
+```
+
+将模型目录挂载到 `/models`，可写输出目录挂载到 `/outputs`。
+
+### K150 单卡
 
 **Draft：等待包含本次适配的新镜像。当前镜像不能直接按本页复现 FP8 部署，尚无完成镜像验收的推荐拉取命令。** 下文启动参数和实测数据来自源码适配环境，不能将其视为当前发布镜像已经支持。
 
@@ -80,7 +94,42 @@ sglang serve \
   --output-path /outputs
 ```
 
-启动后从另一终端确认服务就绪：
+### FP8 FA Online BW1101 1x
+
+先按[下载模型](#下载模型)准备两个目录。加载 FP8 权重后，额外设置 `SGLANG_HCU_FLUX2_FP8_FA=1`，同时开启 QKV 前处理融合与 FP8 FlashAttention。保留 `torch_sdpa` 供其他形状使用。
+
+```bash
+export HIP_VISIBLE_DEVICES=0
+export GPU_MAX_HW_QUEUES=3
+export SGLANG_CACHE_DIT_ENABLED=false
+export SGLANG_HCU_FLUX2_FP8_FA=1
+
+sglang serve --model-type diffusion \
+  --model-path /models/FLUX.2-klein-9B \
+  --served-model-name black-forest-labs/FLUX.2-klein-9B \
+  --transformer-weights-path /models/FLUX.2-klein-9b-fp8/flux-2-klein-9b-fp8.safetensors \
+  --num-gpus 1 --host 127.0.0.1 --port 30000 \
+  --dit-precision bf16 --attention-backend torch_sdpa \
+  --enable-torch-compile false --enable-breakable-cuda-graph false \
+  --use-fsdp-inference false --dit-cpu-offload false \
+  --dit-layerwise-offload false --text-encoder-cpu-offload false \
+  --vae-cpu-offload false --warmup-mode server \
+  --warmup-resolutions 1024x1024 --warmup-steps 1 \
+  --output-path /outputs
+```
+
+发送下方[文生图请求](#文生图)后，首次命中时服务日志应出现以下两行。
+
+```text
+FLUX.2 double stream fused QKV + FP8 FA active
+FLUX.2 single stream fused QKV + FP8 FA active
+```
+
+仅单图、无掩码、512 个文本 token 和 4096 个图像 token 的单卡 eager 路径启用。其他形状沿用原路径。要关闭该功能，设置 `SGLANG_HCU_FLUX2_FP8_FA=0` 并重启服务。
+
+### 检查服务
+
+启动后从另一终端确认服务就绪。
 
 ```bash
 curl -fsS http://127.0.0.1:30000/health
@@ -137,6 +186,19 @@ curl -fsS http://127.0.0.1:30000/v1/images/edits \
 ```
 
 ## 实测规格
+
+### BW1101 单卡文生图
+
+SGLang 1.0.0，官方 FP8 DiT 权重，1024×1024，4 步，guidance 1.0，seed 42。预热后使用 5 条提示词各请求 3 次，单并发，每次一张。HTTP 计时包含接收完整 Base64 响应，API 推理时间取 `inference_time_s`。
+
+| Attention 配置 | HTTP 中位数 | API 推理中位数 | PyTorch 峰值预留 |
+| --- | ---: | ---: | ---: |
+| BF16 SDPA | 1280.30 ms | 1104.98 ms | 26,990 MiB |
+| FP8 FA + QKV 前处理融合 | 1069.13 ms | 894.79 ms | 26,990 MiB |
+
+开启后 HTTP 中位耗时降低 16.49%。两组共 30 张 JPEG 均可完整解码为 1024×1024。FP8 Attention 会改变数值结果，固定种子也可能与 BF16 Attention 生成不同图片。
+
+### K150 单卡实测
 
 K150 单卡、1024×1024、4 步、guidance 1.0、seed 42、单并发、每次一张图。五条固定提示词各测三次，预热后串行请求，共每种精度 15 张，计时不含 profiler。HTTP 时间从发送请求到完整收到 Base64 响应，推理时间使用 API 的 `inference_time_s`。
 
