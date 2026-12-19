@@ -2104,11 +2104,11 @@ export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 
 mooncake_master \
   --rpc_address="<P_node0_ip>" \
-  --rpc_port="<MASTER_RPC_PORT>" \
+  --rpc_port="<MASTER_PORT>" \
   --metrics_port="<MASTER_METRICS_PORT>" \
   --enable_http_metadata_server=true \
   --http_metadata_server_host="<P_node0_ip>" \
-  --http_metadata_server_port="<MASTER_METADATA_PORT>" \
+  --http_metadata_server_port="<METADATA_PORT>" \
   --client_ttl="60" \
   --logtostderr=true \
   --minloglevel=0
@@ -2131,8 +2131,8 @@ export MC_CUSTOM_TOPO_JSON=/mnt/topo_mooncake.json
 env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
   --host="<P_node0_ip>" \
   --port="<STORE_PORT>" \
-  --master_server_address="<P_node0_ip>:<MASTER_RPC_PORT>" \
-  --metadata_server="http://<P_node0_ip>:<MASTER_METADATA_PORT>/metadata" \
+  --master_server_address="<P_node0_ip>:<MASTER_PORT>" \
+  --metadata_server="http://<P_node0_ip>:<METADATA_PORT>/metadata" \
   --protocol="rdma" \
   --device_names="shca_0,shca_1,shca_2,shca_3" \
   --global_segment_size="100gb" \
@@ -2204,7 +2204,7 @@ sglang serve \
   --tp 1 \
   --served-model-name glm-vlm-epd \
   --host 0.0.0.0 \
-  --port "<E_PORT>" \
+  --port "<ENCODER_PORT>" \
   --trust-remote-code \
   --encoder-only \
   --encoder-transfer-backend mooncake \
@@ -2283,8 +2283,8 @@ export SGLANG_DISAGGREGATION_WAITING_TIMEOUT=1800
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1800
 export SGLANG_TIMEOUT_KEEP_ALIVE=120
 export MOONCAKE_LOCAL_HOSTNAME="<P_node0_ip>"
-export MOONCAKE_TE_META_DATA_SERVER="http://<P_node0_ip>:<MASTER_METADATA_PORT>/metadata"
-export MOONCAKE_MASTER="<P_node0_ip>:<MASTER_RPC_PORT>"
+export MOONCAKE_TE_META_DATA_SERVER="http://<P_node0_ip>:<METADATA_PORT>/metadata"
+export MOONCAKE_MASTER="<P_node0_ip>:<MASTER_PORT>"
 export MOONCAKE_PROTOCOL=rdma
 export MOONCAKE_GLOBAL_SEGMENT_SIZE=0GB
 export MOONCAKE_CHECK_SERVER=0
@@ -2299,10 +2299,10 @@ sglang serve \
   --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-urls "http://<E_node0_ip>:<ENCODER_PORT>" \
   --encoder-transfer-backend mooncake \
   --host "<P_node0_ip>" \
-  --port "<P_PORT>" \
+  --port 8080 \
   --random-seed 42 \
   --context-length 1048576 \
   --chunked-prefill-size 32768 \
@@ -2435,14 +2435,14 @@ sglang serve \
   --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-urls "http://<E_node0_ip>:<ENCODER_PORT>" \
   --encoder-transfer-backend mooncake \
   --random-seed 648620208 \
   --nnodes 2 \
   --node-rank 0 \
   --host "<D_node0_ip>" \
-  --port "<D_PORT>" \
-  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
+  --port 8080 \
+  --dist-init-addr "<D_node0_ip>:20000" \
   --max-running-requests 128 \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph \
@@ -2571,14 +2571,14 @@ sglang serve \
   --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
   --trust-remote-code \
   --language-only \
-  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-urls "http://<E_node0_ip>:<ENCODER_PORT>" \
   --encoder-transfer-backend mooncake \
   --random-seed 648620208 \
   --nnodes 2 \
   --node-rank 1 \
   --host "<D_node1_ip>" \
-  --port "<D_PORT>" \
-  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
+  --port 8080 \
+  --dist-init-addr "<D_node0_ip>:20000" \
   --max-running-requests 128 \
   --disable-shared-experts-fusion \
   --disable-piecewise-cuda-graph \
@@ -2636,11 +2636,11 @@ export no_proxy='*'
 
 python3 -m sglang_router.launch_router \
   --host "<D_node0_ip>" \
-  --port "<ROUTER_PORT>" \
-  --prometheus-port "<ROUTER_PROM_PORT>" \
+  --port 31025 \
+  --prometheus-port 11025 \
   --pd-disaggregation \
-  --prefill "http://<P_node0_ip>:<P_PORT>" 8998 \
-  --decode "http://<D_node0_ip>:<D_PORT>" \
+  --prefill "http://<P_node0_ip>:8080" 8998 \
+  --decode "http://<D_node0_ip>:8080" \
   --policy cache_aware \
   --request-timeout-secs 72000 \
   --worker-startup-timeout-secs 3600 \
