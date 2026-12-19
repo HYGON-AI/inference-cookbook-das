@@ -825,20 +825,52 @@ sglang serve \
 ### Qwen3-8B BF16 SGLang 0.5.18 BW1100 144G 1x TP1 mlx
 
 ```bash
+export USE_DCU_CUSTOM_ALLREDUCE=1
+export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
+export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
+export SGLANG_TORCH_PROFILER_DIR=/home/profile
+export SGLANG_SET_CPU_AFFINITY=1
+export HIP_KERNEL_BATCH_CEILING=100
+export GPU_MAX_HW_QUEUES=3
+sysctl -w kernel.numa_balancing=0 >/dev/null 2>&1 || true
+export SGLANG_KVALLOC_KERNEL=1
+export SGLANG_CREATE_EXTEND_AFTER_DECODE_SPEC_INFO=1
+export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
+export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
+export SGLANG_GET_LAST_LOC=1
+export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
+export SGLANG_CREATE_CHUNKED_PREFIXCACHE_KV_INDICES=1
+export HIP_H2D_DISABLE_COPY_BUFFER=0
+export HIP_D2H_DISABLE_COPY_BUFFER=0
+export HIP_H2D_DIRECT_COPY_THRESHOLD=32768
+export HIP_H2D_HSAAPI_COPY_THRESHOLD=32768
+export HIP_D2H_DIRECT_COPY_THRESHOLD=512
+export HIP_D2H_HSAAPI_COPY_THRESHOLD=512
+export SGLANG_USE_FUSED_RMSNORM_ROPE=1
+export HSA_KERNARG_POOL_SIZE=8388608
+export ROC_AQL_QUEUE_SIZE=131072
+export ALLREDUCE_STREAM_WITH_COMPUTE=1
+export SGLANG_USE_LIGHTOP=1
+export SGLANG_USE_MARLIN_W16A16_MOE=1
 export SGLANG_TORCH_COMPILE_MODE=default
 
 sglang serve \
+  --host 127.0.0.1 \
   --model-path Qwen/Qwen3-8B \
   --tp-size 1 \
+  --mem-fraction-static 0.9 \
   --trust-remote-code \
-  --attention-backend fa3 \
   --page-size 64 \
-  --mem-fraction-static 0.85 \
+  --skip-server-warmup \
+  --attention-backend fa3 \
+  --kv-cache-dtype auto \
   --enable-torch-compile \
-  --torch-compile-max-bs 128 \
-  --chunked-prefill-size 4096 \
+  --tool-call-parser qwen3_coder \
   --reasoning-parser qwen3 \
-  --tool-call-parser qwen
+  --cuda-graph-max-bs 128 \
+  --torch-compile-max-bs 128 \
+  --chunked-prefill-size 4096
 ```
 
 ### Qwen3-8B BF16 SGLang 0.5.18 BW1000 64G 1x TP1 mlx
@@ -858,22 +890,22 @@ sglang serve \
 ### Qwen3-8B BF16 SGLang 0.5.18 BW100 64G 1x TP1 mlx
 
 ```bash
-export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
+export USE_DCU_CUSTOM_ALLREDUCE=1
+export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
 export SGLANG_TORCH_PROFILER_DIR=/home/profile
 export SGLANG_SET_CPU_AFFINITY=1
 export HIP_KERNEL_BATCH_CEILING=100
 export GPU_MAX_HW_QUEUES=3
-sysctl -w kernel.numa_balancing=0
-export SGLANG_ENABLE_SPEC_V2=1
+sysctl -w kernel.numa_balancing=0 >/dev/null 2>&1 || true
 export SGLANG_KVALLOC_KERNEL=1
 export SGLANG_CREATE_EXTEND_AFTER_DECODE_SPEC_INFO=1
 export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
 export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
 export SGLANG_GET_LAST_LOC=1
 export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
-export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
+export SGLANG_CREATE_CHUNKED_PREFIXCACHE_KV_INDICES=1
 export HIP_H2D_DISABLE_COPY_BUFFER=0
 export HIP_D2H_DISABLE_COPY_BUFFER=0
 export HIP_H2D_DIRECT_COPY_THRESHOLD=32768
@@ -889,20 +921,22 @@ export SGLANG_USE_MARLIN_W16A16_MOE=1
 export SGLANG_TORCH_COMPILE_MODE=default
 
 sglang serve \
+  --host 127.0.0.1 \
   --model-path Qwen/Qwen3-8B \
   --dtype bfloat16 \
   --tp-size 1 \
   --mem-fraction-static 0.9 \
   --trust-remote-code \
   --page-size 64 \
-  --enable-torch-compile \
-  --torch-compile-max-bs 128 \
-  --chunked-prefill-size 4096 \
   --skip-server-warmup \
-  --disable-overlap-schedule \
   --attention-backend fa3 \
+  --kv-cache-dtype auto \
+  --enable-torch-compile \
   --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3
+  --reasoning-parser qwen3 \
+  --cuda-graph-max-bs 128 \
+  --torch-compile-max-bs 128 \
+  --chunked-prefill-size 4096
 ```
 
 ### Qwen3-8B BF16 SGLang 0.5.18 K100_AI 64G 1x TP1 mlx
