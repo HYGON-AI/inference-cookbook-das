@@ -2100,6 +2100,7 @@ Mooncake 拓扑配置参考 [Mooncake RDMA 拓扑标定](./configs/glm-5.3-flash
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export TOPO_MOONCAKE=/mnt/topo_mooncake.json
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 
 mooncake_master \
   --rpc_address="<P_node0_ip>" \
@@ -2118,6 +2119,7 @@ mooncake_master \
 ```bash
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 export MOONCAKE_PROTOCOL="rdma"
 export MC_ALLOWED_IBV_DEVICES="shca_0,shca_1,shca_2,shca_3"
 export MC_ENABLE_DEST_DEVICE_AFFINITY="1"
@@ -2144,6 +2146,7 @@ env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
 export WORK_DIR=/mnt
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 export HIP_VISIBLE_DEVICES="0"
 export PYTHONPYCACHEPREFIX=/tmp/glm53-encoder-pycache
 cd ${WORK_DIR}
@@ -2626,6 +2629,7 @@ sglang serve \
 ```bash
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 cd /tmp
 export NO_PROXY='*'
 export no_proxy='*'
