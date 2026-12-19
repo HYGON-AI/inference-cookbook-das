@@ -825,6 +825,8 @@ sglang serve \
 ### Qwen3-8B BF16 SGLang 0.5.18 BW1100 144G 1x TP1 mlx
 
 ```bash
+export SGLANG_TORCH_COMPILE_MODE=default
+
 sglang serve \
   --model-path Qwen/Qwen3-8B \
   --tp-size 1 \
@@ -832,6 +834,9 @@ sglang serve \
   --attention-backend fa3 \
   --page-size 64 \
   --mem-fraction-static 0.85 \
+  --enable-torch-compile \
+  --torch-compile-max-bs 128 \
+  --chunked-prefill-size 4096 \
   --reasoning-parser qwen3 \
   --tool-call-parser qwen
 ```
@@ -881,6 +886,7 @@ export ROC_AQL_QUEUE_SIZE=131072
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_MARLIN_W16A16_MOE=1
+export SGLANG_TORCH_COMPILE_MODE=default
 
 sglang serve \
   --model-path Qwen/Qwen3-8B \
@@ -889,7 +895,9 @@ sglang serve \
   --mem-fraction-static 0.9 \
   --trust-remote-code \
   --page-size 64 \
-  --disable-cuda-graph \
+  --enable-torch-compile \
+  --torch-compile-max-bs 128 \
+  --chunked-prefill-size 4096 \
   --skip-server-warmup \
   --disable-overlap-schedule \
   --attention-backend fa3 \
