@@ -15,6 +15,7 @@ GLM-5.3 是智谱（Z.ai）推出的开放权重大语言模型，属于 GLM-5 �
 | [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../custom_docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-8x-tp8-mlx) |
 |  | FP8 W8A8 | [0.5.18](../custom_docker_images.md) | BW1100 | 96G | 25 | CP8EP8+DP16EP16 | mlx | [**`>_`**](#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx) |
 | [hygon/GLM-5.3-Flash-W8A8-INT8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-W8A8-INT8) | INT8 W8A8 | [0.5.18](../custom_docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1100-144g-8x-dp8ep8-mlx) |
+|  | INT8 W8A8 | [0.5.18](../custom_docker_images.md) | BW1000 | 64G | 25 | CP8EP8+DP16EP16 | mlx | [**`>_`**](#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1000-64g-25x-cp8ep8dp16ep16-mlx) |
 | [hygon/GLM-5.3-Flash-W4A8-INT4](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-W4A8-INT4) | INT4 W4A8 | [0.5.18](../custom_docker_images.md) | BW1100 | 96G | 17 | CP8EP8+DP8EP8 | mlx | [**`>_`**](#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1100-96g-17x-cp8ep8dp8ep8-mlx) |
 |  | INT4 W4A8 | [0.5.18](../custom_docker_images.md) | BW1100 | 96G | 25 | CP8EP8+DP16EP16 | mlx | [**`>_`**](#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx) |
 |  | INT4 W4A8 | [0.5.18](../custom_docker_images.md) | BW1000 | 64G | 17 | CP8EP8+DP8EP8 | shca(sf_b075) | [**`>_`**](#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1000-64g-17x-cp8ep8dp8ep8-shcasf_b075) |
@@ -2085,6 +2086,594 @@ sglang serve \
   --numa-node 0 0 0 0 1 1 1 1 \
   --enable-kda-replayssm-spec \
   --deepep-config "<CONFIG_DIR>/ep_config.json"
+```
+
+### GLM-5.3-Flash-W8A8-INT8 INT8 W8A8 SGLang 0.5.18 BW1000 64G 25x CP8EP8+DP16EP16 mlx
+
+Mooncake 拓扑配置参考 [Mooncake RDMA 拓扑标定](../../optimization/mooncake-topology-calibration.md)。将生成的 `topo_mooncake.json` 和 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 放在 node1 的脚本目录，按实际环境调整 IP、端口、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 NUMA。
+
+Master、Store 和 Prefill 在 node1，Decode rank 0 和 rank 1 分别在 node2 和 node3，Encoder 和 Router 在 node4。
+
+#### Mooncake Master
+
+```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_8:1,mlx5_9:1"
+export NCCL_IB_GID_INDEX=3
+export ROCSHMEM_IB_GID_INDEX=3
+export MC_IB_GID_INDEX=3
+export MC_ALLOWED_IBV_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export MOONCAKE_DEVICE=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+
+mooncake_master \
+  --rpc_address="<P_node0_ip>" \
+  --rpc_port="<MASTER_RPC_PORT>" \
+  --metrics_port="<MASTER_METRICS_PORT>" \
+  --enable_http_metadata_server=true \
+  --http_metadata_server_host="<P_node0_ip>" \
+  --http_metadata_server_port="<MASTER_METADATA_PORT>" \
+  --client_ttl="60" \
+  --logtostderr=true \
+  --minloglevel=0
+```
+
+#### Mooncake Store
+
+```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_8:1,mlx5_9:1"
+export NCCL_IB_GID_INDEX=3
+export ROCSHMEM_IB_GID_INDEX=3
+export MOONCAKE_DEVICE=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export MOONCAKE_PROTOCOL="rdma"
+export MC_ALLOWED_IBV_DEVICES="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9"
+export MC_ENABLE_DEST_DEVICE_AFFINITY="1"
+export MC_IB_GID_INDEX="3"
+export MC_IB_PCI_RELAXED_ORDERING="0"
+export MC_MS_AUTO_DISC=1
+export MC_CUSTOM_TOPO_JSON="${_CFG_DIR}/topo_mooncake.json"
+
+env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
+  --host="<P_node0_ip>" \
+  --port="<STORE_PORT>" \
+  --master_server_address="<P_node0_ip>:<MASTER_RPC_PORT>" \
+  --metadata_server="http://<P_node0_ip>:<MASTER_METADATA_PORT>/metadata" \
+  --protocol="rdma" \
+  --device_names="mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9" \
+  --global_segment_size="100gb" \
+  --enable_http_server=true \
+  --http_port="<STORE_HTTP_PORT>"
+```
+
+#### Encoder
+
+```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_8:1,mlx5_9:1"
+export NCCL_IB_GID_INDEX=3
+export ROCSHMEM_IB_GID_INDEX=3
+export MC_IB_GID_INDEX=3
+export MC_ALLOWED_IBV_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export MOONCAKE_DEVICE=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PYTHONPYCACHEPREFIX=/tmp/glm53-encoder-pycache
+ulimit -s 67108864
+export SGLANG_ENABLE_SPEC_V2=1
+export HSA_ENABLE_COREDUMP=1
+export USE_DCU_CUSTOM_ALLREDUCE=0
+export SGLANG_USE_AITER_AR=0
+export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
+export ALLREDUCE_STREAM_WITH_COMPUTE=1
+export HIP_KERNEL_EVENT_SYSTENFENCE=1
+export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
+export HIP_KERNEL_BATCH_CEILING=100
+export GPU_FORCE_BLIT_COPY_SIZE=16
+export HSA_KERNARG_POOL_SIZE=8388608
+export ROC_AQL_QUEUE_SIZE=131072
+export SGLANG_USE_LIGHTOP=1
+export SGLANG_ROCM_USE_AITER_MOE=0
+export SGLANG_CREATE_EXTEND_AFTER_DECODE_SPEC_INFO=1
+export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
+export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
+export SGLANG_GET_LAST_LOC=1
+export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
+export SGLANG_CREATE_CHUNKED_PREFIX_CACHE_KV_INDICES=1
+export HIP_GRAPH_ACCUMULATE_DISPATCH=1
+export HIP_GRAPH_USE_CMD_CACHE=0
+export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
+export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
+export SGLANG_OPT_USE_TILELANG_MHC_POST=1
+export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
+export SGLANG_OPT_SWIGLU_CLAMP_FUSION=0
+export SGLANG_DISABLE_CUDNN_CHECK=1
+export W8A8_SUPPORT_METHODS=1
+export SGLANG_MM_BUFFER_SIZE_MB=512
+export SGLANG_VLM_CACHE_SIZE_MB=10240
+export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
+export SGLANG_ENCODER_IMAGE_PROCESSOR_USE_GPU=1
+export SGLANG_ENCODER_MM_LOAD_WORKERS=8
+export SGLANG_ENCODER_GLM_VIDEO_DECODE_WORKERS=4
+export SGLANG_VLM_MAX_PATCHES_PER_VIT=10000
+export SGLANG_VLM_MAX_IMAGES_PER_VIT=40
+export MOONCAKE_PROTOCOL=rdma
+export SGLANG_MC_RDMA_POOL_MAX_MB=4096
+export MC_TCP_ENABLE_CONNECTION_POOL=true
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export HIP_VISIBLE_DEVICES=1
+unset ROCR_VISIBLE_DEVICES CUDA_VISIBLE_DEVICES
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export GPU_MAX_HW_QUEUES=3
+
+sglang serve \
+  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
+  --tp 1 \
+  --served-model-name glm-vlm-epd \
+  --host 0.0.0.0 \
+  --port "<E_PORT>" \
+  --trust-remote-code \
+  --encoder-only \
+  --encoder-transfer-backend mooncake \
+  --disaggregation-ib-device mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9 \
+  --dtype bfloat16 \
+  --enable-metrics \
+  --mm-attention-backend fa3 \
+  --mem-fraction-static 0.6 \
+  --watchdog-timeout 3600000 \
+  --disable-radix-cache \
+  --enable-prefix-mm-cache \
+  --image-processor-backend=pil
+```
+
+#### Prefill
+
+```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_8:1,mlx5_9:1"
+export NCCL_IB_GID_INDEX=3
+export ROCSHMEM_IB_GID_INDEX=3
+export MC_IB_GID_INDEX=3
+export MC_ALLOWED_IBV_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export MOONCAKE_DEVICE=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
+ulimit -s 67108864
+export HSA_ENABLE_COREDUMP=1
+export USE_DCU_CUSTOM_ALLREDUCE=0
+export SGLANG_USE_AITER_AR=0
+export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
+export ALLREDUCE_STREAM_WITH_COMPUTE=1
+export HIP_KERNEL_EVENT_SYSTENFENCE=1
+export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
+export HIP_KERNEL_BATCH_CEILING=100
+export GPU_FORCE_BLIT_COPY_SIZE=16
+export HSA_KERNARG_POOL_SIZE=8388608
+export ROC_AQL_QUEUE_SIZE=131072
+export SGLANG_USE_LIGHTOP=1
+export SGLANG_ROCM_USE_AITER_MOE=0
+export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
+export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
+export SGLANG_GET_LAST_LOC=1
+export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
+export HIP_GRAPH_ACCUMULATE_DISPATCH=1
+export HIP_GRAPH_USE_CMD_CACHE=0
+export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
+export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
+export SGLANG_OPT_USE_TILELANG_MHC_POST=1
+export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
+export SGLANG_OPT_SWIGLU_CLAMP_FUSION=0
+export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
+export ROCSHMEM_MAX_NUM_CONTEXTS=60
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export SGLANG_USE_DEEPGEMM_MOE=1
+export SGLANG_INT8_DEEPGEMM_ASM=1
+export SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=1
+export W8A8_SUPPORT_METHODS=3
+export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
+export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
+export SGLANG_DSA_HCU_MQA_LOGITS_WORKSPACE_GB=1
+export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
+export SGLANG_LOGITS_PROCESSER_CHUNK_SIZE=1024
+export SGLANG_USE_AITER_CHUNK_GATED_DELTA_H_HIP=1
+export SGLANG_USE_FUSED_RMS_QUANT=1
+export SGLANG_USE_FUSED_SILU_MUL_QUANT=1
+export SGLANG_USE_LIGHTOP_PREFILL_DEQUANT=1
+export SGLANG_USE_FUSED_SILU_MUL_CLAMP_QUANT=1
+export SGLANG_DSA_KPOOL_AITER_TOPK=1
+export SGLANG_KERNEL_KPOOL_TOPK_SORT_WRITEBACK=1
+export SGLANG_USE_HICACHE_OPTIMIZATION_KERNEL=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export SGLANG_SCHEDULER_MAX_RECV_PER_POLL=8
+export SGLANG_UVICORN_WORKER_STARTUP_TIMEOUT=1800
+export SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT=600
+export SGLANG_DISAGGREGATION_WAITING_TIMEOUT=1800
+export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1800
+export SGLANG_TIMEOUT_KEEP_ALIVE=120
+export MOONCAKE_LOCAL_HOSTNAME="<P_node0_ip>"
+export MOONCAKE_TE_META_DATA_SERVER="http://<P_node0_ip>:<MASTER_METADATA_PORT>/metadata"
+export MOONCAKE_MASTER="<P_node0_ip>:<MASTER_RPC_PORT>"
+export MOONCAKE_PROTOCOL=rdma
+export MOONCAKE_GLOBAL_SEGMENT_SIZE=0GB
+export MOONCAKE_CHECK_SERVER=0
+export SGLANG_KV_LAYOUT_HCU_FA=0
+export MOONCAKE_STANDALONE_STORAGE=0
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
+export PYTHONPYCACHEPREFIX=/tmp/sglang-pycache-main_glm53_flash_feature_cleanup
+unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
+
+sglang serve \
+  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
+  --trust-remote-code \
+  --language-only \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-transfer-backend mooncake \
+  --host "<P_node0_ip>" \
+  --port "<P_PORT>" \
+  --random-seed 42 \
+  --context-length 1048576 \
+  --chunked-prefill-size 32768 \
+  --max-prefill-tokens 32768 \
+  --disable-shared-experts-fusion \
+  --cuda-graph-backend-prefill disabled \
+  --disable-chunked-prefix-cache \
+  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
+  --disaggregation-mode prefill \
+  --disaggregation-transfer-backend mooncake \
+  --disaggregation-ib-device mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9 \
+  --mem-fraction-static 0.85 \
+  --mamba-full-memory-ratio 0.9 \
+  --max-mamba-cache-size 96 \
+  --mamba-radix-cache-strategy extra_buffer \
+  --page-size 64 \
+  --cuda-graph-backend-decode disabled \
+  --tp-size 8 \
+  --ep-size 8 \
+  --attn-cp-size 8 \
+  --enable-prefill-cp \
+  --max-running-requests 16 \
+  --cp-strategy interleave \
+  --moe-a2a-backend deepep \
+  --deepep-mode normal \
+  --attention-backend dsa \
+  --dsa-prefill-backend flashmla_sparse \
+  --dsa-decode-backend flashmla_kv \
+  --kv-cache-dtype fp8_e4m3 \
+  --quantization w8a8_int8 \
+  --enable-dsa-cache-layer-split \
+  --mla-kv-prefetch-ring-size 1 \
+  --numa-node 0 0 0 0 1 1 1 1 \
+  --reasoning-parser glm45 \
+  --tool-call-parser glm47 \
+  --grammar-backend xgrammar \
+  --glm-adaptive-max-tokens \
+  --speculative-algorithm EAGLE \
+  --speculative-num-steps 5 \
+  --speculative-eagle-topk 1 \
+  --speculative-num-draft-tokens 6 \
+  --enable-cache-report \
+  --enable-metrics \
+  --tokenizer-worker-num=8 \
+  --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
+  --deepep-config "${_CFG_DIR}/ep_config.json" \
+  --enable-unified-cache-external-linker \
+  --unified-cache-external-linker-backend mooncake
+```
+
+#### Decode rank 0
+
+```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_8:1,mlx5_9:1"
+export NCCL_IB_GID_INDEX=3
+export MC_IB_GID_INDEX=3
+export MC_ALLOWED_IBV_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export MOONCAKE_DEVICE=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PYTHONPYCACHEPREFIX=/tmp/glm53-pycache-fixed4
+export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
+export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
+export SGLANG_ENABLE_SPEC_V2=1
+export SGLANG_NSA_FUSE_TOPK=1
+export SGLANG_DSA_FUSE_TOPK=1
+unset SGLANG_KERNEL_API_LOGLEVEL
+unset SGLANG_KERNEL_API_LOGDEST
+export HSA_ENABLE_COREDUMP=1
+export USE_DCU_CUSTOM_ALLREDUCE=0
+export SGLANG_USE_AITER_AR=0
+export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
+export ALLREDUCE_STREAM_WITH_COMPUTE=1
+export HIP_KERNEL_EVENT_SYSTENFENCE=1
+export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
+export HIP_KERNEL_BATCH_CEILING=100
+export GPU_FORCE_BLIT_COPY_SIZE=16
+export HSA_KERNARG_POOL_SIZE=8388608
+export ROC_AQL_QUEUE_SIZE=131072
+export SGLANG_USE_LIGHTOP=1
+export SGLANG_ROCM_USE_AITER_MOE=0
+export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
+export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
+export SGLANG_GET_LAST_LOC=1
+export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
+export HIP_GRAPH_ACCUMULATE_DISPATCH=0
+export HIP_GRAPH_USE_CMD_CACHE=0
+export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
+export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
+export SGLANG_OPT_USE_TILELANG_MHC_POST=1
+export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
+unset PRINT_MOE_ARGS
+export SGLANG_OPT_SWIGLU_CLAMP_FUSION=0
+unset ROCSHMEM_DISABLE_HDP_FLUSH
+export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
+export ROCSHMEM_MAX_NUM_CONTEXTS=96
+export ROCSHMEM_HEAP_SIZE=1073741824
+export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_0
+export ROCSHMEM_IB_GID_INDEX=3
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export SGLANG_USE_DEEPGEMM_MOE=1
+export SGLANG_INT8_DEEPGEMM_ASM=1
+export SGLANG_NCCL_ALL_GATHER_IN_OVERLAP_SCHEDULER_SYNC_BATCH=1
+export SGLANG_SCHEDULER_SKIP_ALL_GATHER=1
+export SGLANG_DSA_ENABLE_MTP_PRECOMPUTE_METADATA=0
+export SGLANG_USE_LEGACY_FUSED_RMS_QUANT=0
+export SGLANG_USE_FUSED_RMS_QUANT=1
+export SGLANG_USE_FUSED_SILU_MUL_QUANT=1
+export SGLANG_DSA_KPOOL_LIGHTOP_TOPK=1
+export W8A8_SUPPORT_METHODS=3
+export SGLANG_USE_LIGHTOP_PREFILL_DEQUANT=1
+export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=65536
+export SGLANG_DSA_HCU_USE_LIGHTOP_DECODE_GATHER=1
+export SGLANG_USE_AITER_CHUNK_GATED_DELTA_H_HIP=1
+export SGLANG_USE_FUSED_SILU_MUL_CLAMP_QUANT=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export TOKENIZERS_PARALLELISM=false
+export RAYON_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
+export HSA_USE_SVM=0
+export SGLANG_KDA_USE_TILELANG_VERIFY=1
+export SGLANG_TIMEOUT_KEEP_ALIVE=120
+unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
+
+sglang serve \
+  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
+  --trust-remote-code \
+  --language-only \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-transfer-backend mooncake \
+  --random-seed 648620208 \
+  --nnodes 2 \
+  --node-rank 0 \
+  --host "<D_node0_ip>" \
+  --port "<D_PORT>" \
+  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
+  --max-running-requests 128 \
+  --disable-shared-experts-fusion \
+  --disable-piecewise-cuda-graph \
+  --disable-chunked-prefix-cache \
+  --disable-radix-cache \
+  --cuda-graph-bs 1 2 3 4 5 6 7 8 \
+  --mem-fraction-static 0.80 \
+  --context-length 1048576 \
+  --page-size 64 \
+  --dtype bfloat16 \
+  --max-mamba-cache-size 320 \
+  --mamba-scheduler-strategy no_buffer \
+  --tp-size 16 \
+  --dp-size 16 \
+  --ep-size 16 \
+  --moe-dense-tp-size 1 \
+  --enable-dp-attention \
+  --enable-dp-lm-head \
+  --moe-a2a-backend deepep \
+  --deepep-mode low_latency \
+  --attention-backend nsa \
+  --nsa-prefill-backend flashmla_auto \
+  --nsa-decode-backend flashmla_kv \
+  --linear-attn-backend triton \
+  --kv-cache-dtype fp8_e4m3 \
+  --quantization w8a8_int8 \
+  --disaggregation-transfer-backend mooncake \
+  --disaggregation-ib-device mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9 \
+  --disaggregation-mode decode \
+  --speculative-algorithm EAGLE \
+  --speculative-num-steps 5 \
+  --speculative-eagle-topk 1 \
+  --speculative-num-draft-tokens 6 \
+  --reasoning-parser glm45 \
+  --tool-call-parser glm47 \
+  --grammar-backend xgrammar \
+  --glm-adaptive-max-tokens \
+  --enable-cache-report \
+  --enable-metrics \
+  --tokenizer-worker-num=16 \
+  --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
+  --numa-node 0 0 0 0 1 1 1 1 \
+  --enable-kda-replayssm-spec
+```
+
+#### Decode rank 1
+
+```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
+export NCCL_SOCKET_IFNAME=ens61f0np0
+export GLOO_SOCKET_IFNAME=ens61f0np0
+export NCCL_IB_HCA="=mlx5_0:1,mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1,mlx5_5:1,mlx5_8:1,mlx5_9:1"
+export NCCL_IB_GID_INDEX=3
+export MC_IB_GID_INDEX=3
+export MC_ALLOWED_IBV_DEVICES=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export MOONCAKE_DEVICE=mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9
+export PYTHONPYCACHEPREFIX=/tmp/glm53-pycache-fixed4
+export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
+export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
+export SGLANG_ENABLE_SPEC_V2=1
+export SGLANG_NSA_FUSE_TOPK=1
+export SGLANG_DSA_FUSE_TOPK=1
+unset SGLANG_KERNEL_API_LOGLEVEL
+unset SGLANG_KERNEL_API_LOGDEST
+export HSA_ENABLE_COREDUMP=1
+export USE_DCU_CUSTOM_ALLREDUCE=0
+export SGLANG_USE_AITER_AR=0
+export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
+export ALLREDUCE_STREAM_WITH_COMPUTE=1
+export HIP_KERNEL_EVENT_SYSTENFENCE=1
+export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
+export HIP_KERNEL_BATCH_CEILING=100
+export GPU_FORCE_BLIT_COPY_SIZE=16
+export HSA_KERNARG_POOL_SIZE=8388608
+export ROC_AQL_QUEUE_SIZE=131072
+export SGLANG_USE_LIGHTOP=1
+export SGLANG_ROCM_USE_AITER_MOE=0
+export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
+export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
+export SGLANG_GET_LAST_LOC=1
+export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
+export HIP_GRAPH_ACCUMULATE_DISPATCH=0
+export HIP_GRAPH_USE_CMD_CACHE=0
+export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
+export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
+export SGLANG_OPT_USE_TILELANG_MHC_POST=1
+export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
+unset PRINT_MOE_ARGS
+export SGLANG_OPT_SWIGLU_CLAMP_FUSION=0
+unset ROCSHMEM_DISABLE_HDP_FLUSH
+export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
+export ROCSHMEM_MAX_NUM_CONTEXTS=96
+export ROCSHMEM_HEAP_SIZE=1073741824
+export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=96
+export ROCSHMEM_ALLOWED_IBV_DEVICES=mlx5_0
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export ROCSHMEM_IB_GID_INDEX=3
+export SGLANG_USE_DEEPGEMM_MOE=1
+export SGLANG_INT8_DEEPGEMM_ASM=1
+export SGLANG_NCCL_ALL_GATHER_IN_OVERLAP_SCHEDULER_SYNC_BATCH=1
+export SGLANG_SCHEDULER_SKIP_ALL_GATHER=1
+export SGLANG_DSA_ENABLE_MTP_PRECOMPUTE_METADATA=0
+export SGLANG_USE_LEGACY_FUSED_RMS_QUANT=0
+export SGLANG_USE_FUSED_RMS_QUANT=1
+export SGLANG_USE_FUSED_SILU_MUL_QUANT=1
+export SGLANG_DSA_KPOOL_LIGHTOP_TOPK=1
+export W8A8_SUPPORT_METHODS=3
+export SGLANG_USE_LIGHTOP_PREFILL_DEQUANT=1
+export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=65536
+export SGLANG_DSA_HCU_USE_LIGHTOP_DECODE_GATHER=1
+export SGLANG_USE_AITER_CHUNK_GATED_DELTA_H_HIP=1
+export SGLANG_USE_FUSED_SILU_MUL_CLAMP_QUANT=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export TOKENIZERS_PARALLELISM=false
+export RAYON_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
+export HSA_USE_SVM=0
+export SGLANG_KDA_USE_TILELANG_VERIFY=1
+export SGLANG_TIMEOUT_KEEP_ALIVE=120
+unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
+
+sglang serve \
+  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
+  --trust-remote-code \
+  --language-only \
+  --encoder-urls "http://<E_node0_ip>:<E_PORT>" \
+  --encoder-transfer-backend mooncake \
+  --random-seed 648620208 \
+  --nnodes 2 \
+  --node-rank 1 \
+  --host "<D_node1_ip>" \
+  --port "<D_PORT>" \
+  --dist-init-addr "<D_node0_ip>:<DIST_PORT>" \
+  --max-running-requests 128 \
+  --disable-shared-experts-fusion \
+  --disable-piecewise-cuda-graph \
+  --disable-chunked-prefix-cache \
+  --disable-radix-cache \
+  --cuda-graph-bs 1 2 3 4 5 6 7 8 \
+  --mem-fraction-static 0.80 \
+  --context-length 1048576 \
+  --page-size 64 \
+  --dtype bfloat16 \
+  --max-mamba-cache-size 320 \
+  --mamba-scheduler-strategy no_buffer \
+  --tp-size 16 \
+  --dp-size 16 \
+  --ep-size 16 \
+  --moe-dense-tp-size 1 \
+  --enable-dp-attention \
+  --enable-dp-lm-head \
+  --moe-a2a-backend deepep \
+  --deepep-mode low_latency \
+  --attention-backend nsa \
+  --nsa-prefill-backend flashmla_auto \
+  --nsa-decode-backend flashmla_kv \
+  --linear-attn-backend triton \
+  --kv-cache-dtype fp8_e4m3 \
+  --quantization w8a8_int8 \
+  --disaggregation-transfer-backend mooncake \
+  --disaggregation-ib-device mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9 \
+  --disaggregation-mode decode \
+  --speculative-algorithm EAGLE \
+  --speculative-num-steps 5 \
+  --speculative-eagle-topk 1 \
+  --speculative-num-draft-tokens 6 \
+  --reasoning-parser glm45 \
+  --tool-call-parser glm47 \
+  --grammar-backend xgrammar \
+  --glm-adaptive-max-tokens \
+  --enable-cache-report \
+  --enable-metrics \
+  --tokenizer-worker-num=16 \
+  --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
+  --numa-node 0 0 0 0 1 1 1 1 \
+  --enable-kda-replayssm-spec
+```
+
+#### Router
+
+```bash
+_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export WORK_DIR="${_CFG_DIR}"
+cd "${WORK_DIR}"
+export NO_PROXY='*'
+export no_proxy='*'
+
+python3 -m sglang_router.launch_router \
+  --host 0.0.0.0 \
+  --port "<ROUTER_PORT>" \
+  --prometheus-port "<ROUTER_PROM_PORT>" \
+  --pd-disaggregation \
+  --prefill "http://<P_node0_ip>:<P_PORT>" "<BOOTSTRAP_PORT>" \
+  --decode "http://<D_node0_ip>:<D_PORT>" \
+  --policy cache_aware \
+  --request-timeout-secs 72000 \
+  --worker-startup-timeout-secs 3600 \
+  --disable-retries \
+  --max-payload-size 536870912
 ```
 
 ### GLM-5.3-Flash-W4A8-INT4 INT4 W4A8 SGLang 0.5.18 BW1100 96G 17x CP8EP8+DP8EP8 mlx
