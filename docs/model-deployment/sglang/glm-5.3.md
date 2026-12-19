@@ -2116,7 +2116,6 @@ mooncake_master \
 #### Mooncake Store
 
 ```bash
-_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export MOONCAKE_PROTOCOL="rdma"
@@ -2125,7 +2124,7 @@ export MC_ENABLE_DEST_DEVICE_AFFINITY="1"
 export MC_IB_GID_INDEX="0"
 export MC_IB_PCI_RELAXED_ORDERING="0"
 export MC_MS_AUTO_DISC=1
-export MC_CUSTOM_TOPO_JSON="${_CFG_DIR}/topo_mooncake.json"
+export MC_CUSTOM_TOPO_JSON=/mnt/topo_mooncake.json
 
 env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
   --host="<P_node0_ip>" \
