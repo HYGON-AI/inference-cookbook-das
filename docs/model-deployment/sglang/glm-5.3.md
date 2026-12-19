@@ -2097,9 +2097,6 @@ Mooncake 拓扑配置参考 [Mooncake RDMA 拓扑标定](./configs/glm-5.3-flash
 #### Mooncake Master
 
 ```bash
-_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-export WORK_DIR="${_CFG_DIR}"
-cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 
@@ -2119,8 +2116,6 @@ mooncake_master \
 
 ```bash
 _CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-export WORK_DIR="${_CFG_DIR}"
-cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export MOONCAKE_PROTOCOL="rdma"
@@ -2628,9 +2623,6 @@ sglang serve \
 #### Router
 
 ```bash
-_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-export WORK_DIR="${_CFG_DIR}"
-cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export NO_PROXY='*'
