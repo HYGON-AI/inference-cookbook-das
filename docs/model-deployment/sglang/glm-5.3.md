@@ -2271,6 +2271,7 @@ sglang serve \
   --disable-shared-experts-fusion \
   --cuda-graph-backend-prefill disabled \
   --disable-chunked-prefix-cache \
+  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
   --disaggregation-mode prefill \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-ib-device mlx5_0,mlx5_1,mlx5_2,mlx5_3,mlx5_4,mlx5_5,mlx5_8,mlx5_9 \
@@ -2637,7 +2638,7 @@ python3 -m sglang_router.launch_router \
   --port "<ROUTER_PORT>" \
   --prometheus-port "<ROUTER_PROM_PORT>" \
   --pd-disaggregation \
-  --prefill "http://<P_node0_ip>:<P_PORT>" 8998 \
+  --prefill "http://<P_node0_ip>:<P_PORT>" "<BOOTSTRAP_PORT>" \
   --decode "http://<D_node0_ip>:<D_PORT>" \
   --policy cache_aware \
   --request-timeout-secs 72000 \
