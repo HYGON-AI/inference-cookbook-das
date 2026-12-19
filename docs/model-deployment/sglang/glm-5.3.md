@@ -2141,14 +2141,15 @@ env -u MC_FORCE_TCP -u LD_PRELOAD mooncake_client \
 #### Encoder
 
 ```bash
-_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-export WORK_DIR="${_CFG_DIR}"
-cd "${WORK_DIR}"
+export WORK_DIR=/mnt
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export HIP_VISIBLE_DEVICES="0"
 export PYTHONPYCACHEPREFIX=/tmp/glm53-encoder-pycache
+cd ${WORK_DIR}
 ulimit -s 67108864
+export NCCL_MIN_NCHANNELS=16
+export NCCL_MAX_NCHANNELS=16
 export SGLANG_ENABLE_SPEC_V2=1
 export HSA_ENABLE_COREDUMP=1
 export USE_DCU_CUSTOM_ALLREDUCE=0
@@ -2218,11 +2219,10 @@ sglang serve \
 #### Prefill
 
 ```bash
-_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-export WORK_DIR="${_CFG_DIR}"
-cd "${WORK_DIR}"
+export WORK_DIR=/mnt
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
+unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 ulimit -s 67108864
 unset NCCL_MIN_NCHANNELS
@@ -2289,6 +2289,7 @@ export SGLANG_KV_LAYOUT_HCU_FA=0
 export MOONCAKE_STANDALONE_STORAGE=0
 export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 export PYTHONPYCACHEPREFIX=/tmp/sglang-pycache-main_glm53_flash_feature_cleanup
+cd ${WORK_DIR}
 unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
 
 sglang serve \
@@ -2306,7 +2307,6 @@ sglang serve \
   --disable-shared-experts-fusion \
   --cuda-graph-backend-prefill disabled \
   --disable-chunked-prefix-cache \
-  --disaggregation-bootstrap-port "<BOOTSTRAP_PORT>" \
   --disaggregation-mode prefill \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-ib-device shca_0,shca_1,shca_2,shca_3 \
@@ -2344,7 +2344,7 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=8 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --deepep-config "${_CFG_DIR}/ep_config.json" \
+  --deepep-config /mnt/ep_config.json \
   --enable-unified-cache-external-linker \
   --unified-cache-external-linker-backend mooncake
 ```
@@ -2352,9 +2352,7 @@ sglang serve \
 #### Decode rank 0
 
 ```bash
-_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-export WORK_DIR="${_CFG_DIR}"
-cd "${WORK_DIR}"
+export WORK_DIR=/mnt
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export PYTHONPYCACHEPREFIX=/tmp/glm53-pycache-fixed4
@@ -2362,6 +2360,8 @@ export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 export SGLANG_ENABLE_SPEC_V2=1
 export SGLANG_NSA_FUSE_TOPK=1
+export NCCL_MIN_NCHANNELS=16
+export NCCL_MAX_NCHANNELS=16
 export SGLANG_DSA_FUSE_TOPK=1
 unset SGLANG_KERNEL_API_LOGLEVEL
 unset SGLANG_KERNEL_API_LOGDEST
@@ -2425,6 +2425,7 @@ export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 export HSA_USE_SVM=0
 export SGLANG_KDA_USE_TILELANG_VERIFY=1
 export SGLANG_TIMEOUT_KEEP_ALIVE=120
+cd ${WORK_DIR}
 unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
 
 sglang serve \
@@ -2487,9 +2488,7 @@ sglang serve \
 #### Decode rank 1
 
 ```bash
-_CFG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-export WORK_DIR="${_CFG_DIR}"
-cd "${WORK_DIR}"
+export WORK_DIR=/mnt
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
 export PYTHONPYCACHEPREFIX=/tmp/glm53-pycache-fixed4
@@ -2497,6 +2496,8 @@ export SGLANG_ENABLE_RUNTIME_FAST_PATH=1
 export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
 export SGLANG_ENABLE_SPEC_V2=1
 export SGLANG_NSA_FUSE_TOPK=1
+export NCCL_MIN_NCHANNELS=16
+export NCCL_MAX_NCHANNELS=16
 export SGLANG_DSA_FUSE_TOPK=1
 unset SGLANG_KERNEL_API_LOGLEVEL
 unset SGLANG_KERNEL_API_LOGDEST
@@ -2560,6 +2561,7 @@ export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 export HSA_USE_SVM=0
 export SGLANG_KDA_USE_TILELANG_VERIFY=1
 export SGLANG_TIMEOUT_KEEP_ALIVE=120
+cd ${WORK_DIR}
 unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
 
 sglang serve \
@@ -2624,6 +2626,7 @@ sglang serve \
 ```bash
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
+cd /tmp
 export NO_PROXY='*'
 export no_proxy='*'
 
@@ -2632,7 +2635,7 @@ python3 -m sglang_router.launch_router \
   --port "<ROUTER_PORT>" \
   --prometheus-port "<ROUTER_PROM_PORT>" \
   --pd-disaggregation \
-  --prefill "http://<P_node0_ip>:<P_PORT>" "<BOOTSTRAP_PORT>" \
+  --prefill "http://<P_node0_ip>:<P_PORT>" 8998 \
   --decode "http://<D_node0_ip>:<D_PORT>" \
   --policy cache_aware \
   --request-timeout-secs 72000 \

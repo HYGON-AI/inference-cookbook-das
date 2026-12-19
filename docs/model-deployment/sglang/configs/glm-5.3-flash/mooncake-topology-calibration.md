@@ -21,7 +21,7 @@ MC_TE_FILTERS=shca_0,shca_1,shca_2,shca_3 python3 calibrate_mooncake_topology.py
   cp ./mc-results/topology-best.json ./topo_mooncake.json
 ```
 
-若只生成 `.partial.json`，排查失败项后重新标定。标定结束后在 Decode 主节点按 Ctrl+C 退出。将生成的 `topo_mooncake.json` 与 [ep_config.json](./ep_config.json) 放在 Mooncake Store 脚本目录。
+若只生成 `.partial.json`，排查失败项后重新标定。标定结束后在 Decode 主节点按 Ctrl+C 退出。将生成的 `topo_mooncake.json` 与 [ep_config.json](./ep_config.json) 放在 Prefill 节点的 Mooncake Store 脚本目录（本例为 `/mnt`）。
 
 ## topo_mooncake.json 示例
 
