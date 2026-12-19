@@ -2092,49 +2092,7 @@ sglang serve \
 
 按实际环境调整 IP、端口、[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)和 NUMA。Master、Store、Prefill 在 node1，Decode rank 0 和 Router 在 node2，Decode rank 1 在 node3，Encoder 在 node4。
 
-#### Mooncake 拓扑配置
-
-`topo_mooncake.json` 示例：
-
-```json
-{
-  "cpu:0": [["shca_0"], ["shca_1", "shca_2", "shca_3"]],
-  "cpu:1": [["shca_1"], ["shca_0", "shca_2", "shca_3"]],
-  "cpu:2": [["shca_0"], ["shca_1", "shca_3", "shca_2"]],
-  "cpu:3": [["shca_0"], ["shca_1", "shca_3", "shca_2"]],
-  "cpu:4": [["shca_2"], ["shca_3", "shca_0", "shca_1"]],
-  "cpu:5": [["shca_3"], ["shca_2", "shca_0", "shca_1"]],
-  "cpu:6": [["shca_2"], ["shca_3", "shca_1", "shca_0"]],
-  "cpu:7": [["shca_2"], ["shca_3", "shca_0", "shca_1"]],
-  "hip:0": [["shca_0"], ["shca_2", "shca_1", "shca_3"]],
-  "hip:1": [["shca_1"], ["shca_0", "shca_2", "shca_3"]],
-  "hip:2": [["shca_0"], ["shca_1", "shca_3", "shca_2"]],
-  "hip:3": [["shca_1"], ["shca_3", "shca_0", "shca_2"]],
-  "hip:4": [["shca_2"], ["shca_0", "shca_3", "shca_1"]],
-  "hip:5": [["shca_3"], ["shca_2", "shca_0", "shca_1"]],
-  "hip:6": [["shca_2"], ["shca_3", "shca_0", "shca_1"]],
-  "hip:7": [["shca_3"], ["shca_1", "shca_2", "shca_0"]]
-}
-```
-
-按实际网卡、CPU 和 HIP 编号生成拓扑文件。将 [calibrate_mooncake_topology.py](./configs/glm-5.3-flash/calibrate_mooncake_topology.py) 放到 node1 和 node2 的脚本目录（示例为 `/mnt`）。
-
-在 node2 启动目标端：
-
-```bash
-cd /mnt
-MC_TE_FILTERS=shca_0,shca_1,shca_2,shca_3 python3 calibrate_mooncake_topology.py
-```
-
-将 `192.0.2.20` 替换为 node2 的数据面 IP，在 node1 执行：
-
-```bash
-cd /mnt
-MC_TE_FILTERS=shca_0,shca_1,shca_2,shca_3 python3 calibrate_mooncake_topology.py 192.0.2.20 -o ./mc-results && \
-  cp ./mc-results/topology-best.json ./topo_mooncake.json
-```
-
-标定成功后，将 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 和生成的 `topo_mooncake.json` 放在 node1 的脚本目录。详细说明见 [Mooncake RDMA 拓扑标定](../../optimization/mooncake-topology-calibration.md)。
+Mooncake 拓扑配置参考 [Mooncake RDMA 拓扑标定](./configs/glm-5.3-flash/mooncake-topology-calibration.md)。
 
 #### Mooncake Master
 
