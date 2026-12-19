@@ -2146,7 +2146,6 @@ export WORK_DIR="${_CFG_DIR}"
 cd "${WORK_DIR}"
 export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
 export SOCKET_IFNAME=ib0
-export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
 export HIP_VISIBLE_DEVICES="0"
 export PYTHONPYCACHEPREFIX=/tmp/glm53-encoder-pycache
 ulimit -s 67108864
