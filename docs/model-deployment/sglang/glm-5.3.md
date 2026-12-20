@@ -2345,7 +2345,7 @@ sglang serve \
   --enable-metrics \
   --tokenizer-worker-num=8 \
   --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
-  --deepep-config /mnt/ep_config.json \
+  --deepep-config "<CONFIG_DIR>/ep_config.json" \
   --enable-unified-cache-external-linker \
   --unified-cache-external-linker-backend mooncake
 ```
