@@ -67,6 +67,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
+export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
@@ -235,6 +236,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
+export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
@@ -1362,6 +1364,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
+export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
@@ -1534,6 +1537,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
+export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
