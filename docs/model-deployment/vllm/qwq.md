@@ -10,6 +10,7 @@ QwQ 是 Qwen 系列的推理模型。本页提供 QwQ-32B 在 HCU 平台上的 v
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | [Qwen/QwQ-32B](https://www.modelscope.cn/models/Qwen/QwQ-32B) | FP16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-fp16-vllm-0281-bw1100-96g-2x-tp2-mlx) |
 |  | FP16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-fp16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
+|  | FP16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#qwq-32b-fp16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
 |  | FP16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-fp16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
 |  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#qwq-32b-bf16-vllm-021-bw1100-144g-2x-tp2-mlx) |
@@ -38,6 +39,24 @@ vllm serve Qwen/QwQ-32B \
 ```
 
 ### QwQ-32B FP16 vLLM 0.28.1 BW1000 64G 2x TP2 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/QwQ-32B \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --distributed-executor-backend mp \
+  --attention-backend FLASH_ATTN \
+  --kv-cache-dtype auto \
+  --no-enable-prefix-caching \
+  --disable-cascade-attn \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
+### QwQ-32B FP16 vLLM 0.28.1 BW1000 64G 2x TP2 shca(sf_b075)
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
