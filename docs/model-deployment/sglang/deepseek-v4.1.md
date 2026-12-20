@@ -11,21 +11,21 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.22 | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-0522-bw1100-144g-8x-cp8ep8-mlx) |
-|  | FP8 W8A8 | 0.5.22 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-0522-bw1100-144g-8x-dp8ep8-mlx) |
+| [hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8) | FP8 W8A8 | custom | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-custom-bw1100-144g-8x-cp8ep8-mlx) |
+|  | FP8 W8A8 | custom | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-custom-bw1100-144g-8x-dp8ep8-mlx) |
 
 ## 环境准备
 
-- 使用 HCU 版 SGLang 0.5.22 镜像（Ubuntu 22.04、DTK 26.10、Python 3.12）。
+- 使用支持 DeepSeek-V4.1-Flash 的 HCU SGLang 定制镜像（`custom`，Ubuntu 22.04、DTK 26.10、Python 3.12）。
 - 创建容器时添加 `--cap-add SYS_NICE`，允许 Engram 查询 NUMA 内存策略。两张 Engram 表共占用约 189 GiB 主机内存，权重加载和服务进程还需额外内存。
 - 1214 版对 `wo_a`、`mtp.2.markov_head.head` 和 `head` 使用 FP8 量化，`mtp.2.markov_head.embed` 保留 BF16。
 - 按本机[网卡配置](../../troubleshooting/common-issues.md#ib网卡)修改 `NCCL_SOCKET_IFNAME`、`GLOO_SOCKET_IFNAME` 和 `NCCL_IB_HCA`。
 
 ## 启动命令
 
-在容器工作目录中任选一套命令执行。请确保 `hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8/` 下的配置、分词器、权重索引和 48 个分片均可读。切换配置前先停服，再用新终端进入同一目录。
+以下两套配置用于文本推理，沿用模型的原生上下文长度。在容器工作目录中任选一套命令执行。请确保 `hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8/` 下的配置、分词器、权重索引和 48 个分片均可读。切换配置前先停服，再用新终端进入同一目录。
 
-### DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.22 BW1100 144G 8x CP8EP8 mlx
+### DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8 FP8 W8A8 SGLang custom BW1100 144G 8x CP8EP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -83,11 +83,9 @@ sglang serve \
   --chunked-prefill-size 32768 \
   --max-prefill-tokens 32768 \
   --max-running-requests 8 \
-  --max-total-tokens 131072 \
   --mem-fraction-static 0.89 \
   --cuda-graph-max-bs-decode 8 \
   --enable-decoder-swa-bounded-replay \
-  --context-length 69632 \
   --moe-a2a-backend megamoe \
   --cuda-graph-backend-prefill disabled \
   --disable-radix-cache \
@@ -99,7 +97,7 @@ sglang serve \
   --trust-remote-code
 ```
 
-### DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.22 BW1100 144G 8x DP8EP8 mlx
+### DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8 FP8 W8A8 SGLang custom BW1100 144G 8x DP8EP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -160,7 +158,6 @@ sglang serve \
   --mem-fraction-static 0.85 \
   --cuda-graph-max-bs-decode 32 \
   --tokenizer-worker-num 1 \
-  --context-length 69632 \
   --moe-a2a-backend megamoe \
   --cuda-graph-backend-prefill disabled \
   --disable-radix-cache \
