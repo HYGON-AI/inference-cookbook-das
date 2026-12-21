@@ -746,20 +746,20 @@
   <tbody>
     <tr>
       <td rowspan="3" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/66798ee6b2baacfd9fc927b6/pGTbOSAjnsqwwn24PiX60.png" height="40" alt=""/><br/>Stability AI</td>
-      <td><a href="docs/model-deployment/diffusion/sdxl.md">Stable Diffusion XL</a></td>
+      <td>Stable Diffusion XL</td>
       <td>Diffusers</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/diffusion/sdxl.md">✅</a></td>
       <td align="center">-</td>
     </tr>
     <tr></tr>
     <tr>
-      <td><a href="docs/model-deployment/diffusion/sd1.5.md">Stable Diffusion 1.5</a></td>
+      <td>Stable Diffusion 1.5</td>
       <td>Diffusers</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/diffusion/sd1.5.md">✅</a></td>
       <td align="center">-</td>
     </tr>
   </tbody>
