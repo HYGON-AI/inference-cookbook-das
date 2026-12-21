@@ -76,7 +76,7 @@ vllm serve /data/models/Hy4-flash-Channel-INT4-w4a8 \
 | P Core | P 提交内的 `experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch`，在专用容器中核对并应用，保留匹配的 Core 二进制 |
 | Proxy | vLLM [5f1df80d](https://github.com/vllm-project/vllm/blob/5f1df80d3663a236c4b30d0948dca6f83619f227/examples/disaggregated/mooncake_connector/mooncake_connector_proxy.py) 的 Mooncake 代理 |
 
-P/D 分别检出相应的插件提交，并在各自容器中安装 `adapter_extension`。P 额外安装上述匹配 wheel 和 PCP Core 补丁。普通 vLLM 0.33.0 安装不包含这套项目适配。以下命令采用 `/opt/hy4-flash-p` 和 `/opt/hy4-flash-d` 两个源码目录。
+P/D 分别检出相应的插件提交，并在各自容器中安装 `adapter_extension`。普通 vLLM 0.33.0 安装不包含这套项目适配。原验证镜像版本为 `0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261208-2254`，请使用对应镜像及与上表匹配的算子包。以下命令采用 `/opt/hy4-flash-p` 和 `/opt/hy4-flash-d` 两个源码目录。
 
 ```bash
 git clone --branch proj_033_hy4_flash_w4a8 https://github.com/HYGON-AI/vllm-plugin-das.git /opt/hy4-flash-p
@@ -84,23 +84,67 @@ git -C /opt/hy4-flash-p checkout --detach 7af89bacb4f5c64bb3ced9991ba8702a16c804
 python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-p/adapter_extension
 ```
 
-D 容器使用相同操作，将目录改为 `/opt/hy4-flash-d`，提交改为 `5a7cafef9d7d8bae229d23d429e3a2dd0464e144`。D 保留匹配镜像中的 Core，不应用 P 的 PCP 补丁。
+在两台 P 容器中，将已获取的两个 wheel 放到 `/wheels`，然后安装。保留镜像中的 Torch，不让 pip 自动替换它。
+
+```bash
+python3 -m pip install --no-deps /wheels/deepgemm-2.1.0+dtk2610.torch2130.2612111218.g1b0abc-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+python3 -m pip install --no-deps /wheels/deep_ep_shca-1.1.1+dtk2610.torch2130.2612081001.ga6e619-cp312-cp312-linux_x86_64.whl
+```
+
+仍在两台 P 的专用容器中，应用该提交附带的 PCP Core 补丁。以下操作先检查是否已经应用，再检查补丁能否匹配当前 Core，最后核对已测 Core Python 文件及二进制的校验值。
+
+```bash
+python3 - <<'PYCORE'
+import hashlib
+import importlib.util
+from pathlib import Path
+import subprocess
+site = Path(importlib.util.find_spec('vllm').origin).parent.parent
+patch = Path('/opt/hy4-flash-p/experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch')
+check = subprocess.run(['git', 'apply', '--reverse', '--check', str(patch)], cwd=site, capture_output=True)
+if check.returncode:
+    subprocess.run(['git', 'apply', '--check', str(patch)], cwd=site, check=True)
+    subprocess.run(['git', 'apply', str(patch)], cwd=site, check=True)
+expected = {
+    'vllm/v1/attention/ops/pcp.py': '1478644dbdfabd1e0e597eb4fc2fa11f7a20b11e7fe6ba1428a72f6a10a695b5',
+    'vllm/v1/worker/gpu/model_runner.py': 'e5d722a7d3a27730669b8e4d682cfb21cdfc3e4e70d115fa8195501866c8b42c',
+    'vllm/v1/worker/gpu/cudagraph_utils.py': '3d0d295f7a1ec6fb1e1e4a9d49ca13f3a1c6e8ca30ea8ac735f2fae9e48bea52',
+    'vllm/v1/worker/gpu/pcp_manager.py': '64cfcfc2f037a8ba7b253fbd633ada70179cf12a7d6df8f79558c76a981469f7',
+    'vllm/v1/worker/utils.py': '032ded49fc6cfc9f6263e7593f0d2266bf22998fe739f0a9eb7b3d013cebc1ef',
+    'vllm/_C_stable_libtorch.abi3.so': 'c1f845b150a9ff05560e4e815d36934e131f92e5bdced055f00bfbeaafdbfff5',
+}
+for name, value in expected.items():
+    if hashlib.sha256((site/name).read_bytes()).hexdigest() != value:
+        raise RuntimeError('Core differs from the tested image: ' + name)
+print('PCP Core files verified')
+PYCORE
+```
+
+D 容器单独检出并安装 D 版本，保留匹配镜像中的 Core，不应用 P 的 PCP 补丁。
+
+```bash
+git clone --branch proj_033_hy4_flash_w4a8 https://github.com/HYGON-AI/vllm-plugin-das.git /opt/hy4-flash-d
+git -C /opt/hy4-flash-d checkout --detach 5a7cafef9d7d8bae229d23d429e3a2dd0464e144
+python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-d/adapter_extension
+```
+
+三台容器均需有 `git`、`numactl` 和 RDMA 设备访问权限。启动前用 `python3 -m pip show torch vllm aiter` 核对上表版本，并确认模型目录、网卡和设备映射一致。P 还需核对 `python3 -m pip show deepgemm deep-ep-shca`。
 
 #### P node 0
 
-P 使用共享 Engram owner。在已空闲的专用 P 主机上，确认 `/sys/module/hycu/parameters/no_system_mem_limit` 初值为 `N`。先在容器的一个终端执行下列命令，等待 owner 输出 `phase=ready`。
+P 使用共享 Engram owner。owner 与 vLLM 在同一容器、同一用户下运行，socket 目录权限必须为 `700`。在已空闲的专用 P 主机上，确认 `/sys/module/hycu/parameters/no_system_mem_limit` 初值为 `N`。先在容器的一个终端执行下列命令，等待 owner 输出 `phase=ready`。
 
 ```bash
 export PYTHONPATH=/opt/hy4-flash-p/adapter_extension/src
 export HCU_ADAPTER_HOST=vllm
-mkdir -p /tmp/hy4-flash-p0
+install -d -m 700 /tmp/hy4-flash-p0
 HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 python3 -m hcu_vllm_das.models.hy_v4_flash.shared_engram \
   --model /model \
   --socket /tmp/hy4-flash-p0/owner.sock \
   --run-id 00000000000000000000000000000001
 ```
 
-在第二个终端准备 P 的运行配置，并在具有权限的宿主机或容器中将上述驱动参数设为 `Y`。停止服务时，应先退出全部 P worker，再停止 owner，并恢复初值 `N`。该参数作用于宿主机，P 节点需要专用使用。
+保持 owner 终端运行。在第二个终端准备 P 的运行配置，并在具有权限的宿主机或容器中将上述驱动参数设为 `Y`。停止服务时，应先退出全部 P worker，再停止 owner，并恢复初值 `N`。该参数作用于宿主机，P 节点需要专用使用。
 
 ```bash
 mkdir -p /volume/hy4-flash/hf_config
@@ -282,6 +326,14 @@ python3 /opt/vllm/examples/disaggregated/mooncake_connector/mooncake_connector_p
 ```
 
 ## API 调用
+
+先分别检查 P0、P1 和 D 的 HTTP 健康接口，再通过代理发起请求。代理会在启动时读取 P 的 bootstrap 信息。三个角色均加载完成后，以下健康请求应返回成功。
+
+```bash
+curl -f http://10.0.0.10:8000/health
+curl -f http://10.0.0.11:8000/health
+curl -f http://10.0.0.12:8000/health
+```
 
 IFB 使用 `http://127.0.0.1:8000`，PD 使用 D 节点的代理地址 `http://10.0.0.12:8001`。
 
