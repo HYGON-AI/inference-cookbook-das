@@ -223,17 +223,6 @@
   </tbody>
   <tbody>
     <tr>
-      <td align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/662e1f9da266499277937d33/fyKuazRifqiaIO34xrhhm.jpeg" height="40" alt=""/><br/>InclusionAI</td>
-      <td>Ling-1T</td>
-      <td>SGLang</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/ling-1t.md">✅</a></td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
       <td rowspan="10" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6538815d1bdb3c40db94fbfa/xMBly9PUMphrFVMxLX4kq.png" height="40" alt=""/><br/>DeepSeek</td>
       <td rowspan="2">DeepSeek-V4</td>
       <td>vLLM</td>
@@ -645,6 +634,17 @@
   </tbody>
   <tbody>
     <tr>
+      <td align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/662e1f9da266499277937d33/fyKuazRifqiaIO34xrhhm.jpeg" height="40" alt=""/><br/>InclusionAI</td>
+      <td>Ling-1T</td>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/ling-1t.md">✅</a></td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
       <td rowspan="11" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/67b610677ea7952def8b29c6/N6jQbbeaa_FcUY-wI1dgG.png" height="40" alt=""/><br/>Wan</td>
       <td rowspan="2">Wan2.2-I2V</td>
       <td>vLLM-Omni</td>
@@ -718,7 +718,7 @@
   </tbody>
   <tbody>
     <tr>
-      <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" height="40" alt=""/><br/>BAAI</td>
+      <td rowspan="2" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/1664511063789-632c234f42c386ebd2710434.png" height="64" alt=""/><br/>BAAI</td>
       <td rowspan="2">BGE</td>
       <td>Infinity</td>
       <td align="center">-</td>
@@ -756,7 +756,7 @@
   </tbody>
   <tbody>
     <tr>
-      <td align="center"><img src="assets/sand.ai.png" height="40" alt=""/><br/>Sand.ai</td>
+      <td align="center"><img src="assets/sand.ai.png" height="24" alt=""/><br/>Sand.ai</td>
       <td>MAGI-2-preview</td>
       <td>PyTorch</td>
       <td align="center">🚧</td>
