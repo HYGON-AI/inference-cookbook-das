@@ -198,7 +198,6 @@ P 端需使用支持 `hy4_megamoe_prefill_max_rows` 的插件构建。离线专�
 ```bash
 export VLLM_HOST_IP="$P_NODE_IP"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=29920
-export HCU_ADAPTER_VLLM_REQUIRED_CAPABILITIES=hy4-ct-w4a8,hy4-vl,hy4-dfly,hy4-pcp-dfly,hy4-static-eplb,bytelevel-prompt-tail
 export VLLM_DEEPEP_BUFFER_SIZE_MB=1536
 export HCU_VLLM_HY4_IHC_LAUNCH=1
 export HCU_VLLM_HY4_DENSE_FUSION=1
