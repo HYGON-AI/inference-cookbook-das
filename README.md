@@ -38,7 +38,7 @@
   <!-- One row group per vendor keeps its cell merged. Empty rows keep model cells unshaded in GitHub. -->
   <tbody>
     <tr>
-      <td rowspan="29" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40" alt=""/><br/>Qwen</td>
+      <td rowspan="27" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40" alt=""/><br/>Qwen</td>
       <td rowspan="2">Qwen3.8</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
@@ -140,15 +140,6 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-next.md#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-bw1000-64g-4x-tp4-mlx">✅</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-next.md#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-bw1100-144g-4x-tp4-mlx">✅</a></td>
     </tr>
-    <tr>
-      <td>Qwen3-Coder</td>
-      <td>vLLM</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/qwen3.md">✅</a></td>
-    </tr>
-    <tr></tr>
     <tr>
       <td rowspan="2">Qwen3</td>
       <td>vLLM</td>
@@ -374,7 +365,7 @@
       <td rowspan="2">GLM-4.7</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md">✅</a></td>
-      <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md#glm-47-channel-int8-w8a8-int8-w8a8-vllm-0281-bw100-64g-8x-tp8-mlx">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md#glm-47-flash-bf16-vllm-0281-bw100-64g-2x-tp2ep2-mlx">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/vllm/glm4.7.md">✅</a></td>
     </tr>
@@ -458,7 +449,7 @@
       <td align="center">-</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/kimi-k3.md#kimi-k3-channel-int4-w4a8-int8-w8a8-int4-w4a8--int8-w8a8-vllm-0281-bw1100-144g-16x-tp16-mlx">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/kimi-k3.md#kimi-k3-int4-int4-w4a8-vllm-0281-bw1100-96g-16x-tp16-mlx">✅</a></td>
     </tr>
     <tr>
       <td>SGLang</td>
@@ -767,16 +758,7 @@
   </tbody>
   <tbody>
     <tr>
-      <td rowspan="3" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" height="40" alt=""/><br/>Google</td>
-      <td>Gemma-4-26B-A4B-it</td>
-      <td>vLLM</td>
-      <td align="center">-</td>
-      <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/vllm/gemma-4-26b-a4b.md">✅</a></td>
-      <td align="center">-</td>
-    </tr>
-    <tr></tr>
-    <tr>
+      <td align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png" height="40" alt=""/><br/>Google</td>
       <td>Gemma-4-31B-it</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/gemma-4.md">✅</a></td>
