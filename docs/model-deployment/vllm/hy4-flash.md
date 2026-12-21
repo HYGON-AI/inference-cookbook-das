@@ -68,7 +68,7 @@ vllm serve /data/models/Hy4-flash-Channel-INT4-w4a8 \
 
 | 组件 | 固定版本 |
 | --- | --- |
-| P/D 统一插件 | [4c69831e](https://github.com/HYGON-AI/vllm-plugin-das/commit/4c69831e34aa66e38dcc11991311c9e14456fbc8)，两侧使用相同提交 |
+| P/D 统一插件 | [df438be9](https://github.com/HYGON-AI/vllm-plugin-das/commit/df438be973c4e6ac62ec88aa099f854c083e1f6b)，两侧使用相同提交 |
 | MegaMoE / DeepGEMM | `2.1.0+dtk2610.torch2130.2612111218.g1b0abc` |
 | DeepEP | `1.1.1+dtk2610.torch2130.2612081001.ga6e619`，deep_ep_shca cp312 wheel |
 | AITER | `0.1.9+dtk2610.torch2130.2612071641.g1de16f` |
@@ -77,11 +77,11 @@ vllm serve /data/models/Hy4-flash-Channel-INT4-w4a8 \
 
 P/D 均检出上述同一提交，并在各自容器中安装 `adapter_extension`，通过不同启动参数选择角色。普通 vLLM 0.33.0 安装不包含这套项目适配。原验证镜像版本为 `0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261208-2254`，请使用对应镜像及与上表匹配的算子包。以下命令采用 `/opt/hy4-flash-p` 和 `/opt/hy4-flash-d` 两个安装目录，两者代码版本相同。
 
-统一适配器源码在 `fc84eabb` 上完成两台八卡 P、一台四卡 D 的整模型联测，346 个适配器文件逐一核对，原生 PD 共 44 条请求通过，HumanEval32 为 32/32，请求与评分错误均为零。交付提交 `4c69831e` 仅补充说明和此次联测使用的代理文件，`adapter_extension` Git tree 与 `fc84eabb` 相同。两档完整负载、C=1/2/4/8/16/32 的性能复核仍在进行；下方历史性能表不代表此次统一版本已完成性能验收。
+统一适配器源码在 `fc84eabb` 上完成两台八卡 P、一台四卡 D 的整模型联测，346 个适配器文件逐一核对，原生 PD 共 44 条请求通过，HumanEval32 为 32/32，请求与评分错误均为零。交付提交 `df438be9` 补充说明和此次联测使用的代理，并保留公司分支的平台命名修订。相对联测源码，适配器仅有一个 MiniMax 报错文案差异，其余文件及所有 HY4 Flash 实现逐字节一致。两档完整负载、C=1/2/4/8/16/32 的性能复核仍在进行；下方历史性能表不代表此次统一版本已完成性能验收。
 
 ```bash
 git clone --branch proj_033_hy4_flash_w4a8 https://github.com/HYGON-AI/vllm-plugin-das.git /opt/hy4-flash-p
-git -C /opt/hy4-flash-p checkout --detach 4c69831e34aa66e38dcc11991311c9e14456fbc8
+git -C /opt/hy4-flash-p checkout --detach df438be973c4e6ac62ec88aa099f854c083e1f6b
 python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-p/adapter_extension
 ```
 
@@ -125,7 +125,7 @@ D 容器检出并安装同一版本，保留匹配镜像中的 Core，不应用 
 
 ```bash
 git clone --branch proj_033_hy4_flash_w4a8 https://github.com/HYGON-AI/vllm-plugin-das.git /opt/hy4-flash-d
-git -C /opt/hy4-flash-d checkout --detach 4c69831e34aa66e38dcc11991311c9e14456fbc8
+git -C /opt/hy4-flash-d checkout --detach df438be973c4e6ac62ec88aa099f854c083e1f6b
 python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-d/adapter_extension
 ```
 
