@@ -4,7 +4,7 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | 0.5.18 | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-sglang-0518-bw1000-64g-48x-pp2cp8ep8dcp4dp8ep16) |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../custom_docker_images.md) | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-sglang-0518-bw1000-64g-48x-pp2cp8ep8dcp4dp8ep16) |
 
 ## 启动命令
 
@@ -13,6 +13,8 @@
 #### 基础配置
 
 > 占位符说明：`<node0_ip>` / `<node1_ip>` … 请替换为该集群对应节点的实际内网 IP；`--dist-init-addr` 中的地址指向 0 号节点。Router 中的 `<P_node_ip>` / `<D_node_ip>` 分别替换为 P1、D1 节点 IP。
+>
+> 配置文件：DeepEP 使用 [ep_config.json](./configs/hy4/ep_config.json)，请下载后放到各节点均可访问的位置，并将命令中的 `--deepep-config` 路径替换为文件的实际路径；shca 拓扑使用 [shca_topo.config](./configs/hy4/shca_topo.config)，请下载后放到各节点均可访问的位置，并将 `ROCSHMEM_TOPO_FILE_FORCE` 路径替换为文件的实际路径。`shca_topo.config` 中的 PCI 设备地址、IB 网卡名称和映射编号仅适用于生成该配置的环境，使用前必须按照实际硬件拓扑修改。
 
 ##### P节点
 
@@ -20,7 +22,7 @@
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
-export RCCL_PXN_GPU_BALANCE=1  #开启PXN的DCU负载均衡开关
+export RCCL_PXN_GPU_BALANCE=1  #开启PXN的HCU负载均衡开关
 export RCCL_NET_PLANE="shca_0,shca_3|shca_1,shca_2"  #双平面检测开关
 export NCCL_PLUGIN_P2P=ib
 export NCCL_NET_PLUGIN=shca
@@ -29,7 +31,7 @@ export SGLANG_PP_LAYER_PARTITION=39,39
 export SGLANG_PP_PREFILL_STEP_OVERLAP=1
 export SGLANG_NSA_LAYER_SPLIT_ASYNC_BROADCAST=0
 export HSA_ENABLE_COREDUMP=1
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -68,7 +70,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
-export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
+export SGLANG_NSA_HCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
@@ -116,7 +118,7 @@ export SGLANG_USE_FUSED_RMS_ROTARY=0 # =1的时候decode阶段会报错，暂时
 
 
 export SGLANG_ROCM_USE_AITER_MOE=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export SGLANG_USE_FP8_W8A8_MOE=0
 unset SGLANG_DEEPEP_BF16_DISPATCH
@@ -191,7 +193,7 @@ sglang serve \
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
-export RCCL_PXN_GPU_BALANCE=1  #开启PXN的DCU负载均衡开关
+export RCCL_PXN_GPU_BALANCE=1  #开启PXN的HCU负载均衡开关
 export RCCL_NET_PLANE="shca_0,shca_3|shca_1,shca_2"  #双平面检测开关
 export NCCL_PLUGIN_P2P=ib
 export NCCL_NET_PLUGIN=shca
@@ -200,7 +202,7 @@ export SGLANG_PP_LAYER_PARTITION=39,39
 export SGLANG_PP_PREFILL_STEP_OVERLAP=1
 export SGLANG_NSA_LAYER_SPLIT_ASYNC_BROADCAST=0
 export HSA_ENABLE_COREDUMP=1
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -239,7 +241,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
-export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
+export SGLANG_NSA_HCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
@@ -285,7 +287,7 @@ export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_FUSED_RMS_ROTARY=0 # =1的时候decode阶段会报错，暂时设置为0
 
 export SGLANG_ROCM_USE_AITER_MOE=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export SGLANG_USE_FP8_W8A8_MOE=0
 unset SGLANG_DEEPEP_BF16_DISPATCH
@@ -446,7 +448,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
@@ -684,7 +686,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
@@ -921,7 +923,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
@@ -1159,7 +1161,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
@@ -1318,6 +1320,8 @@ python -m sglang_router.launch_router     --pd-disaggregation     --policy round
 #### 分层缓存配置
 
 > 占位符说明：`<node0_ip>` / `<node1_ip>` … 请替换为该集群对应节点的实际内网 IP；`--dist-init-addr` 中的地址指向 0 号节点。Router 中的 `<P_node_ip>` / `<D_node_ip>` 分别替换为 P1、D1 节点 IP。
+>
+> 配置文件：DeepEP 使用 [ep_config.json](./configs/hy4/ep_config.json)，请下载后放到各节点均可访问的位置，并将命令中的 `--deepep-config` 路径替换为文件的实际路径；shca 拓扑使用 [shca_topo.config](./configs/hy4/shca_topo.config)，请下载后放到各节点均可访问的位置，并将 `ROCSHMEM_TOPO_FILE_FORCE` 路径替换为文件的实际路径。`shca_topo.config` 中的 PCI 设备地址、IB 网卡名称和映射编号仅适用于生成该配置的环境，使用前必须按照实际硬件拓扑修改。
 
 ##### P节点
 
@@ -1325,7 +1329,7 @@ python -m sglang_router.launch_router     --pd-disaggregation     --policy round
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
-export RCCL_PXN_GPU_BALANCE=1  #开启PXN的DCU负载均衡开关
+export RCCL_PXN_GPU_BALANCE=1  #开启PXN的HCU负载均衡开关
 export RCCL_NET_PLANE="shca_0,shca_3|shca_1,shca_2"  #双平面检测开关
 export NCCL_PLUGIN_P2P=ib
 export NCCL_NET_PLUGIN=shca
@@ -1334,7 +1338,7 @@ export SGLANG_PP_LAYER_PARTITION=39,39
 export SGLANG_PP_PREFILL_STEP_OVERLAP=1
 export SGLANG_NSA_LAYER_SPLIT_ASYNC_BROADCAST=0
 export HSA_ENABLE_COREDUMP=1
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -1373,7 +1377,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
-export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
+export SGLANG_NSA_HCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
@@ -1421,7 +1425,7 @@ export SGLANG_USE_FUSED_RMS_ROTARY=0 # =1的时候decode阶段会报错，暂时
 
 
 export SGLANG_ROCM_USE_AITER_MOE=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export SGLANG_USE_FP8_W8A8_MOE=0
 unset SGLANG_DEEPEP_BF16_DISPATCH
@@ -1500,7 +1504,7 @@ sglang serve \
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
-export RCCL_PXN_GPU_BALANCE=1  #开启PXN的DCU负载均衡开关
+export RCCL_PXN_GPU_BALANCE=1  #开启PXN的HCU负载均衡开关
 export RCCL_NET_PLANE="shca_0,shca_3|shca_1,shca_2"  #双平面检测开关
 export NCCL_PLUGIN_P2P=ib
 export NCCL_NET_PLUGIN=shca
@@ -1509,7 +1513,7 @@ export SGLANG_PP_LAYER_PARTITION=39,39
 export SGLANG_PP_PREFILL_STEP_OVERLAP=1
 export SGLANG_NSA_LAYER_SPLIT_ASYNC_BROADCAST=0
 export HSA_ENABLE_COREDUMP=1
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
@@ -1548,7 +1552,7 @@ export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
 # deepep的deepgemm HT的work space 
 export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
 # mqa logits 申请1 GiB
-export SGLANG_NSA_DCU_MQA_LOGITS_WORKSPACE_GB=1
+export SGLANG_NSA_HCU_MQA_LOGITS_WORKSPACE_GB=1
 
 # 对长序列input logprob的全词表logits进行分块，避免瞬时显存OOM；
 export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
@@ -1594,7 +1598,7 @@ export SGLANG_USE_LIGHTOP=1
 export SGLANG_USE_FUSED_RMS_ROTARY=0 # =1的时候decode阶段会报错，暂时设置为0
 
 export SGLANG_ROCM_USE_AITER_MOE=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
 export SGLANG_USE_FP8_W8A8_MOE=0
 unset SGLANG_DEEPEP_BF16_DISPATCH
@@ -1759,7 +1763,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
@@ -2000,7 +2004,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
@@ -2240,7 +2244,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
@@ -2481,7 +2485,7 @@ export PYTHONUNBUFFERED=1
 unset SGLANG_ENABLE_SPEC_V2
 unset SGLANG_ENABLE_PD_DECODE_STEPINFO_SYNC
 export HSA_ENABLE_COREDUMP=0
-export USE_DCU_CUSTOM_ALLREDUCE=0
+export USE_HCU_CUSTOM_ALLREDUCE=0
 export SGLANG_USE_AITER_AR=0
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTEMFENCE=1
