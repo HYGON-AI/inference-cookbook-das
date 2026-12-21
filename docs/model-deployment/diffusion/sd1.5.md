@@ -1,10 +1,16 @@
-# Stable Diffusion 1.5 on HCU
+# Stable Diffusion 1.5 on Diffusers
 
 ## 模型简介和适用任务
 
 [Stable Diffusion 1.5](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) 是基于 Latent Diffusion 的图像生成模型，适用于文生图（text-to-image）和图生图（image-to-image）任务。
 
 该模型的原生训练分辨率为 512×512，建议生成尺寸保持在 512×512（上限不超过 768×768）。超出原生分辨率生成会出现主体重复、构图畸变等画质退化，需要更高分辨率时应先生成 512×512 再做超分。
+
+## 模型列表
+
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [stable-diffusion-v1-5/stable-diffusion-v1-5](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) | FP16 | Diffusers（0.40.0） | BW1000 | 64GB | 1 | 单卡离线推理 | mlx | [**`>_`**](#diffusers-离线推理部署) |
 
 ## Diffusers 离线推理部署
 

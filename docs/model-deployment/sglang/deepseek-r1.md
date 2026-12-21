@@ -6,35 +6,35 @@ DeepSeek-R1 是 DeepSeek 推出的推理强化模型系列，面向复杂推理�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | ---- | -------- | -------- |
-| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | BF16 | 0.5.18 | BW1100 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-2x-sglang-0518) |
-|  | BF16 | 0.5.18 | BW1000 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1000-2x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1100-2x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-qwen-32b-ifb-bw1000-4x-sglang-0512) |
-| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 16 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw1100-16x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 32 | IFB | [**`>_`**](#deepseek-r1-bf16-ifb-bw1000-32x-sglang-0518) |
-| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 8 | IFB | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
-| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 8x | IFB | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0512) |
-| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1000-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw100-8x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai-8x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1100-8x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-bw1000-8x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-ifb-k100_ai-4x-sglang-0512) |
-| [hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1100-2x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1000-4x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw100-4x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-k100_ai-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 2 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1100-2x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 4 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-bw1000-4x-sglang-0512) |
-|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 8 | IFB | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-ifb-k100_ai-8x-sglang-0512) |
-|  | FP8 W8A8 | 0.5.10 | BW1100 | 8x | IFB | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0510) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [deepseek-ai/DeepSeek-R1-Distill-Qwen-32B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B) | BF16 | 0.5.18 | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bf16-sglang-0518-bw1100-144g-2x-tp2-mlx) |
+|  | BF16 | 0.5.18 | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bf16-sglang-0518-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bf16-sglang-0512-bw1100-144g-2x-tp2-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-qwen-32b-bf16-sglang-0512-bw1000-64g-4x-tp4-mlx) |
+| [unsloth/DeepSeek-R1-BF16](https://www.modelscope.cn/models/unsloth/DeepSeek-R1-BF16) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 16 | TP16 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-sglang-0518-bw1100-144g-16x-tp16-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 32 | TP32 | mlx | [**`>_`**](#deepseek-r1-bf16-bf16-sglang-0518-bw1000-64g-32x-tp32-mlx) |
+| [hygon/DeepSeek-R1-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
+| | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8x | TP8 | mlx | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-8x-tp8-mlx) |
+| [deepseek-ai/DeepSeek-R1-Distill-Llama-70B](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-sglang-0518-bw1100-144g-8x-tp8-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-sglang-0518-bw1000-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-sglang-0518-bw100-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-sglang-0518-k100_ai-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-sglang-0512-bw1100-144g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-sglang-0512-bw1000-64g-8x-tp8-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-bf16-sglang-0512-k100_ai-64g-4x-tp4-mlx) |
+| [hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1100-144g-2x-tp2-mlx) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1000-64g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-int8-w8a8-sglang-0518-bw100-64g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-int8-w8a8-sglang-0518-k100_ai-64g-8x-tp8-mlx) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 2 | TP2 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1100-144g-2x-tp2-mlx) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1000-64g-4x-tp4-mlx) |
+|  | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#deepseek-r1-distill-llama-70b-channel-int8-w8a8-int8-w8a8-sglang-0512-k100_ai-64g-8x-tp8-mlx) |
+|  | FP8 W8A8 | 0.5.10 | BW1100 | 144G | 8x | TP8 | mlx | [**\`>_\`**](#deepseek-r1-channel-fp8-w8a8-fp8-w8a8-sglang-0510-bw1100-144g-8x-tp8-mlx) |
 
 ## 启动命令
 
-### DeepSeek-R1-Distill-Qwen-32B IFB BW1100 2x SGLang 0.5.18
+### DeepSeek-R1-Distill-Qwen-32B BF16 SGLang 0.5.18 BW1100 144G 2x TP2 mlx
 
 ```bash
 export SGLANG_USE_TRITON_VLLM_FA=1
@@ -51,7 +51,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B IFB BW1000 2x SGLang 0.5.18
+### DeepSeek-R1-Distill-Qwen-32B BF16 SGLang 0.5.18 BW1000 64G 2x TP2 mlx
 
 ```bash
 export SGLANG_USE_TRITON_VLLM_FA=1
@@ -68,7 +68,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B IFB BW1100 2x SGLang 0.5.12
+### DeepSeek-R1-Distill-Qwen-32B BF16 SGLang 0.5.12 BW1100 144G 2x TP2 mlx
 
 ```bash
 unset NCCL_TOPO_FILE
@@ -115,7 +115,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### DeepSeek-R1-Distill-Qwen-32B IFB BW1000 4x SGLang 0.5.12
+### DeepSeek-R1-Distill-Qwen-32B BF16 SGLang 0.5.12 BW1000 64G 4x TP4 mlx
 
 ```bash
 unset NCCL_TOPO_FILE
@@ -162,7 +162,7 @@ sglang serve \
   --attention-backend fa3
 ```
 
-### DeepSeek-R1-BF16 IFB BW1100 16x SGLang 0.5.18
+### DeepSeek-R1-BF16 BF16 SGLang 0.5.18 BW1100 144G 16x TP16 mlx
 
 #### Node 0
 
@@ -262,7 +262,7 @@ sglang serve \
   --host '<node1_ip>'
 ```
 
-### DeepSeek-R1-BF16 IFB BW1000 32x SGLang 0.5.18
+### DeepSeek-R1-BF16 BF16 SGLang 0.5.18 BW1000 64G 32x TP32 mlx
 
 #### Node 0
 
@@ -461,7 +461,7 @@ sglang serve \
 ```
 
 
-### DeepSeek-R1-Channel-FP8-w8a8 IFB BW1100 8x SGLang 0.5.18
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export USE_HCU_CUSTOM_ALLREDUCE=1
@@ -522,7 +522,7 @@ sglang serve \
   --numa-node 0 0 0 0 1 1 1 1
 ```
 
-### DeepSeek-R1-Channel-FP8-w8a8 IFB BW1100 8x SGLang 0.5.12
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 8x TP8 mlx
 
 ```bash
 export USE_HCU_CUSTOM_ALLREDUCE=1
@@ -584,7 +584,7 @@ sglang serve \
   --attention-backend hcu_mla
 ```
 
-### DeepSeek-R1-Distill-Llama-70B IFB BW1100 8x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B BF16 SGLang 0.5.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -626,7 +626,7 @@ sglang serve \
   --chunked-prefill-size 8192
 ```
 
-### DeepSeek-R1-Distill-Llama-70B IFB BW1000 8x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B BF16 SGLang 0.5.18 BW1000 64G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -667,7 +667,7 @@ sglang serve \
   --chunked-prefill-size 8192
 ```
 
-### DeepSeek-R1-Distill-Llama-70B IFB BW100 8x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B BF16 SGLang 0.5.18 BW100 64G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -708,7 +708,7 @@ sglang serve \
   --chunked-prefill-size 8192
 ```
 
-### DeepSeek-R1-Distill-Llama-70B IFB K100_AI 8x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B BF16 SGLang 0.5.18 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -750,7 +750,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### DeepSeek-R1-Distill-Llama-70B IFB BW1100 8x SGLang 0.5.12
+### DeepSeek-R1-Distill-Llama-70B BF16 SGLang 0.5.12 BW1100 144G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -793,7 +793,7 @@ sglang serve \
   --chunked-prefill-size 8192
 ```
 
-### DeepSeek-R1-Distill-Llama-70B IFB BW1000 8x SGLang 0.5.12
+### DeepSeek-R1-Distill-Llama-70B BF16 SGLang 0.5.12 BW1000 64G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -835,7 +835,7 @@ sglang serve \
   --chunked-prefill-size 8192
 ```
 
-### DeepSeek-R1-Distill-Llama-70B IFB K100_AI 4x SGLang 0.5.12
+### DeepSeek-R1-Distill-Llama-70B BF16 SGLang 0.5.12 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -878,7 +878,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 IFB BW1100 2x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.18 BW1100 144G 2x TP2 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -922,7 +922,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 IFB BW1000 4x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.18 BW1000 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -964,7 +964,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 IFB BW100 4x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.18 BW100 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1006,7 +1006,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 IFB K100_AI 8x SGLang 0.5.18
+### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.18 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1050,7 +1050,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 IFB BW1100 2x SGLang 0.5.12
+### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.12 BW1100 144G 2x TP2 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1095,7 +1095,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 IFB BW1000 4x SGLang 0.5.12
+### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.12 BW1000 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1138,7 +1138,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 IFB K100_AI 8x SGLang 0.5.12
+### DeepSeek-R1-Distill-Llama-70B-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.12 K100_AI 64G 8x TP8 mlx
 
 ```bash
 export SGLANG_ENABLE_SPEC_V2=1
@@ -1183,7 +1183,7 @@ sglang serve \
   --quantization slimquant_marlin
 ```
 
-### DeepSeek-R1-Channel-FP8-w8a8 IFB BW1100 8x SGLang 0.5.10
+### DeepSeek-R1-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.10 BW1100 144G 8x TP8 mlx
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0

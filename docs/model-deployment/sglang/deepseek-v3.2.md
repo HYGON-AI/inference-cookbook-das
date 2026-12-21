@@ -6,24 +6,22 @@ DeepSeek-V3.2 是 DeepSeek V3 系列的 MoE 大模型版本，面向高吞吐对
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | ---- | -------- | -------- |
-| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0518) |
-|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 8 | IFB | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0512) |
-| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100-8x-sglang-0518) |
-|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 16 | IFB | [**`>_`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1000-16x-sglang-0518) |
-| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 8 | IFB | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1100-8x-sglang-0512) |
-|                                                                                                                     | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 16 | IFB | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-ifb-bw1000-16x-sglang-0512) |
-|                                                                                                                     | INT8 W8A8 | [0.5.12](../docker_images.md) | K100_AI | 16 | IFB | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-ifb-k100_ai-16x-sglang-0512) |
-|                                                                                                                   | FP8 W8A8 | 0.5.10 | BW1100 | 8x | IFB | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-ifb-bw1100-8x-sglang-0510) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/DeepSeek-V3.2-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
+|  | FP8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-fp8-w8a8-sglang-0512-bw1100-144g-8x-tp8-mlx) |
+| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
+|  | INT8 W8A8 | [0.5.18](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v32-channel-int8-w8a8-int8-w8a8-sglang-0518-bw1000-64g-16x-tp16-mlx) |
+| [hygon/DeepSeek-V3.2-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3.2-Channel-INT8-w8a8) | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1100-144g-8x-tp8-mlx) |
+|                                                                                                                     | INT8 W8A8 | [0.5.12](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**\`>_\`**](#deepseek-v32-channel-int8-w8a8-int8-w8a8-sglang-0512-bw1000-64g-16x-tp16-mlx) |
+|                                                                                                                   | FP8 W8A8 | 0.5.10 | BW1100 | 144G | 8x | TP8 | mlx | [**\`>_\`**](#deepseek-v32-channel-fp8-w8a8-fp8-w8a8-sglang-0510-bw1100-144g-8x-tp8-mlx) |
 
 ## 启动命令
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100 8x SGLang 0.5.18
+### DeepSeek-V3.2-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -81,7 +79,7 @@ sglang serve \
   --numa-node 3 1 1 0 7 5 5 4
 ```
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100 8x SGLang 0.5.12
+### DeepSeek-V3.2-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -142,11 +140,10 @@ sglang serve \
   --reasoning-parser deepseek-v3
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100 8x SGLang 0.5.18
+### DeepSeek-V3.2-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -202,13 +199,12 @@ sglang serve \
   --nsa-decode-backend flashmla_kv
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000 16x SGLang 0.5.18
+### DeepSeek-V3.2-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.18 BW1000 64G 16x TP16 mlx
 
 #### Node 0
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -277,7 +273,6 @@ sglang serve \
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -340,7 +335,7 @@ sglang serve \
   --host '<node1_ip>'
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1100 8x SGLang 0.5.12
+### DeepSeek-V3.2-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.12 BW1100 144G 8x TP8 mlx
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -401,7 +396,7 @@ sglang serve \
   --reasoning-parser deepseek-v3
 ```
 
-### DeepSeek-V3.2-Channel-INT8-w8a8 IFB BW1000 16x SGLang 0.5.12
+### DeepSeek-V3.2-Channel-INT8-w8a8 INT8 W8A8 SGLang 0.5.12 BW1000 64G 16x TP16 mlx
 
 #### Node 0
 
@@ -532,7 +527,7 @@ sglang serve \
 ```
 
 
-### DeepSeek-V3.2-Channel-FP8-w8a8 IFB BW1100 8x SGLang 0.5.10
+### DeepSeek-V3.2-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.10 BW1100 144G 8x TP8 mlx
 
 ```bash
 export USE_DCU_CUSTOM_ALLREDUCE=1

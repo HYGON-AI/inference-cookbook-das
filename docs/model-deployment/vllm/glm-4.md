@@ -6,21 +6,23 @@ GLM-4-32B-0414 是智谱 AI 推出的 32B 参数稠密大语言模型，支持�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | ---- | -------- | -------- |
-| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | 0.28.1 | BW1100 | 1 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw1100-1x-vllm-0281) |
-|  | BF16 | 0.28.1 | BW1000 | 2 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw1000-2x-vllm-0281) |
-|  | BF16 | 0.28.1 | K100_AI | 2 | IFB | [**`>_`**](#glm-4-32b-0414-ifb-k100_ai-2x-vllm-0281) |
-|  | BF16 | [0.21](../docker_images.md) | BW1100 | 1x | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw1100-1x-vllm-021) |
-|                                                                               | BF16 | [0.21](../docker_images.md) | BW1000 | 2x | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw1000-2x-vllm-021) |
-|                                                                               | BF16 | [0.21](../docker_images.md) | K100_AI | 2x | IFB | [**`>_`**](#glm-4-32b-0414-ifb-k100_ai-2x-vllm-021) |
-|                                                                               | BF16 | [0.18](../docker_images.md)  | BW1100 | 1x | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw1100-1x-vllm-018) |
-|                                                                               | BF16 | 0.18 | BW1000 | 2x | IFB | [**`>_`**](#glm-4-32b-0414-ifb-bw1000-2x-vllm-018) |
-|                                                                               | BF16 | 0.18 | K100_AI | 2x | IFB | [**`>_`**](#glm-4-32b-0414-ifb-k100_ai-2x-vllm-018) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [ZhipuAI/GLM-4-32B-0414](https://www.modelscope.cn/models/ZhipuAI/GLM-4-32B-0414) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1000-64g-2x-tp2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 2 | TP2 | shca(sf_b075) | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw1000-64g-2x-tp2-shcasf_b075) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-bw100-64g-2x-tp2-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | K100_AI | 64G | 2 | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-0281-k100_ai-64g-2x-tp2-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-bw1100-144g-1x-tp1-mlx) |
+|                                                                               | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-bw1000-64g-2x-tp2-mlx) |
+|                                                                               | BF16 | [0.21](../docker_images.md) | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-021-k100_ai-64g-2x-tp2-mlx) |
+|                                                                               | BF16 | [0.18](../docker_images.md)  | BW1100 | 144G | 1x | TP1 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-bw1100-144g-1x-tp1-mlx) |
+|                                                                               | BF16 | 0.18 | BW1000 | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-bw1000-64g-2x-tp2-mlx) |
+|                                                                               | BF16 | 0.18 | K100_AI | 64G | 2x | TP2 | mlx | [**`>_`**](#glm-4-32b-0414-bf16-vllm-018-k100_ai-64g-2x-tp2-mlx) |
 
 ## 启动命令
 
-### GLM-4-32B-0414 IFB BW1100 1x vLLM 0.28.1
+### GLM-4-32B-0414 BF16 vLLM 0.28.1 BW1100 96G 1x TP1 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -34,7 +36,7 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
   --max-num-seqs 64
 ```
 
-### GLM-4-32B-0414 IFB BW1000 2x vLLM 0.28.1
+### GLM-4-32B-0414 BF16 vLLM 0.28.1 BW1000 64G 2x TP2 mlx
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -50,7 +52,39 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
 ```
 
 
-### GLM-4-32B-0414 IFB K100_AI 2x vLLM 0.28.1
+### GLM-4-32B-0414 BF16 vLLM 0.28.1 BW1000 64G 2x TP2 shca(sf_b075)
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve ZhipuAI/GLM-4-32B-0414 \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
+### GLM-4-32B-0414 BF16 vLLM 0.28.1 BW100 64G 2x TP2 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve ZhipuAI/GLM-4-32B-0414 \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
+### GLM-4-32B-0414 BF16 vLLM 0.28.1 K100_AI 64G 2x TP2 mlx
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
@@ -65,7 +99,7 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
   --max-num-seqs 64
 ```
 
-### GLM-4-32B-0414 IFB BW1100 1x vLLM 0.21
+### GLM-4-32B-0414 BF16 vLLM 0.21 BW1100 144G 1x TP1 mlx
 
 ```bash
 vllm serve ZhipuAI/GLM-4-32B-0414 \
@@ -74,7 +108,7 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
   --attention-backend FLASH_ATTN_CUTLASS
 ```
 
-### GLM-4-32B-0414 IFB BW1000 2x vLLM 0.21
+### GLM-4-32B-0414 BF16 vLLM 0.21 BW1000 64G 2x TP2 mlx
 
 ```bash
 vllm serve ZhipuAI/GLM-4-32B-0414 \
@@ -83,7 +117,7 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
   --attention-backend FLASH_ATTN_CUTLASS
 ```
 
-### GLM-4-32B-0414 IFB K100_AI 2x vLLM 0.21
+### GLM-4-32B-0414 BF16 vLLM 0.21 K100_AI 64G 2x TP2 mlx
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
@@ -98,7 +132,7 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
   --attention-backend TRITON_ATTN
 ```
 
-### GLM-4-32B-0414 IFB BW1100 1x vLLM 0.18
+### GLM-4-32B-0414 BF16 vLLM 0.18 BW1100 144G 1x TP1 mlx
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -109,7 +143,7 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
   --trust-remote-code
 ```
 
-### GLM-4-32B-0414 IFB BW1000 2x vLLM 0.18
+### GLM-4-32B-0414 BF16 vLLM 0.18 BW1000 64G 2x TP2 mlx
 
 ```bash
 export VLLM_HCU_USE_FLASH_ATTN=1
@@ -120,7 +154,7 @@ vllm serve ZhipuAI/GLM-4-32B-0414 \
   --trust-remote-code
 ```
 
-### GLM-4-32B-0414 IFB K100_AI 2x vLLM 0.18
+### GLM-4-32B-0414 BF16 vLLM 0.18 K100_AI 64G 2x TP2 mlx
 
 ```bash
 vllm serve ZhipuAI/GLM-4-32B-0414 \

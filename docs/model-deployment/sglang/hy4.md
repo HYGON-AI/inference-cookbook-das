@@ -2,20 +2,21 @@
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| --- | --- | --- | --- | --- | --- | --- |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 48 | PD | [**`>_`**](#hy4-preview-channel-int4-w4a8-pd分离-bw1000-48-x-sglang-0518-ppp2cp8ep8ddcp4dp8ep16) |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.5.18](../docker_images.md) | BW1000 | 48 | PD (HiCache) | [**`>_`**](#hy4-preview-channel-int4-w4a8-pd分离-bw1000-48-x-sglang-0518-ppp2cp8ep8ddcp4dp8ep16hicache) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | 0.5.18 | BW1000 | 64G | 48 | PP2CP8EP8+DCP4DP8EP16 |  | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-sglang-0518-bw1000-64g-48x-pp2cp8ep8dcp4dp8ep16) |
 
 ## 启动命令
 
-### Hy4-preview-Channel-INT4-w4a8 PD分离 BW1000 48 x SGLang 0.5.18 (P:PP2CP8EP8，D:DCP4DP8EP16)
+### Hy4-preview-Channel-INT4-w4a8 INT4 W4A8 SGLang 0.5.18 BW1000 64G 48x PP2CP8EP8+DCP4DP8EP16
+
+#### 基础配置
 
 > 占位符说明：`<node0_ip>` / `<node1_ip>` … 请替换为该集群对应节点的实际内网 IP；`--dist-init-addr` 中的地址指向 0 号节点。Router 中的 `<P_node_ip>` / `<D_node_ip>` 分别替换为 P1、D1 节点 IP。
 
-#### P节点
+##### P节点
 
-##### P1
+###### P1
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
@@ -186,7 +187,7 @@ sglang serve \
   2>&1 | tee "logs/hy4-w4a8-p1-$time.log"
 ```
 
-##### P2
+###### P2
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
@@ -355,9 +356,9 @@ sglang serve \
   2>&1 | tee "logs/hy4-w4a8-p2-$time.log"
 ```
 
-#### D节点
+##### D节点
 
-##### D1
+###### D1
 
 ```bash
 #!/bin/bash
@@ -597,7 +598,7 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-##### D2
+###### D2
 
 ```bash
 #!/bin/bash
@@ -833,7 +834,7 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-##### D3
+###### D3
 
 ```bash
 #!/bin/bash
@@ -1070,7 +1071,7 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-##### D4
+###### D4
 
 ```bash
 #!/bin/bash
@@ -1308,19 +1309,19 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-#### Router
+##### Router
 
 ```bash
 python -m sglang_router.launch_router     --pd-disaggregation     --policy round_robin     --host 0.0.0.0     --port 8000     --prefill http://<P_node_ip>:30000     --decode http://<D_node_ip>:30001
 ```
 
-### Hy4-preview-Channel-INT4-w4a8 PD分离 BW1000 48 x SGLang 0.5.18 (P:PP2CP8EP8，D:DCP4DP8EP16，HiCache)
+#### 分层缓存配置
 
 > 占位符说明：`<node0_ip>` / `<node1_ip>` … 请替换为该集群对应节点的实际内网 IP；`--dist-init-addr` 中的地址指向 0 号节点。Router 中的 `<P_node_ip>` / `<D_node_ip>` 分别替换为 P1、D1 节点 IP。
 
-#### P节点
+##### P节点
 
-##### P1
+###### P1
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
@@ -1495,7 +1496,7 @@ sglang serve \
   2>&1 | tee "logs/hy4-w4a8-p1-$time.log"
 ```
 
-##### P2
+###### P2
 
 ```bash
 export NCCL_PXN_DISABLE=0   #开启PXN
@@ -1668,9 +1669,9 @@ sglang serve \
   2>&1 | tee "logs/hy4-w4a8-p2-$time.log"
 ```
 
-#### D节点
+##### D节点
 
-##### D1
+###### D1
 
 ```bash
 #!/bin/bash
@@ -1913,7 +1914,7 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-##### D2
+###### D2
 
 ```bash
 #!/bin/bash
@@ -2152,7 +2153,7 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-##### D3
+###### D3
 
 ```bash
 #!/bin/bash
@@ -2392,7 +2393,7 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-##### D4
+###### D4
 
 ```bash
 #!/bin/bash
@@ -2633,7 +2634,7 @@ sglang serve \
   2>&1 | tee -a "${LOG_FILE}"
 ```
 
-#### Router
+##### Router
 
 ```bash
 python -m sglang_router.launch_router     --pd-disaggregation     --policy round_robin     --host 0.0.0.0     --port 8000     --prefill http://<P_node_ip>:30000     --decode http://<D_node_ip>:30001

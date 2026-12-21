@@ -6,13 +6,13 @@ GLM-4.7 是智谱 AI 推出的大语言模型。GLM-4.7-FP8 是该模型的 FP8 
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | ---- | -------- | -------- |
-| [ZhipuAI/GLM-4.7-FP8](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-FP8) | FP8 | [0.5.18](../docker_images.md) | BW1100 | 8 | IFB | [**`>_`**](#glm-47-fp8-ifb-bw1100-8x-sglang-0518) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [ZhipuAI/GLM-4.7-FP8](https://www.modelscope.cn/models/ZhipuAI/GLM-4.7-FP8) | FP8 | [0.5.18](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#glm-47-fp8-fp8-sglang-0518-bw1100-144g-8x-tp8-mlx) |
 
 ## 启动命令
 
-### GLM-4.7-FP8 IFB BW1100 8x SGLang 0.5.18
+### GLM-4.7-FP8 FP8 SGLang 0.5.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export ROCBLAS_USE_HIPBLASLT=1

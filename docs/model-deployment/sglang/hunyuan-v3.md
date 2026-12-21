@@ -6,13 +6,13 @@ Hunyuan V3（Hy3）是腾讯混元团队开发的混合专家（MoE）大语言�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | ---- | -------- | -------- |
-| [hygon/Hy3-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/Hy3-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.12 | BW1100 | 8 | IFB | [**`>_`**](#hy3-fp8-ifb-bw1100-8x-sglang-0510) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/Hy3-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/Hy3-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.12 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#hy3-fp8-fp8-w8a8-sglang-0512-bw1100-144g-8x-dp8ep8-mlx) |
 
 ## 启动命令
 
-### Hy3-FP8 IFB BW1100 8x SGLang 0.5.12
+### Hy3-FP8 FP8 W8A8 SGLang 0.5.12 BW1100 144G 8x DP8EP8 mlx
 
 ```bash
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
