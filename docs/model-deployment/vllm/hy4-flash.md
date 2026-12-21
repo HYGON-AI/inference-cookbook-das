@@ -68,19 +68,20 @@ vllm serve /data/models/Hy4-flash-Channel-INT4-w4a8 \
 
 | 组件 | 固定版本 |
 | --- | --- |
-| P 插件 | [7af89bac](https://github.com/HYGON-AI/vllm-plugin-das/commit/7af89bacb4f5c64bb3ced9991ba8702a16c804aa) |
-| D 插件 | [5a7cafef](https://github.com/HYGON-AI/vllm-plugin-das/commit/5a7cafef9d7d8bae229d23d429e3a2dd0464e144) |
+| P/D 统一插件 | [4c69831e](https://github.com/HYGON-AI/vllm-plugin-das/commit/4c69831e34aa66e38dcc11991311c9e14456fbc8)，两侧使用相同提交 |
 | MegaMoE / DeepGEMM | `2.1.0+dtk2610.torch2130.2612111218.g1b0abc` |
 | DeepEP | `1.1.1+dtk2610.torch2130.2612081001.ga6e619`，deep_ep_shca cp312 wheel |
 | AITER | `0.1.9+dtk2610.torch2130.2612071641.g1de16f` |
-| P Core | P 提交内的 `experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch`，在专用容器中核对并应用，保留匹配的 Core 二进制 |
-| Proxy | vLLM [5f1df80d](https://github.com/vllm-project/vllm/blob/5f1df80d3663a236c4b30d0948dca6f83619f227/examples/disaggregated/mooncake_connector/mooncake_connector_proxy.py) 的 Mooncake 代理 |
+| P Core | 同一插件提交内的 `experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch`，在 P 专用容器中核对并应用，保留匹配的 Core 二进制 |
+| Proxy | 同一插件提交内 `experiments/hy4_pd_proxy/serve_pd_fresh_20261218.py` 及其固定代理源码；基于 vLLM `5f1df80d`，含配对流清理和 P 短连接策略 |
 
-P/D 分别检出相应的插件提交，并在各自容器中安装 `adapter_extension`。普通 vLLM 0.33.0 安装不包含这套项目适配。原验证镜像版本为 `0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261208-2254`，请使用对应镜像及与上表匹配的算子包。以下命令采用 `/opt/hy4-flash-p` 和 `/opt/hy4-flash-d` 两个源码目录。
+P/D 均检出上述同一提交，并在各自容器中安装 `adapter_extension`，通过不同启动参数选择角色。普通 vLLM 0.33.0 安装不包含这套项目适配。原验证镜像版本为 `0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261208-2254`，请使用对应镜像及与上表匹配的算子包。以下命令采用 `/opt/hy4-flash-p` 和 `/opt/hy4-flash-d` 两个安装目录，两者代码版本相同。
+
+统一适配器源码在 `fc84eabb` 上完成两台八卡 P、一台四卡 D 的整模型联测，346 个适配器文件逐一核对，原生 PD 共 44 条请求通过，HumanEval32 为 32/32，请求与评分错误均为零。交付提交 `4c69831e` 仅补充说明和此次联测使用的代理文件，`adapter_extension` Git tree 与 `fc84eabb` 相同。两档完整负载、C=1/2/4/8/16/32 的性能复核仍在进行；下方历史性能表不代表此次统一版本已完成性能验收。
 
 ```bash
 git clone --branch proj_033_hy4_flash_w4a8 https://github.com/HYGON-AI/vllm-plugin-das.git /opt/hy4-flash-p
-git -C /opt/hy4-flash-p checkout --detach 7af89bacb4f5c64bb3ced9991ba8702a16c804aa
+git -C /opt/hy4-flash-p checkout --detach 4c69831e34aa66e38dcc11991311c9e14456fbc8
 python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-p/adapter_extension
 ```
 
@@ -120,11 +121,11 @@ print('PCP Core files verified')
 PYCORE
 ```
 
-D 容器单独检出并安装 D 版本，保留匹配镜像中的 Core，不应用 P 的 PCP 补丁。
+D 容器检出并安装同一版本，保留匹配镜像中的 Core，不应用 P 的 PCP 补丁。这是角色所需的 Core 配置差异，无需切换插件分支。
 
 ```bash
 git clone --branch proj_033_hy4_flash_w4a8 https://github.com/HYGON-AI/vllm-plugin-das.git /opt/hy4-flash-d
-git -C /opt/hy4-flash-d checkout --detach 5a7cafef9d7d8bae229d23d429e3a2dd0464e144
+git -C /opt/hy4-flash-d checkout --detach 4c69831e34aa66e38dcc11991311c9e14456fbc8
 python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-d/adapter_extension
 ```
 
@@ -312,12 +313,10 @@ numactl --interleave=all vllm serve /model \
 
 #### Proxy
 
-在 D 容器另一个终端，从上表固定的 vLLM 提交下载代理并运行。
+在 D 容器另一个终端，运行同一插件提交内的已测代理。该入口核对代理源码的 SHA256，并提供健康检查和模型发现接口；P 请求使用短连接，失败请求不自动重试。
 
 ```bash
-mkdir -p /opt/vllm/examples/disaggregated/mooncake_connector
-curl -fL https://raw.githubusercontent.com/vllm-project/vllm/5f1df80d3663a236c4b30d0948dca6f83619f227/examples/disaggregated/mooncake_connector/mooncake_connector_proxy.py -o /opt/vllm/examples/disaggregated/mooncake_connector/mooncake_connector_proxy.py
-python3 /opt/vllm/examples/disaggregated/mooncake_connector/mooncake_connector_proxy.py \
+python3 /opt/hy4-flash-d/experiments/hy4_pd_proxy/serve_pd_fresh_20261218.py \
   --host 0.0.0.0 \
   --port 8001 \
   --prefill http://10.0.0.10:8000 18621 \
