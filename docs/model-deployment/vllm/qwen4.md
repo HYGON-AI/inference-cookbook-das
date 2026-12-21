@@ -43,6 +43,8 @@ vllm serve Qwen/Qwen4-35B-A3B \
 
 以下步骤适用于 Qwen4-35B-A3B-W8A8 的单卡 IFB、双卡 IFB 和 1P1D 部署。
 
+BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
+
 按节点类型在宿主机上拉取 vLLM 0.33.0 镜像：
 
 | 节点 | Docker 镜像拉取命令 |
@@ -91,33 +93,29 @@ vllm serve Qwen4-35B-A3B-W8A8 \
 ```bash
 export VLLM_SERVER_DEV_MODE=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
-export VLLM_HCU_GDN_CK_PREFILL=0
 export VLLM_HCU_MAMBA_PREFILL_CHECKPOINT=1
 export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
 export VLLM_HCU_QWEN4_HC_TP1=boltops
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
 export VLLM_HCU_DPEP_ACT_QUANT=1
 
-vllm serve Qwen4-35B-A3B-W8A8 \
-  --trust-remote-code \
+vllm serve /model/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
   --moe-backend aiter \
-  --gdn-prefill-backend hcu-ck \
-  --kv-cache-dtype fp8_e5m2 \
+  --gdn-prefill-backend hcu-aiter \
+  --host 127.0.0.1 \
+  --port 18040 \
+  --served-model-name qwen4 \
+  --default-chat-template-kwargs '{"enable_thinking":false}' \
+  --trust-remote-code \
   --engram-config.cpu_offload=true \
-  --default-chat-template-kwargs '{"enable_thinking":true}' \
+  --kv-cache-dtype fp8_e5m2 \
   --max-model-len 262144 \
   --max-num-seqs 64 \
   --max-num-batched-tokens 8192 \
-  --gpu-memory-utilization 0.95 \
   --enable-prefix-caching \
   --prefix-match-unit 64 \
-  --prefix-cache-retention-interval 2176 \
   --enable-mamba-shared-prefix-checkpoint \
-  --speculative-config '{
-    "method": "dflash",
-    "model": "/data/models/Qwen4_35B_A3B_dmtp",
-    "num_speculative_tokens": 3
-  }' \
+  --speculative-config '{"method":"dflash","model":"/data/models/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
   --compilation-config '{
     "mode": 3,
     "cudagraph_mode": "FULL_AND_PIECEWISE",
@@ -129,7 +127,9 @@ vllm serve Qwen4-35B-A3B-W8A8 \
       320,384,512,640,768,896,1024,1280,1536,1792,2048
     ],
     "max_cudagraph_capture_size": 2048
-  }'
+  }' \
+  --gpu-memory-utilization 0.95 \
+  --prefix-cache-retention-interval 2176
 ```
 
 ### Qwen4-35B-A3B-W8A8 IFB BW1000 2x vLLM 0.33
@@ -169,7 +169,6 @@ vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
 
 启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
 
-> - DMTP 投机解码权重下载：[piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)
 > - 同机 1P1D（P 占 2 卡，D 占 2 卡）默认使用 Mooncake HIP IPC 传递 KV（`MC_USE_HIP_IPC=1`、`mooncake_protocol=hip`）；跨机部署时去掉 `MC_USE_HIP_IPC=1` 并将 `mooncake_protocol` 改为 `rdma`。
 
 #### P node
