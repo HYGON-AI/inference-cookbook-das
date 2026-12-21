@@ -8,13 +8,15 @@ DeepSeek-V4 是 DeepSeek 系列大语言模型，本文档提供其在 vLLM 上�
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-144g-8x-dp8ep8-mlx) |
+| [hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-fp8-w8a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+|  | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-144g-8x-dp8ep8-mlx) |
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-dp8ep8-mlx) |
 | [hygon/DeepSeek-V4-Flash-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-Channel-INT8-w8a8) | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-8x-tp8ep8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-channel-int8-w8a8-int8-w8a8-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
-| [hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-144g-8x-dp8ep8-mlx) |
+| [hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8) | FP8 W8A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-fp8-w8a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+|  | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-144g-8x-dp8ep8-mlx) |
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-8x-dp8ep8-mlx) |
 | [hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Flash-0731-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-144g-8x-dp8ep8-mlx) |
 |  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-8x-dp8ep8-mlx) |
@@ -25,12 +27,14 @@ DeepSeek-V4 是 DeepSeek 系列大语言模型，本文档提供其在 vLLM 上�
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8ep8-mlx) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 8 | TP8EP8 | shca(sf_b075) | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-int4-w4a8-vllm-0281-bw1000-64g-8x-tp8ep8-shcasf_b075) |
 |  | INT4 W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 8 | TP8EP8 | mlx | [**`>_`**](#deepseek-v4-flash-0731-w4a8-int4-channel-attn-w8a8-int8-channel-int4-w4a8-vllm-0281-bw100-64g-8x-tp8ep8-mlx) |
-| [hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8) | FP8 | 0.28.1 | BW1100 | 144G | 16 | TP4DP4EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-vllm-0281-bw1100-144g-16x-tp4dp4ep16-mlx) |
+| [hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8) | FP8 | 0.33.0 | BW1100 | 96G | 32 | TP4DP8EP32 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-vllm-0330-bw1100-96g-32x-tp4dp8ep32-mlx) |
+|  | FP8 | 0.28.1 | BW1100 | 144G | 16 | TP4DP4EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-vllm-0281-bw1100-144g-16x-tp4dp4ep16-mlx) |
 |  | FP8 | 0.28.1 | BW1100 | 96G | 32 | TP4DP8EP32 | mlx | [**`>_`**](#deepseek-v4-pro-channel-fp8-w8a8-fp8-vllm-0281-bw1100-96g-32x-tp4dp8ep32-mlx) |
 | [hygon/DeepSeek-V4-Pro-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 16 | TP4DP4EP16 | mlx | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-144g-16x-tp4dp4ep16-mlx) |
 |  | INT8 W8A8 | 0.28.1 | BW1100 | 96G | 32 | TP4DP8EP32 | mlx | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-32x-tp4dp8ep32-mlx) |
 |  | INT8 W8A8 | 0.28.1 | BW1000 | 64G | 32 | TP32EP32 | mlx | [**`>_`**](#deepseek-v4-pro-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-32x-tp32ep32-mlx) |
-| [hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8) | FP8 | 0.28.1 | BW1100 | 144G | 16 | TP4DP4EP16 | mlx | [**`>_`**](#deepseek-v4-pro-0813-channel-fp8-w8a8-fp8-vllm-0281-bw1100-144g-16x-tp4dp4ep16-mlx) |
+| [hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8) | FP8 | 0.33.0 | BW1100 | 96G | 32 | TP4DP8EP32 | mlx | [**`>_`**](#deepseek-v4-pro-0813-channel-fp8-w8a8-fp8-vllm-0330-bw1100-96g-32x-tp4dp8ep32-mlx) |
+|  | FP8 | 0.28.1 | BW1100 | 144G | 16 | TP4DP4EP16 | mlx | [**`>_`**](#deepseek-v4-pro-0813-channel-fp8-w8a8-fp8-vllm-0281-bw1100-144g-16x-tp4dp4ep16-mlx) |
 |  | FP8 | 0.28.1 | BW1100 | 96G | 32 | TP4DP8EP32 | mlx | [**`>_`**](#deepseek-v4-pro-0813-channel-fp8-w8a8-fp8-vllm-0281-bw1100-96g-32x-tp4dp8ep32-mlx) |
 | [hygon/DeepSeek-V4-Pro-0813-INT8-Channel](https://www.modelscope.cn/models/hygon/DeepSeek-V4-Pro-0813-INT8-Channel) | INT8 | 0.28.1 | BW1100 | 144G | 16 | TP4DP4EP16 | mlx | [**`>_`**](#deepseek-v4-pro-0813-int8-channel-int8-vllm-0281-bw1100-144g-16x-tp4dp4ep16-mlx) |
 |  | INT8 | 0.28.1 | BW1100 | 96G | 32 | TP4DP8EP32 | mlx | [**`>_`**](#deepseek-v4-pro-0813-int8-channel-int8-vllm-0281-bw1100-96g-32x-tp4dp8ep32-mlx) |
@@ -71,6 +75,33 @@ vllm serve hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8 \
   --reasoning-config '{"reasoning_parser":"deepseek_v4","reasoning_start_str":"","reasoning_end_str":""}' \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
+```
+
+### DeepSeek-V4-Flash-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx
+
+```bash
+vllm serve hygon/DeepSeek-V4-Flash-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --gpu-memory-utilization 0.85 \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --data-parallel-size 8 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --tokenizer-mode deepseek_v4 \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8_e4m3 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v4 \
+  --reasoning-parser deepseek_v4 \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --reasoning-config '{"reasoning_parser":"deepseek_v4","reasoning_start_str":"","reasoning_end_str":""}' \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --max-model-len -1
 ```
 
 ### DeepSeek-V4-Flash-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 8x DP8EP8 mlx
@@ -248,6 +279,35 @@ vllm serve hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8 \
   --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
+```
+
+### DeepSeek-V4-Flash-0731-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx
+
+```bash
+export VLLM_ENGINE_READY_TIMEOUT_S=7200
+
+vllm serve hygon/DeepSeek-V4-Flash-0731-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --gpu-memory-utilization 0.85 \
+  --data-parallel-size 8 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --tokenizer-mode deepseek_v4 \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8_e4m3 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"probabilistic"}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v4 \
+  --reasoning-parser deepseek_v4 \
+  --reasoning-config '{"reasoning_parser":"deepseek_v4","reasoning_start_str":"","reasoning_end_str":""}' \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --max-model-len -1
 ```
 
 ### DeepSeek-V4-Flash-0731-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 8x DP8EP8 mlx
@@ -745,6 +805,146 @@ vllm serve /llm-models/DeepSeek-V4-Pro-Channel-FP8-w8a8 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 16 \
   --gpu-memory-utilization 0.9
+```
+
+### DeepSeek-V4-Pro-Channel-FP8-w8a8 FP8 vLLM 0.33.0 BW1100 96G 32x TP4DP8EP32 mlx
+
+在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
+
+#### rank 0
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --api-server-count 1 \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
+```
+
+#### rank 1
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
+```
+
+#### rank 2
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 2 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
+```
+
+#### rank 3
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 3 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
 ```
 
 ### DeepSeek-V4-Pro-Channel-FP8-w8a8 FP8 vLLM 0.28.1 BW1100 96G 32x TP4DP8EP32 mlx
@@ -1252,6 +1452,146 @@ vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8 \
   --max-num-batched-tokens 1024 \
   --max-num-seqs 16 \
   --gpu-memory-utilization 0.9
+```
+
+### DeepSeek-V4-Pro-0813-Channel-FP8-w8a8 FP8 vLLM 0.33.0 BW1100 96G 32x TP4DP8EP32 mlx
+
+在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
+
+#### rank 0
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --api-server-count 1 \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
+```
+
+#### rank 1
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
+```
+
+#### rank 2
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 2 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
+```
+
+#### rank 3
+
+```bash
+export ROCSHMEM_GDA_RAIL_ONLY=1
+export DEEPEP_ENABLE_LL_LAYERED_OPT=1
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/DeepSeek-V4-Pro-0813-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --model-loader-extra-config '{"enable_multithread_load":true,"num_threads":2}' \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 8 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size-local 2 \
+  --enable-expert-parallel \
+  --nnodes 4 \
+  --node-rank 3 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --all2all-backend deepep_auto \
+  --moe-backend deep_gemm \
+  --kv-cache-dtype fp8 \
+  --block-size 256 \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --default-chat-template-kwargs '{"reasoning_effort":"low"}' \
+  --max-model-len 167936 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --gpu-memory-utilization 0.8
 ```
 
 ### DeepSeek-V4-Pro-0813-Channel-FP8-w8a8 FP8 vLLM 0.28.1 BW1100 96G 32x TP4DP8EP32 mlx

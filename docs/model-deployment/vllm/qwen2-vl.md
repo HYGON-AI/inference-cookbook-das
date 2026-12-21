@@ -8,7 +8,11 @@ Qwen2-VL 是阿里通义千问视觉语言模型系列，支持图像、视频�
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| [Qwen/Qwen2-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-VL-2B-Instruct) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
+| [Qwen/Qwen2-VL-2B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen2-VL-2B-Instruct) | BF16 | 0.33.0 | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0330-bw1100-96g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.33.0 | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0330-bw1000-64g-1x-tp1-shcasf_b075) |
+|  | BF16 | 0.33.0 | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0330-k100_ai-64g-1x-tp1-mlx) |
+|  | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw1100-96g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW1000 | 64G | 1 | TP1 | shca(sf_b075) | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw1000-64g-1x-tp1-shcasf_b075) |
 |  | BF16 | [0.28.1](../docker_images.md) | BW100 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-instruct-bf16-vllm-0281-bw100-64g-1x-tp1-mlx) |
@@ -25,6 +29,23 @@ Qwen2-VL 是阿里通义千问视觉语言模型系列，支持图像、视频�
 |  | BF16 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen2-vl-2b-bf16-vllm-018-hotfix-k100_ai-64g-1x-tp1-mlx) |
 
 ## 启动命令
+
+### Qwen2-VL-2B-Instruct BF16 vLLM 0.33.0 BW1100 96G 1x TP1 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-VL-2B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --chat-template-content-format openai \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
 
 ### Qwen2-VL-2B-Instruct BF16 vLLM 0.28.1 BW1100 96G 1x TP1 mlx
 
@@ -43,7 +64,43 @@ vllm serve Qwen/Qwen2-VL-2B-Instruct \
   --max-num-seqs 64
 ```
 
+### Qwen2-VL-2B-Instruct BF16 vLLM 0.33.0 BW1000 64G 1x TP1 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-VL-2B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --chat-template-content-format openai \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
 ### Qwen2-VL-2B-Instruct BF16 vLLM 0.28.1 BW1000 64G 1x TP1 mlx
+
+```bash
+export VLLM_KV_CACHE_LAYOUT=HND
+
+vllm serve Qwen/Qwen2-VL-2B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --dtype bfloat16 \
+  --safetensors-load-strategy prefetch \
+  --attention-backend FLASH_ATTN \
+  --enable-prefix-caching \
+  --chat-template-content-format openai \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+
+### Qwen2-VL-2B-Instruct BF16 vLLM 0.33.0 BW1000 64G 1x TP1 shca(sf_b075)
 
 ```bash
 export VLLM_KV_CACHE_LAYOUT=HND
@@ -96,6 +153,21 @@ vllm serve Qwen/Qwen2-VL-2B-Instruct \
   --max-num-seqs 64
 ```
 
+
+### Qwen2-VL-2B-Instruct BF16 vLLM 0.33.0 K100_AI 64G 1x TP1 mlx
+
+```bash
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve Qwen/Qwen2-VL-2B-Instruct \
+  --trust-remote-code \
+  --tensor-parallel-size 1 \
+  --attention-backend TRITON_ATTN \
+  --enable-prefix-caching \
+  --chat-template-content-format openai \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
 
 ### Qwen2-VL-2B-Instruct BF16 vLLM 0.28.1 K100_AI 64G 1x TP1 mlx
 
