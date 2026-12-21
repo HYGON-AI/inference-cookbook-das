@@ -11,12 +11,21 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
-| [hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8) | FP8 W8A8 | custom | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-custom-bw1100-144g-8x-cp8ep8-mlx) |
-|  | FP8 W8A8 | custom | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-custom-bw1100-144g-8x-dp8ep8-mlx) |
+| [hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8) | FP8 W8A8 | [custom](../custom_docker_images.md) | BW1100 | 144G | 8 | CP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-custom-bw1100-144g-8x-cp8ep8-mlx) |
+|  | FP8 W8A8 | [custom](../custom_docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-custom-bw1100-144g-8x-dp8ep8-mlx) |
 
 ## 环境准备
 
-- 使用支持 DeepSeek-V4.1-Flash 的 HCU SGLang 定制镜像（`custom`，Ubuntu 22.04、DTK 26.10、Python 3.12）。
+两套配置共用 DeepSeek-V4.1-Flash-1214 的 HCU SGLang 定制镜像（Ubuntu 22.04、DTK 26.10、Python 3.12）。
+
+该仓库使用 HTTP。请仅在可信网络中拉取镜像，并确认宿主机 Docker 的 [`insecure-registries`](https://docs.docker.com/reference/cli/dockerd/#insecure-registries) 已包含 `42.228.13.241:5000`。
+
+```bash
+docker pull 42.228.13.241:5000/hcu/base_env/sglang:0.5.22-ubuntu22.04-dtk2610-py3.12-20261215-2203
+```
+
+拉取结果中的 `Digest` 应为 `sha256:24be83937f44083ed4faadf2eef4e51d1fc455a0185df128b8a944d1838513e9`。
+
 - 创建容器时添加 `--cap-add SYS_NICE`，允许 Engram 查询 NUMA 内存策略。两张 Engram 表共占用约 189 GiB 主机内存，权重加载和服务进程还需额外内存。
 - 1214 版对 `wo_a`、`mtp.2.markov_head.head` 和 `head` 使用 FP8 量化，`mtp.2.markov_head.embed` 保留 BF16。
 - 按本机[网卡配置](../../troubleshooting/common-issues.md#ib网卡)修改 `NCCL_SOCKET_IFNAME`、`GLOO_SOCKET_IFNAME` 和 `NCCL_IB_HCA`。
