@@ -10,6 +10,7 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
 | Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](#w8a8-部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1100-1x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-1x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-2x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#qwen4-35b-a3b-w8a8-1p1d-bw1000-4x-vllm-033) |
 
@@ -81,6 +82,54 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
   --speculative-config.method mtp \
   --speculative-config.num_speculative_tokens 3
+```
+
+### Qwen4-35B-A3B-W8A8 IFB BW1000 1x vLLM 0.33
+
+启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
+
+```bash
+export VLLM_SERVER_DEV_MODE=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
+export VLLM_HCU_GDN_CK_PREFILL=0
+export VLLM_HCU_MAMBA_PREFILL_CHECKPOINT=1
+export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
+export VLLM_HCU_QWEN4_HC_TP1=boltops
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_DPEP_ACT_QUANT=1
+
+vllm serve Qwen4-35B-A3B-W8A8 \
+  --trust-remote-code \
+  --moe-backend aiter \
+  --gdn-prefill-backend hcu-ck \
+  --kv-cache-dtype fp8_e5m2 \
+  --engram-config.cpu_offload=true \
+  --default-chat-template-kwargs '{"enable_thinking":true}' \
+  --max-model-len 262144 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.95 \
+  --enable-prefix-caching \
+  --prefix-match-unit 64 \
+  --prefix-cache-retention-interval 2176 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --speculative-config '{
+    "method": "dflash",
+    "model": "/data/models/Qwen4_35B_A3B_dmtp",
+    "num_speculative_tokens": 3
+  }' \
+  --compilation-config '{
+    "mode": 3,
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,
+      68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,
+      132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,
+      196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,
+      320,384,512,640,768,896,1024,1280,1536,1792,2048
+    ],
+    "max_cudagraph_capture_size": 2048
+  }'
 ```
 
 ### Qwen4-35B-A3B-W8A8 IFB BW1000 2x vLLM 0.33
