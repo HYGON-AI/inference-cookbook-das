@@ -687,7 +687,6 @@ sglang serve \
 ### Qwen3-4B-Thinking-2507 BF16 SGLang 0.5.18 BW1100 144G 1x TP1 mlx
 
 ~~~bash
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -729,7 +728,6 @@ sglang serve \
 ### Qwen3-4B-Thinking-2507 BF16 SGLang 0.5.18 BW1000 64G 1x TP1 mlx
 
 ~~~bash
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -771,7 +769,6 @@ sglang serve \
 ### Qwen3-4B-Thinking-2507 BF16 SGLang 0.5.18 K100_AI 64G 1x TP1 mlx
 
 ~~~bash
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -825,7 +822,6 @@ sglang serve \
 ### Qwen3-8B BF16 SGLang 0.5.18 BW1100 144G 1x TP1 mlx
 
 ```bash
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
@@ -890,7 +886,6 @@ sglang serve \
 ### Qwen3-8B BF16 SGLang 0.5.18 BW100 64G 1x TP1 mlx
 
 ```bash
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
 export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1200
 export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000

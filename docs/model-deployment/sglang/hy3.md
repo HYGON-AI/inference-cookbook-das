@@ -1297,7 +1297,6 @@ python -m sglang_router.launch_router "${ROUTER_ARGS[@]}" \
 ### Hy3-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.18 BW1100 144G 8x TP8 mlx
 
 ```bash
-export USE_DCU_CUSTOM_ALLREDUCE=1
 export ALLREDUCE_STREAM_WITH_COMPUTE=1
 export HIP_KERNEL_EVENT_SYSTENFENCE=1
 export SGL_CHUNKED_PREFIX_CACHE_THRESHOLD=0
