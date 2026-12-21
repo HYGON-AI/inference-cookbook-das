@@ -12,6 +12,7 @@ Hy4-preview 是 Hy 系列模型，本文档提供其在 vLLM 上的部署示例�
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-16x-tp16-mlx) |
 |  | FP8 W8A8 | 0.25.1 | BW1100 | 144G | 8 | TP8/PP8 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0251-bw1100-144g-8x-tp8pp8-mlx) |
 | [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+| Hy4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1301_LC | 144G | 32（P 16 + D 16） | PCP16/EP16 + DP16/EP16 | mlx | [**`>_`**](#hy4-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1301_lc-144g-32x-pd-分离-mlx) |
 
 
 ### 0.28.1 平台支持说明
@@ -161,6 +162,163 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --max-num-seqs 64
 ```
 
+### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1301_LC 144G 32x PD 分离 mlx
+
+P node 和 D node 各使用 16 张卡。两端需安装支持 Hy4 PCP Mooncake 和 DFly 的 HCU Adapter、vLLM 0.33.0 插件及 Mooncake RDMA 组件，并使用同一份带 DFly 草稿层的 Hy4 VL INT4 W4A8 权重。公开文本版 `hygon/Hy4-preview-Channel-INT4-w4a8` 的 PD 启动命令见 [PR #688](https://github.com/HYGON-AI/inference-cookbook-das/pull/688)。
+
+P 示例采用独立 P 最优轮的 49,152 batch tokens、3,072 MegaMoE 行和 192 MiB Indexer 设置。此前 PD 测试使用 40,960 batch tokens 和 128 MiB Indexer，实测 2.6420 RPS，平均 TTFT 5,267.87 ms，平均 TPOT 34.47 ms。下述组合配置尚未进行 PD 复测。
+
+#### 公共配置
+
+在对应容器的仓库根目录执行。P、D 和压测容器的该目录中需有名为 `Hy4-Channel-INT4-w4a8` 的权重目录或符号链接。将 `P_NODE_IP`、`D_NODE_IP` 和 `RDMA_IFACE` 改为实际的 RoCE 地址和网口。P 使用 `29320`，D 使用 `29330`，代理在 P node 使用 `29340`。
+
+```bash
+export P_NODE_IP="<P node RoCE IP>"
+export D_NODE_IP="<D node RoCE IP>"
+export RDMA_IFACE=roce01
+
+export HCU_ADAPTER_HOST=vllm
+export VLLM_PLUGINS=hcu_adapter
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+export NCCL_SOCKET_IFNAME="$RDMA_IFACE"
+export GLOO_SOCKET_IFNAME="$RDMA_IFACE"
+export ROCSHMEM_GDR_DISABLE_XDP=1
+export DEEP_EP_NORMAL_MNVL=1
+export GPU_MAX_HW_QUEUES=4
+export VLLM_HCU_USE_CUSTOM_OPS=1
+export TOKENIZERS_PARALLELISM=false
+```
+
+#### P node
+
+P 端需使用支持 `hy4_megamoe_prefill_max_rows` 的插件构建。离线专家映射见 [r16.json](configs/hy4/r16.json)。
+
+```bash
+export VLLM_HOST_IP="$P_NODE_IP"
+export VLLM_MOONCAKE_BOOTSTRAP_PORT=29920
+export HCU_ADAPTER_VLLM_REQUIRED_CAPABILITIES=hy4-ct-w4a8,hy4-vl,hy4-dfly,hy4-pcp-dfly,hy4-static-eplb,bytelevel-prompt-tail
+export VLLM_DEEPEP_BUFFER_SIZE_MB=1536
+export HCU_VLLM_HY4_IHC_LAUNCH=1
+export HCU_VLLM_HY4_DENSE_FUSION=1
+export HCU_VLLM_HY4_HT_INT8_DISPATCH=1
+export VLLM_HCU_ENABLE_BYTELEVEL_DETOKENIZER_TAIL=1
+export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=192
+export VLLM_SHARED_EXPERTS_STREAM_TOKEN_THRESHOLD=4096
+export VLLM_HCU_SPARSE_MLA_PREFILL_WORKSPACE_DEDUP=1
+export VLLM_HCU_ENABLE_TRITON_CP_GATHER=1
+export LIGHTOP_MQA_LOGITS_BETA=1
+export HY4_MEGA_FUSE_EPLB=1
+export W4A8_HANG_FIX=1
+
+vllm serve Hy4-Channel-INT4-w4a8 \
+  --served-model-name Hy4-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --dtype bfloat16 \
+  --quantization compressed-tensors \
+  --host 0.0.0.0 \
+  --port 29320 \
+  --tensor-parallel-size 1 \
+  --prefill-context-parallel-size 16 \
+  --enable-expert-parallel \
+  --all2all-backend deepep_high_throughput \
+  --moe-backend deep_gemm_mega_moe \
+  --attention-backend FLASHMLA_SPARSE \
+  --kv-cache-dtype auto \
+  --speculative-config '{"method":"dfly","num_speculative_tokens":5}' \
+  --max-model-len 135168 \
+  --max-num-batched-tokens 49152 \
+  --gpu-memory-utilization 0.85 \
+  --enable-prefix-caching \
+  --limit-mm-per-prompt '{"image":0,"video":0}' \
+  --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
+  --enforce-eager \
+  --no-async-scheduling \
+  --scheduler-cls hcu_vllm_das.models.hy4_standard.pcp_scheduler.HYV4PCPProducerScheduler \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma"}}' \
+  --additional-config '{"hcu_static_eplb":{"expert_map_path":"docs/model-deployment/vllm/configs/hy4/r16.json","num_redundant_experts":16},"hy4_megamoe_prefill_max_rows":3072}' \
+  --renderer-num-workers 4
+```
+
+#### D node
+
+`synthetic_acceptance_length=4.5` 是本次压测使用的 DFly 合成接受长度。
+
+```bash
+export VLLM_HOST_IP="$D_NODE_IP"
+export VLLM_MOONCAKE_BOOTSTRAP_PORT=29930
+export HCU_ADAPTER_VLLM_REQUIRED_CAPABILITIES=hy4-ct-w4a8,hy4-vl,hy4-dfly,hy4-pcp-dfly
+export VLLM_DEEPEP_BUFFER_SIZE_MB=4096
+export HCU_VLLM_HY4_IHC_LAUNCH=1
+export HCU_VLLM_HY4_DENSE_FUSION=1
+export HCU_VLLM_HY4_FUSED_ROUTING=1
+export VLLM_HCU_ENABLE_BYTELEVEL_DETOKENIZER_TAIL=0
+export HCU_VLLM_HY4_LL_TUNING=1
+export HCU_VLLM_HY4_STANDARD_DECODE_GRAPH=1
+export VLLM_USE_BREAKABLE_CUDAGRAPH=1
+
+vllm serve Hy4-Channel-INT4-w4a8 \
+  --served-model-name Hy4-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --dtype bfloat16 \
+  --quantization compressed-tensors \
+  --host 0.0.0.0 \
+  --port 29330 \
+  --tensor-parallel-size 1 \
+  --data-parallel-size 16 \
+  --data-parallel-size-local 16 \
+  --data-parallel-address 127.0.0.1 \
+  --data-parallel-rpc-port 29331 \
+  --api-server-count 1 \
+  --enable-expert-parallel \
+  --all2all-backend deepep_low_latency \
+  --moe-backend deep_gemm \
+  --attention-backend FLASHMLA_SPARSE \
+  --kv-cache-dtype auto \
+  --speculative-config '{"method":"dfly","enforce_eager":true,"num_speculative_tokens":5,"rejection_sample_method":"synthetic","synthetic_acceptance_length":4.5}' \
+  --max-model-len 135168 \
+  --max-num-batched-tokens 72 \
+  --max-num-seqs 11 \
+  --gpu-memory-utilization 0.90 \
+  --enable-prefix-caching \
+  --limit-mm-per-prompt '{"image":0,"video":0}' \
+  --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"rdma"}}' \
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[1,2,4,6,12,18,24,30,36,42,48,54,60,66]}'
+```
+
+#### Proxy
+
+在 P node 的另一个终端执行。P 和 D 的健康检查通过后，使用仓库中的 [proxy.py](configs/hy4/proxy.py) 启动代理。
+
+```bash
+curl -fsS "http://${P_NODE_IP}:29320/health" &&
+curl -fsS "http://${D_NODE_IP}:29330/health" &&
+HCU_ADAPTER_HOST=none VLLM_PLUGINS=none python -I docs/model-deployment/vllm/configs/hy4/proxy.py \
+  --host 0.0.0.0 --port 29340 \
+  --prefill "http://${P_NODE_IP}:29320" 29920 \
+  --decode "http://${D_NODE_IP}:29330"
+```
+
+#### 压测
+
+在 P node 的压测终端执行。将 `HY4_BENCH_SCRIPT` 设置为本次测试的 `bench_hy4_cookbook_variable.sh`，将 `HY4_BENCH_DATA_DIR` 设置为包含 `warmup/input.jsonl` 和 `bench/input.jsonl` 的数据目录。预热 146 条，下发 2.55 RPS。正式测试 1,200 条，下发 2.90 RPS，并发上限 176，每条输出 1,200 tokens。
+
+```bash
+export no_proxy='*' NO_PROXY='*' HCU_ADAPTER_HOST=none VLLM_PLUGINS=none HIP_VISIBLE_DEVICES=-1
+curl -fsS --max-time 10 http://127.0.0.1:29340/health &&
+bash "$HY4_BENCH_SCRIPT" \
+  --data-dir "$HY4_BENCH_DATA_DIR" \
+  --out "results/hy4_pd_$(date +%Y%m%d_%H%M%S)/raw" \
+  --model Hy4-Channel-INT4-w4a8 --served-model-name Hy4-Channel-INT4-w4a8 \
+  --host 127.0.0.1 --port 29340 \
+  --warmup-rate 2.55 --request-rate 2.90 --max-concurrency 176 \
+  --p-metrics-url http://127.0.0.1:29320/metrics \
+  --d-metrics-url "http://${D_NODE_IP}:29330/metrics" \
+  --trust-remote-code
+```
+
 ## API 调用
 
 ### IFB
@@ -169,4 +327,14 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
 curl http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{"model": "hygon/Hy4-preview-Channel-FP8-w8a8", "messages": [{"role": "user", "content": "中国的首都是哪里？"}], "max_tokens": 128}'
+```
+
+### PD 分离
+
+在 P node 上通过代理发起请求。
+
+```bash
+curl -fsS http://127.0.0.1:29340/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Hy4-Channel-INT4-w4a8","messages":[{"role":"user","content":"中国的首都是哪里？"}],"max_tokens":128}'
 ```
