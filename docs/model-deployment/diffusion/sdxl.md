@@ -1,8 +1,14 @@
-# Stable Diffusion XL on HCU
+# Stable Diffusion XL on Diffusers
 
 ## 模型简介和适用任务
 
 [Stable Diffusion XL Base 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) 是 Stable Diffusion 系列的高分辨率图像生成模型，适用于文生图和图生图任务。
+
+## 模型列表
+
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) | FP16 | Diffusers（0.40.0） | BW1000 | 64GB | 1 | 单卡离线推理 | mlx | [**`>_`**](#diffusers-离线推理部署) |
 
 ## Diffusers 离线推理部署
 
