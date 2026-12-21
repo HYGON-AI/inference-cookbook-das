@@ -211,7 +211,7 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
   --host 127.0.0.1 --port 38119 \
-  --tokenizer-mode qwen4 --language-model-only --trust-remote-code \
+  --tokenizer-mode qwen4 --trust-remote-code \
   --enable-prefix-caching --gpu-memory-utilization 0.93 \
   --tensor-parallel-size 1 --data-parallel-size 2 \
   --numa-bind \
@@ -242,7 +242,7 @@ unset HCU_QWEN4_CT_DEEPEP_HT
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
   --host 127.0.0.1 --port 38119 \
-  --tokenizer-mode qwen4 --language-model-only --trust-remote-code \
+  --tokenizer-mode qwen4 --trust-remote-code \
   --enable-prefix-caching --gpu-memory-utilization 0.93 \
   --tensor-parallel-size 1 --data-parallel-size 2 \
   --numa-bind \
@@ -280,7 +280,7 @@ export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
   --host 127.0.0.1 --port 38119 \
-  --tokenizer-mode qwen4 --language-model-only --trust-remote-code \
+  --tokenizer-mode qwen4 --trust-remote-code \
   --enable-prefix-caching --gpu-memory-utilization 0.93 \
   --tensor-parallel-size 1 --data-parallel-size 2 \
   --numa-bind \
