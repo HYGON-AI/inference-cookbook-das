@@ -1,0 +1,40 @@
+{
+  "prefill": {
+    "url": "http://10.0.0.10:8000",
+    "physical_node": "p0",
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "prefill_extra": {
+    "url": "http://10.0.0.11:8000",
+    "physical_node": "p1",
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "decode": {
+    "url": "http://10.0.0.12:8000",
+    "physical_node": "d0",
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}
