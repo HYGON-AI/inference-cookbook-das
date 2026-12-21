@@ -9,6 +9,7 @@ description: Guide for adding a new model deployment doc to inference-cookbook-d
 
 - 检查对象：用户输入的框架名称、框架版本、硬件型号和网卡型号。
 - 匹配方式：只有 `docker_images.md` 中存在框架、版本、适用硬件和网卡类型均匹配的行，`框架版本` 列才生成指向该文件的 Markdown 链接。
+- **镜像链接确认**：匹配到镜像后，必须先向用户展示对应框架版本、硬件型号、网卡型号及完整镜像 tag，并发起确认是否添加镜像链接。仅在用户明确确认后生成链接，尚未确认或用户拒绝时保持纯文本版本号。
 - 链接目标：从 `docs/model-deployment/vllm/*.md` 或 `docs/model-deployment/sglang/*.md` 指向镜像表时，使用 `../docker_images.md`。
 - 链接格式：`[<版本号>](../docker_images.md)`。
 - 版本号匹配原则：
