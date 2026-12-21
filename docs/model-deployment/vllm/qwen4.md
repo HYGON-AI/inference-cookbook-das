@@ -12,7 +12,8 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 | Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1100-96g-1x-tp1-mlx) |
 |  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-2x-dp2ep2-mlx) |
 |  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-mlx) |
-| Qwen4-35B-A3B-W4A8 | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-w4a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-shcasf_b090) |
+| Qwen4-35B-A3B-W4A8 | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 1 | IFB | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-w4a8-vllm-033-bw1000-64g-1x-ifb-shcasf_b090) |
+|  | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-w4a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-shcasf_b090) |
 
 ## 启动命令
 
@@ -200,6 +201,36 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
   --decode "http://<d_node_ip>:8011"
 ```
 
+### Qwen4-35B-A3B-W4A8 W4A8 vLLM 0.33 BW1000 64G 1x IFB shca(sf_b090)
+
+> 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261217-2231`
+
+```bash
+
+
+export VLLM_HCU_QWEN4_DMTP=1
+export VLLM_HCU_DMTP_FP8_ATTN=1
+export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
+
+vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
+  --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
+  --tokenizer-mode qwen4 --trust-remote-code \
+  --enable-prefix-caching --gpu-memory-utilization 0.93 \
+  --tensor-parallel-size 1 \
+  --numa-bind \
+  --disable-flashinfer-autotune \
+  --kv-cache-dtype fp8_e4m3 --attention-config.indexer_kv_dtype fp8 \
+  --attention-backend FLASH_ATTN --moe-backend aiter \
+  --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 \
+  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --max-num-batched-tokens 8192 --max-num-seqs 128 \
+  --safetensors-load-strategy eager \
+  --engram-config '{"cpu_offload": true}' \
+  --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
+  --long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive \
+  --renderer-num-workers 1
+```
+
 ### Qwen4-35B-A3B-W4A8 W4A8 vLLM 0.33 BW1000 64G 4x DP2EP2+DP2EP2 shca(sf_b090)
 
 > 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261217-2231`
@@ -207,6 +238,8 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 #### P node
 
 ```bash
+export HCU_QWEN4_CT_DEEPEP_HT=1
+
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
