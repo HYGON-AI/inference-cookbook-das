@@ -106,7 +106,7 @@ description: Guide for adding a new model deployment doc to inference-cookbook-d
 - **显存容量**：按信息收集阶段确认的单卡容量填写 `64G`、`96G` 或 `144G`。
 - **网卡型号**：按实际使用的网卡填写 `mlx`、`shca` 或 `shca(sf_b075)`。
 
-  **表格行排序**：同一模型的多条行先按框架版本从新到旧排序，同一版本内按 **BW1100 → BW1000 → BW100 → K100_AI → scaleX40-3G** 排列；同一硬件内显存从大到小，普通 IFB 记录在 PD 分离记录前，相同配置的 `mlx` 在 `shca` 系列前。
+  **表格行排序**：同一模型的多条行先按框架版本从新到旧排序，同一版本内按 **scaleX40-3G → BW1100 → BW1000 → BW100 → K100_AI** 排列；同一硬件内显存从大到小，普通 IFB 记录在 PD 分离记录前，相同配置的 `mlx` 在 `shca` 系列前。
 
 - **卡数**：整数，表示所需 HCU 总数量。
 
@@ -129,12 +129,11 @@ description: Guide for adding a new model deployment doc to inference-cookbook-d
 - 注释清理：删除说明性注释、分隔线、被注释掉的命令（如 `# xxx`、`# export ...`、`# vllm serve ...`、`#===============...`），以及命令行或环境变量行末尾的行内注释；只保留有效命令内容，例如 `export VLLM_REJECT_SAMPLE_OPT=0 # ...` 应规范为 `export VLLM_REJECT_SAMPLE_OPT=0`。
 - 变量处理：不要定义额外的 shell 变量（除了必要的 vllm / sglang 环境变量）,若只用于日志、目录、时间戳、端口包装或输出重定向，则删除；若是核心启动参数的别名且已明确赋值，则直接内联为实际值；若用于核心启动参数但未明确赋值，必须停止生成并请用户提供明确赋值，不得保留变量引用、推断或补写默认值。
 - 模型与端口：若用户命令中的模型路径或模型名称与信息收集阶段用户指定的模型 ID 不一致，必须提示用户将本地路径或非规范模型名称替换为信息收集阶段用户指定的官方模型 ID，并在获得用户确认后才能继续生成文档；端口按部署方式处理：IFB 恢复框架默认端口（vLLM `8000`、SGLang `30000`），PD 分离按对应章节结构处理 P/D 节点服务端口与 Router/proxy 端口，除非用户明确要求保留自定义端口。相关替换说明只写在最终回复中，不得写入部署 md 文档正文。
-- NCCL 通道：按仓库贡献指南移除 `NCCL_MIN_NCHANNELS` / `NCCL_MAX_NCHANNELS` 设置，使用框架默认配置，并在最终回复中说明。
 - 格式整理：调整换行、缩进和参数排列，使命令块符合文档格式。
 
 以下内容属于最佳实践启动配置，必须保留并写入对应 bash 代码块：
 
-- `export` 环境变量本体，尤其是通信、采样、缓存、融合算子、attention、MoE、量化、spec decode、lightop、profiling、debug、诊断等框架/运行时相关开关；保留变量行，不保留变量行上的解释性注释；上述 NCCL 通道变量除外。
+- `export` 环境变量本体，尤其是通信、采样、缓存、融合算子、attention、MoE、量化、spec decode、lightop、profiling、debug、诊断等框架/运行时相关开关；保留变量行，不保留变量行上的解释性注释。
 - `vllm serve` / `sglang serve` 的量化参数、并行参数、显存参数、上下文长度、prefix cache、KV cache、speculative decoding、compilation config 等核心参数。
 
 除以上允许改写范围外，不得擅自删除、重排或改写用户提供的 shell 命令、环境变量、量化参数、并行参数、核心启动参数或运维步骤；不得为用户未提供的参数、未赋值变量或缺失配置补默认值。若不确定某一行是日志包装还是最佳实践配置，默认保留其有效命令内容；如需标注判断，只能写在给用户的最终回复中，不得写入部署 md 文档正文。
