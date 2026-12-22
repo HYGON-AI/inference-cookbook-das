@@ -7,35 +7,13 @@ DeepSeek-V3.1 是深度求索推出的混合推理 MoE 大模型（总参数约 
 
 ## 模型列表
 
-| 模型权重                                                                                                 | 量化方式 | vLLM 镜像                  | 推荐硬件 | 卡数 | 部署方式 | 启动命令                                                          |
-| -------------------------------------------------------------------------------------------------------- | -------- | -------------------------- | -------- | ---- | -------- | ----------------------------------------------------------------- |
-| [deepseek-ai/DeepSeek-V3.1-Terminus](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V3.1-Terminus) | FP8 W8A8 | 0.28.1                     | BW1100   | 8    | IFB      | [**`>_`**](#deepseek-v31-terminus-ifb-bw1100-8x-vllm-0281) |
-|                                                                                                          | FP8 W8A8 | [0.21](../docker_images.md) | BW1100   | 8    | IFB      | [**`>_`**](#deepseek-v31-terminus-ifb-bw1100-8x-vllm-021)  |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------------------------------------------------------------------------------------------------------- | -------- | -------------------------- | -------- | --- | ---- | --- | --- | ----------------------------------------------------------------- |
+| [deepseek-ai/DeepSeek-V3.1-Terminus](https://www.modelscope.cn/models/deepseek-ai/DeepSeek-V3.1-Terminus) | FP8 W8A8 | [0.21](../docker_images.md) | BW1100   | 144G | 8    | TP8 | mlx | [**`>_`**](#deepseek-v31-terminus-fp8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx)  |
 
 ## 启动命令
 
-### DeepSeek-V3.1-Terminus IFB BW1100 8x vLLM 0.28.1
-
-```bash
-vllm serve deepseek-ai/DeepSeek-V3.1-Terminus \
-  --trust-remote-code \
-  --tensor-parallel-size 8 \
-  --dtype bfloat16 \
-  --quantization slimquant_marlin \
-  --attention-backend FLASHMLA \
-  --moe-backend aiter \
-  --kv-cache-dtype fp8_e4m3 \
-  --enable-prefix-caching \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"quantization":"slimquant_marlin"}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser deepseek_v31 \
-  --reasoning-parser deepseek_v3 \
-  --max-model-len 131072 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-### DeepSeek-V3.1-Terminus IFB BW1100 8x vLLM 0.21
+### DeepSeek-V3.1-Terminus FP8 W8A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 vllm serve deepseek-ai/DeepSeek-V3.1-Terminus \

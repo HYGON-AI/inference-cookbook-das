@@ -6,19 +6,19 @@ Qwen3-Next 是 Qwen 系列的大语言模型。本页提供 Qwen3-Next-80B-A3B-I
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | SGLang 版本 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | ----------- | -------- | ---- | -------- | -------- |
-| [Qwen/Qwen3-Next-80B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1100-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1000-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw100-4x-sglang-0518) |
-|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-k100_ai-4x-sglang-0518) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1100-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-bw1000-4x-sglang-0512) |
-|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 4 | IFB | [**`>_`**](#qwen3-next-80b-a3b-instruct-ifb-k100_ai-4x-sglang-0512) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | ----------- | -------- | --- | ---- | --- | --- | -------- |
+| [Qwen/Qwen3-Next-80B-A3B-Instruct](https://www.modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct) | BF16 | [0.5.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-bw1100-144g-4x-tp4-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | BW100 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-bw100-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.18](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0518-k100_ai-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0512-bw1100-144g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | BW1000 | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0512-bw1000-64g-4x-tp4-mlx) |
+|  | BF16 | [0.5.12](../docker_images.md) | K100_AI | 64G | 4 | TP4 | mlx | [**`>_`**](#qwen3-next-80b-a3b-instruct-bf16-sglang-0512-k100_ai-64g-4x-tp4-mlx) |
 
 ## 启动命令
 
-### Qwen3-Next-80B-A3B-Instruct IFB BW1100 4x SGLang 0.5.18
+### Qwen3-Next-80B-A3B-Instruct BF16 SGLang 0.5.18 BW1100 144G 4x TP4 mlx
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -40,7 +40,7 @@ sglang serve \
   --tool-call-parser qwen3_coder
 ```
 
-### Qwen3-Next-80B-A3B-Instruct IFB BW1000 4x SGLang 0.5.18
+### Qwen3-Next-80B-A3B-Instruct BF16 SGLang 0.5.18 BW1000 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -62,7 +62,7 @@ sglang serve \
   --tool-call-parser qwen3_coder
 ```
 
-### Qwen3-Next-80B-A3B-Instruct IFB BW100 4x SGLang 0.5.18
+### Qwen3-Next-80B-A3B-Instruct BF16 SGLang 0.5.18 BW100 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -84,7 +84,7 @@ sglang serve \
   --tool-call-parser qwen3_coder
 ```
 
-### Qwen3-Next-80B-A3B-Instruct IFB K100_AI 4x SGLang 0.5.18
+### Qwen3-Next-80B-A3B-Instruct BF16 SGLang 0.5.18 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -108,7 +108,7 @@ sglang serve \
   --disable-custom-all-reduce
 ```
 
-### Qwen3-Next-80B-A3B-Instruct IFB BW1100 4x SGLang 0.5.12
+### Qwen3-Next-80B-A3B-Instruct BF16 SGLang 0.5.12 BW1100 144G 4x TP4 mlx
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -130,7 +130,7 @@ sglang serve \
   --tool-call-parser qwen3_coder
 ```
 
-### Qwen3-Next-80B-A3B-Instruct IFB BW1000 4x SGLang 0.5.12
+### Qwen3-Next-80B-A3B-Instruct BF16 SGLang 0.5.12 BW1000 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_USE_LIGHTOP=1
@@ -152,7 +152,7 @@ sglang serve \
   --tool-call-parser qwen3_coder
 ```
 
-### Qwen3-Next-80B-A3B-Instruct IFB K100_AI 4x SGLang 0.5.12
+### Qwen3-Next-80B-A3B-Instruct BF16 SGLang 0.5.12 K100_AI 64G 4x TP4 mlx
 
 ```bash
 export SGLANG_USE_LIGHTOP=1

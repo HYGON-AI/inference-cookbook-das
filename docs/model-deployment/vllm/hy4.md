@@ -6,15 +6,17 @@ Hy4-preview 是 Hy 系列模型，本文档提供其在 vLLM 上的部署示例�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | ---- | -------- | -------- |
-| [hygon/Hy4-preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | FP8 W8A8 | 0.25.1 | BW1100 | 8 | IFB | [**`>_`**](#hy4-preview-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0251) |
-| [hygon/Hy4-preview-Channel-FP8-w8a8-v2](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-FP8-w8a8-v2) | FP8 W8A8 | 0.25.1 | BW1100(超节点) | 16 | 单 P | [**`>_`**](#hy4-preview-channel-fp8-w8a8-v2-单-p-bw1100-16x-vllm-0251) |
-|  | FP8 W8A8 | 0.25.1 | BW1100(超节点) | 32 | 单 D（fake prefill） | [**`>_`**](#hy4-preview-channel-fp8-w8a8-v2-单-d-bw1100-32x-vllm-0251) |
-| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | 0.25.1 | BW1100(超节点) | 32 | 1P1D | [**`>_`**](#hy4-preview-channel-int4-w4a8-1p1d-bw1100-32x-vllm-0251) |
-|  | INT4 W4A8 | 0.25.1 | BW1100(超节点) | 16 | 单 P | [**`>_`**](#hy4-preview-channel-int4-w4a8-单-p-bw1100-16x-vllm-0251) |
-|  | INT4 W4A8 | 0.25.1 | BW1100(超节点) | 16 | 单 D（fake prefill） | [**`>_`**](#hy4-preview-channel-int4-w4a8-单-d-bw1100-16x-vllm-0251) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/Hy4-preview-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-144g-8x-tp8-mlx) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-16x-tp16-mlx) |
+|  | FP8 W8A8 | 0.25.1 | BW1100 | 144G | 8 | TP8/PP8 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0251-bw1100-144g-8x-tp8pp8-mlx) |
+| [hygon/Hy4-preview-Channel-FP8-w8a8-v2](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-FP8-w8a8-v2) | FP8 W8A8 | 0.25.1 | BW1100(超节点) | 144G | 16 | 单 P | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-v2-fp8-w8a8-vllm-0251-bw1100-144g-16x-单-p-mlx) |
+|  | FP8 W8A8 | 0.25.1 | BW1100(超节点) | 144G | 32 | 单 D（fake prefill） | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-v2-fp8-w8a8-vllm-0251-bw1100-144g-32x-单-d-mlx) |
+| [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+|  | INT4 W4A8 | 0.25.1 | BW1100(超节点) | 144G | 32 | 1P1D | mlx | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0251-bw1100-144g-32x-1p1d-mlx) |
+|  | INT4 W4A8 | 0.25.1 | BW1100(超节点) | 144G | 16 | 单 P | mlx | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0251-bw1100-144g-16x-单-p-mlx) |
+|  | INT4 W4A8 | 0.25.1 | BW1100(超节点) | 144G | 16 | 单 D（fake prefill） | mlx | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0251-bw1100-144g-16x-单-d-mlx) |
 
 
 ### 0.28.1 平台支持说明
@@ -23,7 +25,7 @@ BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供
 
 ## 启动命令
 
-### Hy4-preview-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.28.1
+### Hy4-preview-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 144G 8x TP8 mlx
 
 ```bash
 
@@ -42,7 +44,62 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
   --max-num-seqs 64
 ```
 
-### Hy4-preview-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.25.1
+### Hy4-preview-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 16x TP16 mlx
+
+在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser hy_v4 \
+  --reasoning-parser hy_v4 \
+  --nnodes 2 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --max-model-len 131072 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export NCCL_CROSS_NIC=0
+
+vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser hy_v4 \
+  --reasoning-parser hy_v4 \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --max-model-len 131072 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+### Hy4-preview-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.25.1 BW1100 144G 8x TP8/PP8 mlx
 
 #### TP 方式
 
@@ -91,9 +148,9 @@ vllm serve hygon/Hy4-preview-Channel-FP8-w8a8 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
 ```
 
-### Hy4-preview-Channel-FP8-w8a8-v2 单 P BW1100 16x vLLM 0.25.1
+### Hy4-preview-Channel-FP8-w8a8-v2 FP8 W8A8 vLLM 0.25.1 BW1100 144G 16x 单 P mlx
 
-一个 16 卡 BW1100 超节点。容器创建及插件安装见下方 [P 环境准备](#hy4-preview-channel-int4-w4a8-单-p-bw1100-16x-vllm-0251)。
+一个 16 卡 BW1100 超节点。容器创建及插件安装见下方 [P 环境准备](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0251-bw1100-144g-16x-单-p-mlx)。
 
 #### 启动服务
 
@@ -202,9 +259,9 @@ vllm bench serve \
   --seed 0
 ```
 
-### Hy4-preview-Channel-FP8-w8a8-v2 单 D BW1100 32x vLLM 0.25.1
+### Hy4-preview-Channel-FP8-w8a8-v2 FP8 W8A8 vLLM 0.25.1 BW1100 144G 32x 单 D mlx
 
-两个 16 卡 BW1100 超节点，DP32＋EP32、fake prefill、MTP3 固定接受长度 2.885。两节点分别按下方 [D 环境准备](#hy4-preview-channel-int4-w4a8-单-d-bw1100-16x-vllm-0251)创建容器并安装插件。
+两个 16 卡 BW1100 超节点，DP32＋EP32、fake prefill、MTP3 固定接受长度 2.885。两节点分别按下方 [D 环境准备](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0251-bw1100-144g-16x-单-d-mlx)创建容器并安装插件。
 
 #### 两节点环境变量
 
@@ -339,7 +396,25 @@ vllm bench serve \
   --percentile-metrics ttft,tpot,itl,e2el
 ```
 
-### Hy4-preview-Channel-INT4-w4a8 1P1D BW1100 32x vLLM 0.25.1
+### Hy4-preview-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
+
+```bash
+vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --attention-backend FLASHMLA_SPARSE \
+  --moe-backend aiter \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser hy_v4 \
+  --reasoning-parser hy_v4 \
+  --max-model-len 131072 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### Hy4-preview-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.25.1 BW1100 144G 32x 1P1D mlx
 
 P、D 各使用一个 16 卡 BW1100 超节点，离线 EPLB 冗余专家数为 16。
 
@@ -437,7 +512,12 @@ docker exec -it hy4-d bash
 使用此镜像后，P、D 两端均需在容器内安装以下版本插件，再启动服务：
 
 ```bash
-pip install vllm-hcu==0.25.1+dtk2604.torch2110.2611121359.g55130a -i https://pypi.sourcefind.cn/nightly/dtk/
+pip uninstall vllm_hcu -y
+pip uninstall deepgemm -y
+pip uninstall flash_mla -y
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/b0a/7c1ff95999a2a/vllm_hcu-0.25.1%2Bdtk2604.torch2110.2612021558.g646085-cp310-cp310-linux_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/customer/2604/5ca/c65bd863d623f/deepgemm-2.1.0%2Bdtk2604.torch2110.2612021346.g1c322d-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/f9f/e32752b2ccfbf/flash_mla-1.2.0%2Bdtk2604.torch2110.2611242128.gcbe4a0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
 ```
 
 #### P node
@@ -449,7 +529,7 @@ export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_USE_MODELSCOPE=1
 export VLLM_HOST_IP="$P_NODE_IP"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18998
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=0
 export ROCSHMEM_GDR_DISABLE_XDP=1
 export DEEP_EP_NORMAL_MNVL=1
 export VLLM_DEEPEP_BUFFER_SIZE_MB=4096
@@ -464,6 +544,16 @@ export HY4_EXPERIMENTAL_STATIC_R16=1
 export LIGHTOP_MQA_LOGITS_BETA=1
 export TOKENIZERS_PARALLELISM=true
 export RAYON_NUM_THREADS=4
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export HY4_MEGA_FUSE_EPLB=1
+export VLLM_HCU_HYV4_D576_MLS=1
+export FLASH_MLA_ENABLE_MLS_RESIDENT_PREFILL=1
+unset FLASH_MLA_DISABLE_DSA_MLS_PREFILL
+export W4A8_HANG_FIX=1
+export MC_ENABLE_HCA_PEER_AFFINITY=1
+export MC_GID_INDEX=3
+export MC_NIC_PEER_AFFINITY="mlx5_bond_0=mlx5_bond_0;mlx5_bond_1=mlx5_bond_6;mlx5_bond_2=mlx5_bond_8;mlx5_bond_3=mlx5_bond_7;mlx5_bond_4=mlx5_bond_4;mlx5_bond_5=mlx5_bond_14;mlx5_bond_6=mlx5_bond_11;mlx5_bond_7=mlx5_bond_15;mlx5_bond_8=mlx5_bond_3;mlx5_bond_9=mlx5_bond_12;mlx5_bond_10=mlx5_bond_2;mlx5_bond_11=mlx5_bond_10;mlx5_bond_12=mlx5_bond_5;mlx5_bond_13=mlx5_bond_13;mlx5_bond_14=mlx5_bond_1;mlx5_bond_15=mlx5_bond_9"
+export MC_TE_FILTERS=mlx5_bond_0,mlx5_bond_1,mlx5_bond_2,mlx5_bond_3,mlx5_bond_4,mlx5_bond_5,mlx5_bond_6,mlx5_bond_7,mlx5_bond_8,mlx5_bond_9,mlx5_bond_10,mlx5_bond_11,mlx5_bond_12,mlx5_bond_13,mlx5_bond_14,mlx5_bond_15
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -471,7 +561,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --host 0.0.0.0 \
   --tensor-parallel-size 1 \
   --enable-expert-parallel \
-  --moe-backend deep_gemm \
+  --moe-backend deep_gemm_mega_moe \
   --enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true}' \
@@ -503,7 +593,7 @@ export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_USE_MODELSCOPE=1
 export VLLM_HOST_IP="$D_NODE_IP"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18999
-export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=0
 export ROCSHMEM_IPC_MNVL=1
 export VLLM_DEEPEP_BUFFER_SIZE_MB=0
 export GPU_MAX_HW_QUEUES=3
@@ -511,6 +601,13 @@ export VLLM_HCU_USE_FUSED_RMS_QUANT=1
 export VLLM_HCU_ENABLE_HYV4_ATTN_INPUT_OVERLAP=1
 export VLLM_HCU_ENABLE_BYTELEVEL_DETOKENIZER_TAIL=1
 export TOKENIZERS_PARALLELISM=false
+export VLLM_MOE_ROUTING_SIMULATION_STRATEGY=hcu_eplb_balancedness
+export VLLM_HCU_MOE_ROUTING_SIMULATION_BALANCEDNESS=0.6
+export VLLM_RANDOMIZE_DP_DUMMY_INPUTS=1
+export MC_ENABLE_HCA_PEER_AFFINITY=1
+export MC_NIC_PEER_AFFINITY="mlx5_bond_0=mlx5_bond_0;mlx5_bond_1=mlx5_bond_14;mlx5_bond_2=mlx5_bond_10;mlx5_bond_3=mlx5_bond_8;mlx5_bond_4=mlx5_bond_4;mlx5_bond_5=mlx5_bond_12;mlx5_bond_6=mlx5_bond_1;mlx5_bond_7=mlx5_bond_3;mlx5_bond_8=mlx5_bond_2;mlx5_bond_9=mlx5_bond_15;mlx5_bond_10=mlx5_bond_11;mlx5_bond_11=mlx5_bond_6;mlx5_bond_12=mlx5_bond_9;mlx5_bond_13=mlx5_bond_13;mlx5_bond_14=mlx5_bond_5;mlx5_bond_15=mlx5_bond_7"
+export MC_GID_INDEX=3
+export MC_TE_FILTERS=mlx5_bond_0,mlx5_bond_1,mlx5_bond_2,mlx5_bond_3,mlx5_bond_4,mlx5_bond_5,mlx5_bond_6,mlx5_bond_7,mlx5_bond_8,mlx5_bond_9,mlx5_bond_10,mlx5_bond_11,mlx5_bond_12,mlx5_bond_13,mlx5_bond_14,mlx5_bond_15
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -521,7 +618,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --moe-backend deep_gemm \
   --enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true,"rejection_sample_method":"synthetic","synthetic_acceptance_length":3.10}' \
   --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
   --reasoning-parser hy_v4 \
   --enable-auto-tool-choice \
@@ -639,7 +736,7 @@ vllm bench serve \
   --prefix-repetition-prefix-len 79050 \
   --prefix-repetition-suffix-len 5950 \
   --prefix-repetition-output-len 1200 \
-  --request-rate 2.55 \
+  --request-rate 2.80 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
@@ -706,7 +803,7 @@ Per-position acceptance (%):
 ```
 
 
-### Hy4-preview-Channel-INT4-w4a8 单 P BW1100 16x vLLM 0.25.1
+### Hy4-preview-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.25.1 BW1100 144G 16x 单 P mlx
 
 P 使用一个 16 卡 BW1100 超节点，离线 EPLB 冗余专家数为 16。
 
@@ -772,7 +869,12 @@ docker exec -it hy4-p bash
 使用此镜像后，在 P 容器内安装以下版本插件，再启动服务：
 
 ```bash
-pip install vllm-hcu==0.25.1+dtk2604.torch2110.2611121359.g55130a -i https://pypi.sourcefind.cn/nightly/dtk/
+pip uninstall vllm_hcu -y
+pip uninstall deepgemm -y
+pip uninstall flash_mla -y
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/b0a/7c1ff95999a2a/vllm_hcu-0.25.1%2Bdtk2604.torch2110.2612021558.g646085-cp310-cp310-linux_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/customer/2604/5ca/c65bd863d623f/deepgemm-2.1.0%2Bdtk2604.torch2110.2612021346.g1c322d-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/f9f/e32752b2ccfbf/flash_mla-1.2.0%2Bdtk2604.torch2110.2611242128.gcbe4a0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
 ```
 
 #### 启动服务
@@ -795,6 +897,12 @@ export HY4_EXPERIMENTAL_STATIC_R16=1
 export LIGHTOP_MQA_LOGITS_BETA=1
 export TOKENIZERS_PARALLELISM=true
 export RAYON_NUM_THREADS=4
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export HY4_MEGA_FUSE_EPLB=1
+export VLLM_HCU_HYV4_D576_MLS=1
+export FLASH_MLA_ENABLE_MLS_RESIDENT_PREFILL=1
+unset FLASH_MLA_DISABLE_DSA_MLS_PREFILL
+export W4A8_HANG_FIX=1
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -802,7 +910,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --host 0.0.0.0 \
   --tensor-parallel-size 1 \
   --enable-expert-parallel \
-  --moe-backend deep_gemm \
+  --moe-backend deep_gemm_mega_moe \
   --enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true}' \
@@ -842,7 +950,7 @@ vllm bench serve \
   --prefix-repetition-prefix-len 79050 \
   --prefix-repetition-suffix-len 5950 \
   --prefix-repetition-output-len 1 \
-  --request-rate 2.55 \
+  --request-rate 3.08 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
@@ -876,7 +984,7 @@ vllm bench serve \
   --prefix-repetition-prefix-len 79050 \
   --prefix-repetition-suffix-len 5950 \
   --prefix-repetition-output-len 1 \
-  --request-rate 2.55 \
+  --request-rate 3.08 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
@@ -897,7 +1005,7 @@ vllm bench serve \
 ```
 
 
-### Hy4-preview-Channel-INT4-w4a8 单 D BW1100 16x vLLM 0.25.1
+### Hy4-preview-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.25.1 BW1100 144G 16x 单 D mlx
 
 D 使用一个 16 卡 BW1100 超节点。
 
@@ -961,12 +1069,17 @@ docker exec -it hy4-d bash
 使用此镜像后，在 D 容器内安装以下版本插件，再启动服务：
 
 ```bash
-pip install vllm-hcu==0.25.1+dtk2604.torch2110.2611121359.g55130a -i https://pypi.sourcefind.cn/nightly/dtk/
+pip uninstall vllm_hcu -y
+pip uninstall deepgemm -y
+pip uninstall flash_mla -y
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/b0a/7c1ff95999a2a/vllm_hcu-0.25.1%2Bdtk2604.torch2110.2612021558.g646085-cp310-cp310-linux_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/customer/2604/5ca/c65bd863d623f/deepgemm-2.1.0%2Bdtk2604.torch2110.2612021346.g1c322d-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
+pip install https://pypi.sourcefind.cn/packages/das_nightly/dtk2604/f9f/e32752b2ccfbf/flash_mla-1.2.0%2Bdtk2604.torch2110.2611242128.gcbe4a0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl --no-deps
 ```
 
 #### 启动服务
 
-`DecodeBenchConnector` 填充模拟 KV；MTP3 平均接受长度设为 2.95（含 bonus，对应约 65% draft token 接受率）。
+`DecodeBenchConnector` 填充模拟 KV；MTP3 平均接受长度设为 3.10（含 bonus，对应约 70% draft token 接受率）。
 
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
@@ -979,6 +1092,9 @@ export VLLM_HCU_USE_FUSED_RMS_QUANT=1
 export VLLM_HCU_ENABLE_HYV4_ATTN_INPUT_OVERLAP=1
 export VLLM_HCU_ENABLE_BYTELEVEL_DETOKENIZER_TAIL=1
 export TOKENIZERS_PARALLELISM=false
+export VLLM_MOE_ROUTING_SIMULATION_STRATEGY=hcu_eplb_balancedness
+export VLLM_HCU_MOE_ROUTING_SIMULATION_BALANCEDNESS=0.6
+export VLLM_RANDOMIZE_DP_DUMMY_INPUTS=1
 
 vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -989,7 +1105,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --moe-backend deep_gemm \
   --no-enable-prefix-caching \
   --kv-cache-dtype fp8_e4m3 \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true,"rejection_sample_method":"synthetic","synthetic_acceptance_length":2.95}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"use_local_argmax_reduction":true,"rejection_sample_method":"synthetic","synthetic_acceptance_length":3.10}' \
   --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
   --reasoning-parser hy_v4 \
   --enable-auto-tool-choice \
@@ -1061,7 +1177,6 @@ vllm bench serve \
   --random-output-len 1200 \
   --random-prefix-len 0 \
   --random-range-ratio 0 \
-  --request-rate 2.55 \
   --burstiness inf \
   --temperature 0 \
   --disable-shuffle \
@@ -1071,7 +1186,7 @@ vllm bench serve \
   --host 127.0.0.1 \
   --port 8000 \
   --num-prompts 2920 \
-  --max-concurrency 146 \
+  --max-concurrency 128 \
   --ignore-eos \
   --trust-remote-code \
   --seed 0 \
