@@ -227,9 +227,14 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --safetensors-load-strategy eager \
   --engram-config '{"cpu_offload": true}' \
   --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
-  --long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive \
   --renderer-num-workers 1
 ```
+
+> **IFB 下何时使用 `--long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive`：**
+> - 本 1x IFB 配方默认**不启用**这两个参数。长 prompt 高并发（如 `pcg_agent80`，平均 ~33.6k tokens）不要开：adaptive 会把每请求的 prefill chunk 压到 `max_num_batched_tokens // num_eligible_reqs`（~22 并发时只有 ~372 token/step），实测 TTFT 会从 ~2s 恶化到几十秒甚至 195s。
+> - **可以加回的场景**：IFB **并发 > 1**、多个长请求同时到达、你更看重 **TPOT / decode 不被长 prefill 饿死**（交互稳定性）时。代价是 TTFT 变长、总吞吐略降。
+> - **基本无影响的场景**：并发为 1（`num_eligible_reqs == 1` 时 adaptive 不生效、不再限流），或 prompt 的每请求新 token 数不超过阈值时。
+> - 实测 60k PC85/1k 单卡 IFB（开→关）：C16–C32 mean TTFT 降 60–73%，C64 从卡慢变为 320/320 完成，总吞吐 +5~14%；但 C16+ 的 mean TPOT 升约 50–85%（C32 17.5→32.4ms）。**按业务是看 TTFT/预填充吞吐，还是看 TPOT，来选择是否加回。**
 
 ### Qwen4-35B-A3B-W4A8 W4A8 vLLM 0.33 BW1000 64G 4x DP2EP2+DP2EP2 shca(sf_b090)
 
