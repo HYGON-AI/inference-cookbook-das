@@ -21,6 +21,7 @@ Qwen3.8 系列模型面向长上下文推理与工具调用场景，支持 vLLM 
 |  | W8A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen38-flash-next-channel-int8-w8a8-ifb-k100_ai-4x-vllm-0281) |
 | [hygon/Qwen3.8-Flash-Next-Mixed-w4a8](https://www.modelscope.cn/models/hygon/Qwen3.8-Flash-Next-Mixed-w4a8) | W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 2 | IFB | [**`>_`**](#qwen38-flash-next-mixed-w4a8-ifb-bw1100-2x-vllm-0281) |
 |  | W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 4 | IFB | [**`>_`**](#qwen38-flash-next-mixed-w4a8-ifb-bw1000-4x-vllm-0281) |
+|  | W4A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 6 | 1P1D | [**`>_`**](#qwen38-flash-next-mixed-w4a8-1p1d-bw1000-6x-vllm-0281) |
 |  | W4A8 | [0.28.1](../docker_images.md) | BW100 | 64G | 4 | IFB | [**`>_`**](#qwen38-flash-next-mixed-w4a8-ifb-bw100-4x-vllm-0281) |
 |  | W4A8 | [0.28.1](../docker_images.md) | K100_AI | 64G | 4 | IFB | [**`>_`**](#qwen38-flash-next-mixed-w4a8-ifb-k100_ai-4x-vllm-0281) |
 | [Qwen/Qwen3.8-27B](https://www.modelscope.cn/models/Qwen/Qwen3.8-27B) | BF16 | [0.28.1](../docker_images.md) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen38-27b-ifb-bw1100-1x-vllm-0281) |
@@ -454,6 +455,142 @@ vllm serve hygon/Qwen3.8-Flash-Next-Mixed-w4a8 \
   --speculative-config.num_speculative_tokens 3 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
+```
+
+### Qwen3.8-Flash-Next-Mixed-w4a8 1P1D BW1000 6x vLLM 0.28.1
+
+单机使用 6 张卡，Prefill（P）使用卡 `0,1`（TP1、DP2、EP2），Decode（D）使用卡 `4,5,6,7`（TP1、DP4、EP4）。两端通过 Mooncake HIP IPC 传输 KV Cache，需使用支持 HIP IPC 的 Mooncake，并共享同一 IPC 命名空间。
+
+在同一容器的三个终端中依次启动 P、D 和代理。将下方的 `<node_ip>` 统一替换为本机 IP。P 的两个 DP rank 预留端口 `18998`、`18999`，D 使用 `18994`。
+
+#### P node
+
+```bash
+export HIP_VISIBLE_DEVICES=0,1
+export VLLM_HOST_IP="<node_ip>"
+export VLLM_MOONCAKE_BOOTSTRAP_PORT=18998
+export VLLM_DP_MASTER_PORT=29500
+export MC_USE_HIP_IPC=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_DP_INT8_ALLGATHER=1
+export VLLM_ROCM_USE_AITER_CUSTOM_AR=1
+export AITER_PTQ_I8_BACKEND=hip
+export VLLM_HCU_MAMBA_PREFILL_CHECKPOINT=1
+export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
+export VLLM_HCU_DISABLE_QSA=0
+export VLLM_HCU_QSA_BACKEND=cutlass
+export VLLM_HCU_QSA_FUSED_SELECT=1
+export VLLM_HCU_PREFILL_EP_IDLE=1
+export VLLM_HCU_PREFILL_DELAYER=1
+export VLLM_HCU_PREFILL_DELAYER_MAX_WAIT_MS=30
+
+vllm serve hygon/Qwen3.8-Flash-Next-Mixed-w4a8 \
+  -tp 1 \
+  -dp 2 \
+  --data-parallel-rpc-port 29550 \
+  --prefill-context-parallel-size 1 \
+  --enable-expert-parallel \
+  --enable-ep-weight-filter \
+  --moe-backend aiter \
+  --host 0.0.0.0 \
+  --port 8010 \
+  --served-model-name qwen38-next \
+  --default-chat-template-kwargs '{"enable_thinking":false}' \
+  --gdn-prefill-backend hcu-aiter \
+  --trust-remote-code \
+  --engram-config.cpu_offload=true \
+  --engram-config.embedding_across_dp=true \
+  --kv-cache-dtype fp8_e5m2 \
+  --max-model-len 262144 \
+  --max-num-seqs 40 \
+  --enable-prefix-caching \
+  --mamba-cache-mode align \
+  --prefix-match-unit 64 \
+  --enable-mamba-fine-grained-prefix-cache \
+  --speculative-config.method mtp \
+  --speculative-config.num-speculative-tokens 3 \
+  --max-num-batched-tokens 10240 \
+  --gpu-memory-utilization 0.93 \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"hip"}}'
+```
+
+#### D node
+
+```bash
+export HIP_VISIBLE_DEVICES=4,5,6,7
+export VLLM_HOST_IP="<node_ip>"
+export VLLM_MOONCAKE_BOOTSTRAP_PORT=18994
+export VLLM_DP_MASTER_PORT=29600
+export MC_USE_HIP_IPC=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+export NCCL_GRAPH_MIXING_SUPPORT=1
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_DP_INT8_ALLGATHER=1
+export VLLM_ROCM_USE_AITER_CUSTOM_AR=1
+export AITER_PTQ_I8_BACKEND=hip
+export VLLM_HCU_MAMBA_PREFILL_CHECKPOINT=1
+export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
+export VLLM_HCU_DISABLE_QSA=0
+export VLLM_HCU_QSA_BACKEND=cutlass
+export VLLM_HCU_QSA_FUSED_SELECT=1
+export VLLM_HCU_PREFILL_EP_IDLE=0
+export VLLM_HCU_PREFILL_DELAYER=0
+export VLLM_DEEPEP_BUFFER_SIZE_MB=1024
+
+vllm serve hygon/Qwen3.8-Flash-Next-Mixed-w4a8 \
+  -tp 1 \
+  -dp 4 \
+  --data-parallel-rpc-port 29650 \
+  --prefill-context-parallel-size 1 \
+  --enable-expert-parallel \
+  --enable-ep-weight-filter \
+  --moe-backend deep_gemm \
+  --all2all-backend deepep_low_latency \
+  --host 0.0.0.0 \
+  --port 8011 \
+  --served-model-name qwen38-next \
+  --default-chat-template-kwargs '{"enable_thinking":false}' \
+  --gdn-prefill-backend hcu-aiter \
+  --trust-remote-code \
+  --engram-config.cpu_offload=true \
+  --engram-config.embedding_across_dp=true \
+  --kv-cache-dtype fp8_e5m2 \
+  --max-model-len 262144 \
+  --max-num-seqs 64 \
+  --enable-prefix-caching \
+  --mamba-cache-mode align \
+  --prefix-match-unit 64 \
+  --enable-mamba-fine-grained-prefix-cache \
+  --speculative-config.method mtp \
+  --speculative-config.num-speculative-tokens 3 \
+  --max-num-batched-tokens 256 \
+  --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY"}' \
+  --gpu-memory-utilization 0.90 \
+  --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"hip"}}'
+```
+
+#### Mooncake Connector Proxy
+
+确认 P、D 的 `/health` 均返回 HTTP 200 后，将 `<vllm_plugin_das_dir>` 替换为配套的 `vllm-plugin-das` 源码目录，启动代理。
+
+```bash
+export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
+
+python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/mooncake_connector_proxy_hcu.py" \
+  --host 0.0.0.0 \
+  --port 8518 \
+  --prefill "http://<node_ip>:8010" 18998 \
+  --decode "http://<node_ip>:8011"
 ```
 
 ### Qwen3.8-Flash-Next-Mixed-w4a8 IFB BW100 4x vLLM 0.28.1
@@ -914,5 +1051,19 @@ curl http://localhost:8000/v1/chat/completions \
         {"type": "text", "text": "中国的首都是哪里？"}
       ]}
     ]
+  }'
+```
+
+### 1P1D
+
+通过代理端口 `8518` 发送请求，模型名与 P、D 的 `--served-model-name` 保持一致。
+
+```bash
+curl http://localhost:8518/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen38-next",
+    "messages": [{"role": "user", "content": "中国的首都是哪里？"}],
+    "max_tokens": 128
   }'
 ```
