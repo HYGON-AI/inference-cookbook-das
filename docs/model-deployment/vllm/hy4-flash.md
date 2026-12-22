@@ -1,44 +1,37 @@
 # HY4 Flash on vLLM
 
+## 模型简介
+
+HY4 Flash 是 Hy 系列模型。本文档提供其 Channel INT4 W4A8 权重在 vLLM 上的 BW1000 部署示例。
+
 ## 模型列表
 
-| 模型 | 量化方式 | vLLM 版本 | 硬件 | 卡数 | 部署方式 |
-| --- | --- | --- | --- | --- | --- |
-| [hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8) | INT4 W4A8 | 0.33.0 | BW1000 | 4 | IFB，TP4 |
-| | INT4 W4A8 | 0.33.0 | BW1000 | 20 | 2P1D，两个八卡 P + 一个四卡 D |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| ---- | -------- | -------- | -------- | -------- | ---- | -------- | -------- | -------- |
+| [hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8) | INT4 W4A8 | 0.33.0 | BW1000 | 64G | 4 | TP4 | shca(sf_b075) | [**`>_`**](#hy4-flash-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1000-64g-4x-tp4-shcasf_b075) |
+|  | INT4 W4A8 | 0.33.0 | BW1000 | 64G | 20 | TP1PCP8EP8+TP2DP2 | shca(sf_b075) | [**`>_`**](#hy4-flash-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1000-64g-20x-tp1pcp8ep8tp2dp2-shcasf_b075) |
 
 ## 启动命令
 
-### Hy4-flash-Channel-INT4-w4a8 IFB BW1000 4x vLLM 0.33.0
+### Hy4-flash-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1000 64G 4x TP4 shca(sf_b075)
 
 单机四卡 TP4，使用 AITER MoE、DFLY 5 token 投机解码和 Engram CPU offload。以下命令面向 BW1000（gfx936 / 80 CU / 64 GiB），Prefill 和 Decode 在同一个实例内执行。
 
-#### 环境准备
-
-以下命令均在已配置好 HCU 设备和驱动访问的容器内执行，使用前确认 GPU 0–3 可用。
-
-权重从 ModelScope 下载：[hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8)。
+以下命令均在已配置好 HCU 设备和驱动访问的容器内执行，使用前确认 GPU 0–3 可用。权重从 ModelScope 下载：[hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8)。
 
 ```bash
 pip install modelscope
 modelscope download --model hygon/Hy4-flash-Channel-INT4-w4a8 --local_dir /data/models/Hy4-flash-Channel-INT4-w4a8
 ```
 
-确保容器内的 `/data/models/Hy4-flash-Channel-INT4-w4a8` 为完整模型目录，包含配置、分词器和全部 safetensors 权重。下文统一使用此路径；使用其他路径时同步调整服务端和客户端的模型路径。
-
-权重约 198 GiB，共 148 个 safetensors 分片，模型和工作目录应位于容量足够的存储上。Engram CPU offload 会使用主机内存，需要预留足够的可用内存。
-
-#### 启动服务
-
-在容器内执行，使用 vLLM 默认端口 8000。
+确保容器内的 `/data/models/Hy4-flash-Channel-INT4-w4a8` 为完整模型目录，包含配置、分词器和全部 safetensors 权重。权重约 198 GiB，共 148 个 safetensors 分片，模型和工作目录应位于容量足够的存储上。Engram CPU offload 会使用主机内存，需要预留足够的可用内存。
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export HCU_AITER_AR=1
-set -o pipefail
+export VLLM_USE_MODELSCOPE=1
 
-vllm serve /data/models/Hy4-flash-Channel-INT4-w4a8 \
-  --host 127.0.0.1 \
+vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --served-model-name hy4-flash-int4-w4a8 \
   --tensor-parallel-size 4 \
   --dtype bfloat16 \
@@ -56,20 +49,18 @@ vllm serve /data/models/Hy4-flash-Channel-INT4-w4a8 \
   --reasoning-parser hy_v4 \
   --speculative-config '{"method":"dfly","num_speculative_tokens":5,"enforce_eager":false,"kv_cache_dtype":"fp8_ds_mla"}' \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","inductor_compile_config":{"benchmark_combo_kernel":false},"cudagraph_capture_sizes":[1,2,4,6,8,12,16,24,32,48,64,96,144,192,256,320,384]}' \
-  --additional-config '{"hyv4_flash_engram_cpu_offload":true}' \
-  2>&1 | tee -a /volume/hy4_flash_w4a8_tp4.log
+  --additional-config '{"hyv4_flash_engram_cpu_offload":true}'
 ```
 
-`max_model_len=98304` 为输入与输出合计的上下文上限。KV cache 由 vLLM 根据显存 profile 和 `gpu_memory_utilization=0.85` 自动分配。`max_num_seqs=64` 是调度上限，实际可运行的并发还取决于请求长度和可用 KV 容量。
+`max_model_len=98304` 为输入与输出合计的上下文上限。KV cache 由 vLLM 根据显存 profile 和 `gpu_memory_utilization=0.85` 自动分配。`max_num_seqs=64` 是调度上限，实际可运行的并发还取决于请求长度和可用 KV 容量。已下载到本地目录时，也可把 `vllm serve` 后的模型 ID 换成 `/data/models/Hy4-flash-Channel-INT4-w4a8`。
 
-
-### Hy4-flash-Channel-INT4-w4a8 2P1D BW1000 20x vLLM 0.33.0
+### Hy4-flash-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1000 64G 20x TP1PCP8EP8+TP2DP2 shca(sf_b075)
 
 已测范围内推荐两个独立的八卡 P 实例，每实例 TP1/PCP8/EP8、DP1/PP1，使用 MegaMoE 高吞吐；D 使用四卡 TP2/DP2、无 EP、AITER、Graph 和固定 DFly5。两个 P 的 EP 分别限制在本机八卡内，D 的专家沿四卡做 TP。实际参与 20 卡，预留三台八卡整机时成本按 24 卡计算。
 
 此配置按文本负载验证，上下文上限为 262144。以下示例 P0/P1/D 的地址为 `10.0.0.10`、`10.0.0.11`、`10.0.0.12`，部署时替换为实际地址。HTTP 端口为 8000，代理端口为 8001，RDMA 设备示例为 `shca_0`。实际设备名以本机查询结果为准。
 
-#### 环境依赖
+网卡配置参考：[IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。
 
 使用 DTK 26.10、Python 3.12、Torch 2.13.0、vLLM 0.33.0 的匹配镜像，DCU 为 BW1000/gfx936/80 CU/64 GiB，驱动须支持该 DTK。权重从 ModelScope 下载：[hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8)，约 198 GiB。模型在各容器挂载为 `/model`，包含原始配置、分词器和完整权重。原测试每节点约 1 TiB 主存，P 的共享 Engram 表约 118 GiB，需另外预留加载与运行内存。
 
@@ -145,8 +136,6 @@ python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-d/adapte
 
 三台容器均需有 `git`、`numactl` 和 RDMA 设备访问权限。启动前用 `python3 -m pip show torch vllm aiter` 核对上表版本，并确认模型目录、网卡和设备映射一致。P 还需核对 `python3 -m pip show deepgemm deep-ep-shca`。
 
-#### 启动前检查
-
 两台 P 节点需要专用使用。P 的共享 Engram 会改宿主机参数 `/sys/module/hycu/parameters/no_system_mem_limit`，写入该文件需要宿主机权限。启动前在两台 P 宿主机确认初值为 `N`：
 
 ```bash
@@ -170,8 +159,6 @@ rdma link show
 ```
 
 下文命令里的 `shca_0` 只是示例。若本机设备名不同，把 P0、P1 和 D 启动参数里 `kv-transfer-config` 的 `device_name` 都改成实际名称。三台机器应使用同一类可用 RDMA 设备，并保证容器能访问对应的 `/dev/infiniband` 设备。
-
-#### 启动顺序
 
 按下面顺序启动，前一步就绪后再做下一步。首次加载权重、编译和 Graph 捕获可能接近 40 分钟，启动命令里的 `VLLM_ENGINE_READY_TIMEOUT_S=2400` 就是按这个上限设置的。
 
@@ -252,7 +239,6 @@ export PYTHONPATH=/opt/hy4-flash-p/adapter_extension/src
 
 numactl --interleave=all vllm serve /model \
   --host 0.0.0.0 \
-  --port 8000 \
   --served-model-name hy4-flash-int4-w4a8 \
   --tensor-parallel-size 1 \
   --pipeline-parallel-size 1 \
@@ -287,15 +273,101 @@ numactl --interleave=all vllm serve /model \
 
 #### P node 1
 
-在 P1 重复 P0 的环境准备、共享 owner 和启动命令，替换以下三处。两个 P 是独立实例，其他并行参数保持相同。P1 的 owner 同样要先等到 `phase=ready`，再启动 `vllm serve`。若 RDMA 设备名不是 `shca_0`，同步修改 P1 的 `device_name`。
+P1 与 P0 使用相同的环境准备和并行参数。P1 的 owner 同样要先等到 `phase=ready`，再启动 `vllm serve`。若 RDMA 设备名不是 `shca_0`，同步修改 P1 的 `device_name`。再次启动时使用新的 socket 目录和 run ID，确认旧 owner 已退出。P 每卡 KV 为 16 GiB。
 
-| 配置 | P0 | P1 |
-| --- | --- | --- |
-| `VLLM_HOST_IP` | `10.0.0.10` | `10.0.0.11` |
-| owner `--socket` 与 `hyv4_flash_engram_shared.socket` | `/tmp/hy4-flash-p0/owner.sock` | `/tmp/hy4-flash-p1/owner.sock` |
-| owner `--run-id` 与 `hyv4_flash_engram_shared.run_id` | `00000000000000000000000000000001` | `00000000000000000000000000000002` |
+```bash
+export PYTHONPATH=/opt/hy4-flash-p/adapter_extension/src
+export HCU_ADAPTER_HOST=vllm
+install -d -m 700 /tmp/hy4-flash-p1
+HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 python3 -m hcu_vllm_das.models.hy_v4_flash.shared_engram \
+  --model /model \
+  --socket /tmp/hy4-flash-p1/owner.sock \
+  --run-id 00000000000000000000000000000002
+```
 
-再次启动时使用新的 socket 目录和 run ID，确认旧 owner 已退出。P 每卡 KV 为 16 GiB。
+```bash
+mkdir -p /volume/hy4-flash/hf_config
+python3 - <<'PYCONFIG'
+import json
+from pathlib import Path
+config = json.loads(Path('/model/config.json').read_text())
+config['text_config']['flash_deepep_ht'] = True
+Path('/volume/hy4-flash/hf_config/config.json').write_text(json.dumps(config))
+PYCONFIG
+printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
+```
+
+```bash
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+export HIP_GRAPH_ACCUMULATE_DISPATCH=0
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_SERVER_DEV_MODE=1
+export HCU_ADAPTER_HOST=vllm
+export VLLM_HCU_USE_CUSTOM_OPS=1
+export HCU_AITER_AR=1
+export AITER_AR_MAX_SIZE_MB=8
+export AITER_AR_SMALL_MESSAGE=off
+export HCU_HY4_FLASH_EXPERIMENTAL_PD=1
+export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
+export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
+export VLLM_ENGINE_READY_TIMEOUT_S=2400
+export OMP_NUM_THREADS=8
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export NO_PROXY='*'
+export no_proxy='*'
+export HCU_HY4_FLASH_EXPERIMENTAL_PCP=1
+export VLLM_DISABLE_COMPILE_CACHE=1
+export HCU_HY4_FLASH_EXPERIMENTAL_HT_PREFILL_GRAPH=1
+export HCU_HY4_FLASH_EXPERIMENTAL_PCP_EP_HT=1
+export VLLM_USE_BREAKABLE_CUDAGRAPH=0
+export HCU_HY4_FLASH_EXPERIMENTAL_MEGAMOE=1
+export W4A8_BM=64
+export W4A8_L1_LAYOUT=tile256
+export W4A8_L1_NGROUP=1
+export W4A8_HANG_FIX=1
+export DG_MEGA_PEER_MEMORY=ipc
+export DG_SF_DIV16_OFF=0
+export HCU_HY4_FLASH_PCP_SWA512=1
+export HCU_HY4_FLASH_PCP_MLA_H32=1
+export HCU_HY4_FLASH_PCP_MQA_G4=1
+export HCU_HY4_FLASH_IHC_PRE=2048x1
+export VLLM_HOST_IP=10.0.0.11
+export PYTHONPATH=/opt/hy4-flash-p/adapter_extension/src
+
+numactl --interleave=all vllm serve /model \
+  --host 0.0.0.0 \
+  --served-model-name hy4-flash-int4-w4a8 \
+  --tensor-parallel-size 1 \
+  --pipeline-parallel-size 1 \
+  --data-parallel-size 1 \
+  --data-parallel-size-local 1 \
+  --master-port 29821 \
+  --data-parallel-rpc-port 29823 \
+  --all2all-backend deepep_high_throughput \
+  --moe-backend deep_gemm_mega_moe \
+  --dtype bfloat16 \
+  --max-model-len 262144 \
+  --max-num-seqs 16 \
+  --max-num-batched-tokens 8192 \
+  --max-num-scheduled-tokens 8192 \
+  --gpu-memory-utilization 0.85 \
+  --kv-cache-memory-bytes 17179869184 \
+  --kv-cache-dtype fp8_ds_mla \
+  --attention-backend FLASHMLA_SPARSE \
+  --enable-prefix-caching \
+  --language-model-only \
+  --limit-mm-per-prompt '{"image":0,"video":0}' \
+  --generation-config vllm \
+  --reasoning-parser hy_v4 \
+  --compilation-config '{"mode": 3, "cudagraph_mode": "PIECEWISE", "custom_ops": ["none"], "cudagraph_capture_sizes": [1, 2, 4, 8, 16, 32, 64], "inductor_compile_config": {"benchmark_combo_kernel": false}}' \
+  --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
+  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"/tmp/hy4-flash-p1/owner.sock","run_id":"00000000000000000000000000000002"},"hy4_flash_pcp_ep_ht":true,"hy4_flash_megamoe":true}' \
+  --kv-transfer-config '{"kv_connector": "MooncakeConnector", "kv_role": "kv_producer", "kv_connector_extra_config": {"mooncake_protocol": "rdma", "device_name": "shca_0", "num_workers": 2}, "kv_connector_module_path": "hcu_vllm_das.hy4_pcp_mooncake"}' \
+  --prefill-context-parallel-size 8 \
+  --enable-expert-parallel \
+  --hf-config-path /volume/hy4-flash/hf_config
+```
 
 #### D node
 
@@ -333,7 +405,6 @@ export PYTHONPATH=/opt/hy4-flash-d/adapter_extension/src
 
 numactl --interleave=all vllm serve /model \
   --host 0.0.0.0 \
-  --port 8000 \
   --served-model-name hy4-flash-int4-w4a8 \
   --tensor-parallel-size 2 \
   --pipeline-parallel-size 1 \
@@ -379,7 +450,32 @@ python3 /opt/hy4-flash-d/experiments/hy4_pd_proxy/serve_pd_fresh_20261218.py \
 
 ## API 调用
 
-先分别检查 P0、P1 和 D 的 HTTP 健康接口，再检查代理健康接口，最后通过代理发起请求。代理会在启动时读取 P 的 bootstrap 信息。三个角色和代理均就绪后，以下健康请求应返回成功。
+### IFB
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="not-needed")
+
+response = client.chat.completions.create(
+    model="hy4-flash-int4-w4a8",
+    messages=[
+        {"role": "user", "content": "请计算 17 加 25，并给出结果。"},
+    ],
+    max_tokens=1024,
+)
+print(response.choices[0].message.content)
+```
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "hy4-flash-int4-w4a8", "messages": [{"role": "user", "content": "请计算 17 加 25，并给出结果。"}], "max_tokens": 1024}'
+```
+
+### PD 分离
+
+PD 分离模式下，客户端请求发送到代理端口，示例中为 `10.0.0.12:8001`。先分别检查 P0、P1 和 D 的 HTTP 健康接口，再检查代理健康接口。
 
 ```bash
 curl -f http://10.0.0.10:8000/health
@@ -388,12 +484,25 @@ curl -f http://10.0.0.12:8000/health
 curl -f http://10.0.0.12:8001/health
 ```
 
-IFB 使用 `http://127.0.0.1:8000`，PD 使用 D 节点的代理地址 `http://10.0.0.12:8001`。
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://10.0.0.12:8001/v1", api_key="not-needed")
+
+response = client.chat.completions.create(
+    model="hy4-flash-int4-w4a8",
+    messages=[
+        {"role": "user", "content": "请计算 17 加 25，并给出结果。"},
+    ],
+    max_tokens=1024,
+)
+print(response.choices[0].message.content)
+```
 
 ```bash
 curl -fsS http://10.0.0.12:8001/v1/chat/completions \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"hy4-flash-int4-w4a8","messages":[{"role":"user","content":"请计算 17 加 25，并给出结果。"}],"temperature":0,"max_tokens":1024}'
+  -H "Content-Type: application/json" \
+  -d '{"model": "hy4-flash-int4-w4a8", "messages": [{"role": "user", "content": "请计算 17 加 25，并给出结果。"}], "max_tokens": 1024}'
 ```
 
 ## 性能验证
