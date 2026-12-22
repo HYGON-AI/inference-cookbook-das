@@ -459,14 +459,13 @@ vllm serve hygon/Qwen3.8-Flash-Next-Mixed-w4a8 \
 
 ### Qwen3.8-Flash-Next-Mixed-w4a8 1P1D BW1000 6x vLLM 0.28.1
 
-单机使用 6 张卡，Prefill（P）使用卡 `0,1`（TP1、DP2、EP2），Decode（D）使用卡 `4,5,6,7`（TP1、DP4、EP4）。两端通过 Mooncake HIP IPC 传输 KV Cache，需使用支持 HIP IPC 的 Mooncake，并共享同一 IPC 命名空间。
+单机使用 6 张卡，启动前请为 Prefill（P）分配 2 张计算卡（TP1、DP2、EP2），为 Decode（D）分配另外 4 张计算卡（TP1、DP4、EP4）。两端通过 Mooncake HIP IPC 传输 KV Cache，需使用支持 HIP IPC 的 Mooncake，并共享同一 IPC 命名空间。
 
 在同一容器的三个终端中依次启动 P、D 和代理。将下方的 `<node_ip>` 统一替换为本机 IP。P 的两个 DP rank 预留端口 `18998`、`18999`，D 使用 `18994`。
 
 #### P node
 
 ```bash
-export HIP_VISIBLE_DEVICES=0,1
 export VLLM_HOST_IP="<node_ip>"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18998
 export VLLM_DP_MASTER_PORT=29500
@@ -523,7 +522,6 @@ vllm serve hygon/Qwen3.8-Flash-Next-Mixed-w4a8 \
 #### D node
 
 ```bash
-export HIP_VISIBLE_DEVICES=4,5,6,7
 export VLLM_HOST_IP="<node_ip>"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18994
 export VLLM_DP_MASTER_PORT=29600
