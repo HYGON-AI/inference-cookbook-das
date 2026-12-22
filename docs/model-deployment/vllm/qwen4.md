@@ -49,8 +49,8 @@ BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权
 
 | 节点 | Docker 镜像拉取命令 |
 | --- | --- |
-| 811 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261220-2203` |
-| 其他 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261220-2203` |
+| 811 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261221-2227` |
+| 其他 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261221-2227` |
 
 启动服务前，在每个运行 vLLM 的容器内替换 `vllm-plugin-das`。如果 P、D 使用不同容器，两边都要执行：
 
