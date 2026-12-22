@@ -78,7 +78,6 @@ sglang serve \
 ```bash
 export NCCL_SOCKET_IFNAME=ens14f0
 export GLOO_SOCKET_IFNAME=ens14f0
-export SGLANG_TORCH_PROFILER_DIR=/home/proj_dpsk-v4/profile
 export SGLANG_OPT_SWIGLU_CLAMP_FUSION=false
 export SGLANG_USE_AITER_AG=0
 export SGLANG_USE_LIGHTOP=1
@@ -150,7 +149,6 @@ sglang serve \
 ```bash
 export NCCL_SOCKET_IFNAME=ens14f0
 export GLOO_SOCKET_IFNAME=ens14f0
-export SGLANG_TORCH_PROFILER_DIR=/home/proj_dpsk-v4/profile
 export SGLANG_OPT_SWIGLU_CLAMP_FUSION=false
 export SGLANG_USE_AITER_AG=0
 export SGLANG_USE_LIGHTOP=1
