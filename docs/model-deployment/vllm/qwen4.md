@@ -9,10 +9,10 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
-| Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](#w8a8-部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1100-1x-vllm-033) |
-|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-1x-vllm-033) |
-|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-w8a8-ifb-bw1000-2x-vllm-033) |
-|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#qwen4-35b-a3b-w8a8-1p1d-bw1000-4x-vllm-033) |
+| [hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors) | W8A8 | [0.33](#w8a8-部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1100-1x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-1x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-2x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-1p1d-bw1000-4x-vllm-033) |
 
 ## 启动命令
 
@@ -41,7 +41,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
 
 ### W8A8 部署准备
 
-以下步骤适用于 Qwen4-35B-A3B-W8A8 的单卡 IFB、双卡 IFB 和 1P1D 部署。
+以下步骤适用于 hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors 的单卡 IFB、双卡 IFB 和 1P1D 部署。
 
 BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
 
@@ -55,10 +55,10 @@ BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权
 启动服务前，在每个运行 vLLM 的容器内替换 `vllm-plugin-das`。如果 P、D 使用不同容器，两边都要执行：
 
 ```bash
-pip uninstall hcu-vllm-das-plugin -y && pip install  https://pypi.sourcefind.cn/packages/customer/dtk2610/c2f/3f90e5966294c/hcu_vllm_das_plugin-0.33.0%2Bhcu.2612161618.gb2d3b1-py3-none-any.whl --no-deps
+pip uninstall hcu-vllm-das-plugin -y && pip install https://pypi.sourcefind.cn/packages/customer/dtk2610/0dd/839342ff5a522/hcu_vllm_das_plugin-0.33.0%2Bhcu.2612212039.gc4a275-py3-none-any.whl --no-deps
 ```
 
-### Qwen4-35B-A3B-W8A8 IFB BW1100 1x vLLM 0.33
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1100 1x vLLM 0.33
 
 启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
 
@@ -66,7 +66,7 @@ pip uninstall hcu-vllm-das-plugin -y && pip install  https://pypi.sourcefind.cn/
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
 
-vllm serve Qwen4-35B-A3B-W8A8 \
+vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   -tp 1 \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
@@ -86,7 +86,7 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen4-35B-A3B-W8A8 IFB BW1000 1x vLLM 0.33
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1000 1x vLLM 0.33
 
 启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
 
@@ -99,11 +99,9 @@ export VLLM_HCU_QWEN4_HC_TP1=boltops
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
 export VLLM_HCU_DPEP_ACT_QUANT=1
 
-vllm serve /model/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
+vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-aiter \
-  --host 127.0.0.1 \
-  --port 18040 \
   --served-model-name qwen4 \
   --default-chat-template-kwargs '{"enable_thinking":false}' \
   --trust-remote-code \
@@ -132,7 +130,7 @@ vllm serve /model/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
   --prefix-cache-retention-interval 2176
 ```
 
-### Qwen4-35B-A3B-W8A8 IFB BW1000 2x vLLM 0.33
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1000 2x vLLM 0.33
 
 启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
 
@@ -140,7 +138,7 @@ vllm serve /model/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
 
-vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
+vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   -tp 1 \
   -dp 2 \
   --enable-expert-parallel \
@@ -165,7 +163,7 @@ vllm serve /models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp \
   --all2all-backend allgather_reducescatter
 ```
 
-### Qwen4-35B-A3B-W8A8 1P1D BW1000 4x vLLM 0.33
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors 1P1D BW1000 4x vLLM 0.33
 
 启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
 
@@ -188,7 +186,7 @@ export VLLM_HCU_PREFILL_EP_IDLE=1
 export VLLM_HCU_PREFILL_DELAYER=1
 export VLLM_HCU_PREFILL_DELAYER_MAX_WAIT_MS=30
 
-vllm serve Qwen4-35B-A3B-W8A8 \
+vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   -tp 1 \
   -dp 2 \
   --enable-expert-parallel \
@@ -228,7 +226,7 @@ export VLLM_HCU_QWEN4_DMTP=1
 export VLLM_HCU_DMTP_FP8_ATTN=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
 
-vllm serve Qwen4-35B-A3B-W8A8 \
+vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   -tp 1 \
   -dp 2 \
   --data-parallel-rpc-port 29650 \
