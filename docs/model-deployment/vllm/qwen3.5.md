@@ -143,16 +143,11 @@ Qwen3.5 是 Qwen3 系列的增强版本，在推理能力、代码生成、多�
 |  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-int8-w8a8-vllm-018-hotfix-bw1100-144g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1000 | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-int8-w8a8-vllm-018-hotfix-bw1000-64g-8x-tp8-mlx) |
 |  | INT8 W8A8 | [0.18-hotfix](../docker_images.md) | K100_AI | 64G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-w8a8-int8-int8-w8a8-vllm-018-hotfix-k100_ai-64g-8x-tp8-mlx) |
-| [hygon/Qwen3.5-397B-A17B-Channel-FP8](https://www.modelscope.cn/models/hygon/Qwen3.5-397B-A17B-Channel-FP8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-fp8-w8a8-vllm-0281-bw1100-144g-4x-tp4-mlx) |
-|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-fp8-w8a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
-|  | FP8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-fp8-w8a8-vllm-021-bw1100-144g-4x-tp4-mlx) |
-|  | FP8 W8A8 | [0.18](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-fp8-w8a8-vllm-018-bw1100-144g-4x-tp4-mlx) |
-|  | FP8 W8A8 | [0.18-hotfix](../docker_images.md) | BW1100 | 144G | 4 | TP4 | mlx | [**`>_`**](#qwen35-397b-a17b-channel-fp8-fp8-w8a8-vllm-018-hotfix-bw1100-144g-4x-tp4-mlx) |
 
 
 ### 0.28.1 平台支持说明
 
-BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供 BW1100 启动命令：`hygon/Qwen3.5-27B-Channel-FP8`、`hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8`、`hygon/Qwen3.5-397B-A17B-Channel-FP8`。
+BW1000 不支持本次发版所列 FP8 权重模型；以下 FP8 权重仅提供 BW1100 启动命令：`hygon/Qwen3.5-27B-Channel-FP8`、`hygon/Qwen3.5-35B-A3B-Channel-FP8-w8a8`。
 
 第二批平台支持：BW1000 不支持以下 FP8 权重模型，仅提供 BW1100 命令：`hygon/Qwen3.5-122B-A10B-Channel-FP8-w8a8`。
 
@@ -2883,101 +2878,6 @@ vllm serve Qwen/Qwen3.5-397B-A17B-W8A8-INT8 \
   --speculative-config.num_speculative_tokens 3
 ```
 
-### Qwen3.5-397B-A17B-Channel-FP8 FP8 W8A8 vLLM 0.28.1 BW1100 144G 4x TP4 mlx
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-
-vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
-  --trust-remote-code \
-  --tensor-parallel-size 4 \
-  --attention-backend FLASH_ATTN \
-  --moe-backend aiter \
-  --kv-cache-dtype fp8_e4m3 \
-  --enable-prefix-caching \
-  --mamba-cache-mode align \
-  --prefix-match-unit 64 \
-  --enable-mamba-fine-grained-prefix-cache \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-### Qwen3.5-397B-A17B-Channel-FP8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 8x TP8 mlx
-
-```bash
-export VLLM_KV_CACHE_LAYOUT=HND
-
-vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
-  --trust-remote-code \
-  --tensor-parallel-size 8 \
-  --attention-backend FLASH_ATTN \
-  --moe-backend aiter \
-  --kv-cache-dtype fp8_e4m3 \
-  --enable-prefix-caching \
-  --mamba-cache-mode align \
-  --prefix-match-unit 64 \
-  --enable-mamba-fine-grained-prefix-cache \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-### Qwen3.5-397B-A17B-Channel-FP8 FP8 W8A8 vLLM 0.21 BW1100 144G 4x TP4 mlx
-
-```bash
-vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
-  -tp 4 \
-  --trust-remote-code \
-  --max-num-batched-tokens 16384 \
-  -q slimquant_marlin \
-  --speculative-config.method mtp \
-  --speculative-config.num_speculative_tokens 3 \
-  --speculative-config.quantization "slimquant_marlin" \
-  --kv-cache-dtype fp8_e4m3 \
-  --attention-backend FLASH_ATTN_CUSTOM \
-  --max-num-seqs 128 \
-  --enable-auto-tool-choice \
-  --tool-call-parser qwen3_coder \
-  --reasoning-parser qwen3
-```
-
-### Qwen3.5-397B-A17B-Channel-FP8 FP8 W8A8 vLLM 0.18 BW1100 144G 4x TP4 mlx
-
-```bash
-export VLLM_HCU_USE_FLASH_ATTN=1
-export VLLM_HCU_USE_CUSTOM_TOPK_TOPP_SAMPLER=1
-
-vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
-  -tp 4 \
-  --trust-remote-code \
-  --max-num-batched-tokens 10240 \
-  -q slimquant_marlin \
-  --speculative-config.method mtp \
-  --speculative-config.num_speculative_tokens 3 \
-  --speculative-config.quantization "slimquant_marlin"
-```
-
-### Qwen3.5-397B-A17B-Channel-FP8 FP8 W8A8 vLLM 0.18-hotfix BW1100 144G 4x TP4 mlx
-
-```bash
-vllm serve hygon/Qwen3.5-397B-A17B-Channel-FP8 \
-  -tp 4 \
-  --trust-remote-code \
-  --max-num-batched-tokens 10240 \
-  -q slimquant_marlin \
-  --speculative-config.method mtp \
-  --speculative-config.num_speculative_tokens 3 \
-  --speculative-config.quantization "slimquant_marlin" \
-  --kv-cache-dtype fp8_e4m3 \
-  --attention-backend FLASH_ATTN_CUSTOM
-```
 ## API 调用
 
 ### IFB
