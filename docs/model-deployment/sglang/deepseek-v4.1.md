@@ -14,7 +14,7 @@ DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 是 DeepSeek-V4.1 Flash 的 FP8 W8A8 �
 
 ### DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.18 BW1100 144G 8x DP8EP8 mlx
 
-按实际环境调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)，将 `<CONFIG_DIR>` 替换为 DeepEP 配置文件所在目录。
+按实际环境调整 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)，将 `<CONFIG_DIR>` 替换为 [deepep.json](./configs/deepseek-v4.1/deepep.json) 所在目录。
 
 ```bash
 export NCCL_SOCKET_IFNAME=ens65f0np0
