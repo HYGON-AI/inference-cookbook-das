@@ -139,6 +139,7 @@ sglang serve \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-bootstrap-port 8998 \
   --cuda-graph-backend-prefill disabled \
+  --disable-radix-cache \
   --init-expert-location "<path_to_eplb>" \
   --ep-num-redundant-experts 32 \
   --ep-dispatch-algorithm lp
@@ -209,6 +210,7 @@ sglang serve \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-bootstrap-port 8998 \
   --cuda-graph-backend-prefill disabled \
+  --disable-radix-cache \
   --init-expert-location "<path_to_eplb>" \
   --ep-num-redundant-experts 32 \
   --ep-dispatch-algorithm static
