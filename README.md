@@ -230,7 +230,16 @@
   </tbody>
   <tbody>
     <tr>
-      <td rowspan="17" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6538815d1bdb3c40db94fbfa/xMBly9PUMphrFVMxLX4kq.png" height="40" alt=""/><br/>DeepSeek</td>
+      <td rowspan="19" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/6538815d1bdb3c40db94fbfa/xMBly9PUMphrFVMxLX4kq.png" height="40" alt=""/><br/>DeepSeek</td>
+      <td>DeepSeek-V4.1</td>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/deepseek-v4.1.md">✅</a></td>
+    </tr>
+    <tr></tr>
+    <tr>
       <td rowspan="3">DeepSeek-V4</td>
       <td>vLLM</td>
       <td align="center">-</td>
