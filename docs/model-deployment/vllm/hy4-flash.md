@@ -15,17 +15,6 @@ HY4 Flash 是 Hy 系列模型。本文档提供其 Channel INT4 W4A8 权重在 v
 
 ### Hy4-flash-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1000 64G 4x TP4 shca(sf_b075)
 
-单机四卡 TP4，使用 AITER MoE、DFLY 5 token 投机解码和 Engram CPU offload。以下命令面向 BW1000（gfx936 / 80 CU / 64 GiB），Prefill 和 Decode 在同一个实例内执行。
-
-以下命令均在已配置好 HCU 设备和驱动访问的容器内执行，使用前确认 GPU 0–3 可用。权重从 ModelScope 下载：[hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8)。
-
-```bash
-pip install modelscope
-modelscope download --model hygon/Hy4-flash-Channel-INT4-w4a8 --local_dir /data/models/Hy4-flash-Channel-INT4-w4a8
-```
-
-确保容器内的 `/data/models/Hy4-flash-Channel-INT4-w4a8` 为完整模型目录，包含配置、分词器和全部 safetensors 权重。权重约 198 GiB，共 148 个 safetensors 分片，模型和工作目录应位于容量足够的存储上。Engram CPU offload 会使用主机内存，需要预留足够的可用内存。
-
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export HCU_AITER_AR=1
@@ -51,8 +40,6 @@ vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","inductor_compile_config":{"benchmark_combo_kernel":false},"cudagraph_capture_sizes":[1,2,4,6,8,12,16,24,32,48,64,96,144,192,256,320,384]}' \
   --additional-config '{"hyv4_flash_engram_cpu_offload":true}'
 ```
-
-`max_model_len=98304` 为输入与输出合计的上下文上限。KV cache 由 vLLM 根据显存 profile 和 `gpu_memory_utilization=0.85` 自动分配。`max_num_seqs=64` 是调度上限，实际可运行的并发还取决于请求长度和可用 KV 容量。已下载到本地目录时，也可把 `vllm serve` 后的模型 ID 换成 `/data/models/Hy4-flash-Channel-INT4-w4a8`。
 
 ### Hy4-flash-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1000 64G 20x TP1PCP8EP8+TP2DP2 shca(sf_b075)
 
