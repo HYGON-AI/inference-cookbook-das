@@ -4,7 +4,7 @@
 
 | 模型 | 量化方式 | vLLM 版本 | 硬件 | 卡数 | 部署方式 |
 | --- | --- | --- | --- | --- | --- |
-| Hy4-flash-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1000 | 4 | IFB，TP4 |
+| [hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8) | INT4 W4A8 | 0.33.0 | BW1000 | 4 | IFB，TP4 |
 | | INT4 W4A8 | 0.33.0 | BW1000 | 20 | 2P1D，两个八卡 P + 一个四卡 D |
 
 ## 启动命令
@@ -17,9 +17,16 @@
 
 以下命令均在已配置好 HCU 设备和驱动访问的容器内执行，使用前确认 GPU 0–3 可用。
 
+权重从 ModelScope 下载：[hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8)。
+
+```bash
+pip install modelscope
+modelscope download --model hygon/Hy4-flash-Channel-INT4-w4a8 --local_dir /data/models/Hy4-flash-Channel-INT4-w4a8
+```
+
 确保容器内的 `/data/models/Hy4-flash-Channel-INT4-w4a8` 为完整模型目录，包含配置、分词器和全部 safetensors 权重。下文统一使用此路径；使用其他路径时同步调整服务端和客户端的模型路径。
 
-权重约 198 GiB，模型和工作目录应位于容量足够的存储上。Engram CPU offload 会使用主机内存，需要预留足够的可用内存。
+权重约 198 GiB，共 148 个 safetensors 分片，模型和工作目录应位于容量足够的存储上。Engram CPU offload 会使用主机内存，需要预留足够的可用内存。
 
 #### 启动服务
 
@@ -60,11 +67,18 @@ vllm serve /data/models/Hy4-flash-Channel-INT4-w4a8 \
 
 已测范围内推荐两个独立的八卡 P 实例，每实例 TP1/PCP8/EP8、DP1/PP1，使用 MegaMoE 高吞吐；D 使用四卡 TP2/DP2、无 EP、AITER、Graph 和固定 DFly5。两个 P 的 EP 分别限制在本机八卡内，D 的专家沿四卡做 TP。实际参与 20 卡，预留三台八卡整机时成本按 24 卡计算。
 
-此配置按文本负载验证，上下文上限为 262144。以下示例 P0/P1/D 的地址为 `10.0.0.10`、`10.0.0.11`、`10.0.0.12`，部署时替换为实际地址。HTTP 端口为 8000，代理端口为 8001，RDMA 设备示例为 `shca_0`。
+此配置按文本负载验证，上下文上限为 262144。以下示例 P0/P1/D 的地址为 `10.0.0.10`、`10.0.0.11`、`10.0.0.12`，部署时替换为实际地址。HTTP 端口为 8000，代理端口为 8001，RDMA 设备示例为 `shca_0`。实际设备名以本机查询结果为准。
 
 #### 环境依赖
 
-使用 DTK 26.10、Python 3.12、Torch 2.13.0、vLLM 0.33.0 的匹配镜像，DCU 为 BW1000/gfx936/80 CU/64 GiB，驱动须支持该 DTK。模型在各容器挂载为 `/model`，包含原始配置、分词器和完整权重。原测试每节点约 1 TiB 主存，P 的共享 Engram 表约 118 GiB，需另外预留加载与运行内存。
+使用 DTK 26.10、Python 3.12、Torch 2.13.0、vLLM 0.33.0 的匹配镜像，DCU 为 BW1000/gfx936/80 CU/64 GiB，驱动须支持该 DTK。权重从 ModelScope 下载：[hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8)，约 198 GiB。模型在各容器挂载为 `/model`，包含原始配置、分词器和完整权重。原测试每节点约 1 TiB 主存，P 的共享 Engram 表约 118 GiB，需另外预留加载与运行内存。
+
+```bash
+pip install modelscope
+modelscope download --model hygon/Hy4-flash-Channel-INT4-w4a8 --local_dir /data/models/Hy4-flash-Channel-INT4-w4a8
+```
+
+将上述目录只读挂载到各容器的 `/model`。
 
 | 组件 | 固定版本 |
 | --- | --- |
@@ -131,9 +145,48 @@ python3 -m pip install --no-deps --no-build-isolation -e /opt/hy4-flash-d/adapte
 
 三台容器均需有 `git`、`numactl` 和 RDMA 设备访问权限。启动前用 `python3 -m pip show torch vllm aiter` 核对上表版本，并确认模型目录、网卡和设备映射一致。P 还需核对 `python3 -m pip show deepgemm deep-ep-shca`。
 
+#### 启动前检查
+
+两台 P 节点需要专用使用。P 的共享 Engram 会改宿主机参数 `/sys/module/hycu/parameters/no_system_mem_limit`，写入该文件需要宿主机权限。启动前在两台 P 宿主机确认初值为 `N`：
+
+```bash
+cat /sys/module/hycu/parameters/no_system_mem_limit
+```
+
+三台机器之间需要互通。至少放行并确认下列端口可达：
+
+| 角色 | 地址示例 | 端口 | 用途 |
+| --- | --- | --- | --- |
+| P0 / P1 / D | `10.0.0.10` / `10.0.0.11` / `10.0.0.12` | 8000 | 各实例 HTTP 服务 |
+| 代理 | `10.0.0.12` | 8001 | 客户请求入口 |
+| P0 / P1 | `10.0.0.10` / `10.0.0.11` | 18621 | Mooncake bootstrap |
+| D | `10.0.0.12` | 18612 | Mooncake bootstrap |
+
+Mooncake 使用 RDMA。启动前在三台容器内查询本机设备名，选择状态为 `ACTIVE` 且 `LINK_UP` 的设备：
+
+```bash
+ibv_devinfo -l
+rdma link show
+```
+
+下文命令里的 `shca_0` 只是示例。若本机设备名不同，把 P0、P1 和 D 启动参数里 `kv-transfer-config` 的 `device_name` 都改成实际名称。三台机器应使用同一类可用 RDMA 设备，并保证容器能访问对应的 `/dev/infiniband` 设备。
+
+#### 启动顺序
+
+按下面顺序启动，前一步就绪后再做下一步。首次加载权重、编译和 Graph 捕获可能接近 40 分钟，启动命令里的 `VLLM_ENGINE_READY_TIMEOUT_S=2400` 就是按这个上限设置的。
+
+1. 在 P0、P1 分别启动共享 Engram owner，等待终端输出 `phase=ready`。
+2. 在 P0、P1 宿主机把 `no_system_mem_limit` 设为 `Y`，再启动两台 P 的 `vllm serve`。
+3. 等待 `curl -f http://10.0.0.10:8000/health` 和 `curl -f http://10.0.0.11:8000/health` 成功。
+4. 启动 D 的 `vllm serve`，等待 `curl -f http://10.0.0.12:8000/health` 成功。
+5. 在 D 容器启动代理，等待 `curl -f http://10.0.0.12:8001/health` 成功。
+6. 再通过代理发送功能请求。
+
+停止服务时，先停代理和全部 P/D worker，再停两台 P 的 owner，最后把两台 P 宿主机的 `no_system_mem_limit` 恢复为 `N`。
+
 #### P node 0
 
-P 使用共享 Engram owner。owner 与 vLLM 在同一容器、同一用户下运行，socket 目录权限必须为 `700`。在已空闲的专用 P 主机上，确认 `/sys/module/hycu/parameters/no_system_mem_limit` 初值为 `N`。先在容器的一个终端执行下列命令，等待 owner 输出 `phase=ready`。
+P 使用共享 Engram owner。owner 与 vLLM 在同一容器、同一用户下运行，socket 目录权限必须为 `700`。先在容器的一个终端执行下列命令，等待 owner 输出 `phase=ready`。
 
 ```bash
 export PYTHONPATH=/opt/hy4-flash-p/adapter_extension/src
@@ -145,7 +198,7 @@ HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 python3 -m hcu_vllm_das.models.hy_v4_fl
   --run-id 00000000000000000000000000000001
 ```
 
-保持 owner 终端运行。在第二个终端准备 P 的运行配置，并在具有权限的宿主机或容器中将上述驱动参数设为 `Y`。停止服务时，应先退出全部 P worker，再停止 owner，并恢复初值 `N`。该参数作用于宿主机，P 节点需要专用使用。
+保持 owner 终端运行。确认 owner 已输出 `phase=ready` 后，在第二个终端准备 P 的运行配置，并在 P 宿主机将 `no_system_mem_limit` 设为 `Y`。该参数作用于整台宿主机，所以 P 节点需要专用使用。
 
 ```bash
 mkdir -p /volume/hy4-flash/hf_config
@@ -234,7 +287,7 @@ numactl --interleave=all vllm serve /model \
 
 #### P node 1
 
-在 P1 重复 P0 的环境准备、共享 owner 和启动命令，替换以下三处。两个 P 是独立实例，其他并行参数保持相同。
+在 P1 重复 P0 的环境准备、共享 owner 和启动命令，替换以下三处。两个 P 是独立实例，其他并行参数保持相同。P1 的 owner 同样要先等到 `phase=ready`，再启动 `vllm serve`。若 RDMA 设备名不是 `shca_0`，同步修改 P1 的 `device_name`。
 
 | 配置 | P0 | P1 |
 | --- | --- | --- |
@@ -246,7 +299,7 @@ numactl --interleave=all vllm serve /model \
 
 #### D node
 
-D 使用 GPU 0–3，每卡 KV 为 24 GiB。以下参数对应四卡 TP2/DP2，保留 Graph 和固定 DFly5。
+D 使用 GPU 0–3，每卡 KV 为 24 GiB。以下参数对应四卡 TP2/DP2，保留 Graph 和固定 DFly5。两台 P 的 `/health` 都成功后再启动 D。若 RDMA 设备名不是 `shca_0`，同步修改下方 `device_name`。
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
@@ -313,7 +366,7 @@ numactl --interleave=all vllm serve /model \
 
 #### Proxy
 
-在 D 容器另一个终端，运行同一插件提交内的已测代理。该入口核对代理源码的 SHA256，并提供健康检查和模型发现接口；P 请求使用短连接，失败请求不自动重试。
+P0、P1 和 D 的 `:8000/health` 都成功后，在 D 容器另一个终端运行同一插件提交内的已测代理。该入口核对代理源码的 SHA256，并提供健康检查和模型发现接口；P 请求使用短连接，失败请求不自动重试。代理启动后，以 `curl -f http://10.0.0.12:8001/health` 返回成功作为可接收请求的标准。
 
 ```bash
 python3 /opt/hy4-flash-d/experiments/hy4_pd_proxy/serve_pd_fresh_20261218.py \
@@ -326,12 +379,13 @@ python3 /opt/hy4-flash-d/experiments/hy4_pd_proxy/serve_pd_fresh_20261218.py \
 
 ## API 调用
 
-先分别检查 P0、P1 和 D 的 HTTP 健康接口，再通过代理发起请求。代理会在启动时读取 P 的 bootstrap 信息。三个角色均加载完成后，以下健康请求应返回成功。
+先分别检查 P0、P1 和 D 的 HTTP 健康接口，再检查代理健康接口，最后通过代理发起请求。代理会在启动时读取 P 的 bootstrap 信息。三个角色和代理均就绪后，以下健康请求应返回成功。
 
 ```bash
 curl -f http://10.0.0.10:8000/health
 curl -f http://10.0.0.11:8000/health
 curl -f http://10.0.0.12:8000/health
+curl -f http://10.0.0.12:8001/health
 ```
 
 IFB 使用 `http://127.0.0.1:8000`，PD 使用 D 节点的代理地址 `http://10.0.0.12:8001`。
