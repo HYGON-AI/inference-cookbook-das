@@ -66,8 +66,7 @@ sglang serve \
   --deepep-mode auto \
   --moe-runner-backend deep_gemm \
   --speculative-moe-a2a-backend none \
-  --speculative-moe-runner-backend triton \
-  --disable-radix-cache
+  --speculative-moe-runner-backend triton
 ```
 
 ### DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 FP8 W8A8 SGLang 0.5.18 BW1100 144G 16x CP8EP8+DP8EP8 mlx
@@ -123,7 +122,7 @@ sglang serve \
   --reasoning-parser auto \
   --tool-call-parser auto \
   --chunked-prefill-size 32768 \
-  --dist-init-addr "<P_node0_ip>:<P_DIST_PORT>" \
+  --dist-init-addr "<P_ip>:<P_DIST_PORT>" \
   --speculative-algorithm DSPARK \
   --speculative-dspark-block-size 5 \
   --enable-prefill-cp \
@@ -140,7 +139,6 @@ sglang serve \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-bootstrap-port 8998 \
   --cuda-graph-backend-prefill disabled \
-  --disable-radix-cache \
   --init-expert-location "<path_to_eplb>" \
   --ep-num-redundant-experts 32 \
   --ep-dispatch-algorithm lp
@@ -196,7 +194,7 @@ sglang serve \
   --reasoning-parser auto \
   --tool-call-parser auto \
   --chunked-prefill-size 32768 \
-  --dist-init-addr "<D_node0_ip>:<D_DIST_PORT>" \
+  --dist-init-addr "<D_ip>:<D_DIST_PORT>" \
   --speculative-algorithm DSPARK \
   --speculative-dspark-block-size 5 \
   --dp 8 \
@@ -211,7 +209,6 @@ sglang serve \
   --disaggregation-transfer-backend mooncake \
   --disaggregation-bootstrap-port 8998 \
   --cuda-graph-backend-prefill disabled \
-  --disable-radix-cache \
   --init-expert-location "<path_to_eplb>" \
   --ep-num-redundant-experts 32 \
   --ep-dispatch-algorithm static
@@ -222,8 +219,8 @@ sglang serve \
 ```bash
 python3 -m sglang_router.launch_router \
   --pd-disaggregation \
-  --prefill "http://<P_node0_ip>:<P_PORT>" 8998 \
-  --decode "http://<D_node0_ip>:<D_PORT>" \
+  --prefill "http://<P_ip>:<P_PORT>" 8998 \
+  --decode "http://<D_ip>:<D_PORT>" \
   --port "<ROUTER_PORT>"
 ```
 
