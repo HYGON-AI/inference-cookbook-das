@@ -12,6 +12,7 @@ Hy4-preview 是 Hy 系列模型，本文档提供其在 vLLM 上的部署示例�
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-16x-tp16-mlx) |
 |  | FP8 W8A8 | 0.25.1 | BW1100 | 144G | 8 | TP8/PP8 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0251-bw1100-144g-8x-tp8pp8-mlx) |
 | [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
+| Hy4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1301_LC | 144G | 8 | TP8 | — | [**`>_`**](#hy4-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1301_lc-144g-8x-tp8) |
 | Hy4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1301_LC | 144G | 32（P 16 + D 16） | PCP16/EP16 + DP16/EP16 | mlx | [**`>_`**](#hy4-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1301_lc-144g-32x-pd-分离-mlx) |
 
 
@@ -161,6 +162,95 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --max-num-batched-tokens 16384 \
   --max-num-seqs 64
 ```
+
+### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1301_LC 144G 8x TP8
+
+单机使用 8 张 BW1301_LC（gfx938、64 CU）卡，TP=8，DP=1，PP=1。
+
+在 vLLM 容器内的仓库根目录执行。将 `Hy4-Channel-INT4-w4a8` 权重目录放在仓库根目录，或者创建同名符号链接。下列方式均加载原始 INT4 W4A8 权重，通过 [TP8 适配](configs/hy4/tp8/) 使用 AITER MoE 和 FLASHMLA_SPARSE，以纯文本模式提供服务。
+
+#### 公共配置
+
+按实际空闲卡设置 `HIP_VISIBLE_DEVICES`。执行公共配置后，在同一个终端选择一种方式启动。两种方式均使用 vLLM 默认端口 `8000`。
+
+```bash
+export PYTHONPATH="$PWD/docs/model-deployment/vllm/configs/hy4/tp8${PYTHONPATH:+:$PYTHONPATH}"
+export HCU_ADAPTER_HOST=vllm
+export HCU_ADAPTER_VLLM_REQUIRED_CAPABILITIES=hy4-ct-w4a8,hy4-vl
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+export VLLM_HCU_USE_CUSTOM_OPS=1
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+export VLLM_HOST_IP=127.0.0.1
+export NCCL_SOCKET_IFNAME=lo
+export GLOO_SOCKET_IFNAME=lo
+export GPU_MAX_HW_QUEUES=4
+export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=128
+export TOKENIZERS_PARALLELISM=false
+```
+
+#### Eager
+
+本配置的上下文上限为 135,168 tokens。
+
+```bash
+export VLLM_PLUGINS=hcu_adapter,hy4_tp8
+
+vllm serve ./Hy4-Channel-INT4-w4a8 \
+  --served-model-name Hy4-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --dtype bfloat16 \
+  --quantization hcu_hy4_tp8_w4a8 \
+  --hf-overrides '{"architectures":["HYV4TP8VLForConditionalGeneration"]}' \
+  --host 127.0.0.1 \
+  --tensor-parallel-size 8 \
+  --moe-backend aiter \
+  --attention-backend FLASHMLA_SPARSE \
+  --kv-cache-dtype auto \
+  --max-model-len 135168 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 16 \
+  --gpu-memory-utilization 0.85 \
+  --enable-prefix-caching \
+  --limit-mm-per-prompt '{"image":0,"video":0}' \
+  --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
+  --no-async-scheduling \
+  --enforce-eager
+```
+
+#### CUDA Graph
+
+本配置使用 `FULL_DECODE_ONLY`，捕获批大小 `1、2、4、8`，上下文上限为 8,192 tokens。启动时查看 `Capturing CUDA graphs (FULL)` 是否完成。发送推理请求后，在 `CUDAGraph Stats` 中查看 `Runtime Mode` 为 `FULL` 的记录。已验证两条单独请求和八条并发请求均正确返回，日志记录了八路解码的图回放。
+
+```bash
+export VLLM_PLUGINS=hcu_adapter,hy4_tp8,hy4_tp8_graph
+
+vllm serve ./Hy4-Channel-INT4-w4a8 \
+  --served-model-name Hy4-Channel-INT4-w4a8 \
+  --trust-remote-code \
+  --dtype bfloat16 \
+  --quantization hcu_hy4_tp8_graph_w4a8 \
+  --hf-overrides '{"architectures":["HYV4TP8GraphVLForConditionalGeneration"]}' \
+  --host 127.0.0.1 \
+  --tensor-parallel-size 8 \
+  --moe-backend aiter \
+  --attention-backend FLASHMLA_SPARSE \
+  --kv-cache-dtype auto \
+  --max-model-len 8192 \
+  --max-num-batched-tokens 2048 \
+  --max-num-seqs 8 \
+  --gpu-memory-utilization 0.85 \
+  --enable-prefix-caching \
+  --limit-mm-per-prompt '{"image":0,"video":0}' \
+  --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
+  --no-async-scheduling \
+  --cudagraph-metrics \
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[1,2,4,8]}'
+```
+
+#### 停止服务
+
+在运行 `vllm serve` 的终端按 `Ctrl+C`。退出后用 `rocm-smi --showmeminfo vram --showpids` 确认所用卡的显存已释放。
 
 ### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1301_LC 144G 32x PD 分离 mlx
 
@@ -326,6 +416,17 @@ bash "$HY4_BENCH_SCRIPT" \
 curl http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{"model": "hygon/Hy4-preview-Channel-FP8-w8a8", "messages": [{"role": "user", "content": "中国的首都是哪里？"}], "max_tokens": 128}'
+```
+
+### Hy4-Channel-INT4-w4a8 单机 TP8
+
+在服务所在容器内执行。`/health` 返回 HTTP 200 后发起对话请求，预期回复 `北京`。
+
+```bash
+curl -fsS http://127.0.0.1:8000/health &&
+curl -fsS http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"Hy4-Channel-INT4-w4a8","messages":[{"role":"user","content":"中国的首都是哪里？只回答城市名。"}],"temperature":0,"max_tokens":24}'
 ```
 
 ### PD 分离
