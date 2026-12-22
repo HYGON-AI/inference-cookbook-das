@@ -6,24 +6,24 @@ DeepSeek-V3 是由深度求索推出的基于MoE架构的高性能开源大语�
 
 ## 模型列表
 
-| 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 卡数 | 部署方式 | 启动命令 |
-| -------- | -------- | --------- | -------- | ---- | -------- | -------- |
-| [hygon/DeepSeek-V3-0324-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | FP8 W8A8 | 0.21    | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-021) |
-|                                                                                    | FP8 W8A8 | 0.18    | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-018) |
-|                                                                                    | FP8 W8A8 | 0.15    | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-ifb-bw1100-8x-vllm-015) |
-| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100-8x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | BW1000 | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1000-16x-vllm-0281) |
-|  | INT8 W8A8 | 0.28.1 | K100_AI | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-k100_ai-16x-vllm-0281) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1100-8x-vllm-021) |
-|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 16 | IFB | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-ifb-bw1000-16x-vllm-021) |
-| [hygon/DeepSeek-V3-W4A8-V2](https://www.modelscope.cn/models/hygon/DeepSeek-V3-W4A8-V2) | INT4 W4A8 | 0.28.1 | BW1100 | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw1100-8x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | BW1000 | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-bw1000-8x-vllm-0281) |
-|  | INT4 W4A8 | 0.28.1 | K100_AI | 8 | IFB | [**`>_`**](#deepseek-v3-w4a8-v2-ifb-k100_ai-8x-vllm-0281) |
+| 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
+| -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
+| [hygon/DeepSeek-V3-0324-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-FP8-w8a8) | FP8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-144g-8x-tp8-mlx) |
+|  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-16x-pp2tp8-mlx) |
+|  | FP8 W8A8 | 0.21    | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-fp8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|                                                                                    | FP8 W8A8 | 0.18    | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-fp8-w8a8-vllm-018-bw1100-144g-8x-tp8-mlx) |
+|                                                                                    | FP8 W8A8 | 0.15    | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-fp8-w8a8-fp8-w8a8-vllm-015-bw1100-144g-8x-tp8-mlx) |
+| [hygon/DeepSeek-V3-0324-Channel-INT8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V3-0324-Channel-INT8-w8a8) | INT8 W8A8 | 0.28.1 | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-144g-8x-tp8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | PP2TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1100-96g-16x-pp2tp8-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-16x-tp16-mlx) |
+|  | INT8 W8A8 | [0.28.1](../docker_images.md) | BW1000 | 64G | 16 | TP16 | shca(sf_b075) | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-0281-bw1000-64g-16x-tp16-shcasf_b075) |
+|  | INT8 W8A8 | 0.28.1 | K100_AI | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-0281-k100_ai-64g-16x-tp16-mlx) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1100 | 144G | 8 | TP8 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-021-bw1100-144g-8x-tp8-mlx) |
+|  | INT8 W8A8 | [0.21](../docker_images.md) | BW1000 | 64G | 16 | TP16 | mlx | [**`>_`**](#deepseek-v3-0324-channel-int8-w8a8-int8-w8a8-vllm-021-bw1000-64g-16x-tp16-mlx) |
 
 ## 启动命令
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 144G 8x TP8 mlx
 
 ```bash
 
@@ -40,12 +40,75 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
   --enable-auto-tool-choice \
   --tool-call-parser deepseek_v3 \
   --reasoning-parser deepseek_v3 \
-  --max-model-len 131072 \
-  --max-num-batched-tokens 16384 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.21
+### DeepSeek-V3-0324-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.28.1 BW1100 96G 16x PP2TP8 mlx
+
+总计 16 卡，2 个节点，每个节点 8 卡，采用 PP2×TP8（流水线并行 2、张量并行 8）。在各节点分别设置 `MASTER_ADDR` 和 `MASTER_PORT` 后执行对应命令；`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`。rank 0 提供 API，rank 1 使用 `--headless`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --pipeline-parallel-size 2 \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --quantization slimquant_marlin \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e4m3 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"quantization":"slimquant_marlin"}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_v3 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --pipeline-parallel-size 2 \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --quantization slimquant_marlin \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e4m3 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"quantization":"slimquant_marlin"}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_v3 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+### DeepSeek-V3-0324-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
@@ -65,7 +128,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
     --attention-backend FLASHMLA
 ```
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.18
+### DeepSeek-V3-0324-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.18 BW1100 144G 8x TP8 mlx
 
 ```bash
 export VLLM_HCU_USE_FLASHMLA=1
@@ -91,7 +154,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-FP8-w8a8 \
     }'
 ```
 
-### DeepSeek-V3-0324-Channel-FP8-w8a8 IFB BW1100 8x vLLM 0.15
+### DeepSeek-V3-0324-Channel-FP8-w8a8 FP8 W8A8 vLLM 0.15 BW1100 144G 8x TP8 mlx
 
 ```bash
 rm -rf ~/.cache
@@ -129,10 +192,9 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8  \
   }'
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100 8x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 144G 8x TP8 mlx
 
 ```bash
-
 vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --trust-remote-code \
   --tensor-parallel-size 8 \
@@ -145,18 +207,80 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --enable-auto-tool-choice \
   --tool-call-parser deepseek_v3 \
   --reasoning-parser deepseek_v3 \
-  --max-model-len 131072 \
-  --max-num-batched-tokens 16384 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
   --max-num-seqs 64
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1000 16x vLLM 0.28.1
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1100 96G 16x PP2TP8 mlx
 
-总计 16 卡，2 个节点；各节点执行对应 rank 命令，MASTER_ADDR 和 MASTER_PORT 在所有节点设置为相同值。
+总计 16 卡，2 个节点，每个节点 8 卡，采用 PP2×TP8（流水线并行 2、张量并行 8）。在各节点分别设置 `MASTER_ADDR` 和 `MASTER_PORT` 后执行对应命令；`MASTER_ADDR` 为 rank 0 节点可被其他节点访问的地址，各节点使用相同的 `MASTER_PORT`。rank 0 提供 API，rank 1 使用 `--headless`。
 
 #### rank 0
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --pipeline-parallel-size 2 \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 0 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --quantization slimquant_marlin \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e4m3 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"quantization":"slimquant_marlin"}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_v3 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64
+```
+
+#### rank 1
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 8 \
+  --pipeline-parallel-size 2 \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --dtype bfloat16 \
+  --quantization slimquant_marlin \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e4m3 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"quantization":"slimquant_marlin"}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_v3 \
+  --max-model-len -1 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 64 \
+  --headless
+```
+
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 16x TP16 mlx
+
+在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
 
 vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --trust-remote-code \
@@ -183,12 +307,45 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
 #### rank 1
 
 ```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
 
 vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --trust-remote-code \
   --tensor-parallel-size 16 \
   --nnodes 2 \
   --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --dtype bfloat16 \
+  --quantization slimquant_marlin \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"quantization":"slimquant_marlin"}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_v3 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 BW1000 64G 16x TP16 shca(sf_b075)
+
+在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。
+
+#### rank 0
+
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --nnodes 2 \
+  --node-rank 0 \
   --master-addr "${MASTER_ADDR}" \
   --master-port "${MASTER_PORT}" \
   --dtype bfloat16 \
@@ -203,12 +360,38 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --no-async-scheduling \
   --max-model-len 32768 \
   --max-num-batched-tokens 16384 \
-  --max-num-seqs 64 \
-  --headless
+  --max-num-seqs 64
 ```
 
+#### rank 1
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB K100_AI 16x vLLM 0.28.1
+```bash
+export NCCL_GRAPH_MIXING_SUPPORT=1
+
+vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
+  --trust-remote-code \
+  --tensor-parallel-size 16 \
+  --nnodes 2 \
+  --node-rank 1 \
+  --master-addr "${MASTER_ADDR}" \
+  --master-port "${MASTER_PORT}" \
+  --headless \
+  --dtype bfloat16 \
+  --quantization slimquant_marlin \
+  --attention-backend FLASHMLA \
+  --moe-backend aiter \
+  --kv-cache-dtype fp8_e5m2 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"quantization":"slimquant_marlin"}' \
+  --enable-auto-tool-choice \
+  --tool-call-parser deepseek_v3 \
+  --reasoning-parser deepseek_v3 \
+  --no-async-scheduling \
+  --max-model-len 32768 \
+  --max-num-batched-tokens 16384 \
+  --max-num-seqs 64
+```
+
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.28.1 K100_AI 64G 16x TP16 mlx
 
 在各节点分别执行对应命令；`MASTER_ADDR` 为 rank 0 节点地址，各节点使用相同的 `MASTER_PORT`。数据并行地址和端口占位符如有使用，也应在各节点保持一致。
 
@@ -261,7 +444,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --headless
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1100 8x vLLM 0.21
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.21 BW1100 144G 8x TP8 mlx
 
 ```bash
 vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
@@ -278,7 +461,7 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --attention-backend FLASHMLA
 ```
 
-### DeepSeek-V3-0324-Channel-INT8-w8a8 IFB BW1000 16x vLLM 0.21
+### DeepSeek-V3-0324-Channel-INT8-w8a8 INT8 W8A8 vLLM 0.21 BW1000 64G 16x TP16 mlx
 
 #### Node 0
 
@@ -321,73 +504,6 @@ vllm serve hygon/DeepSeek-V3-0324-Channel-INT8-w8a8 \
   --master-addr <master_node_ip> \
   --no-async-scheduling \
   --headless
-```
-
-### DeepSeek-V3-W4A8-V2 IFB BW1100 8x vLLM 0.28.1
-
-```bash
-export LMSLIM_USE_GLOBAL_MOE_CACHE=1
-export VLLM_HCU_USE_CAT_MLA=0
-
-vllm serve hygon/DeepSeek-V3-W4A8-V2 \
-  --trust-remote-code \
-  --tensor-parallel-size 8 \
-  --dtype bfloat16 \
-  --attention-backend FLASHMLA \
-  --moe-backend aiter \
-  --kv-cache-dtype fp8_e4m3 \
-  --enable-prefix-caching \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser deepseek_v3 \
-  --reasoning-parser deepseek_v3 \
-  --max-model-len 131072 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-### DeepSeek-V3-W4A8-V2 IFB BW1000 8x vLLM 0.28.1
-
-```bash
-export LMSLIM_USE_GLOBAL_MOE_CACHE=1
-export VLLM_HCU_USE_CAT_MLA=0
-
-vllm serve hygon/DeepSeek-V3-W4A8-V2 \
-  --trust-remote-code \
-  --tensor-parallel-size 8 \
-  --dtype bfloat16 \
-  --attention-backend FLASHMLA \
-  --moe-backend aiter \
-  --enable-prefix-caching \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser deepseek_v3 \
-  --reasoning-parser deepseek_v3 \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
-```
-
-### DeepSeek-V3-W4A8-V2 IFB K100_AI 8x vLLM 0.28.1
-
-```bash
-export LMSLIM_USE_GLOBAL_MOE_CACHE=1
-export VLLM_HCU_USE_CUSTOM_OPS=0
-
-vllm serve hygon/DeepSeek-V3-W4A8-V2 \
-  --trust-remote-code \
-  --tensor-parallel-size 8 \
-  --dtype bfloat16 \
-  --attention-backend TRITON_MLA \
-  --moe-backend triton \
-  --enable-prefix-caching \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --enable-auto-tool-choice \
-  --tool-call-parser deepseek_v3 \
-  --reasoning-parser deepseek_v3 \
-  --max-model-len 32768 \
-  --max-num-batched-tokens 16384 \
-  --max-num-seqs 64
 ```
 
 ## API 调用

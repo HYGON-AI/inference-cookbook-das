@@ -18,7 +18,7 @@ index 0000000..648640f
 +]
 diff --git a/inference/common/device.py b/inference/common/device.py
 new file mode 100644
-index 0000000..bb4d399
+index 0000000..be63297
 --- /dev/null
 +++ b/inference/common/device.py
 @@ -0,0 +1,27 @@
@@ -32,25 +32,25 @@ index 0000000..bb4d399
 +import torch
 +
 +
-+_IS_DCU = torch.version.hip is not None and shutil.which("hy-smi") is not None
++_IS_HCU = torch.version.hip is not None and shutil.which("hy-smi") is not None
 +
 +
-+def is_dcu() -> bool:
-+    """Return whether this process is using the HCU/DCU PyTorch runtime.
++def is_hcu() -> bool:
++    """Return whether this process is using the HCU PyTorch runtime.
 +
 +    ``hy-smi`` alone is insufficient because the utility may be installed in a
 +    CUDA environment.  Requiring both the HIP PyTorch build and the HCU system
 +    utility keeps NVIDIA processes on the upstream implementation.
 +    """
 +
-+    return _IS_DCU
++    return _IS_HCU
 +
 +
 +def use_hcu_preview_helper() -> bool:
 +    """Choose helper weight layout before loading; use the same override on all ranks."""
-+    return is_dcu() and os.environ.get("MAGI2_HCU_DISABLE_PREVIEW_HELPER", "0") != "1"
++    return is_hcu() and os.environ.get("MAGI2_HCU_DISABLE_PREVIEW_HELPER", "0") != "1"
 diff --git a/inference/common/offload_utils.py b/inference/common/offload_utils.py
-index 4548f45..41b1032 100644
+index 4548f45..9f4541c 100644
 --- a/inference/common/offload_utils.py
 +++ b/inference/common/offload_utils.py
 @@ -20,12 +20,16 @@ restores param.data pointers (O(1) swap) instead of copying GPU->CPU (O(n)).
@@ -66,7 +66,7 @@ index 4548f45..41b1032 100644
  
 +from inference.compiler_compat import release_magi_compile_jit_inputs
 +
-+from .device import is_dcu
++from .device import is_hcu
  from .module_state_backup import ModuleStateBackup, ModuleStateUtils
  
  
@@ -100,7 +100,7 @@ index 4548f45..41b1032 100644
          ModuleStateUtils.restore(model, backup)
          if torch.cuda.is_available():
              torch.cuda.synchronize()
-+            if is_dcu():
++            if is_hcu():
 +                # JIT compilation lifts model weights into its real example-input
 +                # list. They are compile-only after the first call and must not
 +                # keep a roundtrip-offloaded stage resident on the HCU.
@@ -217,14 +217,14 @@ index 16b3ea9..3a15216 100644
 +        route_ids=route_ids,
      )
 diff --git a/inference/flash_mh_moe/route.py b/inference/flash_mh_moe/route.py
-index e322b11..1e6f656 100644
+index e322b11..4ac9952 100644
 --- a/inference/flash_mh_moe/route.py
 +++ b/inference/flash_mh_moe/route.py
 @@ -17,9 +17,93 @@ from typing import Literal, TypeAlias
  import torch
  import torch.nn.functional as F
  
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
  TopKScoreFunc: TypeAlias = Literal["softmax", "sigmoid"]
  
@@ -295,7 +295,7 @@ index e322b11..1e6f656 100644
 +    num_virtual_group: int,
 +) -> bool:
 +    return (
-+        is_dcu()
++        is_hcu()
 +        and router_logits.is_cuda
 +        and router_logits.dtype == torch.float32
 +        and score_func == "sigmoid"
@@ -412,14 +412,14 @@ index e322b11..1e6f656 100644
 +        return gather_ids, probs_sorted, expert_offsets, sorted_order.to(torch.int32)
      return gather_ids, probs_sorted, expert_offsets
 diff --git a/inference/flash_mh_moe/triton/mh_moe_fwd.py b/inference/flash_mh_moe/triton/mh_moe_fwd.py
-index cc2cffc..1a1ca34 100644
+index cc2cffc..be1c28d 100644
 --- a/inference/flash_mh_moe/triton/mh_moe_fwd.py
 +++ b/inference/flash_mh_moe/triton/mh_moe_fwd.py
 @@ -14,6 +14,8 @@ import torch
  import triton
  import triton.language as tl
  
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
  __all__ = ["mh_moe_fwd_func"]
  
@@ -428,7 +428,7 @@ index cc2cffc..1a1ca34 100644
      BLOCK_DH: tl.constexpr,
      BLOCK_DE: tl.constexpr,
      ACC_DTYPE: tl.constexpr = tl.float32,
-+    SPLIT_DCU_ACCUM: tl.constexpr = False,
++    SPLIT_HCU_ACCUM: tl.constexpr = False,
      DETERMINISTIC: tl.constexpr = False,
  ):
      tile_id = tl.program_id(0)
@@ -454,7 +454,7 @@ index cc2cffc..1a1ca34 100644
 +    # HCU lowering for one [BLOCK_T, 256] accumulator assigns a non-canonical
 +    # 16-wide feature layout; two [BLOCK_T, 128] accumulators avoid that layout
 +    # while performing exactly the same GEMMs and FLOPs.
-+    if SPLIT_DCU_ACCUM:
++    if SPLIT_HCU_ACCUM:
 +        y_acc_0 = tl.zeros([BLOCK_T, 2 * BLOCK_DH], dtype=ACC_DTYPE)
 +        y_acc_1 = tl.zeros([BLOCK_T, 2 * BLOCK_DH], dtype=ACC_DTYPE)
 +    else:
@@ -474,7 +474,7 @@ index cc2cffc..1a1ca34 100644
 -        )
 -
 -        y_acc += tl.dot(hidden, w_down)
-+        if SPLIT_DCU_ACCUM:
++        if SPLIT_HCU_ACCUM:
 +            w_down_0 = tl.load(
 +                wd_ptr
 +                + expert_id_i64 * stride_wd_ne
@@ -499,7 +499,7 @@ index cc2cffc..1a1ca34 100644
 +            y_acc += tl.dot(hidden, w_down)
  
 -    y_acc = y_acc * probs[:, None]
-+    if SPLIT_DCU_ACCUM:
++    if SPLIT_HCU_ACCUM:
 +        y_acc_0 *= probs[:, None]
 +        y_acc_1 *= probs[:, None]
 +    else:
@@ -518,7 +518,7 @@ index cc2cffc..1a1ca34 100644
 -            mask=block_token_mask[:, None],
 -        )
 +        y_base = y_ptr + block_token_offs[:, None] * stride_y_s
-+        if SPLIT_DCU_ACCUM:
++        if SPLIT_HCU_ACCUM:
 +            tl.store(y_base + block_y_offs[None, :] * stride_y_dh,
 +                     y_acc_0.to(y_ptr.dtype.element_ty), mask=block_token_mask[:, None])
 +            tl.store(y_base + (2 * BLOCK_DH + block_y_offs[None, :]) * stride_y_dh,
@@ -536,7 +536,7 @@ index cc2cffc..1a1ca34 100644
 -            mask=block_token_mask[:, None],
 -        )
 +        y_base = y_ptr + y_offs[:, None]
-+        if SPLIT_DCU_ACCUM:
++        if SPLIT_HCU_ACCUM:
 +            tl.atomic_add(y_base + block_y_offs[None, :] * stride_y_dh,
 +                          y_acc_0.to(y_ptr.dtype.element_ty), mask=block_token_mask[:, None])
 +            tl.atomic_add(y_base + (2 * BLOCK_DH + block_y_offs[None, :]) * stride_y_dh,
@@ -551,7 +551,7 @@ index cc2cffc..1a1ca34 100644
  
  def _select_block_config() -> tuple[int, int, int, int, int]:
      """(BLOCK_T, BLOCK_DH, BLOCK_DE, NUM_STAGES, NUM_WARPS) for d_head=256."""
-+    if is_dcu():
++    if is_hcu():
 +        # Tuned on BW1100. The smaller token tile also reduces tail work because
 +        # each local expert commonly receives only a few dozen tokens.
 +        return (32, 64, 64, 1, 4)
@@ -577,7 +577,7 @@ index cc2cffc..1a1ca34 100644
      if T == 0:
          return torch.zeros_like(x)
  
-+    if is_dcu() and not deterministic:
++    if is_hcu() and not deterministic:
 +        from .mh_moe_two_stage import mh_moe_fwd_two_stage
 +
 +        return mh_moe_fwd_two_stage(
@@ -599,15 +599,15 @@ index cc2cffc..1a1ca34 100644
      assert d_head % BLOCK_DH == 0, f"d_head={d_head} must be divisible by {BLOCK_DH}"
      assert d_expert % BLOCK_DE == 0, f"d_expert={d_expert} must be divisible by {BLOCK_DE}"
 -
-+    if is_dcu():
-+        assert d_head == 4 * BLOCK_DH, "DCU split accumulator requires d_head=256"
++    if is_hcu():
++        assert d_head == 4 * BLOCK_DH, "HCU split accumulator requires d_head=256"
 +
-+    # DCU Triton does not support bf16 atomic_add. Accumulate the non-deterministic
++    # HCU Triton does not support bf16 atomic_add. Accumulate the non-deterministic
 +    # scatter in fp32 on HIP, then restore the model dtype after the kernel.
 +    use_fp32_atomic_fallback = (
 +        not deterministic
 +        and x.dtype == torch.bfloat16
-+        and is_dcu()
++        and is_hcu()
 +    )
      if deterministic:
          y = torch.empty(T, 1, d_head, device=x.device, dtype=x.dtype)
@@ -621,7 +621,7 @@ index cc2cffc..1a1ca34 100644
  
      grid_size = (T + BLOCK_T - 1) // BLOCK_T + num_flatten_experts
 +    hip_compiler_options = {}
-+    if is_dcu():
++    if is_hcu():
 +        hip_compiler_options = {
 +            "matrix_instr_nonkdim": 16,
 +            "kpack": 1,
@@ -634,7 +634,7 @@ index cc2cffc..1a1ca34 100644
          BLOCK_DH=BLOCK_DH,
          BLOCK_DE=BLOCK_DE,
          ACC_DTYPE=tl.float32,
-+        SPLIT_DCU_ACCUM=is_dcu(),
++        SPLIT_HCU_ACCUM=is_hcu(),
          DETERMINISTIC=deterministic,
          num_stages=NUM_STAGES,
          num_warps=NUM_WARPS,
@@ -652,7 +652,7 @@ index cc2cffc..1a1ca34 100644
      return y
 diff --git a/inference/flash_mh_moe/triton/mh_moe_two_stage.py b/inference/flash_mh_moe/triton/mh_moe_two_stage.py
 new file mode 100644
-index 0000000..149c323
+index 0000000..d9ee96c
 --- /dev/null
 +++ b/inference/flash_mh_moe/triton/mh_moe_two_stage.py
 @@ -0,0 +1,513 @@
@@ -676,7 +676,7 @@ index 0000000..149c323
 +import triton
 +import triton.language as tl
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
 +
 +SWIGLU7_ALPHA = tl.constexpr(1.702)
@@ -995,7 +995,7 @@ index 0000000..149c323
 +    # Chunk boundaries preserve arithmetic only for the fixed route-slot reduce.
 +    # Leave the generic atomic-scatter path and unvalidated shapes unchanged.
 +    if (
-+        is_dcu()
++        is_hcu()
 +        and routed_reduce
 +        and d_head == 256
 +        and d_expert == 1280
@@ -1055,7 +1055,7 @@ index 0000000..149c323
 +    )
 +    stage1_hip_options = {}
 +    stage2_hip_options = {}
-+    if is_dcu():
++    if is_hcu():
 +        stage1_hip_options = {
 +            "matrix_instr_nonkdim": 16,
 +            "kpack": stage1_kpack,
@@ -1337,7 +1337,7 @@ index 0000000..272ab94
 +    return gather_ids, probs_sorted, expert_offsets, route_ids
 diff --git a/inference/flash_mh_moe/triton/router_exact.py b/inference/flash_mh_moe/triton/router_exact.py
 new file mode 100644
-index 0000000..db2a2a6
+index 0000000..2c2f317
 --- /dev/null
 +++ b/inference/flash_mh_moe/triton/router_exact.py
 @@ -0,0 +1,184 @@
@@ -1351,9 +1351,9 @@ index 0000000..db2a2a6
 +import triton
 +import triton.language as tl
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
-+if is_dcu():
++if is_hcu():
 +    from triton.language.extra.hip.libdevice import fast_expf
 +else:
 +    from triton.language.extra.cuda.libdevice import fast_expf
@@ -1526,14 +1526,14 @@ index 0000000..db2a2a6
 +    "rerank_router_candidates_exact",
 +]
 diff --git a/inference/infra/checkpoint/load_checkpoint.py b/inference/infra/checkpoint/load_checkpoint.py
-index afc2a52..9a21f3b 100644
+index afc2a52..26db566 100644
 --- a/inference/infra/checkpoint/load_checkpoint.py
 +++ b/inference/infra/checkpoint/load_checkpoint.py
 @@ -18,6 +18,7 @@ import gc
  
  import torch
  
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
  from inference.common.magi2_config import Magi2Config
  from inference.infra.checkpoint.magi2_checkpointing import (
      load_magi2_model_state_dict,
@@ -1541,7 +1541,7 @@ index afc2a52..9a21f3b 100644
          gc.collect()
  
      model = model.to(f"cuda:{torch.cuda.current_device()}")
-+    if is_dcu():
++    if is_hcu():
 +        model.prepare_aiter_magi_weights()
      model.eval()
      gc.collect()
@@ -1584,14 +1584,14 @@ index c383e15..54df377 100644
          return handle.get_tensor(key)
  
 diff --git a/inference/infra/distributed/psm.py b/inference/infra/distributed/psm.py
-index 7f7e1ee..fcdfc74 100644
+index 7f7e1ee..f541a4d 100644
 --- a/inference/infra/distributed/psm.py
 +++ b/inference/infra/distributed/psm.py
 @@ -33,6 +33,8 @@ from typing import List, Optional
  
  import torch.distributed as dist
  
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
  _CP_GROUP = None
  _CP_RANKS: Optional[List[int]] = None
@@ -1601,7 +1601,7 @@ index 7f7e1ee..fcdfc74 100644
      for i in range(dp_size):
          ranks = list(range(i * cp_size, (i + 1) * cp_size))
 -        group = dist.new_group(ranks, timeout=timeout)
-+        if is_dcu() and ranks == list(range(world_size)):
++        if is_hcu() and ranks == list(range(world_size)):
 +            # Reuse the default communicator instead of creating a duplicate
 +            # NCCL communicator for the full-world CP group.
 +            group = dist.group.WORLD
@@ -1617,9 +1617,9 @@ index 7f7e1ee..fcdfc74 100644
 -            _DP_GROUP, _DP_RANKS = group, ranks
 +    # A singleton DP group is equivalent to the default process group for all
 +    # inference callers, but constructing it still creates a NCCL communicator
-+    # on every rank. This is especially expensive on DCU and serves no purpose
++    # on every rank. This is especially expensive on HCU and serves no purpose
 +    # when dp_size == 1, which is the normal 8-card MAGI-2 layout.
-+    if is_dcu() and dp_size == 1:
++    if is_hcu() and dp_size == 1:
 +        _DP_GROUP, _DP_RANKS = None, [rank]
 +    else:
 +        for i in range(cp_size):
@@ -1635,7 +1635,7 @@ index 7f7e1ee..fcdfc74 100644
      for i in range(world_size // ep_size):
          ranks = list(range(i * ep_size, (i + 1) * ep_size))
 -        group = dist.new_group(ranks)
-+        if is_dcu() and ranks == list(range(world_size)):
++        if is_hcu() and ranks == list(range(world_size)):
 +            # EP and CP are both full-world in the 8-card inference layout.
 +            # Reusing WORLD avoids a second identical NCCL communicator while
 +            # preserving all_to_all semantics for expert dispatch.
@@ -1727,7 +1727,7 @@ index 0000000..3f2ca16
 +    )
 +    return output
 diff --git a/inference/model/magi2_preview.py b/inference/model/magi2_preview.py
-index 6c02404..bb3f4f5 100644
+index 6c02404..fa2b80d 100644
 --- a/inference/model/magi2_preview.py
 +++ b/inference/model/magi2_preview.py
 @@ -31,15 +31,25 @@ import torch.nn.functional as F
@@ -1741,9 +1741,9 @@ index 6c02404..bb3f4f5 100644
 -    fa3_varlen_func_with_sink,
 -)
 -from magi_compiler import magi_compile, magi_register_custom_op
-+from inference.common.device import is_dcu, use_hcu_preview_helper
++from inference.common.device import is_hcu, use_hcu_preview_helper
 +
-+if is_dcu():
++if is_hcu():
 +    from magi_attn_extensions.fa2_interface_with_sink import (
 +        FA2VarlenFuncWithSink,
 +        fa2_func_with_sink,
@@ -2237,7 +2237,7 @@ index 6c02404..bb3f4f5 100644
  
 +def _use_exact_tilelang_mhc_post(res: torch.Tensor, backend: str) -> bool:
 +    return (
-+        is_dcu()
++        is_hcu()
 +        and backend == "aiter_magi"
 +        and res.is_cuda
 +        and res.dtype == torch.bfloat16
@@ -2246,7 +2246,7 @@ index 6c02404..bb3f4f5 100644
 +
 +def _use_exact_tilelang_mhc_hpre(res: torch.Tensor, backend: str) -> bool:
 +    return (
-+        is_dcu()
++        is_hcu()
 +        and backend == "aiter_magi"
 +        and res.is_cuda
 +        and res.dtype == torch.bfloat16
@@ -2272,7 +2272,7 @@ index 6c02404..bb3f4f5 100644
          self.sk_eps = sk_eps
          self.dtype = dtype
 -        self.backend = backend or os.environ.get("MAGI2_MHC_BACKEND", "triton")
-+        self.backend = backend or ("aiter_magi" if is_dcu() else "triton")
++        self.backend = backend or ("aiter_magi" if is_hcu() else "triton")
          self.matmul_scale = 1.0 / math.sqrt(float(n_stream * hidden_size))
  
      def flatten_mstream(self, x: torch.Tensor) -> torch.Tensor:
@@ -2348,7 +2348,7 @@ index 6c02404..bb3f4f5 100644
      sink_layout: str,
      deterministic: bool = False,
  ) -> torch.Tensor:
-+    if not is_dcu():
++    if not is_hcu():
 +        if torch.is_grad_enabled():
 +            return fa3_varlen_func_with_sink(
 +                q,
@@ -2449,7 +2449,7 @@ index 6c02404..bb3f4f5 100644
 -        1,  # num_splits
 -        None,  # pack_gqa
 -        0,  # sm_margin
-+    if is_dcu():
++    if is_hcu():
 +        from inference.model.preview_fa_layout import prepare_kv
 +
 +        k, v = prepare_kv(k, v)
@@ -2465,7 +2465,7 @@ index 6c02404..bb3f4f5 100644
      )
 -    out, _ = FA3VarlenFuncWithSink.correct_out_lse_with_sink(
 -        out=out, lse=softmax_lse, sink=sink, sink_layout=sink_layout
-+    if is_dcu():
++    if is_hcu():
 +        from inference.model.preview_fa_sink import correct
 +
 +        corrected = correct(out, softmax_lse, sink, sink_layout)
@@ -2572,7 +2572,7 @@ index 6c02404..bb3f4f5 100644
 -            deterministic=os.environ.get("MAGI2_DETERMINISTIC", "0") == "1",
 -        )
 -        out = out.squeeze(0)
-+        if is_dcu():
++        if is_hcu():
 +            out = fa2_func_with_sink(
 +                q.unsqueeze(0),
 +                k.unsqueeze(0),
@@ -2667,7 +2667,7 @@ index 6c02404..bb3f4f5 100644
 +    head_splits = preview_qkv_local_head_splits(
 +        q.shape[1], k.shape[1], v.shape[1], cp_size
 +    )
-+    if is_dcu():
++    if is_hcu():
 +        from inference.model.preview_cp_overlap import maybe_attention
 +
 +        overlapped = maybe_attention(
@@ -2829,7 +2829,7 @@ index 6c02404..bb3f4f5 100644
 -            self.config.attn_softcap,
 -            self.sinks,
 -        )
-+        if is_dcu():
++        if is_hcu():
 +            out = flash_attn_with_sink_fused_qkv(
 +                q,
 +                k,
@@ -2882,7 +2882,7 @@ index 6c02404..bb3f4f5 100644
 +    return (
 +        ep_size > 1
 +        and num_heads % ep_size != 0
-+        and is_dcu()
++        and is_hcu()
 +        and x.is_cuda
 +        and not torch.is_grad_enabled()
 +    )
@@ -2902,7 +2902,7 @@ index 6c02404..bb3f4f5 100644
  
 +        helper_layout_enabled = (
 +            use_hcu_preview_helper()
-+            and is_dcu()
++            and is_hcu()
 +            and self.ep_size == 8
 +            and self.num_heads == 12
 +            and self.num_experts == 256
@@ -2960,7 +2960,7 @@ index 6c02404..bb3f4f5 100644
 -            topk_indices=topk_indices,
 -            num_experts=self.num_experts,
 -        )
-+        use_routed_reduce = is_dcu()
++        use_routed_reduce = is_hcu()
 +        if use_routed_reduce:
 +            sorted_outputs = _mh_moe_direct_csr(
 +                topk_probs=topk_probs,
@@ -3011,7 +3011,7 @@ index 6c02404..bb3f4f5 100644
 +            fused_ep_pack
 +            and self.ep_size == 8
 +            and self.num_heads == 12
-+            and is_dcu()
++            and is_hcu()
 +        ):
 +            from inference.model.preview_ep_unpadded import (
 +                dispatch_unpadded,
@@ -3193,7 +3193,7 @@ index 6c02404..bb3f4f5 100644
          self.config = config
 +        # Load-time diagnostic opt-out: all ranks must use the same setting.
 +        self._shared_prefix_enabled = (
-+            is_dcu()
++            is_hcu()
 +            and os.environ.get("MAGI2_HCU_DISABLE_PREVIEW_EP_OVERLAP", "0") != "1"
 +        )
          moe_hidden_size = config.split_merge_intermediate_size or config.hidden_size
@@ -3304,7 +3304,7 @@ index 6c02404..bb3f4f5 100644
 +    def _apply(self, fn, recurse=True):
 +        # Do not retain a GPU projection when the model is offloaded or converted.
 +        self._text_projection_cache = None
-+        if is_dcu():
++        if is_hcu():
 +            # Retain mutation versions during inference-mode roundtrip copies.
 +            with torch.inference_mode(False):
 +                return super()._apply(fn, recurse=recurse)
@@ -3314,7 +3314,7 @@ index 6c02404..bb3f4f5 100644
 +        linear = self.text_embedder
 +        parameters = (linear.weight, linear.bias)
 +        if not (
-+            is_dcu()
++            is_hcu()
 +            and values.is_cuda
 +            and not torch.is_grad_enabled()
 +            and not torch.is_autocast_enabled()
@@ -3383,7 +3383,7 @@ index 6c02404..bb3f4f5 100644
          n = self.config_mhc.num_stream
          c = model_config.hidden_size
          dtype = torch.float32
-+        requested_backend = "aiter_magi" if is_dcu() else "triton"
++        requested_backend = "aiter_magi" if is_hcu() else "triton"
          self.mhc_alpha_pre_attn = nn.Parameter(
              torch.full((1,), float(self.config_mhc.alpha_init), dtype=dtype)
          )
@@ -3658,7 +3658,7 @@ index 6c02404..bb3f4f5 100644
          self.layers = nn.ModuleList(
              [TransformerLayer(model_config, i) for i in range(model_config.num_layers)]
          )
-+        if is_dcu():
++        if is_hcu():
 +            # MagiCompiler reuses captured bytecode without rechecking Python
 +            # guards. Keep the two output schemas in separate compiled entries.
 +            magi_compile(
@@ -3705,7 +3705,7 @@ index 6c02404..bb3f4f5 100644
          self.post_adapter = PostAdapter(adapter_config)
          self.block = TransformerBlock(model_config)
 +        self._hcu_return_overlap_enabled = (
-+            is_dcu()
++            is_hcu()
 +            and os.environ.get("MAGI2_HCU_DISABLE_PREVIEW_EP_RETURN_OVERLAP", "0") != "1"
 +        )
          if env_is_true("SKIP_LOAD_MODEL"):
@@ -3745,7 +3745,7 @@ index 6c02404..bb3f4f5 100644
 -        cp_split_sizes_t = torch.tensor(
 -            cp_split_sizes, device=x.device, dtype=torch.long
 -        )
-+        if is_dcu() and not torch.is_grad_enabled():
++        if is_hcu() and not torch.is_grad_enabled():
 +            from inference.model.preview_model_cache import cached_model_layout
  
 -        time_mask = modality_mapping == Modality.TIME
@@ -3881,7 +3881,7 @@ index 6c02404..bb3f4f5 100644
      return out.view(S, H_per_ep * ep_size, D)
  
 diff --git a/inference/model/magi2_refiner.py b/inference/model/magi2_refiner.py
-index bd8706d..7565e47 100644
+index bd8706d..09dbe18 100644
 --- a/inference/model/magi2_refiner.py
 +++ b/inference/model/magi2_refiner.py
 @@ -33,9 +33,12 @@ import torch
@@ -3891,7 +3891,7 @@ index bd8706d..7565e47 100644
 -from magi_compiler import magi_compile
 -from magi_compiler.api import magi_register_custom_op
 -from magi_compiler.config import CompileConfig
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +from inference.compiler_compat import (
 +    CompileConfig,
 +    magi_compile,
@@ -3917,7 +3917,7 @@ index bd8706d..7565e47 100644
  ):
      out_dtype = x.dtype if out_dtype is None else out_dtype
 +    if (
-+        is_dcu()
++        is_hcu()
 +        and not torch.is_grad_enabled()
 +        and x.is_cuda
 +        and x.dtype == torch.bfloat16
@@ -3991,14 +3991,14 @@ index bd8706d..7565e47 100644
 +    k_output = torch.empty((1, *k.shape), device=k.device, dtype=torch.bfloat16)
 +    v_output = torch.empty((1, *v.shape), device=v.device, dtype=torch.bfloat16)
 +    use_epilogue = False
-+    if is_dcu():
++    if is_hcu():
 +        from inference.model.refiner_norm_rope import epilogue, supports_qkv
 +        use_epilogue = supports_qkv(q, k, rope, q_norm_weight, k_norm_weight, num_modalities)
 +    use_prepare = False
-+    if is_dcu():
++    if is_hcu():
 +        from inference.model.refiner_qkv_prepare import prepare, supports_prepare
 +        use_prepare = supports_prepare(q, k, v, inv_permute_mapping)
-+    reuse_norm_metadata = is_dcu()
++    reuse_norm_metadata = is_hcu()
 +    modality_ids = None
 +    if not reuse_norm_metadata or num_modalities != 1:
 +        modality_ids = torch.empty(q.shape[0], dtype=torch.int64, device=q.device)
@@ -4090,7 +4090,7 @@ index bd8706d..7565e47 100644
 +        k_chunk = apply_rotary_emb(
 +            k_chunk.unsqueeze(0), cos_emb[start:end], sin_emb[start:end]
 +        ).squeeze(0)
-+        if is_dcu():
++        if is_hcu():
 +            q_output[0, start:end].copy_(q_chunk)
 +            k_output[0, start:end].copy_(k_chunk)
 +        else:
@@ -4141,7 +4141,7 @@ index bd8706d..7565e47 100644
  def is_hopper_arch() -> bool:
      if not torch.cuda.is_available():
          return False
-+    if is_dcu():
++    if is_hcu():
 +        return False
      major, _ = torch.cuda.get_device_capability()
      return major >= 9
@@ -4300,7 +4300,7 @@ index bd8706d..7565e47 100644
          v = v.unsqueeze(0)
  
 -    self_attn_out = torch.ops.magi2.flash_attn_func(q, k, v).squeeze(0)
-+    if is_dcu():
++    if is_hcu():
 +        self_attn_out = flash_attn_func(q, k, v).squeeze(0)
 +    else:
 +        self_attn_out = torch.ops.magi2.flash_attn_func(q, k, v).squeeze(0)
@@ -4333,7 +4333,7 @@ index bd8706d..7565e47 100644
 -            [q, k, v], cp_split_sizes, psm.get_parallel_group("cp")
 -        )
 +        packed_result = None
-+        if is_dcu():
++        if is_hcu():
 +            from inference.model.refiner_cp_pack import maybe_batch_scatter
 +            packed_result = maybe_batch_scatter(
 +                [q, k, v], cp_split_sizes, psm.get_parallel_group("cp")
@@ -4355,7 +4355,7 @@ index bd8706d..7565e47 100644
 -        max_seqlen_q,
 -        auto_range_merge,
 -    )
-+    if is_dcu() and fa2_sparse_plan.enabled:
++    if is_hcu() and fa2_sparse_plan.enabled:
 +        if psm.get_world_size("cp") > 1:
 +            from inference.model.refiner_cp_overlap import maybe_attention
 +
@@ -4379,7 +4379,7 @@ index bd8706d..7565e47 100644
 +            optimization_layer=optimization_layer,
 +            tail_is_text_only=tail_is_text_only,
 +        )
-+    elif is_dcu():
++    elif is_hcu():
 +        out, _ = flex_flash_attn_func(
 +            q,
 +            k,
@@ -4409,7 +4409,7 @@ index bd8706d..7565e47 100644
  
      def __init__(self, config: AttentionConfig):
          super().__init__()
-+        self.qkv_chunk_tokens = 8192 if is_dcu() else 0
++        self.qkv_chunk_tokens = 8192 if is_hcu() else 0
          self.config = config
  
          self.pre_norm = MultiModalityRMSNorm(
@@ -4525,7 +4525,7 @@ index bd8706d..7565e47 100644
 +    # against the original 8192-row implementation; retain it for other shapes.
 +    if (
 +        chunk_tokens == 8192
-+        and is_dcu()
++        and is_hcu()
 +        and x.is_cuda
 +        and not torch.is_grad_enabled()
 +        and x.dtype == torch.float32
@@ -4541,7 +4541,7 @@ index bd8706d..7565e47 100644
 +    ):
 +        chunk_tokens = 16384
 +    use_mlp_epilogue = False
-+    if is_dcu():
++    if is_hcu():
 +        from inference.model.refiner_mlp_norm import mlp_norm, supports_mlp
 +        use_mlp_epilogue = hidden_size == 4096 and supports_mlp(x, norm_weight)
 +    output = torch.empty_like(x, dtype=torch.float32)
@@ -4571,7 +4571,7 @@ index bd8706d..7565e47 100644
 +                chunk = chunk * (norm + 1)
 +            projected = torch.matmul(chunk.to(torch.bfloat16), up.t())
 +            activated = swiglu7(projected, out_dtype=torch.bfloat16)
-+            if is_dcu():
++            if is_hcu():
 +                output[chunk_start:chunk_end].copy_(torch.matmul(activated, down.t()))
 +            else:
 +                output[chunk_start:chunk_end].copy_(torch.matmul(activated, down.t()).float())
@@ -4614,7 +4614,7 @@ index bd8706d..7565e47 100644
  
          num_experts = config.num_modality
 +        self.num_modalities = config.num_modality
-+        self.chunk_tokens = 8192 if is_dcu() else 0
++        self.chunk_tokens = 8192 if is_hcu() else 0
  
          self.pre_norm = MultiModalityRMSNorm(
              config.hidden_size, num_modality=config.num_modality
@@ -4659,7 +4659,7 @@ index bd8706d..7565e47 100644
 +            text_sequence[
 +                text_row_mapping[text_mask], : self.config.text_in_channels
 +            ]
-+            if is_dcu()
++            if is_hcu()
 +            else x[text_mask, : self.config.text_in_channels]
 +        )
          output_x[text_mask] = self.text_embedder(
@@ -4672,7 +4672,7 @@ index bd8706d..7565e47 100644
              {"num_modality": num_modality, "use_local_attn": use_local_attn},
          )
          self.attention: Attention = Attention(attention_config)
-+        if is_dcu():
++        if is_hcu():
 +            self.attention.optimization_layer = layer_idx if config.num_layers == 30 else -1
  
          if layer_idx in config.layer_activation_types:
@@ -4711,7 +4711,7 @@ index bd8706d..7565e47 100644
          # NOTE(LLZ):only convert x to params_dtype, rope stays in float32
 diff --git a/inference/model/preview_cp_overlap.py b/inference/model/preview_cp_overlap.py
 new file mode 100644
-index 0000000..d48f52a
+index 0000000..2ac3d88
 --- /dev/null
 +++ b/inference/model/preview_cp_overlap.py
 @@ -0,0 +1,230 @@
@@ -4732,7 +4732,7 @@ index 0000000..d48f52a
 +import triton
 +import triton.language as tl
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +from inference.model.preview_fa_layout import allocate_kv_workspace, prepare_kv
 +from inference.model.preview_fa_sink import correct
 +from inference.model.preview_qkv_pack import preview_qkv_norm_rope_cp_pack
@@ -4781,7 +4781,7 @@ index 0000000..d48f52a
 +):
 +    """Return None when the original CP path should handle this invocation."""
 +    if not (
-+        is_dcu()
++        is_hcu()
 +        and not torch.is_grad_enabled()
 +        and os.environ.get("MAGI2_HCU_DISABLE_PREVIEW_CP_OVERLAP", "0") != "1"
 +        and group is not None
@@ -5081,7 +5081,7 @@ index 0000000..c182f08
 +    return output
 diff --git a/inference/model/preview_ep_pack.py b/inference/model/preview_ep_pack.py
 new file mode 100644
-index 0000000..d0d8627
+index 0000000..8317072
 --- /dev/null
 +++ b/inference/model/preview_ep_pack.py
 @@ -0,0 +1,196 @@
@@ -5096,7 +5096,7 @@ index 0000000..d0d8627
 +import triton.language as tl
 +from torch.library import triton_op, wrap_triton
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
 +
 +@triton.jit
@@ -5165,7 +5165,7 @@ index 0000000..d0d8627
 +    block_s = 4
 +    block_d = triton.next_power_of_2(head_dim)
 +    launch_options = {"num_warps": 4}
-+    if is_dcu():
++    if is_hcu():
 +        launch_options["waves_per_eu"] = 1
 +    wrap_triton(hcu_preview_ep_dispatch_pack_kernel)[
 +        (triton.cdiv(sequence, block_s), padded_heads)
@@ -5255,7 +5255,7 @@ index 0000000..d0d8627
 +    block_s = 4
 +    block_d = triton.next_power_of_2(head_dim)
 +    launch_options = {"num_warps": 4}
-+    if is_dcu():
++    if is_hcu():
 +        launch_options["waves_per_eu"] = 1
 +    wrap_triton(hcu_preview_ep_undispatch_unpack_kernel)[
 +        (triton.cdiv(sequence, block_s), output_heads)
@@ -5518,7 +5518,7 @@ index 0000000..7e00811
 +    return preview_ep_undispatch_unpack(received.view(6, sequence, 2, dim), 12)
 diff --git a/inference/model/preview_fa_layout.py b/inference/model/preview_fa_layout.py
 new file mode 100644
-index 0000000..866874a
+index 0000000..e1fbfab
 --- /dev/null
 +++ b/inference/model/preview_fa_layout.py
 @@ -0,0 +1,79 @@
@@ -5537,7 +5537,7 @@ index 0000000..866874a
 +import torch
 +import triton
 +import triton.language as tl
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
 +
 +@triton.jit
@@ -5569,7 +5569,7 @@ index 0000000..866874a
 +def prepare_kv(k, v, *, workspace=None):
 +    """Use padded storage for supported inference inputs; otherwise return K/V unchanged."""
 +    if not (
-+        is_dcu()
++        is_hcu()
 +        and not torch.is_grad_enabled()
 +        and k.is_cuda
 +        and v.device == k.device
@@ -5603,7 +5603,7 @@ index 0000000..866874a
 +    return kv[0], kv[1]
 diff --git a/inference/model/preview_fa_schedule.py b/inference/model/preview_fa_schedule.py
 new file mode 100644
-index 0000000..8eee451
+index 0000000..224e2a3
 --- /dev/null
 +++ b/inference/model/preview_fa_schedule.py
 @@ -0,0 +1,75 @@
@@ -5620,7 +5620,7 @@ index 0000000..8eee451
 +import torch
 +import torch.distributed as dist
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +from inference.infra.distributed import psm
 +from inference.model import preview_cp_overlap as cp
 +
@@ -5634,7 +5634,7 @@ index 0000000..8eee451
 +def _key(model, inputs):
 +    x, coords, _, varlen, *_ = inputs
 +    if not (
-+        is_dcu()
++        is_hcu()
 +        and not torch.is_grad_enabled()
 +        and not model.training
 +        and x.is_cuda
@@ -5684,7 +5684,7 @@ index 0000000..8eee451
 +    return _invoke(model, inputs, plan.stream)
 diff --git a/inference/model/preview_fa_sink.py b/inference/model/preview_fa_sink.py
 new file mode 100644
-index 0000000..139fe11
+index 0000000..1bfeaab
 --- /dev/null
 +++ b/inference/model/preview_fa_sink.py
 @@ -0,0 +1,93 @@
@@ -5699,7 +5699,7 @@ index 0000000..139fe11
 +import torch
 +import triton
 +import triton.language as tl
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +from torch._inductor.runtime.triton_helpers import libdevice
 +
 +
@@ -5740,7 +5740,7 @@ index 0000000..139fe11
 +
 +def correct(out, lse, sink, sink_layout="sh"):
 +    if not (
-+        is_dcu()
++        is_hcu()
 +        and not torch.is_grad_enabled()
 +        and out.is_cuda
 +        and out.dtype == torch.bfloat16
@@ -5877,7 +5877,7 @@ index 0000000..344eb28
 +    return y
 diff --git a/inference/model/preview_mhc_post.py b/inference/model/preview_mhc_post.py
 new file mode 100644
-index 0000000..cee7a97
+index 0000000..3d9b449
 --- /dev/null
 +++ b/inference/model/preview_mhc_post.py
 @@ -0,0 +1,298 @@
@@ -5895,7 +5895,7 @@ index 0000000..cee7a97
 +
 +import torch
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
 +
 +def _build_exact_post_kernel():
@@ -5986,7 +5986,7 @@ index 0000000..cee7a97
 +    residual_mix: torch.Tensor,
 +) -> torch.Tensor:
 +    """Run four-stream flat mixing, or the exact-order TileLang fallback."""
-+    if not is_dcu():
++    if not is_hcu():
 +        raise RuntimeError("the HCU mHC post kernel requires HIP")
 +    num_tokens, num_stream, hidden_size = residual.shape
 +    expected = {
@@ -6007,7 +6007,7 @@ index 0000000..cee7a97
 +    if any(not tensor.is_cuda for tensor in tensors):
 +        raise ValueError("all mHC post tensors must be on a GPU")
 +
-+    if is_dcu() and num_stream == 4 and hidden_size == 3072:
++    if is_hcu() and num_stream == 4 and hidden_size == 3072:
 +        from .preview_mhc_flat import post
 +
 +        return post(
@@ -6132,7 +6132,7 @@ index 0000000..cee7a97
 +    residual: torch.Tensor,
 +    pre_mix: torch.Tensor,
 +) -> torch.Tensor:
-+    if not is_dcu():
++    if not is_hcu():
 +        raise RuntimeError("the exact mHC h-pre kernel requires HIP")
 +    num_tokens, num_stream, hidden_size = residual.shape
 +    if tuple(pre_mix.shape) != (num_tokens, num_stream):
@@ -6140,7 +6140,7 @@ index 0000000..cee7a97
 +    if residual.dtype != torch.bfloat16 or pre_mix.dtype != torch.bfloat16:
 +        raise TypeError("residual and pre_mix must be BF16")
 +
-+    if is_dcu() and num_stream == 4 and hidden_size == 3072:
++    if is_hcu() and num_stream == 4 and hidden_size == 3072:
 +        from .preview_mhc_flat import hpre
 +
 +        return hpre(residual.contiguous(), pre_mix.contiguous())
@@ -6243,7 +6243,7 @@ index 0000000..c4b1887
 +    return result
 diff --git a/inference/model/preview_qkv_pack.py b/inference/model/preview_qkv_pack.py
 new file mode 100644
-index 0000000..de0b680
+index 0000000..106a0ec
 --- /dev/null
 +++ b/inference/model/preview_qkv_pack.py
 @@ -0,0 +1,347 @@
@@ -6258,7 +6258,7 @@ index 0000000..de0b680
 +import triton.language as tl
 +from torch.library import triton_op, wrap_triton
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
 +
 +def _effective_heads(num_heads: int, cp_size: int) -> tuple[int, int, int]:
@@ -6532,7 +6532,7 @@ index 0000000..de0b680
 +        cp_size * group_heads if group_heads else max(q_effective, k_effective, v_effective),
 +    )
 +    launch_options = {"num_warps": 1}
-+    if is_dcu():
++    if is_hcu():
 +        launch_options["waves_per_eu"] = 1
 +    wrap_triton(hcu_preview_qkv_norm_rope_cp_pack_kernel)[grid](
 +        q,
@@ -6678,7 +6678,7 @@ index 0000000..0bc6dd7
 +    return out.reshape(tokens, 3072), prefix, modality_prefix
 diff --git a/inference/model/refiner_cp_overlap.py b/inference/model/refiner_cp_overlap.py
 new file mode 100644
-index 0000000..6a65768
+index 0000000..c873108
 --- /dev/null
 +++ b/inference/model/refiner_cp_overlap.py
 @@ -0,0 +1,138 @@
@@ -6698,7 +6698,7 @@ index 0000000..6a65768
 +import triton
 +import triton.language as tl
 +
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +from inference.model.refiner_fa2_sparse import run_fa2_sparse_attention
 +
 +_calls = 0
@@ -6797,7 +6797,7 @@ index 0000000..6a65768
 +):
 +    """Return None for the existing non-HCU or unsupported-layout path."""
 +    if not (
-+        is_dcu()
++        is_hcu()
 +        and not torch.is_grad_enabled()
 +        and os.environ.get("MAGI2_HCU_DISABLE_REFINER_CP_OVERLAP", "0") != "1"
 +        and group is not None
@@ -6923,7 +6923,7 @@ index 0000000..ace887e
 +    return torch.split(output, (4, 1, 1), dim=1)
 diff --git a/inference/model/refiner_fa2_plan.py b/inference/model/refiner_fa2_plan.py
 new file mode 100644
-index 0000000..f784af7
+index 0000000..0b019a0
 --- /dev/null
 +++ b/inference/model/refiner_fa2_plan.py
 @@ -0,0 +1,610 @@
@@ -6951,7 +6951,7 @@ index 0000000..f784af7
 +from __future__ import annotations
 +
 +from dataclasses import dataclass
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
 +import torch
 +
@@ -7429,7 +7429,7 @@ index 0000000..f784af7
 +        raise ValueError("residual LSE must have shape [heads, tokens]")
 +
 +    vector_merge = None
-+    if is_dcu():
++    if is_hcu():
 +        from inference.model.refiner_merge import merge_vectors, supports_vector_merge
 +
 +        if supports_vector_merge(page_output, residual_output, output, output_lse):
@@ -7506,7 +7506,7 @@ index 0000000..f784af7
 +            batch_start : batch_start + _RESIDUAL_BATCH_META_SIZE
 +        ]
 +        gathered = None
-+        if is_dcu():
++        if is_hcu():
 +            from inference.model.refiner_gather import gather_pair
 +
 +            gathered = gather_pair(key, value, residual_indices[k_start:k_end])
@@ -7539,7 +7539,7 @@ index 0000000..f784af7
 +        )
 diff --git a/inference/model/refiner_fa2_sparse.py b/inference/model/refiner_fa2_sparse.py
 new file mode 100644
-index 0000000..61b391c
+index 0000000..137c205
 --- /dev/null
 +++ b/inference/model/refiner_fa2_sparse.py
 @@ -0,0 +1,240 @@
@@ -7570,7 +7570,7 @@ index 0000000..61b391c
 +from dataclasses import dataclass
 +
 +import torch
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +
 +from inference.model.refiner_fa2_plan import (
 +    Fa2SparsePlan,
@@ -7777,7 +7777,7 @@ index 0000000..61b391c
 +        tail_output = output[plan.video_token_num :].unsqueeze(0)
 +        # The caller marks only layer 29 of the 30-layer model, with no audio
 +        # and no later consumer of text outputs. All text K/V were consumed above.
-+        if is_dcu() and optimization_layer == 29 and tail_is_text_only:
++        if is_hcu() and optimization_layer == 29 and tail_is_text_only:
 +            tail_output.zero_()
 +            return output, video_lse
 +        tail_output.copy_(flash_attn_func(tail_query, key_batched, value_batched))
@@ -8376,7 +8376,7 @@ index 182bc3f..d0cb591 100644
      if not cfg.get("requires_grad", True):
          for p in bn.parameters():
 diff --git a/inference/model/turbo_vaed.py b/inference/model/turbo_vaed.py
-index 3bcdd5c..ea1c3b3 100644
+index 3bcdd5c..709c7eb 100644
 --- a/inference/model/turbo_vaed.py
 +++ b/inference/model/turbo_vaed.py
 @@ -15,12 +15,14 @@
@@ -8390,7 +8390,7 @@ index 3bcdd5c..ea1c3b3 100644
  from diffusers.models.modeling_utils import ModelMixin
  from einops import rearrange
 -from magi_compiler.api import magi_compile
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
 +from inference.compiler_compat import magi_compile
  
  
@@ -8401,12 +8401,12 @@ index 3bcdd5c..ea1c3b3 100644
  
 +def _turbo_vaed_decode_compile_enabled(_=None) -> bool:
 +    """Keep the official whole-decoder compilation path on NVIDIA."""
-+    return not is_dcu()
++    return not is_hcu()
 +
 +
 +def _compile_hcu_only(obj):
 +    """Compile the smaller residual block only on the HCU decoder path."""
-+    return torch.compile()(obj) if is_dcu() else obj
++    return torch.compile()(obj) if is_hcu() else obj
 +
 +
  def get_activation(act_fn: str) -> nn.Module:
@@ -8419,7 +8419,7 @@ index 3bcdd5c..ea1c3b3 100644
 +        # Do not trace the HCU dispatch or lazy kernel import into compiled ResNets.
 +        if not torch.compiler.is_compiling():
 +            if (
-+                is_dcu()
++                is_hcu()
 +                and self.weight is None
 +                and hidden_states.is_cuda
 +                and hidden_states.dtype == torch.bfloat16
@@ -8442,7 +8442,7 @@ index 3bcdd5c..ea1c3b3 100644
 -        hidden_states = self.conv(hidden_states)
 +        chunk_env = os.environ.get("MAGI2_TURBO_VAE_CONV_T_CHUNK")
 +        temporal_chunk = (
-+            int(chunk_env) if chunk_env is not None else (8 if is_dcu() else 0)
++            int(chunk_env) if chunk_env is not None else (8 if is_hcu() else 0)
 +        )
 +        if temporal_chunk < 0:
 +            raise ValueError("MAGI2_TURBO_VAE_CONV_T_CHUNK must be non-negative")
@@ -8487,7 +8487,7 @@ index 3bcdd5c..ea1c3b3 100644
          return self._sliding_window_decode(z, output_offload=output_offload)
  
 diff --git a/inference/pipeline/entry.py b/inference/pipeline/entry.py
-index 2b53cc0..23647a1 100644
+index 2b53cc0..3deffa0 100644
 --- a/inference/pipeline/entry.py
 +++ b/inference/pipeline/entry.py
 @@ -18,11 +18,14 @@ Quick start:
@@ -8501,7 +8501,7 @@ index 2b53cc0..23647a1 100644
  import torch
  import torch.distributed as dist
  
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
  from inference.common.magi2_config import Magi2Config, load_config
  from inference.infra.distributed import initialize_expert_parallel, initialize_model_parallel
  from inference.utils import print_rank_0
@@ -8586,7 +8586,7 @@ index 2b53cc0..23647a1 100644
 +    if args.resolution == "1080p":
 +        # The VAE and turbo decoder consume about 3.4 GiB while idle. Keep
 +        # them off HCU during the 1080p refiner, then load them for decoding.
-+        if is_dcu():
++        if is_hcu():
 +            os.environ.setdefault("MAGI2_VAE_OFFLOAD_MODE", "roundtrip")
 +
 +    from inference.pipeline.timing import perf
@@ -8672,7 +8672,7 @@ index 2b53cc0..23647a1 100644
  
  
 diff --git a/inference/pipeline/inference_engine.py b/inference/pipeline/inference_engine.py
-index dce0c8f..05d3264 100644
+index dce0c8f..5a9fdcd 100644
 --- a/inference/pipeline/inference_engine.py
 +++ b/inference/pipeline/inference_engine.py
 @@ -15,6 +15,7 @@
@@ -8687,7 +8687,7 @@ index dce0c8f..05d3264 100644
  from PIL import Image
  
  from inference.common import DistBroadcaster, OffloadMode, OffloadUtils
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
  from inference.common.magi2_config import EvaluationConfig
  from inference.infra.distributed import psm
  from inference.model.turbo_vaed import TurboVAED, get_turbo_vaed
@@ -8714,7 +8714,7 @@ index dce0c8f..05d3264 100644
 +                self.turbo_vae,
 +                self._vae_mode,
 +                self.device,
-+                magi_compiled=not is_dcu(),
++                magi_compiled=not is_hcu(),
 +            )
          self.video_processor = VideoProcessor(vae_scale_factor=2 * self.vae_stride[1])
          self.txt_model_path = config.txt_model_path
@@ -8749,7 +8749,7 @@ index dce0c8f..05d3264 100644
          """
          if self.use_negative_prompt:
 -            return self.get_text_embedding(self.negative_prompt)
-+            # A full negative caption is a second Qwen pass. Allow DCU runs to
++            # A full negative caption is a second Qwen pass. Allow HCU runs to
 +            # opt out or replace it without changing the checkpoint/config.
 +            negative_prompt = os.environ.get("MAGI2_NEGATIVE_PROMPT", self.negative_prompt)
 +            if negative_prompt.strip():
@@ -8768,7 +8768,7 @@ index dce0c8f..05d3264 100644
 -                prompt, target_strs, text_feature
 -            )
 -            OffloadUtils.maybe_offload(_text_encoder_cache, self._text_enc_mode)
-+            if not is_dcu():
++            if not is_hcu():
 +                OffloadUtils.maybe_load(
 +                    _text_encoder_cache, self._text_enc_mode, self.device
 +                )
@@ -8779,7 +8779,7 @@ index dce0c8f..05d3264 100644
 +                    prompt, target_strs, text_feature
 +                )
 +            finally:
-+                if not is_dcu():
++                if not is_hcu():
 +                    OffloadUtils.maybe_offload(
 +                        _text_encoder_cache, self._text_enc_mode
 +                    )
@@ -8791,7 +8791,7 @@ index dce0c8f..05d3264 100644
      ):
  
 -        OffloadUtils.maybe_load(self.model, self._preview_mode, self.device)
-+        if not is_dcu():
++        if not is_hcu():
 +            OffloadUtils.maybe_load(self.model, self._preview_mode, self.device)
  
          self.latent_height = (
@@ -8832,7 +8832,7 @@ index dce0c8f..05d3264 100644
 -        if self._text_enc_mode == OffloadMode.ROUNDTRIP:
 -            torch.cuda.empty_cache()
 -            self.model.to(self.device)
-+        if not is_dcu():
++        if not is_hcu():
 +            if self._text_enc_mode == OffloadMode.ROUNDTRIP:
 +                OffloadUtils.offload(self.model)
 +                torch.cuda.empty_cache()
@@ -9085,7 +9085,7 @@ index dce0c8f..05d3264 100644
              z = z.unsqueeze(0)
 -        OffloadUtils.maybe_load(self.vae, self._vae_mode, self.device)
 +        # Wan remains owned by image encoding; Turbo alone decodes this video.
-+        hcu_decode = is_dcu()
++        hcu_decode = is_hcu()
 +        if not hcu_decode:
 +            OffloadUtils.maybe_load(self.vae, self._vae_mode, self.device)
          if hasattr(self, "turbo_vae"):
@@ -9093,7 +9093,7 @@ index dce0c8f..05d3264 100644
  
 +        # Keep decoded temporal chunks on CPU for high-resolution output. The
 +        # TurboVAE decoder already supports this mode; leaving it disabled
-+        # can exceed a 64 GB DCU even though each sliding window fits.
++        # can exceed a 64 GB HCU even though each sliding window fits.
 +        output_offload = hcu_decode and (
 +            os.environ.get("MAGI2_VAE_OUTPUT_OFFLOAD", "1") != "0"
 +        )
@@ -9179,7 +9179,7 @@ index dce0c8f..05d3264 100644
      )
 -    OffloadUtils.setup(text_encoder, text_enc_mode, device)
 +    if (
-+        is_dcu()
++        is_hcu()
 +        and text_enc_mode == OffloadMode.ROUNDTRIP
 +        and os.environ.get("MAGI2_HCU_PIN_TEXT_WEIGHTS", "0") == "1"
 +    ):
@@ -9279,7 +9279,7 @@ index 798e0a8..16c21c1 100644
              "-c:v", "copy", "-c:a", "aac",
              "-y", muxed_path, "-loglevel", "error",
 diff --git a/inference/pipeline/preview_data_proxy.py b/inference/pipeline/preview_data_proxy.py
-index d89b72f..26955cd 100644
+index d89b72f..8746816 100644
 --- a/inference/pipeline/preview_data_proxy.py
 +++ b/inference/pipeline/preview_data_proxy.py
 @@ -13,6 +13,7 @@ from __future__ import annotations
@@ -9294,7 +9294,7 @@ index d89b72f..26955cd 100644
  from unfoldNd import UnfoldNd
  
  from inference.common.magi2_config import DataProxyConfig
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
  from inference.infra.distributed import psm
  from inference.model.magi2_preview import (
      Modality,
@@ -9320,9 +9320,9 @@ index d89b72f..26955cd 100644
              )
  
          packed = SimplePackedData(items)
-+        local_pack = is_dcu()
++        local_pack = is_hcu()
 +        if (
-+            is_dcu()
++            is_hcu()
 +            and data.x_t.is_cuda
 +            and not torch.is_grad_enabled()
 +            and psm.get_world_size("cp") == 8
@@ -9462,7 +9462,7 @@ index 0000000..7637716
 +    result = (tokens, coords, modal, vh, times)
 +    return (*result, True) if local_pack else result
 diff --git a/inference/pipeline/refiner_data_proxy.py b/inference/pipeline/refiner_data_proxy.py
-index bbe5d0c..65360bf 100644
+index bbe5d0c..79f9449 100644
 --- a/inference/pipeline/refiner_data_proxy.py
 +++ b/inference/pipeline/refiner_data_proxy.py
 @@ -12,7 +12,9 @@
@@ -9479,7 +9479,7 @@ index bbe5d0c..65360bf 100644
  from torch.nn import functional as F
  from unfoldNd import UnfoldNd
  
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
  from inference.common.magi2_config import Magi2RefinerDataProxyConfig
 +from inference.model.refiner_fa2_plan import (
 +    Fa2SparsePlan,
@@ -9514,7 +9514,7 @@ index bbe5d0c..65360bf 100644
  
      @property
      def token_sequence(self):
-+        if not is_dcu():
++        if not is_hcu():
 +            tensors_to_concat = [
 +                self.video_x_t,
 +                self.audio_x_t,
@@ -9651,7 +9651,7 @@ index bbe5d0c..65360bf 100644
 -                        int(window_cfg.get("block_w_radius", 1)),
 +            geometry_key = None
 +            if (
-+                is_dcu()
++                is_hcu()
 +                and device.type == "cuda"
 +                and not torch.is_grad_enabled()
 +                and os.environ.get("MAGI2_HCU_DISABLE_REFINER_WINDOW_CACHE") != "1"
@@ -9716,7 +9716,7 @@ index bbe5d0c..65360bf 100644
 +                        self._window_geometry_cache.pop(next(iter(self._window_geometry_cache)))
 +                    self._window_geometry_cache[geometry_key] = (video_block_ranges, window_ranges)
 +
-+            use_sparse_plan = is_dcu()
++            use_sparse_plan = is_hcu()
 +            if use_sparse_plan:
 +                cache_key = (
 +                    str(device),
@@ -9772,7 +9772,7 @@ index bbe5d0c..65360bf 100644
 +            attn_type_map=torch.zeros([q_ranges.shape[0]], device=device, dtype=torch.int32),
 +            fa2_sparse_plan=fa2_sparse_plan,
 +            tail_is_text_only=(
-+                is_dcu()
++                is_hcu()
 +                and int(item.audio_feat_len) == 0
 +                and int(item.ref_audio_feat_len) == 0
 +                and int(total_token_num) == int(video_token_num) + int(item.txt_feat_len)
@@ -9787,7 +9787,7 @@ index bbe5d0c..65360bf 100644
 +    @staticmethod
 +    def _layout_cache_device(device):
 +        if (
-+            not is_dcu()
++            not is_hcu()
 +            or device.type != "cuda"
 +            or torch.is_grad_enabled()
 +            or os.environ.get("MAGI2_HCU_DISABLE_REFINER_INPUT_LAYOUT_CACHE") == "1"
@@ -9879,7 +9879,7 @@ index bbe5d0c..65360bf 100644
 +        lengths = transported_data.ref_video_feat_len
 +        ref = transported_data.ref_video_feat
 +        if (
-+            is_dcu()
++            is_hcu()
 +            and x_t.is_cuda
 +            and not torch.is_grad_enabled()
 +            and os.environ.get("MAGI2_HCU_DISABLE_REFINER_EMPTY_REF_SKIP") != "1"
@@ -9959,14 +9959,14 @@ index bbe5d0c..65360bf 100644
      def process_output(self, x: torch.Tensor):
          token_restore_order = self.get_saved_data("token_restore_order")
 diff --git a/inference/pipeline/sampler.py b/inference/pipeline/sampler.py
-index 1cc9ca1..804f213 100644
+index 1cc9ca1..e44f370 100644
 --- a/inference/pipeline/sampler.py
 +++ b/inference/pipeline/sampler.py
 @@ -19,10 +19,11 @@ import torch.nn.functional as F
  from diffusers.schedulers.scheduling_utils import SchedulerMixin
  from tqdm import tqdm
  
-+from inference.common.device import is_dcu
++from inference.common.device import is_hcu
  from inference.infra.distributed import psm
  
  from .preview_data_proxy import CFGConfig, Magi2DataProxy, ModelInput, SamplerInput
@@ -9988,7 +9988,7 @@ index 1cc9ca1..804f213 100644
 -        model_output = self.model(*model_input)
 +        if not model_on_device:
 +            self.model.to(self.device)
-+        if is_dcu() and not torch.is_grad_enabled():
++        if is_hcu() and not torch.is_grad_enabled():
 +            from inference.model.preview_fa_schedule import forward as hcu_preview_forward
 +
 +            model_output = hcu_preview_forward(self.model, model_input)
@@ -10001,7 +10001,7 @@ index 1cc9ca1..804f213 100644
      ) -> tuple[torch.Tensor, torch.Tensor]:
 +        # No offload occurs inside a sampling loop. Standalone forward calls
 +        # retain their device transfer, and each new sample establishes residency.
-+        model_on_device = is_dcu()
++        model_on_device = is_hcu()
 +        if model_on_device:
 +            self.model.to(self.device)
          video_cfgs, audio_cfgs = self.precalculate_cfg(
