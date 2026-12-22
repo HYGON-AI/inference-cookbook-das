@@ -56,7 +56,7 @@ sglang serve \
   --reasoning-parser auto \
   --tool-call-parser auto \
   --chunked-prefill-size 32768 \
-  --dist-init-addr 127.0.0.1:10748 \
+  --dist-init-addr "127.0.0.1:<DIST_PORT>" \
   --dp 8 \
   --enable-dp-attention \
   --enable-dp-lm-head \
@@ -77,7 +77,6 @@ sglang serve \
 #### Prefill
 
 ```bash
-export PYTHONPATH="<SGLANG_SOURCE_DIR>/python${PYTHONPATH:+:$PYTHONPATH}"
 export NCCL_SOCKET_IFNAME=ens14f0
 export GLOO_SOCKET_IFNAME=ens14f0
 export SGLANG_TORCH_PROFILER_DIR=/home/proj_dpsk-v4/profile
@@ -113,7 +112,6 @@ export SGLANG_OPT_DSV41_CP_LOCAL_COMPRESSOR_PROJECTION=1
 sglang serve \
   --model-path hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 \
   --tp-size 8 \
-  --host 0.0.0.0 \
   --port "<P_PORT>" \
   --trust-remote-code \
   --dist-timeout 10000 \
@@ -187,7 +185,6 @@ export SGLANG_OPT_DSV41_SMALL_OP_FUSION=1
 sglang serve \
   --model-path hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8 \
   --tp-size 8 \
-  --host 0.0.0.0 \
   --port "<D_PORT>" \
   --trust-remote-code \
   --dist-timeout 10000 \
@@ -227,7 +224,6 @@ python3 -m sglang_router.launch_router \
   --pd-disaggregation \
   --prefill "http://<P_node0_ip>:<P_PORT>" 8998 \
   --decode "http://<D_node0_ip>:<D_PORT>" \
-  --host 0.0.0.0 \
   --port "<ROUTER_PORT>"
 ```
 
