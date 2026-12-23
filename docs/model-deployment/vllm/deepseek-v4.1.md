@@ -40,7 +40,6 @@ export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=128
 
 vllm serve hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 \
   --served-model-name DeepSeek-V4.1-Flash-1017 \
-  --host 0.0.0.0 \
   --port "<P_PORT>" \
   --renderer-num-workers 4 \
   --prefill-context-parallel-size 8 \
@@ -146,7 +145,6 @@ vllm serve hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 \
   --enable-auto-tool-choice \
   --tool-call-parser deepseek_v41 \
   --skip-mm-profiling \
-  --host 0.0.0.0 \
   --port "<D_PORT>" \
   --kv-transfer-config '{
     "kv_connector": "HcuLayerSplitMooncakeConnector",
