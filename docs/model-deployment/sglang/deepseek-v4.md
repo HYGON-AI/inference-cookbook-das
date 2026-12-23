@@ -560,6 +560,7 @@ sglang serve \
   --attn-cp-size 8 \
   --enable-dp-attention \
   --moe-a2a-backend deepep \
+  --tokenizer-worker-num 8 \
   --deepep-mode auto \
   --deepep-config /xxxx/ep_config.json \
   --moe-runner-backend deep_gemm \
@@ -647,6 +648,7 @@ sglang serve \
   --ep 16 \
   --moe-a2a-backend deepep \
   --moe-runner-backend deep_gemm \
+  --tokenizer-worker-num 8 \
   --deepep-mode auto \
   --deepep-config /xxxx/ep_config.json \
   --speculative-moe-a2a-backend deepep \
@@ -741,6 +743,7 @@ sglang serve \
   --ep 16 \
   --moe-a2a-backend deepep \
   --moe-runner-backend deep_gemm \
+  --tokenizer-worker-num 8 \
   --deepep-mode auto \
   --deepep-config /xxxx/ep_config.json \
   --speculative-moe-a2a-backend deepep \
