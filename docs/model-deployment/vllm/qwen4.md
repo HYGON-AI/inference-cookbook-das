@@ -14,7 +14,7 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 |  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-mlx) |
 | Qwen4-35B-A3B-W4A8 | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 1 | IFB | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-w4a8-vllm-033-bw1000-64g-1x-ifb-shcasf_b090) |
 |  | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-w4a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-shcasf_b090) |
-| Qwen4-35B-A3B-FP8 | FP8 | [0.33](../docker_images.md) | BW1100 | 144G | 1 | IFB | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-fp8-fp8-vllm-033-bw1100-144g-1x-ifb-shcasf_b090) |
+| Qwen4-35B-A3B-FP8 | FP8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-fp8-fp8-vllm-033-bw1100-96g-1x-ifb-shcasf_b090) |
 
 ## 启动命令
 
@@ -237,7 +237,7 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
 > - **基本无影响的场景**：并发为 1（`num_eligible_reqs == 1` 时 adaptive 不生效、不再限流），或 prompt 的每请求新 token 数不超过阈值时。
 > - 实测 60k PC85/1k 单卡 IFB（开→关）：C16–C32 mean TTFT 降 60–73%，C64 从卡慢变为 320/320 完成，总吞吐 +5~14%；但 C16+ 的 mean TPOT 升约 50–85%（C32 17.5→32.4ms）。**按业务是看 TTFT/预填充吞吐，还是看 TPOT，来选择是否加回。**
 
-### Qwen4-35B-A3B-FP8 FP8 vLLM 0.33 BW1100 144G 1x IFB shca(sf_b090)
+### Qwen4-35B-A3B-FP8 FP8 vLLM 0.33 BW1100 96G 1x IFB shca(sf_b090)
 
 > 镜像：`10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261222-2224`
 
