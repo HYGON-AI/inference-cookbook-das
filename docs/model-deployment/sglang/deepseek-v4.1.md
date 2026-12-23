@@ -8,8 +8,8 @@ DeepSeek-V4.1 是 DeepSeek 系列的混合专家模型。本页汇总 DeepSeek-V
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | ---- | -------- | -------- | -------- | -------- | ---- | -------- | -------- | -------- |
-| [hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8) | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-8x-dp8ep8-mlx) |
-|  | FP8 W8A8 | 0.5.18 | BW1100 | 144G | 16 | CP8EP8+DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-16x-cp8ep8dp8ep8-mlx) |
+| [hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8) | FP8 W8A8 | [0.5.18](../custom_docker_images.md) | BW1100 | 144G | 8 | DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-8x-dp8ep8-mlx) |
+|  | FP8 W8A8 | [0.5.18](../custom_docker_images.md) | BW1100 | 144G | 16 | CP8EP8+DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1017-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-144g-16x-cp8ep8dp8ep8-mlx) |
 
 ## 启动命令
 
