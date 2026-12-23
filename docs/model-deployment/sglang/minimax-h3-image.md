@@ -22,6 +22,8 @@ T2I 和 I2I 共用一个服务。单卡启用 CPU 卸载，参考图编码使用
 
 确保容器内仅一张 BW1000 可见。将完整模型权重放在当前工作目录的 `MiniMaxAI/MiniMax-H3-Image/` 下，保留其中的 `text_encoder/` 子目录。
 
+**宿主机内存**：`snapshot-offload` 会在 CPU 端保留文本编码器和 DiT 的权重快照。使用 Daily #6134 串行执行下方示例时，单个 worker 的 RSS 峰值约 151 GiB，整个容器的内存峰值约 156 GiB（含文件缓存）。建议每个单卡实例预留 192 GiB 可用主机内存，并检查容器内存限额。该建议包含运行余量，最低需求未测定。
+
 ```bash
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export HCU_ADAPTER_HOST=sglang HCU_FA_IMPL=vendor HCU_AITER_AR=0
@@ -44,13 +46,14 @@ sglang serve \
   --component-attention-backends.transformer fa \
   --component-residency transformer=snapshot-offload,text_encoder=snapshot-offload,video_vae=component-offload \
   --minimax-h3-adaln-online true \
-  --disable-conditioning-cache \
   --warmup-mode off \
   --host 127.0.0.1 \
   --output-path ./outputs
 ```
 
 ## 性能参考
+
+常驻服务默认开启条件缓存。重复使用相同提示词或参考图时，缓存命中可省去相应的编码计算。复现下表时，在上面的 `sglang serve` 命令末尾追加 `--disable-conditioning-cache`，排除跨请求缓存复用的影响。
 
 单张 BW1000（64 GiB），BF16，输出 2048×2048，6 步。以下为 Daily #6134 预热后串行请求的端到端耗时，每个样例测 2 次取中位数。实测显存峰值约 63.8 GiB，建议独占该卡。
 
