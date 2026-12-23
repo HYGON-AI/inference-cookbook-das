@@ -17,11 +17,17 @@ Qwen3-TTS 基于 12 Hz 语音 tokenizer 生成 codec codes，再由 Code2Wav 解
 |  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
 |  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign)<br>VoiceDesign，自然语言设计音色 | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign)<br>VoiceDesign，自然语言设计音色 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
 |  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
 
 
@@ -146,7 +152,33 @@ QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 \
     --omni
 ```
 
+### Qwen3-TTS-12Hz-0.6B-CustomVoice BF16 vLLM-Omni 0.29 BW1100 144G 1x TP1 mlx
+
+启动命令已包含 0.6B CustomVoice 的性能环境变量。使用 `qwen3_tts_customvoice.yaml`，完整 YAML 见下文。
+
+```bash
+QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 \
+  vllm-omni serve Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \
+    --deploy-config ./qwen3_tts_customvoice.yaml \
+    --host 0.0.0.0 \
+    --trust-remote-code \
+    --omni
+```
+
 ### Qwen3-TTS-12Hz-0.6B-CustomVoice BF16 vLLM-Omni 0.21 BW1100 144G 1x TP1 mlx
+
+启动命令已包含 0.6B CustomVoice 的性能环境变量。使用 `qwen3_tts_customvoice.yaml`，完整 YAML 见下文。
+
+```bash
+QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 \
+  vllm-omni serve Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \
+    --deploy-config ./qwen3_tts_customvoice.yaml \
+    --host 0.0.0.0 \
+    --trust-remote-code \
+    --omni
+```
+
+### Qwen3-TTS-12Hz-0.6B-CustomVoice BF16 vLLM-Omni 0.29 BW1000 64G 1x TP1 mlx
 
 启动命令已包含 0.6B CustomVoice 的性能环境变量。使用 `qwen3_tts_customvoice.yaml`，完整 YAML 见下文。
 
@@ -172,7 +204,33 @@ QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 \
     --omni
 ```
 
+### Qwen3-TTS-12Hz-1.7B-CustomVoice BF16 vLLM-Omni 0.29 BW1100 144G 1x TP1 mlx
+
+启动命令已包含 1.7B CustomVoice 的三项性能环境变量。使用与 0.6B CustomVoice 相同的 `qwen3_tts_customvoice.yaml`。
+
+```bash
+QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 TORCHINDUCTOR_MAX_AUTOTUNE_POINTWISE=1 \
+  vllm-omni serve Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice \
+    --deploy-config ./qwen3_tts_customvoice.yaml \
+    --host 0.0.0.0 \
+    --trust-remote-code \
+    --omni
+```
+
 ### Qwen3-TTS-12Hz-1.7B-CustomVoice BF16 vLLM-Omni 0.21 BW1100 144G 1x TP1 mlx
+
+启动命令已包含 1.7B CustomVoice 的三项性能环境变量。使用与 0.6B CustomVoice 相同的 `qwen3_tts_customvoice.yaml`。
+
+```bash
+QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 TORCHINDUCTOR_MAX_AUTOTUNE_POINTWISE=1 \
+  vllm-omni serve Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice \
+    --deploy-config ./qwen3_tts_customvoice.yaml \
+    --host 0.0.0.0 \
+    --trust-remote-code \
+    --omni
+```
+
+### Qwen3-TTS-12Hz-1.7B-CustomVoice BF16 vLLM-Omni 0.29 BW1000 64G 1x TP1 mlx
 
 启动命令已包含 1.7B CustomVoice 的三项性能环境变量。使用与 0.6B CustomVoice 相同的 `qwen3_tts_customvoice.yaml`。
 
@@ -198,7 +256,33 @@ QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 TORCHINDUCTOR_MAX_AUTOTUNE=1 TORCHINDUCTOR_MAX_
     --omni
 ```
 
+### Qwen3-TTS-12Hz-1.7B-VoiceDesign BF16 vLLM-Omni 0.29 BW1100 144G 1x TP1 mlx
+
+启动命令只设置 HIP sampler 开关，不设置 `TORCHINDUCTOR_*` 环境变量。使用 `qwen3_tts_voicedesign.yaml`，完整 YAML 见下文。
+
+```bash
+QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 \
+  vllm-omni serve Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign \
+    --deploy-config ./qwen3_tts_voicedesign.yaml \
+    --host 0.0.0.0 \
+    --trust-remote-code \
+    --omni
+```
+
 ### Qwen3-TTS-12Hz-1.7B-VoiceDesign BF16 vLLM-Omni 0.21 BW1100 144G 1x TP1 mlx
+
+启动命令只设置 HIP sampler 开关，不设置 `TORCHINDUCTOR_*` 环境变量。使用 `qwen3_tts_voicedesign.yaml`，完整 YAML 见下文。
+
+```bash
+QWEN3_TTS_USE_HIP_TOPK_SAMPLER=1 \
+  vllm-omni serve Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign \
+    --deploy-config ./qwen3_tts_voicedesign.yaml \
+    --host 0.0.0.0 \
+    --trust-remote-code \
+    --omni
+```
+
+### Qwen3-TTS-12Hz-1.7B-VoiceDesign BF16 vLLM-Omni 0.29 BW1000 64G 1x TP1 mlx
 
 启动命令只设置 HIP sampler 开关，不设置 `TORCHINDUCTOR_*` 环境变量。使用 `qwen3_tts_voicedesign.yaml`，完整 YAML 见下文。
 
@@ -312,7 +396,7 @@ curl -N -X POST http://127.0.0.1:8000/v1/audio/speech \
 
 ## YAML 配置
 
-五个单卡场景按版本和模型类型选择 YAML。两种 Base 模型的 0.21 和 0.29 配置共用 `qwen3_tts_base.yaml`，两种 CustomVoice 模型共用 `qwen3_tts_customvoice.yaml`，VoiceDesign 使用 `qwen3_tts_voicedesign.yaml`。
+五个单卡场景按版本和模型类型选择 YAML。两种 Base 模型的 0.21 和 0.29 配置共用 `qwen3_tts_base.yaml`，两种 CustomVoice 模型的 0.21 和 0.29 配置共用 `qwen3_tts_customvoice.yaml`，VoiceDesign 的两个版本共用 `qwen3_tts_voicedesign.yaml`。
 
 ### Base 推荐配置
 
