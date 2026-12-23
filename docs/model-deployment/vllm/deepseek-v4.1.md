@@ -28,7 +28,7 @@ export VLLM_USE_V2_MODEL_RUNNER=1
 export GLOO_SOCKET_IFNAME=ibs61
 export NCCL_SOCKET_IFNAME=ibs61
 export NCCL_IB_HCA=mlx5_0
-export VLLM_HOST_IP="<P_ip>"
+export VLLM_HOST_IP="<PREFILL_IP>"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT="<BOOTSTRAP_PORT>"
 export VLLM_HCU_DSV41_MEGAMOE_FORWARD_POOL=1
 export W4A8_HANG_FIX=1
@@ -105,7 +105,7 @@ export VLLM_ENGINE_READY_TIMEOUT_S=3600
 export GLOO_SOCKET_IFNAME=ibs61
 export NCCL_SOCKET_IFNAME=ibs61
 export NCCL_IB_HCA=mlx5_0
-export VLLM_HOST_IP="<D_ip>"
+export VLLM_HOST_IP="<DECODE_IP>"
 export VLLM_HCU_USE_CUSTOM_OPS=1
 export HIP_GRAPH_ACCUMULATE_DISPATCH=0
 export GPU_MAX_HW_QUEUES=3
@@ -113,7 +113,7 @@ export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export ROCSHMEM_BOOTSTRAP_TIMEOUT=1200
 export ROCSHMEM_MAX_NUM_CONTEXTS=48
 export ROCSHMEM_DISABLE_HDP_FLUSH=1
-export NO_PROXY="127.0.0.1,localhost,<P_ip>,<D_ip>"
+export NO_PROXY="127.0.0.1,localhost,<PREFILL_IP>,<DECODE_IP>"
 export no_proxy="$NO_PROXY"
 
 vllm serve hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 \
@@ -165,8 +165,8 @@ vllm serve hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 \
 
 ```bash
 python -u pd_proxy.py \
-  --prefill "http://<P_ip>:<P_PORT>" "<BOOTSTRAP_PORT>" \
-  --decode "http://<D_ip>:<D_PORT>" \
+  --prefill "http://<PREFILL_IP>:<P_PORT>" "<BOOTSTRAP_PORT>" \
+  --decode "http://<DECODE_IP>:<D_PORT>" \
   --host 127.0.0.1 \
   --port "<PROXY_PORT>"
 ```
