@@ -580,7 +580,16 @@
   </tbody>
   <tbody>
     <tr>
-      <td rowspan="13" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg" height="40" alt=""/><br/>MiniMax</td>
+      <td rowspan="15" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/676e38ad04af5bec20bc9faf/dUd-LsZEX0H_d4qefO_g6.jpeg" height="40" alt=""/><br/>MiniMax</td>
+      <td>MiniMax-H3-Image</td>
+      <td>SGLang Diffusion</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/sglang/minimax-h3-image.md">✅</a></td>
+      <td align="center">-</td>
+    </tr>
+    <tr></tr>
+    <tr>
       <td>MiniMax-H3</td>
       <td>SGLang Diffusion</td>
       <td align="center">🚧</td>
