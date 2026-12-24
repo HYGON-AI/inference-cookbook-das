@@ -169,6 +169,36 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
 
 在 vLLM 容器内的仓库根目录执行。将 `Hy4-Channel-INT4-w4a8` 权重目录放在仓库根目录，或者创建同名符号链接。下列方式均加载原始 INT4 W4A8 权重，通过 [TP8 适配](configs/hy4/tp8/) 使用 AITER MoE 和 FLASHMLA_SPARSE，以纯文本模式提供服务。
 
+#### 环境准备
+
+以下步骤适用于本节的 TP8 和后面的 PD 分离部署。先在宿主机拉取 vLLM 0.33.0 基础镜像。
+
+```bash
+docker pull 42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261130-2219
+```
+
+进入容器后，安装指定版本的 deepgemm。
+
+```bash
+pip uninstall deepgemm -y
+pip install https://pypi.sourcefind.cn/packages/customer/2610/56d/9e0b0330c7dc9/deepgemm-2.1.0%2Bdtk2610.torch2130.2612031525.g1c322d-cp312-cp312-manylinux_2_28_x86_64.whl
+```
+
+在最新的 `vllm-plugin-das` 仓库根目录执行以下命令安装插件。
+
+```bash
+python3 -m pip wheel --no-deps --no-build-isolation \
+  --wheel-dir ./dist ./adapter_extension
+python3 -m pip install --no-deps ./dist/hcu_vllm_das_plugin-*.whl
+```
+
+在最新的 `adapter-das` 仓库根目录执行以下命令安装 Adapter。
+
+```bash
+bash packaging/build.sh
+pip install --no-deps dist/sgl_kernel-*.whl dist/hcu_adapter-*.whl
+```
+
 #### 公共配置
 
 按实际空闲卡设置 `HIP_VISIBLE_DEVICES`。以下命令假设 HCU Adapter 和 `das_hcu_hy4_tp8` 扩展已经安装。服务使用 vLLM 默认端口 `8000`。
@@ -226,6 +256,36 @@ vllm serve ./Hy4-Channel-INT4-w4a8 \
 P node 和 D node 各使用 16 张卡。两端需安装支持 Hy4 PCP Mooncake 和 DFly 的 HCU Adapter、vLLM 0.33.0 插件及 Mooncake RDMA 组件，并使用同一份带 DFly 草稿层的 Hy4 VL INT4 W4A8 权重。公开文本版 `hygon/Hy4-preview-Channel-INT4-w4a8` 的 PD 启动命令见 [PR #688](https://github.com/HYGON-AI/inference-cookbook-das/pull/688)。
 
 P 示例采用独立 P 最优轮的 49,152 batch tokens、3,072 MegaMoE 行和 192 MiB Indexer 设置。此前 PD 测试使用 40,960 batch tokens 和 128 MiB Indexer，实测 2.6420 RPS，平均 TTFT 5,267.87 ms，平均 TPOT 34.47 ms。下述组合配置尚未进行 PD 复测。
+
+#### 环境准备
+
+在启动 P、D 服务前，先在宿主机拉取 vLLM 0.33.0 基础镜像。
+
+```bash
+docker pull 42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261130-2219
+```
+
+进入容器后，安装指定版本的 deepgemm。
+
+```bash
+pip uninstall deepgemm -y
+pip install https://pypi.sourcefind.cn/packages/customer/2610/56d/9e0b0330c7dc9/deepgemm-2.1.0%2Bdtk2610.torch2130.2612031525.g1c322d-cp312-cp312-manylinux_2_28_x86_64.whl
+```
+
+在最新的 `vllm-plugin-das` 仓库根目录执行以下命令安装插件。
+
+```bash
+python3 -m pip wheel --no-deps --no-build-isolation \
+  --wheel-dir ./dist ./adapter_extension
+python3 -m pip install --no-deps ./dist/hcu_vllm_das_plugin-*.whl
+```
+
+在最新的 `adapter-das` 仓库根目录执行以下命令安装 Adapter。
+
+```bash
+bash packaging/build.sh
+pip install --no-deps dist/sgl_kernel-*.whl dist/hcu_adapter-*.whl
+```
 
 #### 公共配置
 
