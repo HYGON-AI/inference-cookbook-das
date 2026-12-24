@@ -340,7 +340,7 @@
       <td>SGLang</td>
       <td align="center">-</td>
       <td align="center">-</td>
-      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1000-64g-17x-cp8ep8dp8ep8-shcasf_b075">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w4a8-int4-int4-w4a8-sglang-0518-bw1000-64g-17x-cp8ep8dp8ep8-shcasf_b075">✅</a><br/><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-w8a8-int8-int8-w8a8-sglang-0518-bw1000-64g-25x-cp8ep8dp16ep16-shcasf_b075">INT8 EPD shca(sf_b075)</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/glm-5.3.md#glm-53-flash-channel-fp8-w8a8-fp8-w8a8-sglang-0518-bw1100-96g-25x-cp8ep8dp16ep16-mlx">✅</a></td>
     </tr>
     <tr></tr>
