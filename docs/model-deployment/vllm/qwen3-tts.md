@@ -9,26 +9,26 @@ Qwen3-TTS 基于 12 Hz 语音 tokenizer 生成 codec codes，再由 Code2Wav 解
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Qwen/Qwen3-TTS-12Hz-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base)<br>Base，参考音频音色复刻 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base)<br>Base，参考音频音色复刻 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
-| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign)<br>VoiceDesign，自然语言设计音色 | BF16 | 0.29 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.29 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
-|  | BF16 | 0.21 | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base)<br>Base，参考音频音色复刻 | BF16 | [0.29.0](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.29.0](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-base-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-Base](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-Base)<br>Base，参考音频音色复刻 | BF16 | [0.29.0](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.29.0](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-base-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | [0.29.0](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.29.0](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-06b-customvoice-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)<br>CustomVoice，预置音色 | BF16 | [0.29.0](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.29.0](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-customvoice-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
+| [Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign](https://modelscope.cn/models/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign)<br>VoiceDesign，自然语言设计音色 | BF16 | [0.29.0](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-029-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.29.0](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-029-bw1000-64g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1100 | 144G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-021-bw1100-144g-1x-tp1-mlx) |
+|  | BF16 | [0.21](../docker_images.md) | BW1000 | 64G | 1 | TP1 | mlx | [**`>_`**](#qwen3-tts-12hz-17b-voicedesign-bf16-vllm-omni-021-bw1000-64g-1x-tp1-mlx) |
 
 
 ## 部署准备
