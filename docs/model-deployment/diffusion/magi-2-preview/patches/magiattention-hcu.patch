@@ -53,7 +53,7 @@ index e6ecf6d..5314b7a 100644
 +try:
 +    from flash_attn_interface import _flash_attn_backward, _flash_attn_forward
 +
-+    _IS_AMD_FLASH_ATTN = False
++    _USE_FLASH_ATTN_FALLBACK = False
 +except ImportError:
 +    from flash_attn.flash_attn_interface import (
 +        _flash_attn_backward,
@@ -62,7 +62,7 @@ index e6ecf6d..5314b7a 100644
 +        _flash_attn_varlen_forward,
 +    )
 +
-+    _IS_AMD_FLASH_ATTN = True
++    _USE_FLASH_ATTN_FALLBACK = True
  
  from magi_attention.common.enum import AttnSinkLayout
  from magi_attention.functional.utils import (
@@ -71,26 +71,26 @@ index e6ecf6d..5314b7a 100644
  )
  
 +
-+def _check_amd_supported_options(
++def _check_fallback_supported_options(
 +    *, qv, attention_chunk, num_splits=1, pack_gqa=None, sm_margin=0
 +):
 +    if qv is not None:
-+        raise NotImplementedError("The AMD FlashAttention backend does not support qv")
++        raise NotImplementedError("The FlashAttention fallback backend does not support qv")
 +    if attention_chunk != 0:
 +        raise NotImplementedError(
-+            "The AMD FlashAttention backend does not support attention_chunk"
++            "The FlashAttention fallback backend does not support attention_chunk"
 +        )
 +    if num_splits != 1:
 +        raise NotImplementedError(
-+            "The AMD FlashAttention backend does not support num_splits"
++            "The FlashAttention fallback backend does not support num_splits"
 +        )
 +    if pack_gqa not in (None, False):
 +        raise NotImplementedError(
-+            "The AMD FlashAttention backend does not support pack_gqa"
++            "The FlashAttention fallback backend does not support pack_gqa"
 +        )
 +    if sm_margin != 0:
 +        raise NotImplementedError(
-+            "The AMD FlashAttention backend does not support sm_margin"
++            "The FlashAttention fallback backend does not support sm_margin"
 +        )
 +
  # ---------------------------------------------------------------------------
@@ -101,8 +101,8 @@ index e6ecf6d..5314b7a 100644
              q, k, v = qkv.split([num_heads_q, num_heads_k, num_heads_k], dim=-2)
  
 -        out, softmax_lse, *rest = _flash_attn_forward(
-+        if _IS_AMD_FLASH_ATTN:
-+            _check_amd_supported_options(
++        if _USE_FLASH_ATTN_FALLBACK:
++            _check_fallback_supported_options(
 +                qv=None,
 +                attention_chunk=attention_chunk,
 +                sm_margin=sm_margin,
@@ -140,7 +140,7 @@ index e6ecf6d..5314b7a 100644
          )
  
 -        _flash_attn_backward(
-+        if _IS_AMD_FLASH_ATTN:
++        if _USE_FLASH_ATTN_FALLBACK:
 +            _flash_attn_backward(
 +                dout,
 +                q,
@@ -178,8 +178,8 @@ index e6ecf6d..5314b7a 100644
              )
  
 -        out, softmax_lse, *rest = _flash_attn_forward(
-+        if _IS_AMD_FLASH_ATTN:
-+            _check_amd_supported_options(
++        if _USE_FLASH_ATTN_FALLBACK:
++            _check_fallback_supported_options(
 +                qv=qv,
 +                attention_chunk=attention_chunk,
 +                num_splits=num_splits,
@@ -219,7 +219,7 @@ index e6ecf6d..5314b7a 100644
          )
  
 -        _flash_attn_backward(
-+        if _IS_AMD_FLASH_ATTN:
++        if _USE_FLASH_ATTN_FALLBACK:
 +            _flash_attn_backward(
 +                dout,
 +                q,
@@ -257,8 +257,8 @@ index e6ecf6d..5314b7a 100644
              )
  
 -        out, softmax_lse, *rest = _flash_attn_forward(
-+        if _IS_AMD_FLASH_ATTN:
-+            _check_amd_supported_options(
++        if _USE_FLASH_ATTN_FALLBACK:
++            _check_fallback_supported_options(
 +                qv=qv,
 +                attention_chunk=attention_chunk,
 +                num_splits=num_splits,
@@ -267,7 +267,7 @@ index e6ecf6d..5314b7a 100644
 +            )
 +            if seqused_q is not None or seqused_k is not None:
 +                raise NotImplementedError(
-+                    "The AMD FlashAttention backend does not support seqused_q/k"
++                    "The FlashAttention fallback backend does not support seqused_q/k"
 +                )
 +            result = _flash_attn_varlen_forward(
 +                q,
@@ -309,7 +309,7 @@ index e6ecf6d..5314b7a 100644
          )
  
 -        _flash_attn_backward(
-+        if _IS_AMD_FLASH_ATTN:
++        if _USE_FLASH_ATTN_FALLBACK:
 +            _flash_attn_varlen_backward(
 +                dout,
 +                q,
@@ -552,7 +552,7 @@ index 65a87d9..cd2ac96 100644
 +
 +    # PyTorch's CUDAExtension transparently hipifies CUDA sources when it was
 +    # built for ROCm.  Using it here avoids requiring CMake's CUDA language and
-+    # nvcc in AMD environments while keeping the CUDA CMake build unchanged.
++    # nvcc in HIP environments while keeping the CUDA CMake build unchanged.
 +    if IS_HIP_EXTENSION:
 +        sources = [
 +            str(path.relative_to(Path(project_root)))
