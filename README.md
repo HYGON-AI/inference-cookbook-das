@@ -38,7 +38,7 @@
   <!-- Empty rows keep every data row on GitHub's unshaded stripe; rowspans include these rows. -->
   <tbody>
     <tr>
-      <td rowspan="43" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40" alt=""/><br/>Qwen</td>
+      <td rowspan="45" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/620760a26e3b7210c2ff1943/-s1gyJfvbE1RgO5iBeNOi.png" height="40" alt=""/><br/>Qwen</td>
       <td rowspan="3">Qwen3.8</td>
       <td>vLLM</td>
       <td align="center"><a href="docs/model-deployment/vllm/qwen3.8.md">✅</a></td>
@@ -131,6 +131,15 @@
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-vl.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-vl.md">✅</a></td>
       <td align="center"><a href="docs/model-deployment/sglang/qwen3-vl.md">✅</a></td>
+    </tr>
+    <tr></tr>
+    <tr>
+      <td>Qwen3-Omni</td>
+      <td>vLLM-Omni</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-omni.md#bw1000-2x-tp2-mlx">✅</a></td>
+      <td align="center"><a href="docs/model-deployment/vllm/qwen3-omni.md#bw1100-1x-tp1-mlx">✅</a></td>
     </tr>
     <tr></tr>
     <tr>
