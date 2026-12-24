@@ -204,32 +204,35 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 
 ### Qwen4-35B-A3B-W4A8 W4A8 vLLM 0.33 BW1000 64G 1x IFB shca(sf_b090)
 
-> 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261217-2231`
+> 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261223-2223`
+>
+> 模型：`/model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors-ple-mtp`（新 PLE-MTP 检查点；DMTp draft 为 `/pod/workspace/qwen4/models/Qwen4_35B_A3B_dmtp`，请在 `/pod/workspace/qwen4/models` 目录启动）
 
 ```bash
-
-
-export VLLM_HCU_QWEN4_DMTP=1
-export VLLM_HCU_DMTP_FP8_ATTN=1
+export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
+export VLLM_HCU_GDN_PREFILL_BACKEND=hcu-ck
 export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
+export VLLM_HCU_QWEN4_MTP_LOCAL_ARGMAX=0
 
-vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
+vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors-ple-mtp \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
   --tokenizer-mode qwen4 --trust-remote-code \
   --enable-prefix-caching --gpu-memory-utilization 0.93 \
   --tensor-parallel-size 1 \
   --numa-bind \
   --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 --attention-config.indexer_kv_dtype fp8 \
+  --kv-cache-dtype fp8_e5m2 --attention-config.indexer_kv_dtype fp8 \
   --attention-backend FLASH_ATTN --moe-backend aiter \
   --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 \
   --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
   --max-num-batched-tokens 8192 --max-num-seqs 128 \
   --safetensors-load-strategy eager \
   --engram-config '{"cpu_offload": true}' \
-  --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
+  --prefix-match-unit 32 --prefix-cache-retention-interval 2144 --enable-mamba-shared-prefix-checkpoint \
   --renderer-num-workers 1
 ```
+
+> current reviewed 代码默认已开启 W8QSA e5m2 与 PAD_G12，且旧自研库（qsa_gate/fast_qsa_select/fast_metadata）门控默认为0，因此无需再显式设置 `VLLM_HCU_QSA_PAD_G12` / `VLLM_HCU_QWEN4_W8A8_QSA` / 旧库 disable env；主 KV cache 统一使用 `fp8_e5m2`（不再使用旧 W4A8 QSA 的 `fp8_e4m3` 路径）。
 
 > **IFB 下何时使用 `--long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive`：**
 > - 本 1x IFB 配方默认**不启用**这两个参数。长 prompt 高并发（如 `pcg_agent80`，平均 ~33.6k tokens）不要开：adaptive 会把每请求的 prefill chunk 压到 `max_num_batched_tokens // num_eligible_reqs`（~22 并发时只有 ~372 token/step），实测 TTFT 会从 ~2s 恶化到几十秒甚至 195s。
