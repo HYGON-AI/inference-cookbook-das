@@ -200,7 +200,7 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 
 > 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261223-2223`
 >
-> 模型：`/model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors-ple-mtp`（新 PLE-MTP 检查点；DMTp draft 为 `/pod/workspace/qwen4/models/Qwen4_35B_A3B_dmtp`，请在 `/pod/workspace/qwen4/models` 目录启动）
+> 模型：`/model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors`（DMTp draft 为 `/pod/workspace/qwen4/models/Qwen4_35B_A3B_dmtp`，请在 `/pod/workspace/qwen4/models` 目录启动）
 
 **W4A8 插件安装（1x IFB / 4x P-D 通用）**：
 
@@ -213,12 +213,13 @@ python3 -m pip install --no-deps --force-reinstall ./dist/hcu_vllm_das_plugin-0.
 ```
 
 ```bash
+unset HCU_QWEN4_CT_DEEPEP_LL HCU_QWEN4_CT_DEEPEP_HT
 export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
 export VLLM_HCU_GDN_PREFILL_BACKEND=hcu-ck
 export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
 export VLLM_HCU_QWEN4_MTP_LOCAL_ARGMAX=0
 
-vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors-ple-mtp \
+vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
   --tokenizer-mode qwen4 \
   --trust-remote-code \
@@ -290,8 +291,12 @@ vllm serve /model/Qwen4-35B-A3B-w8a8-fp8-compressed-tensors \
 #### P node
 
 ```bash
+unset HCU_QWEN4_CT_DEEPEP_LL
 export HCU_QWEN4_CT_DEEPEP_HT=1
-
+export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
+export VLLM_HCU_GDN_PREFILL_BACKEND=hcu-ck
+export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
+export VLLM_HCU_QWEN4_MTP_LOCAL_ARGMAX=0
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
@@ -309,7 +314,7 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --all2all-backend deepep_high_throughput \
   --expert-placement-strategy linear \
   --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 \
+  --kv-cache-dtype fp8_e5m2 \
   --attention-config.indexer_kv_dtype fp8 \
   --attention-backend FLASH_ATTN \
   --moe-backend aiter \
@@ -337,6 +342,10 @@ export HCU_QWEN4_CT_DEEPEP_LL=1
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export ROCSHMEM_IPC_MNVL_NPES=4
 unset HCU_QWEN4_CT_DEEPEP_HT
+export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
+export VLLM_HCU_GDN_PREFILL_BACKEND=hcu-ck
+export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
+export VLLM_HCU_QWEN4_MTP_LOCAL_ARGMAX=0
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
@@ -354,7 +363,7 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --all2all-backend deepep_low_latency \
   --expert-placement-strategy linear \
   --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 \
+  --kv-cache-dtype fp8_e5m2 \
   --attention-config.indexer_kv_dtype fp8 \
   --attention-backend FLASH_ATTN \
   --moe-backend deep_gemm \
@@ -378,16 +387,17 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
 
 > - DMTP 投机解码权重下载：[piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)
 > - 需要上面的 `shca(sf_b090)` `20261223-2223` 镜像与支持 DMTp 的 `vllm-plugin-das` 分支。
-> - 保持 target 的 `--kv-cache-dtype fp8_e4m3` 不变；仅让 DMTp draft 使用 e5m2：`VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2`（全局改 `fp8_e5m2` 会被 Qwen4 QSA 拒绝）。
+> - target 与 DMTp draft 统一使用 `--kv-cache-dtype fp8_e5m2`；DMTp 仍设置 `VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2`。
 
 ```bash
 export HCU_QWEN4_CT_DEEPEP_LL=1
 export DEEPEP_ENABLE_LL_LAYERED_OPT=1
 export ROCSHMEM_IPC_MNVL_NPES=4
 unset HCU_QWEN4_CT_DEEPEP_HT
-export VLLM_HCU_QWEN4_DMTP=1
-export VLLM_HCU_DMTP_FP8_ATTN=1
+export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
+export VLLM_HCU_GDN_PREFILL_BACKEND=hcu-ck
 export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
+export VLLM_HCU_QWEN4_MTP_LOCAL_ARGMAX=0
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
@@ -405,7 +415,7 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --all2all-backend deepep_low_latency \
   --expert-placement-strategy linear \
   --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 \
+  --kv-cache-dtype fp8_e5m2 \
   --attention-config.indexer_kv_dtype fp8 \
   --attention-backend FLASH_ATTN \
   --moe-backend deep_gemm \
