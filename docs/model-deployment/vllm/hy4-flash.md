@@ -42,16 +42,13 @@ export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走�
 
 vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --tensor-parallel-size 4 \
-  --dtype bfloat16 \
   --max-model-len 98304 \
   --max-num-seqs 64 \
   --max-num-batched-tokens 8192 \
-  --max-num-scheduled-tokens 8192 \
   --gpu-memory-utilization 0.85 \
   --kv-cache-dtype fp8_ds_mla \
   --attention-backend FLASHMLA_SPARSE \
   --moe-backend aiter \
-  --enable-prefix-caching \
   --generation-config vllm \
   --reasoning-parser hy_v4 \
   --speculative-config '{"method":"dfly","num_speculative_tokens":5,"enforce_eager":false,"kv_cache_dtype":"fp8_ds_mla"}' \
@@ -116,22 +113,18 @@ export VLLM_HOST_IP=$P_IP
 export OMP_NUM_THREADS=8
 
 numactl --interleave=all vllm serve "$MODEL_ID" \
-  --host 0.0.0.0 --port 8000 \
-  --tensor-parallel-size 1 \
+  --host 0.0.0.0 \
   --master-port 29821 \
   --data-parallel-rpc-port 29823 \
   --all2all-backend deepep_high_throughput \
   --moe-backend deep_gemm_mega_moe \
-  --dtype bfloat16 \
   --max-model-len 262144 \
   --max-num-seqs 16 \
   --max-num-batched-tokens 8192 \
-  --max-num-scheduled-tokens 8192 \
   --gpu-memory-utilization 0.85 \
   --kv-cache-memory-bytes 17179869184 \
   --kv-cache-dtype fp8_ds_mla \
   --attention-backend FLASHMLA_SPARSE \
-  --enable-prefix-caching \
   --language-model-only \
   --limit-mm-per-prompt '{"image":0,"video":0}' \
   --generation-config vllm \
@@ -198,22 +191,18 @@ export VLLM_HOST_IP=$P_IP
 export OMP_NUM_THREADS=8
 
 numactl --interleave=all vllm serve "$MODEL_ID" \
-  --host 0.0.0.0 --port 8000 \
-  --tensor-parallel-size 1 \
+  --host 0.0.0.0 \
   --master-port 29821 \
   --data-parallel-rpc-port 29823 \
   --all2all-backend deepep_high_throughput \
   --moe-backend deep_gemm_mega_moe \
-  --dtype bfloat16 \
   --max-model-len 262144 \
   --max-num-seqs 16 \
   --max-num-batched-tokens 8192 \
-  --max-num-scheduled-tokens 8192 \
   --gpu-memory-utilization 0.85 \
   --kv-cache-memory-bytes 17179869184 \
   --kv-cache-dtype fp8_ds_mla \
   --attention-backend FLASHMLA_SPARSE \
-  --enable-prefix-caching \
   --language-model-only \
   --limit-mm-per-prompt '{"image":0,"video":0}' \
   --generation-config vllm \
@@ -245,24 +234,20 @@ export VLLM_HOST_IP="<D_IP>"
 export OMP_NUM_THREADS=8
 
 numactl --interleave=all vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
-  --host 0.0.0.0 --port 8000 \
+  --host 0.0.0.0 \
   --tensor-parallel-size 2 \
   --data-parallel-size 2 \
-  --data-parallel-size-local 2 \
   --master-port 29812 \
   --data-parallel-rpc-port 29814 \
   --all2all-backend allgather_reducescatter \
   --moe-backend aiter \
-  --dtype bfloat16 \
   --max-model-len 262144 \
   --max-num-seqs 32 \
   --max-num-batched-tokens 192 \
-  --max-num-scheduled-tokens 192 \
   --gpu-memory-utilization 0.85 \
   --kv-cache-memory-bytes 25769803776 \
   --kv-cache-dtype fp8_ds_mla \
   --attention-backend FLASHMLA_SPARSE \
-  --enable-prefix-caching \
   --language-model-only \
   --limit-mm-per-prompt '{"image":0,"video":0}' \
   --generation-config vllm \
