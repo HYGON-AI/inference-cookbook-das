@@ -9,12 +9,12 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
-| [hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors) | W8A8 | [0.33](#w8a8-部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1100-1x-vllm-033) |
-|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-1x-vllm-033) |
-|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-2x-vllm-033) |
-|  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-1p1d-bw1000-4x-vllm-033) |
-|  | W8A8 | [0.33](#k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033) |
-| [hygon/Qwen4-35B-A3B-channel-w8a8-slimquant](https://www.modelscope.cn/models/hygon/Qwen4-35B-A3B-channel-w8a8-slimquant) | W8A8 | [0.33](#k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033) |
+| [hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors) | W8A8 | [0.33](#w8a8-bw-部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1100-1x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-bw-部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-1x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-bw-部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-2x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-bw-部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-1p1d-bw1000-4x-vllm-033) |
+|  | W8A8 | [0.33](#w8a8-k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033) |
+| [hygon/Qwen4-35B-A3B-channel-w8a8-slimquant](https://www.modelscope.cn/models/hygon/Qwen4-35B-A3B-channel-w8a8-slimquant) | W8A8 | [0.33](#w8a8-k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033) |
 
 ## 启动命令
 
@@ -41,9 +41,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
   --max-num-batched-tokens 10240
 ```
 
-### W8A8 部署准备
-
-以下步骤仅适用于 BW1000 和 BW1100 的 W8A8 部署。K100_AI 请参见 [K100_AI 部署准备](#k100_ai-部署准备)。
+### W8A8 BW 部署准备
 
 BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
 
@@ -72,7 +70,7 @@ BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1100 1x vLLM 0.33
 
-启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
+启动前请先完成 [W8A8 BW 部署准备](#w8a8-bw-部署准备)。
 
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
@@ -100,7 +98,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1000 1x vLLM 0.33
 
-启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
+启动前请先完成 [W8A8 BW 部署准备](#w8a8-bw-部署准备)。
 
 ```bash
 export VLLM_SERVER_DEV_MODE=1
@@ -144,7 +142,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1000 2x vLLM 0.33
 
-启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
+启动前请先完成 [W8A8 BW 部署准备](#w8a8-bw-部署准备)。
 
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
@@ -177,7 +175,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors 1P1D BW1000 4x vLLM 0.33
 
-启动前请先完成 [W8A8 部署准备](#w8a8-部署准备)。
+启动前请先完成 [W8A8 BW 部署准备](#w8a8-bw-部署准备)。
 
 > - 同机 1P1D（P 占 2 卡，D 占 2 卡）默认使用 Mooncake HIP IPC 传递 KV（`MC_USE_HIP_IPC=1`、`mooncake_protocol=hip`）；跨机部署时去掉 `MC_USE_HIP_IPC=1` 并将 `mooncake_protocol` 改为 `rdma`。
 
@@ -282,7 +280,7 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
   --decode "http://<d_node_ip>:8011"
 ```
 
-### K100_AI 部署准备
+### W8A8 K100_AI 部署准备
 
 单卡任选 [compressed-tensors + DFlash](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033) 或 [SlimQuant + MTP](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033)，启动后在宿主机[验证服务](#k100_ai-服务验证)。
 
@@ -291,7 +289,7 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB K100_AI 1x vLLM 0.33
 
-**宿主机** · 完成 [K100_AI 部署准备](#k100_ai-部署准备) 后，下载主模型和 [DMTP 草稿模型](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp) 并启动容器（需访问内网镜像仓库）。
+**宿主机** · 完成 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备) 后，下载主模型和 [DMTP 草稿模型](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp) 并启动容器（需访问内网镜像仓库）。
 
 ```bash
 modelscope download --model hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
@@ -363,7 +361,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 
 ### hygon/Qwen4-35B-A3B-channel-w8a8-slimquant IFB K100_AI 1x vLLM 0.33
 
-**宿主机** · 完成 [K100_AI 部署准备](#k100_ai-部署准备) 后，下载主模型并启动容器。
+**宿主机** · 完成 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备) 后，下载主模型并启动容器。
 
 ```bash
 modelscope download --model hygon/Qwen4-35B-A3B-channel-w8a8-slimquant \
