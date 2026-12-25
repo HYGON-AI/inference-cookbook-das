@@ -16,7 +16,7 @@ HY4 Flash Channel INT4 W4A8 适用于 BW1000 811 集群。本文给出 4 卡 TP4
 推荐使用以下已验证环境。模型从 ModelScope 获取，服务命令使用 `hygon/Hy4-flash-Channel-INT4-w4a8`，不使用 `/model` 作为服务模型名。
 
 ```text
-镜像：42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b075-20261208-2254
+镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223
 Python 3.12，Torch 2.13.0，DTK 26.10，BW1000/gfx936/80 CU，显存 64 GiB/卡
 ```
 
@@ -32,7 +32,7 @@ modelscope download --model "$MODEL_ID" --local_dir "$MODEL_DIR"
 
 P 节点还需要约 118 GiB 共享 Engram 主存。RDMA 设备示例使用 `shca_0`，请以 `ibv_devinfo -l` 查询到的实际设备名为准。两台 P 节点需要专用使用，并在启动前将宿主机的 `/sys/module/hycu/parameters/no_system_mem_limit` 设为 `Y`。
 
-## 安装插件和算子 wheel
+## 安装插件
 
 P、D 都从同一个分支构建同一个插件 wheel。不要使用 editable 安装。下面命令在每个 P/D 容器执行一次：
 
@@ -44,17 +44,6 @@ python3 -m pip wheel --no-deps --no-build-isolation \
   --wheel-dir /wheels /opt/vllm-plugin-das/adapter_extension
 python3 -m pip install --no-deps /wheels/hcu_vllm_das_plugin-*.whl
 ```
-
-P 端安装与 Torch 2.13.0 匹配的 MegaMoE/DeepGEMM 和 811/BW1000 的 `deep_ep_shca` wheel：
-
-```bash
-python3 -m pip install --no-deps \
-  /wheels/deepgemm-2.1.0+dtk2610.torch2130.2612111218.g1b0abc-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
-python3 -m pip install --no-deps \
-  /wheels/deep_ep_shca-1.1.1+dtk2610.torch2130.2612081001.ga6e619-cp312-cp312-linux_x86_64.whl
-```
-
-镜像内的 AITER 版本应为 `0.1.9+dtk2610.torch2130.2612071641.g1de16f`。如果算子 wheel 不在 `/wheels`，先把对应 wheel 复制到该目录，再执行上面的安装命令。
 
 ## 4 卡 TP4 IFB
 
