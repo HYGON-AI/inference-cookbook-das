@@ -12,8 +12,8 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 | Qwen4-35B-A3B-W8A8 | W8A8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | TP1 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1100-96g-1x-tp1-mlx) |
 |  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-2x-dp2ep2-mlx) |
 |  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-mlx) |
-| Qwen4-35B-A3B-W4A8 | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 1 | IFB | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-w4a8-vllm-033-bw1000-64g-1x-ifb-shcasf_b090) |
-|  | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-w4a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-shcasf_b090) |
+| Qwen4-35B-A3B-W4A8 | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 1 | IFB | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-vllm-033-bw1000-64g-1x-ifb-shcasf_b090) |
+|  | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-shcasf_b090) |
 | Qwen4-35B-A3B-FP8 | FP8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-fp8-vllm-033-bw1100-96g-1x-ifb-mlx) |
 
 ## 启动命令
@@ -127,8 +127,6 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --moe-backend aiter \
   --all2all-backend allgather_reducescatter \
   --gdn-prefill-backend hcu-ck \
-  --host 0.0.0.0 \
-  --port 8010 \
   --served-model-name qwen4 \
   --default-chat-template-kwargs '{"enable_thinking": false}' \
   --trust-remote-code \
@@ -169,8 +167,6 @@ vllm serve Qwen4-35B-A3B-W8A8 \
   --engram-config.embedding_across_dp=true \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
-  --host 0.0.0.0 \
-  --port 8011 \
   --served-model-name qwen4 \
   --default-chat-template-kwargs '{"enable_thinking": false}' \
   --trust-remote-code \
@@ -196,17 +192,25 @@ P、D 服务就绪后启动 HCU 版代理（位于 `vllm-plugin-das` 仓库）�
 export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
 
 python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/mooncake_connector_proxy_hcu.py" \
-  --host 0.0.0.0 \
-  --port 9645 \
   --prefill "http://<p_node_ip>:8010" 18990 \
   --decode "http://<d_node_ip>:8011"
 ```
 
-### Qwen4-35B-A3B-W4A8 W4A8 vLLM 0.33 BW1000 64G 1x IFB shca(sf_b090)
+### Qwen4-35B-A3B W4A8 vLLM 0.33 BW1000 64G 1x IFB shca(sf_b090)
 
 > 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261223-2223`
 >
 > 模型：`/model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors-ple-mtp`（新 PLE-MTP 检查点；DMTp draft 为 `/pod/workspace/qwen4/models/Qwen4_35B_A3B_dmtp`，请在 `/pod/workspace/qwen4/models` 目录启动）
+
+**W4A8 插件安装（1x IFB / 4x P-D 通用）**：
+
+```bash
+git clone --depth 1 --branch proj_033_qwen4_35B_A3B_FP8_W4A8 https://github.com/HYGON-AI/vllm-plugin-das.git
+cd vllm-plugin-das
+python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir ./dist ./adapter_extension
+python3 -m pip uninstall -y hcu-vllm-das-plugin
+python3 -m pip install --no-deps --force-reinstall ./dist/hcu_vllm_das_plugin-0.33.0-py3-none-any.whl
+```
 
 ```bash
 export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
@@ -216,58 +220,72 @@ export VLLM_HCU_QWEN4_MTP_LOCAL_ARGMAX=0
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors-ple-mtp \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
-  --tokenizer-mode qwen4 --trust-remote-code \
-  --enable-prefix-caching --gpu-memory-utilization 0.93 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --gpu-memory-utilization 0.93 \
   --tensor-parallel-size 1 \
   --numa-bind \
   --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e5m2 --attention-config.indexer_kv_dtype fp8 \
-  --attention-backend FLASH_ATTN --moe-backend aiter \
-  --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 \
+  --kv-cache-dtype fp8_e5m2 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
   --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
-  --max-num-batched-tokens 8192 --max-num-seqs 128 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 128 \
   --safetensors-load-strategy eager \
   --engram-config '{"cpu_offload": true}' \
-  --prefix-match-unit 32 --prefix-cache-retention-interval 2144 --enable-mamba-shared-prefix-checkpoint \
+  --prefix-match-unit 32 \
+  --prefix-cache-retention-interval 2144 \
+  --enable-mamba-shared-prefix-checkpoint \
   --renderer-num-workers 1
 ```
 
 > current reviewed 代码默认已开启 W8QSA e5m2 与 PAD_G12，且旧自研库（qsa_gate/fast_qsa_select/fast_metadata）门控默认为0，因此无需再显式设置 `VLLM_HCU_QSA_PAD_G12` / `VLLM_HCU_QWEN4_W8A8_QSA` / 旧库 disable env；主 KV cache 统一使用 `fp8_e5m2`（不再使用旧 W4A8 QSA 的 `fp8_e4m3` 路径）。
 
-> **IFB 下何时使用 `--long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive`：**
-> - 本 1x IFB 配方默认**不启用**这两个参数。长 prompt 高并发（如 `pcg_agent80`，平均 ~33.6k tokens）不要开：adaptive 会把每请求的 prefill chunk 压到 `max_num_batched_tokens // num_eligible_reqs`（~22 并发时只有 ~372 token/step），实测 TTFT 会从 ~2s 恶化到几十秒甚至 195s。
-> - **可以加回的场景**：IFB **并发 > 1**、多个长请求同时到达、你更看重 **TPOT / decode 不被长 prefill 饿死**（交互稳定性）时。代价是 TTFT 变长、总吞吐略降。
-> - **基本无影响的场景**：并发为 1（`num_eligible_reqs == 1` 时 adaptive 不生效、不再限流），或 prompt 的每请求新 token 数不超过阈值时。
-> - 实测 60k PC85/1k 单卡 IFB（开→关）：C16–C32 mean TTFT 降 60–73%，C64 从卡慢变为 320/320 完成，总吞吐 +5~14%；但 C16+ 的 mean TPOT 升约 50–85%（C32 17.5→32.4ms）。**按业务是看 TTFT/预填充吞吐，还是看 TPOT，来选择是否加回。**
+> **IFB 下何时使用 `--long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive`：** 默认不启用；长 prompt 高并发（如 `pcg_agent80`，~33.6k tokens）开 adaptive 会压缩 prefill chunk，TTFT 反而恶化。
+> 仅当 IFB 并发 > 1、多个长请求同时到达且更看重 TPOT / decode 不被长 prefill 饿死时才加回；代价是 TTFT 变长、总吞吐略降。
 
 ### Qwen4-35B-A3B-FP8 FP8 vLLM 0.33 BW1100 96G 1x IFB mlx
 
-> 镜像：`10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261222-2224`
+> 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261223-2223`
 
 ```bash
 vllm serve /model/Qwen4-35B-A3B-w8a8-fp8-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-FP8 \
-  --tokenizer-mode qwen4 --trust-remote-code \
-  --enable-prefix-caching --gpu-memory-utilization 0.93 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --gpu-memory-utilization 0.93 \
   --tensor-parallel-size 1 \
   --numa-bind \
   --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 --attention-config.indexer_kv_dtype fp8 \
-  --attention-backend FLASH_ATTN --moe-backend triton \
-  --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend triton \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}' \
-  --max-num-batched-tokens 8192 --max-num-seqs 128 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 128 \
   --safetensors-load-strategy eager \
   --engram-config '{"cpu_offload": true}' \
-  --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
   --renderer-num-workers 1
 ```
 
 > FP8 MoE 使用 `--moe-backend triton`；AITER FP8 MoE 在 HCU 上不可用。本配方使用 MTP3，不需要设置 DMTP 相关环境变量。
 
-### Qwen4-35B-A3B-W4A8 W4A8 vLLM 0.33 BW1000 64G 4x DP2EP2+DP2EP2 shca(sf_b090)
+### Qwen4-35B-A3B W4A8 vLLM 0.33 BW1000 64G 4x DP2EP2+DP2EP2 shca(sf_b090)
 
-> 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261217-2231`
+> 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261223-2223`
 
 #### P node
 
@@ -277,25 +295,39 @@ export HCU_QWEN4_CT_DEEPEP_HT=1
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
-  --host 127.0.0.1 --port 38119 \
-  --tokenizer-mode qwen4 --trust-remote-code \
-  --enable-prefix-caching --gpu-memory-utilization 0.93 \
-  --tensor-parallel-size 1 --data-parallel-size 2 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --gpu-memory-utilization 0.93 \
+  --tensor-parallel-size 1 \
+  --data-parallel-size 2 \
   --numa-bind \
-  --master-port 38731 --data-parallel-rpc-port 38732 --api-server-count 1 \
-  --enable-expert-parallel --all2all-backend deepep_high_throughput \
-  --expert-placement-strategy linear --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 --attention-config.indexer_kv_dtype fp8 \
-  --attention-backend FLASH_ATTN --moe-backend aiter \
-  --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 \
+  --master-port 38731 \
+  --data-parallel-rpc-port 38732 \
+  --api-server-count 1 \
+  --enable-expert-parallel \
+  --all2all-backend deepep_high_throughput \
+  --expert-placement-strategy linear \
+  --disable-flashinfer-autotune \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend aiter \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
   --speculative-config '{"method": "mtp", "num_speculative_tokens": 3, "index_share_for_mtp_iteration": true}' \
-  --max-num-batched-tokens 8192 --max-num-seqs 128 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 128 \
   --safetensors-load-strategy eager \
   --engram-config '{"cpu_offload": true}' \
-  --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
-  --long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --long-prefill-token-threshold 64 \
+  --long-prefill-token-threshold-adaptive \
   --scheduler-cls hcu_vllm_das.qwen4.prefix_admission_scheduler.HybridPrefillAsyncScheduler \
-  --renderer-num-workers 1 --enforce-eager
+  --renderer-num-workers 1 \
+  --enforce-eager
 ```
 
 #### D node
@@ -308,23 +340,36 @@ unset HCU_QWEN4_CT_DEEPEP_HT
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
-  --host 127.0.0.1 --port 38119 \
-  --tokenizer-mode qwen4 --trust-remote-code \
-  --enable-prefix-caching --gpu-memory-utilization 0.93 \
-  --tensor-parallel-size 1 --data-parallel-size 2 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --gpu-memory-utilization 0.93 \
+  --tensor-parallel-size 1 \
+  --data-parallel-size 2 \
   --numa-bind \
-  --master-port 38731 --data-parallel-rpc-port 38732 --api-server-count 1 \
-  --enable-expert-parallel --all2all-backend deepep_low_latency \
-  --expert-placement-strategy linear --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 --attention-config.indexer_kv_dtype fp8 \
-  --attention-backend FLASH_ATTN --moe-backend deep_gemm \
-  --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 \
+  --master-port 38731 \
+  --data-parallel-rpc-port 38732 \
+  --api-server-count 1 \
+  --enable-expert-parallel \
+  --all2all-backend deepep_low_latency \
+  --expert-placement-strategy linear \
+  --disable-flashinfer-autotune \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend deep_gemm \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
   --speculative-config '{"method": "mtp", "num_speculative_tokens": 3, "index_share_for_mtp_iteration": true}' \
-  --max-num-batched-tokens 512 --max-num-seqs 128 \
+  --max-num-batched-tokens 512 \
+  --max-num-seqs 128 \
   --safetensors-load-strategy eager \
   --engram-config '{"cpu_offload": true}' \
-  --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
-  --long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --long-prefill-token-threshold 64 \
+  --long-prefill-token-threshold-adaptive \
   --scheduler-cls hcu_vllm_das.qwen4.prefix_admission_scheduler.HybridPrefillAsyncScheduler \
   --renderer-num-workers 1
 ```
@@ -332,7 +377,7 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
 #### D node (DMTp)
 
 > - DMTP 投机解码权重下载：[piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)
-> - 需要上面的 `shca(sf_b090)` `20261217-2231` 镜像与支持 DMTp 的 `vllm-plugin-das` 分支。
+> - 需要上面的 `shca(sf_b090)` `20261223-2223` 镜像与支持 DMTp 的 `vllm-plugin-das` 分支。
 > - 保持 target 的 `--kv-cache-dtype fp8_e4m3` 不变；仅让 DMTp draft 使用 e5m2：`VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2`（全局改 `fp8_e5m2` 会被 Qwen4 QSA 拒绝）。
 
 ```bash
@@ -346,23 +391,36 @@ export VLLM_HCU_QWEN4_DMTP_KV_DTYPE=fp8_e5m2
 
 vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --served-model-name Qwen4-35B-A3B-GPTQ-W4A8 \
-  --host 127.0.0.1 --port 38119 \
-  --tokenizer-mode qwen4 --trust-remote-code \
-  --enable-prefix-caching --gpu-memory-utilization 0.93 \
-  --tensor-parallel-size 1 --data-parallel-size 2 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --gpu-memory-utilization 0.93 \
+  --tensor-parallel-size 1 \
+  --data-parallel-size 2 \
   --numa-bind \
-  --master-port 38731 --data-parallel-rpc-port 38732 --api-server-count 1 \
-  --enable-expert-parallel --all2all-backend deepep_low_latency \
-  --expert-placement-strategy linear --disable-flashinfer-autotune \
-  --kv-cache-dtype fp8_e4m3 --attention-config.indexer_kv_dtype fp8 \
-  --attention-backend FLASH_ATTN --moe-backend deep_gemm \
-  --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 \
+  --master-port 38731 \
+  --data-parallel-rpc-port 38732 \
+  --api-server-count 1 \
+  --enable-expert-parallel \
+  --all2all-backend deepep_low_latency \
+  --expert-placement-strategy linear \
+  --disable-flashinfer-autotune \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend deep_gemm \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
   --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
-  --max-num-batched-tokens 512 --max-num-seqs 128 \
+  --max-num-batched-tokens 512 \
+  --max-num-seqs 128 \
   --safetensors-load-strategy eager \
   --engram-config '{"cpu_offload": true}' \
-  --prefix-match-unit 32 --enable-mamba-shared-prefix-checkpoint \
-  --long-prefill-token-threshold 64 --long-prefill-token-threshold-adaptive \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --long-prefill-token-threshold 64 \
+  --long-prefill-token-threshold-adaptive \
   --scheduler-cls hcu_vllm_das.qwen4.prefix_admission_scheduler.HybridPrefillAsyncScheduler \
   --renderer-num-workers 1
 ```
