@@ -53,36 +53,18 @@ vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --reasoning-parser hy_v4 \
   --speculative-config '{"method":"dfly","num_speculative_tokens":5,"enforce_eager":false,"kv_cache_dtype":"fp8_ds_mla"}' \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","inductor_compile_config":{"benchmark_combo_kernel":false},"cudagraph_capture_sizes":[1,2,4,6,8,12,16,24,32,48,64,96,144,192,256,320,384]}' \
-  --additional-config '{"hyv4_flash_engram_cpu_offload":true}'
+  --engram-config '{"cpu_offload":true}'
 ```
 
 ### Hy4-flash-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1000 64G 20x 2P1D shca(sf_b075)
 
-P 使用 2 台节点，每台 8 卡；D 使用 1 台节点、4 卡。P、D 服务端口为 `8000`，Proxy 端口为 `8001`。将 `<模型目录>`、`<P0_IP>`、`<P1_IP>`、`<D_IP>` 换成实际值。每台 P 先启动 owner，再启动 vLLM。P 节点需预留至少 118 GiB 主存。
-
-#### P0 owner
-
-owner 负责把 Engram 表加载到本机共享内存，供随后启动的 P 服务挂载。
-
-```bash
-export MODEL_DIR="<模型目录>"
-export OWNER_DIR=/tmp/hy4-flash-p0
-export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 P 服务一致
-install -d -m 700 "$OWNER_DIR"
-HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
-  python3 -m hcu_vllm_das.models.hy_v4_flash.shared_engram \
-  --model "$MODEL_DIR" --socket "$OWNER_DIR/owner.sock" --run-id "$RUN_ID"
-```
+P 使用 2 台节点，每台 8 卡；D 使用 1 台节点、4 卡。P、D 服务端口为 `8000`，Proxy 端口为 `8001`。将 `<P0_IP>`、`<P1_IP>`、`<D_IP>` 换成实际值。Engram 表约 118 GiB，同节点内相同 shard 的 rank 通过 `/dev/shm` 共享一份。P 节点需预留至少 118 GiB 主存，且 `/dev/shm` 容量不小于该表。
 
 #### P0
-
-保持 owner 运行，另开终端启动：
 
 ```bash
 export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
 export P_IP="<P0_IP>"
-export OWNER_DIR=/tmp/hy4-flash-p0
-export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 owner 一致
 export VLLM_USE_MODELSCOPE=1
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
@@ -118,35 +100,18 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"PIECEWISE","custom_ops":["none"],"cudagraph_capture_sizes":[1,2,4,8,16,32,64],"inductor_compile_config":{"benchmark_combo_kernel":false}}' \
   --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
-  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true}' \
+  --engram-config '{"cpu_offload":true}' \
+  --additional-config '{"hy4_flash_pcp":true,"hy4_flash_pcp_ep_ht":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel
 ```
 
-#### P1 owner
-
-owner 负责把 Engram 表加载到本机共享内存，供随后启动的 P 服务挂载。
-
-```bash
-export MODEL_DIR="<模型目录>"
-export OWNER_DIR=/tmp/hy4-flash-p1
-export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 P 服务一致
-install -d -m 700 "$OWNER_DIR"
-HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
-  python3 -m hcu_vllm_das.models.hy_v4_flash.shared_engram \
-  --model "$MODEL_DIR" --socket "$OWNER_DIR/owner.sock" --run-id "$RUN_ID"
-```
-
 #### P1
-
-保持 owner 运行，另开终端启动：
 
 ```bash
 export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
 export P_IP="<P1_IP>"
-export OWNER_DIR=/tmp/hy4-flash-p1
-export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 owner 一致
 export VLLM_USE_MODELSCOPE=1
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
@@ -182,7 +147,8 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"PIECEWISE","custom_ops":["none"],"cudagraph_capture_sizes":[1,2,4,8,16,32,64],"inductor_compile_config":{"benchmark_combo_kernel":false}}' \
   --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
-  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true}' \
+  --engram-config '{"cpu_offload":true}' \
+  --additional-config '{"hy4_flash_pcp":true,"hy4_flash_pcp_ep_ht":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel
@@ -226,7 +192,8 @@ numactl --interleave=all vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","inductor_compile_config":{"benchmark_combo_kernel":false},"cudagraph_capture_sizes":[1,2,4,6,8,12,16,24,32,48,64,96,128,192]}' \
   --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
-  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_tp_dp":true,"hy4_flash_tp_dp_graph":true}' \
+  --engram-config '{"cpu_offload":true}' \
+  --additional-config '{"hy4_flash_tp_dp":true,"hy4_flash_tp_dp_graph":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2}}' \
   --speculative-config '{"method":"dfly","num_speculative_tokens":5,"enforce_eager":false,"kv_cache_dtype":"fp8_ds_mla"}'
 ```
