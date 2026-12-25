@@ -220,7 +220,7 @@ export GPU_MAX_HW_QUEUES=4
 export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=128
 export TOKENIZERS_PARALLELISM=false
 
-vllm serve ./Hy4-Channel-INT4-w4a8 \
+vllm serve hygon//Hy4-Channel-INT4-w4a8 \
   --served-model-name Hy4-Channel-INT4-w4a8 \
   --trust-remote-code \
   --dtype bfloat16 \
@@ -321,7 +321,7 @@ export LIGHTOP_MQA_LOGITS_BETA=1
 export HY4_MEGA_FUSE_EPLB=1
 export W4A8_HANG_FIX=1
 
-vllm serve Hy4-Channel-INT4-w4a8 \
+vllm serve hygon/Hy4-Channel-INT4-w4a8 \
   --served-model-name Hy4-Channel-INT4-w4a8 \
   --trust-remote-code \
   --dtype bfloat16 \
@@ -383,7 +383,7 @@ export HCU_VLLM_HY4_LL_TUNING=1
 export HCU_VLLM_HY4_STANDARD_DECODE_GRAPH=1
 export VLLM_USE_BREAKABLE_CUDAGRAPH=1
 
-vllm serve Hy4-Channel-INT4-w4a8 \
+vllm serve hygon/Hy4-Channel-INT4-w4a8 \
   --served-model-name Hy4-Channel-INT4-w4a8 \
   --trust-remote-code \
   --dtype bfloat16 \
