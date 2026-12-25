@@ -200,9 +200,11 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 
 > 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261223-2223`
 >
-> 模型：`/model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors`（DMTp draft 为 `/pod/workspace/qwen4/models/Qwen4_35B_A3B_dmtp`，请在 `/pod/workspace/qwen4/models` 目录启动）
+> 模型：[Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-w4a8-compressed-tensors)，本地路径：`/model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors`
+>
+> DMTp draft：[Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，本地路径：`/pod/workspace/qwen4/models/Qwen4_35B_A3B_dmtp`（请在 `/pod/workspace/qwen4/models` 目录启动）
 
-**W4A8 插件安装（1x IFB / 4x P-D 通用）**：
+**W4A8 插件安装**：
 
 ```bash
 git clone --depth 1 --branch proj_033_qwen4_35B_A3B_FP8_W4A8 https://github.com/HYGON-AI/vllm-plugin-das.git
@@ -287,6 +289,20 @@ vllm serve /model/Qwen4-35B-A3B-w8a8-fp8-compressed-tensors \
 ### Qwen4-35B-A3B W4A8 vLLM 0.33 BW1000 64G 4x DP2EP2+DP2EP2 shca(sf_b090)
 
 > 镜像：`42.228.13.241:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261223-2223`
+>
+> 模型：[Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-w4a8-compressed-tensors)，本地路径：`/model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors`
+>
+> DMTp draft：[Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，本地路径：`/pod/workspace/qwen4/models/Qwen4_35B_A3B_dmtp`（请在 `/pod/workspace/qwen4/models` 目录启动）
+
+**W4A8 插件安装**：
+
+```bash
+git clone --depth 1 --branch proj_033_qwen4_35B_A3B_FP8_W4A8 https://github.com/HYGON-AI/vllm-plugin-das.git
+cd vllm-plugin-das
+python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir ./dist ./adapter_extension
+python3 -m pip uninstall -y hcu-vllm-das-plugin
+python3 -m pip install --no-deps --force-reinstall ./dist/hcu_vllm_das_plugin-0.33.0-py3-none-any.whl
+```
 
 #### P node
 
