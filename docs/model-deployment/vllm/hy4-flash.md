@@ -80,22 +80,10 @@ HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
 
 ```bash
 export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
-export MODEL_DIR="<模型目录>"
 export P_IP="<P0_IP>"
 export OWNER_DIR=/tmp/hy4-flash-p0
 export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 owner 一致
-export HF_CONFIG_DIR=/tmp/hy4-flash-hf-config
 export VLLM_USE_MODELSCOPE=1
-mkdir -p "$HF_CONFIG_DIR"
-python3 - <<'PY'
-import json, os
-from pathlib import Path
-src = Path(os.environ["MODEL_DIR"]) / "config.json"
-dst = Path(os.environ["HF_CONFIG_DIR"]) / "config.json"
-c = json.loads(src.read_text())
-c["text_config"]["flash_deepep_ht"] = True
-dst.write_text(json.dumps(c))
-PY
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -134,8 +122,7 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true,"hy4_flash_megamoe":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
-  --enable-expert-parallel \
-  --hf-config-path "$HF_CONFIG_DIR"
+  --enable-expert-parallel
 ```
 
 #### P1 owner
@@ -158,22 +145,10 @@ HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
 
 ```bash
 export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
-export MODEL_DIR="<模型目录>"
 export P_IP="<P1_IP>"
 export OWNER_DIR=/tmp/hy4-flash-p1
 export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 owner 一致
-export HF_CONFIG_DIR=/tmp/hy4-flash-hf-config
 export VLLM_USE_MODELSCOPE=1
-mkdir -p "$HF_CONFIG_DIR"
-python3 - <<'PY'
-import json, os
-from pathlib import Path
-src = Path(os.environ["MODEL_DIR"]) / "config.json"
-dst = Path(os.environ["HF_CONFIG_DIR"]) / "config.json"
-c = json.loads(src.read_text())
-c["text_config"]["flash_deepep_ht"] = True
-dst.write_text(json.dumps(c))
-PY
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
@@ -212,8 +187,7 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true,"hy4_flash_megamoe":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
-  --enable-expert-parallel \
-  --hf-config-path "$HF_CONFIG_DIR"
+  --enable-expert-parallel
 ```
 
 #### D
