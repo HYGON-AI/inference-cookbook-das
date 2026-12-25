@@ -14,20 +14,17 @@ Hy4 Flash 是 Hy 系列模型，本文档提供其在 vLLM 上的部署示例。
 ## 环境
 
 ```text
-镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223
+shca(sf_b075)镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223
 ```
 
 在每个容器中安装插件：
 
 ```bash
-if [[ ! -d /opt/vllm-plugin-das ]]; then
-  git clone --depth 1 --branch proj_033_hy4_flash_w4a8 \
-    https://github.com/HYGON-AI/vllm-plugin-das.git /opt/vllm-plugin-das
-fi
-mkdir -p /wheels
+git clone --depth 1 --branch proj_033_hy4_flash_w4a8 \
+  https://github.com/HYGON-AI/vllm-plugin-das.git .vllm-plugin-das
 python3 -m pip wheel --no-deps --no-build-isolation \
-  --wheel-dir /wheels /opt/vllm-plugin-das/adapter_extension
-python3 -m pip install --no-deps /wheels/hcu_vllm_das_plugin-*.whl
+  --wheel-dir ./wheels .vllm-plugin-das/adapter_extension
+python3 -m pip install --no-deps ./wheels/hcu_vllm_das_plugin-*.whl
 ```
 
 ## 启动命令
@@ -36,7 +33,6 @@ python3 -m pip install --no-deps /wheels/hcu_vllm_das_plugin-*.whl
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
-export HIP_VISIBLE_DEVICES=0,1,2,3
 export HCU_AITER_AR=1
 export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
 
@@ -68,14 +64,8 @@ export P_IP="<P0_IP>"
 export VLLM_USE_MODELSCOPE=1
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export HCU_AITER_AR=1
 export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
-export HCU_HY4_FLASH_EXPERIMENTAL_PD=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PCP=1
-export HCU_HY4_FLASH_EXPERIMENTAL_HT_PREFILL_GRAPH=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PCP_EP_HT=1
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
@@ -115,14 +105,8 @@ export P_IP="<P1_IP>"
 export VLLM_USE_MODELSCOPE=1
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export HCU_AITER_AR=1
 export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
-export HCU_HY4_FLASH_EXPERIMENTAL_PD=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PCP=1
-export HCU_HY4_FLASH_EXPERIMENTAL_HT_PREFILL_GRAPH=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PCP_EP_HT=1
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
@@ -158,14 +142,8 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
-export HIP_VISIBLE_DEVICES=0,1,2,3
 export HCU_AITER_AR=1
 export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
-export HCU_HY4_FLASH_EXPERIMENTAL_PD=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD_GRAPH=1
-export HCU_HY4_FLASH_EXPERIMENTAL_TP_DP_DFLY=1
-export HCU_HY4_FLASH_EXPERIMENTAL_PD_DFLY=1
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18612
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP="<D_IP>"
@@ -201,7 +179,7 @@ numactl --interleave=all vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
 #### Proxy
 
 ```bash
-python3 /opt/vllm-plugin-das/experiments/hy4_pd_proxy/serve_pd_fresh_20261218.py \
+python3 .vllm-plugin-das/experiments/hy4_pd_proxy/serve_pd_fresh_20261218.py \
   --host 0.0.0.0 --port 8001 \
   --prefill "http://<P0_IP>:8000" 18621 \
   --prefill "http://<P1_IP>:8000" 18621 \
