@@ -12,8 +12,8 @@ Hy4-preview 是 Hy 系列模型，本文档提供其在 vLLM 上的部署示例�
 |  | FP8 W8A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 16 | TP16 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0281-bw1100-96g-16x-tp16-mlx) |
 |  | FP8 W8A8 | 0.25.1 | BW1100 | 144G | 8 | TP8/PP8 | mlx | [**`>_`**](#hy4-preview-channel-fp8-w8a8-fp8-w8a8-vllm-0251-bw1100-144g-8x-tp8pp8-mlx) |
 | [hygon/Hy4-preview-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-preview-Channel-INT4-w4a8) | INT4 W4A8 | [0.28.1](../docker_images.md) | BW1100 | 96G | 8 | TP8 | mlx | [**`>_`**](#hy4-preview-channel-int4-w4a8-int4-w4a8-vllm-0281-bw1100-96g-8x-tp8-mlx) |
-| Hy4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1301_LC | 144G | 8 | TP8 | — | [**`>_`**](#hy4-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1301_lc-144g-8x-tp8) |
-| Hy4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1301_LC | 144G | 32（P 16 + D 16） | PCP16/EP16 + DP16/EP16 | mlx | [**`>_`**](#hy4-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1301_lc-144g-32x-pd-分离-mlx) |
+| Hy4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1101 | 144G | 8 | TP8 | mlx | [**`>_`**](#hy4-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1101-144g-8x-tp8) |
+| Hy4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1101 | 144G | 32（P 16 + D 16） | PCP16/EP16 + DP16/EP16 | mlx | [**`>_`**](#hy4-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1101-144g-32x-pd-分离-mlx) |
 
 
 ### 0.28.1 平台支持说明
@@ -163,7 +163,7 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
   --max-num-seqs 64
 ```
 
-### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1301_LC 144G 8x TP8
+### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1101 144G 8x TP8
 
 单机使用 8 张 BW1301_LC（gfx938、64 CU）卡，TP=8，DP=1，PP=1。
 
@@ -187,6 +187,8 @@ pip install https://pypi.sourcefind.cn/packages/customer/2610/56d/9e0b0330c7dc9/
 在最新的 `vllm-plugin-das` 仓库根目录执行以下命令安装插件。
 
 ```bash
+git clone -b v0.33.0 https://github.com/HYGON-AI/vllm-plugin-das.git
+cd vllm-plugin-das
 python3 -m pip wheel --no-deps --no-build-isolation \
   --wheel-dir ./dist ./adapter_extension
 python3 -m pip install --no-deps ./dist/hcu_vllm_das_plugin-*.whl
@@ -195,13 +197,15 @@ python3 -m pip install --no-deps ./dist/hcu_vllm_das_plugin-*.whl
 在最新的 `adapter-das` 仓库根目录执行以下命令安装 Adapter。
 
 ```bash
+git clone https://github.com/HYGON-AI/adapter-das.git
+cd adapter-das
 bash packaging/build.sh
 pip install --no-deps dist/sgl_kernel-*.whl dist/hcu_adapter-*.whl
 ```
 
-#### 公共配置
+#### 起服务指令
 
-按实际空闲卡设置 `HIP_VISIBLE_DEVICES`。以下命令假设 HCU Adapter 和 `das_hcu_hy4_tp8` 扩展已经安装。服务使用 vLLM 默认端口 `8000`。
+使用 `FULL_DECODE_ONLY` CUDA Graph，上下文上限为 8,192 tokens。
 
 ```bash
 export HCU_ADAPTER_HOST=vllm
@@ -215,13 +219,7 @@ export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export GPU_MAX_HW_QUEUES=4
 export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=128
 export TOKENIZERS_PARALLELISM=false
-```
 
-#### CUDA Graph
-
-使用 `FULL_DECODE_ONLY` CUDA Graph，上下文上限为 8,192 tokens。
-
-```bash
 vllm serve ./Hy4-Channel-INT4-w4a8 \
   --served-model-name Hy4-Channel-INT4-w4a8 \
   --trust-remote-code \
@@ -238,24 +236,15 @@ vllm serve ./Hy4-Channel-INT4-w4a8 \
   --limit-mm-per-prompt '{"image":0,"video":0}' \
   --default-chat-template-kwargs '{"reasoning_effort":"no_think"}' \
   --no-async-scheduling \
-  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY"}'
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY"}' \
+  --speculative-config '{"method":"dfly","num_speculative_tokens":5}'
+
 ```
 
-启动 DFly5 时，在上述命令末尾追加以下参数。
 
-```bash
---speculative-config '{"method":"dfly","num_speculative_tokens":5}'
-```
+### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1101 144G 32x PD 分离 mlx
 
-#### 停止服务
-
-在运行 `vllm serve` 的终端按 `Ctrl+C`。退出后用 `rocm-smi --showmeminfo vram --showpids` 确认所用卡的显存已释放。
-
-### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1301_LC 144G 32x PD 分离 mlx
-
-P node 和 D node 各使用 16 张卡。两端需安装支持 Hy4 PCP Mooncake 和 DFly 的 HCU Adapter、vLLM 0.33.0 插件及 Mooncake RDMA 组件，并使用同一份带 DFly 草稿层的 Hy4 VL INT4 W4A8 权重。公开文本版 `hygon/Hy4-preview-Channel-INT4-w4a8` 的 PD 启动命令见 [PR #688](https://github.com/HYGON-AI/inference-cookbook-das/pull/688)。
-
-P 示例采用独立 P 最优轮的 49,152 batch tokens、3,072 MegaMoE 行和 192 MiB Indexer 设置。此前 PD 测试使用 40,960 batch tokens 和 128 MiB Indexer，实测 2.6420 RPS，平均 TTFT 5,267.87 ms，平均 TPOT 34.47 ms。下述组合配置尚未进行 PD 复测。
+P node 和 D node 各使用 16 张卡。两端需安装支持 Hy4 PCP Mooncake 和 DFly 的 HCU Adapter、vLLM 0.33.0 插件及 Mooncake RDMA 组件，并使用同一份带 DFly 草稿层的 Hy4 VL INT4 W4A8 权重。
 
 #### 环境准备
 
@@ -275,6 +264,8 @@ pip install https://pypi.sourcefind.cn/packages/customer/2610/56d/9e0b0330c7dc9/
 在最新的 `vllm-plugin-das` 仓库根目录执行以下命令安装插件。
 
 ```bash
+git clone -b v0.33.0 https://github.com/HYGON-AI/vllm-plugin-das.git
+cd vllm-plugin-das
 python3 -m pip wheel --no-deps --no-build-isolation \
   --wheel-dir ./dist ./adapter_extension
 python3 -m pip install --no-deps ./dist/hcu_vllm_das_plugin-*.whl
@@ -283,6 +274,8 @@ python3 -m pip install --no-deps ./dist/hcu_vllm_das_plugin-*.whl
 在最新的 `adapter-das` 仓库根目录执行以下命令安装 Adapter。
 
 ```bash
+git clone https://github.com/HYGON-AI/adapter-das.git
+cd adapter-das
 bash packaging/build.sh
 pip install --no-deps dist/sgl_kernel-*.whl dist/hcu_adapter-*.whl
 ```
@@ -291,10 +284,14 @@ pip install --no-deps dist/sgl_kernel-*.whl dist/hcu_adapter-*.whl
 
 在对应容器的仓库根目录执行。P、D 和压测容器的该目录中需有名为 `Hy4-Channel-INT4-w4a8` 的权重目录或符号链接。将 `P_NODE_IP`、`D_NODE_IP` 和 `RDMA_IFACE` 改为实际的 RoCE 地址和网口。P 使用 `29320`，D 使用 `29330`，代理在 P node 使用 `29340`。
 
+
+#### P node
+
+P 端需使用支持 `hy4_megamoe_prefill_max_rows` 的插件构建。离线专家映射见 [r16.json](configs/hy4/r16.json)。
+
 ```bash
 export P_NODE_IP="<P node RoCE IP>"
-export D_NODE_IP="<D node RoCE IP>"
-export RDMA_IFACE=roce01
+export RDMA_IFACE="<P node RDMA_IFACE>"
 
 export HCU_ADAPTER_HOST=vllm
 export VLLM_PLUGINS=hcu_adapter
@@ -308,13 +305,7 @@ export DEEP_EP_NORMAL_MNVL=1
 export GPU_MAX_HW_QUEUES=4
 export VLLM_HCU_USE_CUSTOM_OPS=1
 export TOKENIZERS_PARALLELISM=false
-```
 
-#### P node
-
-P 端需使用支持 `hy4_megamoe_prefill_max_rows` 的插件构建。离线专家映射见 [r16.json](configs/hy4/r16.json)。
-
-```bash
 export VLLM_HOST_IP="$P_NODE_IP"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=29920
 export VLLM_DEEPEP_BUFFER_SIZE_MB=1536
@@ -364,6 +355,22 @@ vllm serve Hy4-Channel-INT4-w4a8 \
 `synthetic_acceptance_length=4.5` 是本次压测使用的 DFly 合成接受长度。
 
 ```bash
+export D_NODE_IP="<D node RoCE IP>"
+export RDMA_IFACE="<D node RDMA_IFACE>"
+
+export HCU_ADAPTER_HOST=vllm
+export VLLM_PLUGINS=hcu_adapter
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+export NCCL_SOCKET_IFNAME="$RDMA_IFACE"
+export GLOO_SOCKET_IFNAME="$RDMA_IFACE"
+export ROCSHMEM_GDR_DISABLE_XDP=1
+export DEEP_EP_NORMAL_MNVL=1
+export GPU_MAX_HW_QUEUES=4
+export VLLM_HCU_USE_CUSTOM_OPS=1
+export TOKENIZERS_PARALLELISM=false
+
 export VLLM_HOST_IP="$D_NODE_IP"
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=29930
 export HCU_ADAPTER_VLLM_REQUIRED_CAPABILITIES=hy4-ct-w4a8,hy4-vl,hy4-dfly,hy4-pcp-dfly
@@ -394,7 +401,7 @@ vllm serve Hy4-Channel-INT4-w4a8 \
   --moe-backend deep_gemm \
   --attention-backend FLASHMLA_SPARSE \
   --kv-cache-dtype auto \
-  --speculative-config '{"method":"dfly","enforce_eager":true,"num_speculative_tokens":5,"rejection_sample_method":"synthetic","synthetic_acceptance_length":4.5}' \
+  --speculative-config '{"method":"dfly","enforce_eager":true,"num_speculative_tokens":5}' \
   --max-model-len 135168 \
   --max-num-batched-tokens 72 \
   --max-num-seqs 11 \
