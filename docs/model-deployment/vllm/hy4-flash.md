@@ -13,7 +13,7 @@ HY4 Flash Channel INT4 W4A8 适用于 BW1000 811 集群。本文给出 4 卡 TP4
 
 ## 环境和依赖
 
-推荐使用以下已验证环境。模型从 ModelScope 获取，服务命令使用 `hygon/Hy4-flash-Channel-INT4-w4a8`，不使用 `/model` 作为服务模型名。
+推荐使用以下环境。
 
 ```text
 镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223
@@ -81,7 +81,7 @@ vllm serve "$MODEL_ID" \
 export MODEL_DIR=/data/models/Hy4-flash-Channel-INT4-w4a8
 export P_IP=10.0.0.10                 # P1 改为 10.0.0.11
 export OWNER_DIR=/tmp/hy4-flash-p0   # P1 改为 /tmp/hy4-flash-p1
-export RUN_ID=00000000000000000000000000000001
+RUN_ID=00000000000000000000000000000001
 export HCU_ADAPTER_HOST=vllm
 install -d -m 700 "$OWNER_DIR"
 HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
@@ -94,6 +94,7 @@ HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
 ```bash
 export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
 export VLLM_USE_MODELSCOPE=1
+RUN_ID=00000000000000000000000000000001
 mkdir -p /volume/hy4-flash/hf_config
 python3 - <<'PY'
 import json
@@ -113,7 +114,6 @@ export HCU_HY4_FLASH_EXPERIMENTAL_HT_PREFILL_GRAPH=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PCP_EP_HT=1 HCU_HY4_FLASH_EXPERIMENTAL_MEGAMOE=1
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621 VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP OMP_NUM_THREADS=8
-export NO_PROXY='*' no_proxy='*'
 
 numactl --interleave=all vllm serve "$MODEL_ID" --host 0.0.0.0 --port 8000 \
   --served-model-name hy4-flash-int4-w4a8 --tensor-parallel-size 1 --pipeline-parallel-size 1 \
@@ -145,7 +145,6 @@ export HCU_HY4_FLASH_EXPERIMENTAL_PD=1 HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD_GRAPH=1 HCU_HY4_FLASH_EXPERIMENTAL_TP_DP_DFLY=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PD_DFLY=1 VLLM_MOONCAKE_BOOTSTRAP_PORT=18612
 export VLLM_ENGINE_READY_TIMEOUT_S=2400 VLLM_HOST_IP=10.0.0.12 OMP_NUM_THREADS=8
-export NO_PROXY='*' no_proxy='*'
 
 numactl --interleave=all vllm serve "$MODEL_ID" --host 0.0.0.0 --port 8000 \
   --served-model-name hy4-flash-int4-w4a8 --tensor-parallel-size 2 --pipeline-parallel-size 1 \
