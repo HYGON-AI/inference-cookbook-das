@@ -11,26 +11,14 @@ HY4 Flash Channel INT4 W4A8 适用于 BW1000 811 集群。本文给出 4 卡 TP4
 | [hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8) | INT4 W4A8 | vLLM 0.33.0 | BW1000 | 64 GiB | 4 | TP4 IFB | shca(sf_b075) | [**`>_`**](#hy4-flash-channel-int4-w4a8-vllm-0330-bw1000-64g-4x-tp4-shcasf_b075) |
 | [hygon/Hy4-flash-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/Hy4-flash-Channel-INT4-w4a8) | INT4 W4A8 | vLLM 0.33.0 | BW1000 | 64 GiB | 20 | 2P1D：P=TP1/PCP8/EP8，D=TP2/DP2 | shca(sf_b075) | [**`>_`**](#hy4-flash-channel-int4-w4a8-vllm-0330-bw1000-64g-20x-2p1d-tp1pcp8ep8tp2dp2-shcasf_b075) |
 
-## 环境和依赖
-
-推荐使用以下环境。
+## 环境
 
 ```text
 镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223
 Python 3.12，Torch 2.13.0，DTK 26.10，BW1000/gfx936/80 CU，显存 64 GiB/卡
 ```
 
-每个容器先下载模型：
-
-```bash
-python3 -m pip install modelscope
-export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
-export MODEL_DIR=/data/models/Hy4-flash-Channel-INT4-w4a8
-export VLLM_USE_MODELSCOPE=1
-modelscope download --model "$MODEL_ID" --local_dir "$MODEL_DIR"
-```
-
-P 节点还需要约 118 GiB 共享 Engram 主存。RDMA 设备示例使用 `shca_0`，请以 `ibv_devinfo -l` 查询到的实际设备名为准。两台 P 节点需要专用使用，并在启动前将宿主机的 `/sys/module/hycu/parameters/no_system_mem_limit` 设为 `Y`。
+P 节点需预留至少 118 GiB 主存，启动命令中已包含 `no_system_mem_limit=Y` 设置。
 
 ## 安装插件
 
@@ -75,7 +63,7 @@ vllm serve "$MODEL_ID" \
 
 ### P0、P1
 
-下面命令在两台 P 各执行一次。P1 将 `P_IP`、`OWNER_DIR` 和 `RUN_ID` 改为自己的值。共享 Engram owner 需要本地权重文件，因此 `MODEL_DIR` 使用前面 ModelScope 下载的目录。
+下面命令在两台 P 各执行一次。P1 修改 `P_IP` 和 `OWNER_DIR`，两台 P 直接使用相同的 `RUN_ID`。
 
 ```bash
 export MODEL_DIR=/data/models/Hy4-flash-Channel-INT4-w4a8
@@ -182,9 +170,3 @@ curl -fsS http://10.0.0.12:8001/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{"model":"hy4-flash-int4-w4a8","messages":[{"role":"user","content":"请计算 17 加 25，并给出结果。"}],"max_tokens":1024}'
 ```
-
-停止服务时，先停代理和 P/D worker，再停 P 的 Engram owner，并将两台 P 宿主机的 `no_system_mem_limit` 恢复为 `N`。
-
-## 说明
-
-本页的 2P1D 配置已在两台八卡 P 和一台四卡 D 上完成原生 PD 与 HumanEval32 验证。完整性能和 SLA 结论以项目性能报告为准。移植到其他节点时，请重新确认驱动、镜像、wheel、RDMA 设备和模型下载状态。
