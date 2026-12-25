@@ -58,7 +58,7 @@ python3 -m pip install --no-deps \
 
 ## PCP Core 文件
 
-PCP8 需要分支内 `experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch` 提供的 Core 接口。这个文件改的是 vLLM Core，不属于 `hcu_vllm_das_plugin` wheel，因此不能只安装插件 wheel。P 端应用一次，D 端不要应用：
+2P1D 的 PCP8 P 端需要分支内 `experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch` 提供的 Core 接口。这个文件改的是 vLLM Core，不属于 `hcu_vllm_das_plugin` wheel，因此不能只安装插件 wheel。只在 2P1D 的两个 P 容器各应用一次。4 卡 TP4 IFB 和 TP2/DP2 D 端不启用 PCP，不需要应用：
 
 ```bash
 VLLM_ROOT=$(python3 -c 'from pathlib import Path; import importlib.util; print(Path(importlib.util.find_spec("vllm").origin).parent.parent)')
