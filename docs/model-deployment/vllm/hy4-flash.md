@@ -56,19 +56,6 @@ python3 -m pip install --no-deps \
 
 镜像内的 AITER 版本应为 `0.1.9+dtk2610.torch2130.2612071641.g1de16f`。如果算子 wheel 不在 `/wheels`，先把对应 wheel 复制到该目录，再执行上面的安装命令。
 
-## PCP Core 文件
-
-2P1D 的 PCP8 P 端需要分支内 `experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch` 提供的 Core 接口。这个文件改的是 vLLM Core，不属于 `hcu_vllm_das_plugin` wheel，因此不能只安装插件 wheel。只在 2P1D 的两个 P 容器各应用一次。4 卡 TP4 IFB 和 TP2/DP2 D 端不启用 PCP，不需要应用：
-
-```bash
-VLLM_ROOT=$(python3 -c 'from pathlib import Path; import importlib.util; print(Path(importlib.util.find_spec("vllm").origin).parent.parent)')
-PATCH=/opt/vllm-plugin-das/experiments/hy4_flash_pcp_20261209/core033_pcp_global_write.patch
-if ! git -C "$VLLM_ROOT" apply --reverse --check "$PATCH" >/dev/null 2>&1; then
-  git -C "$VLLM_ROOT" apply --check "$PATCH"
-  git -C "$VLLM_ROOT" apply "$PATCH"
-fi
-```
-
 ## 4 卡 TP4 IFB
 
 ### HY4 Flash Channel INT4 W4A8 vLLM 0.33.0 BW1000 64G 4x TP4 shca(sf_b075)
