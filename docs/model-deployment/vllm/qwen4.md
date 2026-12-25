@@ -13,6 +13,8 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 |  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-1x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-2x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-1p1d-bw1000-4x-vllm-033) |
+|  | W8A8 | [0.33](#k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033) |
+| [hygon/Qwen4-35B-A3B-channel-w8a8-slimquant](https://www.modelscope.cn/models/hygon/Qwen4-35B-A3B-channel-w8a8-slimquant) | W8A8 | [0.33](#k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033) |
 
 ## 启动命令
 
@@ -41,7 +43,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
 
 ### W8A8 部署准备
 
-以下步骤适用于 hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors 的单卡 IFB、双卡 IFB 和 1P1D 部署。
+以下步骤仅适用于 BW1000 和 BW1100 的 W8A8 部署。K100_AI 请参见 [K100_AI 部署准备](#k100_ai-部署准备)。
 
 BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
 
@@ -280,7 +282,142 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
   --decode "http://<d_node_ip>:8011"
 ```
 
+### K100_AI 部署准备
+
+单卡任选 [compressed-tensors + DFlash](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033) 或 [SlimQuant + MTP](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033)，启动后在宿主机[验证服务](#k100_ai-服务验证)。
+
+- 宿主机需安装 Docker 和 ModelScope（`python3 -m pip install modelscope`）。下方 `docker run` 会自动拉取缺失的镜像，将 `$HOME/qwen4-models` 挂载到容器工作目录 `/data/models`。
+- 多卡机器可用 `hy-smi` 查看空闲卡号，进入容器后执行 `export HIP_VISIBLE_DEVICES=0`，将 `0` 换成实际卡号。
+
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB K100_AI 1x vLLM 0.33
+
+**宿主机** · 完成 [K100_AI 部署准备](#k100_ai-部署准备) 后，下载主模型和 [DMTP 草稿模型](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp) 并启动容器（需访问内网镜像仓库）。
+
+```bash
+modelscope download --model hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
+  --local_dir "$HOME/qwen4-models/hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors"
+modelscope download --model piggyshen/Qwen4_35B_A3B_dmtp \
+  --local_dir "$HOME/qwen4-models/Qwen4_35B_A3B_dmtp"
+
+docker run --rm -it \
+  --device=/dev/kfd --device=/dev/dri --group-add video --shm-size 128G \
+  -p 127.0.0.1:8000:8000 -v /opt/hyhal:/opt/hyhal:ro \
+  -v "$HOME/qwen4-models:/data/models:ro" -w /data/models \
+  10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261224-2223 bash
+```
+
+**容器内换包（二选一）** · 从 [proj_033_qwen4_35B_A3B_W8A8_INT8 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_W8A8_INT8) 构建并安装包含 [PR #786](https://github.com/HYGON-AI/vllm-plugin-das/pull/786) 的版本。
+
+```bash
+python3 -m pip install --force-reinstall --no-deps --no-build-isolation \
+  "git+https://github.com/HYGON-AI/vllm-plugin-das.git@d6495d50b72b58c05341d51886fe68c67a0fd71f#subdirectory=adapter_extension"
+```
+
+若已有该版本的 wheel，将它放到宿主机的 `$HOME/qwen4-models/`，在容器内改用以下命令。
+
+```bash
+python3 -m pip install --force-reinstall --no-deps /data/models/hcu_vllm_das_plugin-0.33.0-py3-none-any.whl
+```
+
+**容器内启动** · 已有本地 PLE-MTP 权重时，可将 `vllm serve` 后的主模型路径替换为 `/data/models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp`。
+
+```bash
+export VLLM_SERVER_DEV_MODE=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
+export VLLM_HCU_MAMBA_PREFILL_CHECKPOINT=1
+export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
+export VLLM_HCU_QWEN4_HC_TP1=boltops
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_DPEP_ACT_QUANT=1
+export VLLM_HCU_USE_CUSTOM_OPS=0
+
+vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
+  --served-model-name qwen4 \
+  --tensor-parallel-size 1 \
+  --moe-backend triton \
+  --gdn-prefill-backend triton \
+  --default-chat-template-kwargs '{"enable_thinking":false}' \
+  --trust-remote-code \
+  --engram-config.cpu_offload=true \
+  --max-model-len 262144 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 16384 \
+  --enable-prefix-caching \
+  --speculative-config '{"method":"dflash","model":"/data/models/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --compilation-config '{
+    "mode": 3,
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,
+      68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,
+      132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,
+      196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,
+      320,384,512,640,768,896,1024,1280,1536,1792,2048
+    ],
+    "max_cudagraph_capture_size": 2048
+  }' \
+  --gpu-memory-utilization 0.95
+```
+
+> 如需模拟平均接受长度为 3 的压测场景，在 `--speculative-config` 的右花括号前插入 `,"rejection_sample_method":"synthetic","synthetic_acceptance_length":3`。
+
+### hygon/Qwen4-35B-A3B-channel-w8a8-slimquant IFB K100_AI 1x vLLM 0.33
+
+**宿主机** · 完成 [K100_AI 部署准备](#k100_ai-部署准备) 后，下载主模型并启动容器。
+
+```bash
+modelscope download --model hygon/Qwen4-35B-A3B-channel-w8a8-slimquant \
+  --local_dir "$HOME/qwen4-models/hygon/Qwen4-35B-A3B-channel-w8a8-slimquant"
+
+docker run --rm -it \
+  --device=/dev/kfd --device=/dev/dri --group-add video --shm-size 128G \
+  -p 127.0.0.1:8000:8000 -v /opt/hyhal:/opt/hyhal:ro \
+  -v "$HOME/qwen4-models:/data/models:ro" -w /data/models \
+  harbor.sourcefind.cn:5443/hcu/admin/base/custom:vllm0.33.0-dtk2610-qwen4-35b-a3b-channel-w8a8-slimquant-1210 bash
+```
+
+**容器内启动** · 无需换包或下载 DMTP 权重。
+
+```bash
+export VLLM_HCU_USE_CUSTOM_OPS=0
+export HCU_QWEN4_QSA_PREDECODED=0
+
+vllm serve hygon/Qwen4-35B-A3B-channel-w8a8-slimquant \
+  --served-model-name qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --tokenizer-mode qwen4 \
+  --worker-extension-cls hcu_vllm_das.qwen4.worker_quant_audit.QuantizationAuditWorker \
+  --gpu-memory-utilization 0.85 \
+  --max-num-batched-tokens 8192 \
+  --max-num-seqs 128 \
+  --safetensors-load-strategy eager \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --attention-backend FLASH_ATTN \
+  --moe-backend triton \
+  --tensor-parallel-size 1 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":true}'
+```
+
 ## API 调用
+
+### K100_AI 服务验证
+
+服务就绪后，在宿主机另开终端。两种方案的服务名均为 `qwen4`。
+
+```bash
+curl -fsS http://127.0.0.1:8000/v1/models
+
+curl -fsS http://127.0.0.1:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"qwen4","max_tokens":2048,"messages":[{"role":"user","content":"中国的首都是哪里？"}]}'
+```
+
+模型列表中出现 `qwen4` 且 `choices[0].message.content` 包含回答，即验证通过。
 
 ### IFB
 
