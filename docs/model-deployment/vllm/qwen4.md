@@ -49,13 +49,23 @@ BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权
 
 | 节点 | Docker 镜像拉取命令 |
 | --- | --- |
-| 811 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261221-2227` |
-| 其他 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261221-2227` |
+| 811 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223` |
+| 其他 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261224-2223` |
 
-启动服务前，在每个运行 vLLM 的容器内替换 `vllm-plugin-das`。如果 P、D 使用不同容器，两边都要执行：
+启动服务前，在每个运行 vLLM 的容器内拉取 [vllm-plugin-das 的 proj_033_qwen4_35B_A3B_FP8_W4A8 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_FP8_W4A8)，从 `adapter_extension` 构建 wheel。构建成功后，先卸载旧插件，再用 `--no-deps` 安装新插件，保留镜像中的依赖版本。若 P、D 使用不同容器，请在两边分别执行。
 
 ```bash
-pip uninstall hcu-vllm-das-plugin -y && pip install https://pypi.sourcefind.cn/packages/customer/dtk2610/0dd/839342ff5a522/hcu_vllm_das_plugin-0.33.0%2Bhcu.2612212039.gc4a275-py3-none-any.whl --no-deps
+(
+  set -e
+  git clone --single-branch --branch proj_033_qwen4_35B_A3B_FP8_W4A8 \
+    https://github.com/HYGON-AI/vllm-plugin-das.git
+  cd vllm-plugin-das
+  python3 -m pip wheel --no-deps --no-build-isolation \
+    --wheel-dir ./dist ./adapter_extension
+
+  python3 -m pip uninstall -y hcu-vllm-das-plugin
+  python3 -m pip install --no-deps ./dist/hcu_vllm_das_plugin-*.whl
+)
 ```
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1100 1x vLLM 0.33
