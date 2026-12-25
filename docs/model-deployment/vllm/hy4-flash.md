@@ -71,17 +71,15 @@ export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
 export OMP_NUM_THREADS=8
 
-numactl --interleave=all vllm serve "$MODEL_ID" \
+vllm serve "$MODEL_ID" \
   --host 0.0.0.0 \
-  --master-port 29821 \
-  --data-parallel-rpc-port 29823 \
+  --numa-bind \
   --all2all-backend deepep_high_throughput \
   --moe-backend deep_gemm_mega_moe \
   --max-model-len 262144 \
   --max-num-seqs 16 \
   --max-num-batched-tokens 8192 \
   --gpu-memory-utilization 0.85 \
-  --kv-cache-memory-bytes 17179869184 \
   --kv-cache-dtype fp8_ds_mla \
   --attention-backend FLASHMLA_SPARSE \
   --language-model-only \
@@ -89,9 +87,7 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --generation-config vllm \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"PIECEWISE","custom_ops":["none"],"cudagraph_capture_sizes":[1,2,4,8,16,32,64],"inductor_compile_config":{"benchmark_combo_kernel":false}}' \
-  --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
   --engram-config '{"cpu_offload":true}' \
-  --additional-config '{"hy4_flash_pcp":true,"hy4_flash_pcp_ep_ht":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel
@@ -112,17 +108,15 @@ export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
 export OMP_NUM_THREADS=8
 
-numactl --interleave=all vllm serve "$MODEL_ID" \
+vllm serve "$MODEL_ID" \
   --host 0.0.0.0 \
-  --master-port 29821 \
-  --data-parallel-rpc-port 29823 \
+  --numa-bind \
   --all2all-backend deepep_high_throughput \
   --moe-backend deep_gemm_mega_moe \
   --max-model-len 262144 \
   --max-num-seqs 16 \
   --max-num-batched-tokens 8192 \
   --gpu-memory-utilization 0.85 \
-  --kv-cache-memory-bytes 17179869184 \
   --kv-cache-dtype fp8_ds_mla \
   --attention-backend FLASHMLA_SPARSE \
   --language-model-only \
@@ -130,9 +124,7 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --generation-config vllm \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"PIECEWISE","custom_ops":["none"],"cudagraph_capture_sizes":[1,2,4,8,16,32,64],"inductor_compile_config":{"benchmark_combo_kernel":false}}' \
-  --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
   --engram-config '{"cpu_offload":true}' \
-  --additional-config '{"hy4_flash_pcp":true,"hy4_flash_pcp_ep_ht":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel
@@ -149,19 +141,17 @@ export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP="<D_IP>"
 export OMP_NUM_THREADS=8
 
-numactl --interleave=all vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
+vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --host 0.0.0.0 \
   --tensor-parallel-size 2 \
   --data-parallel-size 2 \
-  --master-port 29812 \
-  --data-parallel-rpc-port 29814 \
+  --numa-bind \
   --all2all-backend allgather_reducescatter \
   --moe-backend aiter \
   --max-model-len 262144 \
   --max-num-seqs 32 \
   --max-num-batched-tokens 192 \
   --gpu-memory-utilization 0.85 \
-  --kv-cache-memory-bytes 25769803776 \
   --kv-cache-dtype fp8_ds_mla \
   --attention-backend FLASHMLA_SPARSE \
   --language-model-only \
@@ -169,7 +159,6 @@ numactl --interleave=all vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --generation-config vllm \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","inductor_compile_config":{"benchmark_combo_kernel":false},"cudagraph_capture_sizes":[1,2,4,6,8,12,16,24,32,48,64,96,128,192]}' \
-  --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
   --engram-config '{"cpu_offload":true}' \
   --additional-config '{"hy4_flash_tp_dp":true,"hy4_flash_tp_dp_graph":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2}}' \
