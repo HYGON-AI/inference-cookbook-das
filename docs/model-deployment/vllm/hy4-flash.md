@@ -160,7 +160,6 @@ vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","inductor_compile_config":{"benchmark_combo_kernel":false},"cudagraph_capture_sizes":[1,2,4,6,8,12,16,24,32,48,64,96,128,192]}' \
   --engram-config '{"cpu_offload":true}' \
-  --additional-config '{"hy4_flash_tp_dp":true,"hy4_flash_tp_dp_graph":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2}}' \
   --speculative-config '{"method":"dfly","num_speculative_tokens":5,"enforce_eager":false,"kv_cache_dtype":"fp8_ds_mla"}'
 ```
