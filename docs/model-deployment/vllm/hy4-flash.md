@@ -94,7 +94,6 @@ export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PCP=1
 export HCU_HY4_FLASH_EXPERIMENTAL_HT_PREFILL_GRAPH=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PCP_EP_HT=1
-export HCU_HY4_FLASH_EXPERIMENTAL_MEGAMOE=1
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
@@ -119,7 +118,7 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"PIECEWISE","custom_ops":["none"],"cudagraph_capture_sizes":[1,2,4,8,16,32,64],"inductor_compile_config":{"benchmark_combo_kernel":false}}' \
   --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
-  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true,"hy4_flash_megamoe":true}' \
+  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel
@@ -159,7 +158,6 @@ export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PCP=1
 export HCU_HY4_FLASH_EXPERIMENTAL_HT_PREFILL_GRAPH=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PCP_EP_HT=1
-export HCU_HY4_FLASH_EXPERIMENTAL_MEGAMOE=1
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
@@ -184,7 +182,7 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
   --reasoning-parser hy_v4 \
   --compilation-config '{"mode":3,"cudagraph_mode":"PIECEWISE","custom_ops":["none"],"cudagraph_capture_sizes":[1,2,4,8,16,32,64],"inductor_compile_config":{"benchmark_combo_kernel":false}}' \
   --kernel-config '{"ir_op_priority":{"rms_norm":["native"],"fused_add_rms_norm":["native"]}}' \
-  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true,"hy4_flash_megamoe":true}' \
+  --additional-config '{"hyv4_flash_engram_cpu_offload":true,"hy4_flash_pcp":true,"hyv4_flash_engram_shared":{"socket":"'"$OWNER_DIR"'/owner.sock","run_id":"'"$RUN_ID"'"},"hy4_flash_pcp_ep_ht":true}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma","device_name":"shca_0","num_workers":2},"kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake"}' \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel
