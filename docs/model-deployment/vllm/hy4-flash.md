@@ -38,6 +38,7 @@ python3 -m pip install --no-deps /wheels/hcu_vllm_das_plugin-*.whl
 export VLLM_USE_MODELSCOPE=1
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export HCU_AITER_AR=1
+export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
 
 vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --tensor-parallel-size 4 \
@@ -60,14 +61,16 @@ vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
 
 ### Hy4-flash-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1000 64G 20x 2P1D shca(sf_b075)
 
-P 使用 2 台节点，每台 8 卡；D 使用 1 台节点、4 卡。P、D 服务端口为 `8000`，Proxy 端口为 `8001`。将 `<模型目录>`、`<P0_IP>`、`<P1_IP>`、`<D_IP>` 换成实际值。两台 P 使用相同的 `RUN_ID`。P 节点需预留至少 118 GiB 主存。
+P 使用 2 台节点，每台 8 卡；D 使用 1 台节点、4 卡。P、D 服务端口为 `8000`，Proxy 端口为 `8001`。将 `<模型目录>`、`<P0_IP>`、`<P1_IP>`、`<D_IP>` 换成实际值。每台 P 先启动 owner，再启动 vLLM。P 节点需预留至少 118 GiB 主存。
 
 #### P0 owner
+
+owner 负责把 Engram 表加载到本机共享内存，供随后启动的 P 服务挂载。
 
 ```bash
 export MODEL_DIR="<模型目录>"
 export OWNER_DIR=/tmp/hy4-flash-p0
-export RUN_ID=00000000000000000000000000000001
+export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 P 服务一致
 install -d -m 700 "$OWNER_DIR"
 HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
   python3 -m hcu_vllm_das.models.hy_v4_flash.shared_engram \
@@ -83,7 +86,7 @@ export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
 export MODEL_DIR="<模型目录>"
 export P_IP="<P0_IP>"
 export OWNER_DIR=/tmp/hy4-flash-p0
-export RUN_ID=00000000000000000000000000000001
+export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 owner 一致
 export HF_CONFIG_DIR=/tmp/hy4-flash-hf-config
 export VLLM_USE_MODELSCOPE=1
 mkdir -p "$HF_CONFIG_DIR"
@@ -99,8 +102,8 @@ PY
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
-export VLLM_USE_V2_MODEL_RUNNER=1
-export HCU_AITER_AR=1 AITER_AR_MAX_SIZE_MB=8
+export HCU_AITER_AR=1
+export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
 export HCU_HY4_FLASH_EXPERIMENTAL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PCP=1
@@ -144,10 +147,12 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
 
 #### P1 owner
 
+owner 负责把 Engram 表加载到本机共享内存，供随后启动的 P 服务挂载。
+
 ```bash
 export MODEL_DIR="<模型目录>"
 export OWNER_DIR=/tmp/hy4-flash-p1
-export RUN_ID=00000000000000000000000000000001
+export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 P 服务一致
 install -d -m 700 "$OWNER_DIR"
 HIP_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=8 \
   python3 -m hcu_vllm_das.models.hy_v4_flash.shared_engram \
@@ -163,7 +168,7 @@ export MODEL_ID=hygon/Hy4-flash-Channel-INT4-w4a8
 export MODEL_DIR="<模型目录>"
 export P_IP="<P1_IP>"
 export OWNER_DIR=/tmp/hy4-flash-p1
-export RUN_ID=00000000000000000000000000000001
+export RUN_ID=1234567890abcdef1234567890abcdef  # 共享 Engram 配对 ID，须与本机 owner 一致
 export HF_CONFIG_DIR=/tmp/hy4-flash-hf-config
 export VLLM_USE_MODELSCOPE=1
 mkdir -p "$HF_CONFIG_DIR"
@@ -179,8 +184,8 @@ PY
 printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 
 export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
-export VLLM_USE_V2_MODEL_RUNNER=1
-export HCU_AITER_AR=1 AITER_AR_MAX_SIZE_MB=8
+export HCU_AITER_AR=1
+export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
 export HCU_HY4_FLASH_EXPERIMENTAL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PCP=1
@@ -227,8 +232,8 @@ numactl --interleave=all vllm serve "$MODEL_ID" \
 ```bash
 export VLLM_USE_MODELSCOPE=1
 export HIP_VISIBLE_DEVICES=0,1,2,3
-export VLLM_USE_V2_MODEL_RUNNER=1
-export HCU_AITER_AR=1 AITER_AR_MAX_SIZE_MB=8
+export HCU_AITER_AR=1
+export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
 export HCU_HY4_FLASH_EXPERIMENTAL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD=1
 export HCU_HY4_FLASH_EXPERIMENTAL_PARALLEL_PD_GRAPH=1
