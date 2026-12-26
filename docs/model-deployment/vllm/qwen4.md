@@ -43,7 +43,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
 
 ### W8A8 BW 部署准备
 
-BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
+BW1000 单卡 IFB、双卡 IFB（TP2）和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
 
 按节点类型在宿主机上拉取 vLLM 0.33.0 镜像：
 
@@ -147,12 +147,12 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_QWEN4_DMTP=1
+export VLLM_HCU_DMTP_FP8_ATTN=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
 
 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
-  -tp 1 \
-  -dp 2 \
-  --enable-expert-parallel \
-  --enable-ep-weight-filter \
+  -tp 2 \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
   --served-model-name qwen4 \
@@ -162,15 +162,12 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --enable-mamba-shared-prefix-checkpoint \
   --trust-remote-code \
   --engram-config.cpu_offload=true \
-  --engram-config.embedding_across_dp=true \
   --kv-cache-dtype fp8_e5m2 \
   --max-num-seqs 64 \
   --max-num-batched-tokens 10240 \
   --gpu-memory-utilization 0.95 \
-  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
-  --speculative-config.method mtp \
-  --speculative-config.num_speculative_tokens 3 \
-  --all2all-backend allgather_reducescatter
+  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256],"max_cudagraph_capture_size":256}'
 ```
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors 1P1D BW1000 4x vLLM 0.33
