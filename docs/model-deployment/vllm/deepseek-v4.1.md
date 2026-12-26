@@ -21,10 +21,7 @@ DeepSeek-V4.1 是 DeepSeek 系列大语言模型，本文档提供其在 vLLM �
 ```bash
 export HCU_ADAPTER_HOST=vllm
 export VLLM_PLUGINS=hcu_adapter
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export VLLM_ENGINE_READY_TIMEOUT_S=3600
-export PYTHONNOUSERSITE=1
-export VLLM_USE_V2_MODEL_RUNNER=1
 export GLOO_SOCKET_IFNAME=ibs61
 export NCCL_SOCKET_IFNAME=ibs61
 export NCCL_IB_HCA=mlx5_0
@@ -46,7 +43,6 @@ vllm serve hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 \
   --enable-expert-parallel \
   --all2all-backend deepep_high_throughput \
   --moe-backend deep_gemm_mega_moe \
-  --language-model-only \
   --enforce-eager \
   --gpu-memory-utilization 0.90 \
   --block-size 64 \
@@ -55,7 +51,6 @@ vllm serve hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 \
   --max-num-seqs 256 \
   --max-num-batched-tokens 32768 \
   --enable-prompt-tokens-details \
-  --no-async-scheduling \
   --swa-bounded-replay \
   --enable-layer-split \
   --enable-auto-tool-choice \
@@ -100,7 +95,6 @@ vllm serve hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8 \
 ```bash
 export HCU_ADAPTER_HOST=vllm
 export VLLM_PLUGINS=hcu_adapter
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export VLLM_ENGINE_READY_TIMEOUT_S=3600
 export GLOO_SOCKET_IFNAME=ibs61
 export NCCL_SOCKET_IFNAME=ibs61
