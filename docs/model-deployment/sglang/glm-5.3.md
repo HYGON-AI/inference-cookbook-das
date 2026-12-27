@@ -2642,7 +2642,7 @@ python3 -m sglang_router.launch_router \
 ```
 ### GLM-5.3-Flash-W8A8-INT8 INT8 W8A8 SGLang 0.5.18 BW1000 64G 25x CP8EP8+DP16EP16 shca(sf_b075)
 
-按实际环境调整 IP、端口、`ib0` 和 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。各节点共用 [ep_config.json](./configs/glm-5.3-flash/ep_config.json)。
+按实际环境调整 IP、端口、`ib0` 和 [IB 网卡](../../troubleshooting/common-issues.md#ib网卡)。`--deepep-config` 填容器内 [ep_config.json](./configs/glm-5.3-flash/ep_config.json) 的路径。
 
 #### Encoder
 
@@ -2719,6 +2719,134 @@ sglang serve \
   --disable-radix-cache \
   --enable-prefix-mm-cache \
   --image-processor-backend=pil
+```
+
+#### Prefill
+
+```bash
+export WORK_DIR=/mnt
+export IB_DEVICES=shca_0,shca_1,shca_2,shca_3
+export SOCKET_IFNAME=ib0
+unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
+export SGLANG_HCU_SPEC_ASYNC_SCHEDULING=1
+ulimit -s 67108864
+unset NCCL_MIN_NCHANNELS
+unset NCCL_MAX_NCHANNELS
+export HSA_ENABLE_COREDUMP=1
+export USE_DCU_CUSTOM_ALLREDUCE=0
+export SGLANG_USE_AITER_AR=0
+export SGLANG_CUSTOM_ALLREDUCE_INPUT_FENCE=thread0
+export ALLREDUCE_STREAM_WITH_COMPUTE=1
+export HIP_KERNEL_EVENT_SYSTENFENCE=1
+export SGLANG_CHUNKED_PREFIX_CACHE_THRESHOLD=0
+export GLIBC_TUNABLES=glibc.rtld.optional_static_tls=0x40000
+export HIP_KERNEL_BATCH_CEILING=100
+export GPU_FORCE_BLIT_COPY_SIZE=16
+export HSA_KERNARG_POOL_SIZE=8388608
+export ROC_AQL_QUEUE_SIZE=131072
+export SGLANG_USE_LIGHTOP=1
+export SGLANG_ROCM_USE_AITER_MOE=0
+export SGLANG_ASSIGN_EXTEND_CACHE_LOCS=1
+export SGLANG_ASSIGN_REQ_TO_TOKEN_POOL=1
+export SGLANG_GET_LAST_LOC=1
+export SGLANG_CREATE_FLASHMLA_KV_INDICES_TRITON=1
+export HIP_GRAPH_ACCUMULATE_DISPATCH=1
+export HIP_GRAPH_USE_CMD_CACHE=0
+export SGLANG_ROCM_USE_AITER_TILELANG_MHC=1
+export SGLANG_OPT_USE_TILELANG_MHC_PRE=1
+export SGLANG_OPT_USE_TILELANG_MHC_POST=1
+export SGLANG_OPT_DEEPGEMM_HC_PRENORM=0
+export SGLANG_OPT_SWIGLU_CLAMP_FUSION=0
+export ROCSHMEM_GDA_NUM_QPS_DEFAULT_CTX=288
+export ROCSHMEM_MAX_NUM_CONTEXTS=60
+export ROCSHMEM_ALLOWED_IBV_DEVICES=shca_0,shca_1,shca_2,shca_3
+export SGLANG_USE_DEEPGEMM_MOE=1
+export SGLANG_INT8_DEEPGEMM_ASM=1
+export SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION=1
+export W8A8_SUPPORT_METHODS=3
+export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
+export SGLANG_REUSE_W8A8_INT8_EP_MOE_WORKSPACE=0
+export SGLANG_DSA_HCU_MQA_LOGITS_WORKSPACE_GB=1
+export SGLANG_ENABLE_LOGITS_PROCESSER_CHUNK=1
+export SGLANG_LOGITS_PROCESSER_CHUNK_SIZE=1024
+export SGLANG_USE_AITER_CHUNK_GATED_DELTA_H_HIP=1
+export SGLANG_USE_FUSED_RMS_QUANT=1
+export SGLANG_USE_FUSED_SILU_MUL_QUANT=1
+export SGLANG_USE_LIGHTOP_PREFILL_DEQUANT=1
+export SGLANG_USE_FUSED_SILU_MUL_CLAMP_QUANT=1
+export SGLANG_DSA_KPOOL_AITER_TOPK=1
+export SGLANG_KERNEL_KPOOL_TOPK_SORT_WRITEBACK=1
+export SGLANG_USE_HICACHE_OPTIMIZATION_KERNEL=1
+export MC_ENABLE_DEST_DEVICE_AFFINITY=1
+export SGLANG_SCHEDULER_MAX_RECV_PER_POLL=8
+export SGLANG_UVICORN_WORKER_STARTUP_TIMEOUT=1800
+export SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT=600
+export SGLANG_DISAGGREGATION_WAITING_TIMEOUT=1800
+export SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=1800
+export SGLANG_TIMEOUT_KEEP_ALIVE=120
+export SGLANG_PYSPY_DUMP_BEFORE_CRASH=0
+export PYTHONPYCACHEPREFIX=/tmp/sglang-pycache-main_glm53_flash_feature_cleanup
+cd ${WORK_DIR}
+unset SGLANG_SIMULATE_ACC_LEN SGLANG_SIMULATE_ACC_METHOD SGLANG_SIMULATED_EXPERT_BALANCE
+
+sglang serve \
+  --model-path hygon/GLM-5.3-Flash-W8A8-INT8 \
+  --trust-remote-code \
+  --language-only \
+  --encoder-urls "http://<ENCODER_IP>:<E_PORT>" \
+  --encoder-transfer-backend mooncake \
+  --host "<PREFILL_IP>" \
+  --port "<SERVICE_PORT>" \
+  --random-seed 42 \
+  --context-length 1048576 \
+  --chunked-prefill-size 32768 \
+  --max-prefill-tokens 32768 \
+  --disable-shared-experts-fusion \
+  --cuda-graph-backend-prefill disabled \
+  --disable-chunked-prefix-cache \
+  --disaggregation-mode prefill \
+  --disaggregation-transfer-backend mooncake \
+  --disaggregation-ib-device shca_0,shca_1,shca_2,shca_3 \
+  --mem-fraction-static 0.85 \
+  --mamba-full-memory-ratio 0.9 \
+  --max-mamba-cache-size 96 \
+  --mamba-radix-cache-strategy extra_buffer \
+  --page-size 64 \
+  --cuda-graph-backend-decode disabled \
+  --tp-size 8 \
+  --ep-size 8 \
+  --attn-cp-size 8 \
+  --enable-prefill-cp \
+  --max-running-requests 16 \
+  --cp-strategy interleave \
+  --moe-a2a-backend deepep \
+  --deepep-mode normal \
+  --attention-backend dsa \
+  --dsa-prefill-backend flashmla_sparse \
+  --dsa-decode-backend flashmla_kv \
+  --kv-cache-dtype fp8_e4m3 \
+  --quantization w8a8_int8 \
+  --enable-dsa-cache-layer-split \
+  --mla-kv-prefetch-ring-size 1 \
+  --numa-node 0 3 2 1 4 7 6 5 \
+  --reasoning-parser glm45 \
+  --tool-call-parser glm47 \
+  --grammar-backend xgrammar \
+  --glm-adaptive-max-tokens \
+  --speculative-algorithm EAGLE \
+  --speculative-num-steps 5 \
+  --speculative-eagle-topk 1 \
+  --speculative-num-draft-tokens 6 \
+  --enable-cache-report \
+  --enable-metrics \
+  --tokenizer-worker-num=8 \
+  --json-model-override-args '{"index_share_for_mtp_iteration": true}' \
+  --deepep-config "<CONFIG_DIR>/ep_config.json" \
+  --enable-hierarchical-cache \
+  --hicache-size 25 \
+  --hicache-write-policy write_through \
+  --hicache-io-backend kernel \
+  --hicache-mem-layout layer_first
 ```
 
 #### Decode rank 1
