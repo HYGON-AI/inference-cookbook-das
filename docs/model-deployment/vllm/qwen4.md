@@ -43,9 +43,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
 
 ### W8A8 BW 机器部署准备
 
-适用于 BW1000 和 BW1100。K100_AI 请参见 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备)。
-
-BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
+BW1000 单卡 IFB、双卡 IFB（TP2）和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
 
 按节点类型在宿主机上拉取 vLLM 0.33.0 镜像：
 
@@ -72,7 +70,7 @@ BW1000 单卡 IFB 和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1100 1x vLLM 0.33
 
-请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
+启动前请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
 
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
@@ -100,7 +98,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1000 1x vLLM 0.33
 
-请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
+启动前请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
 
 ```bash
 export VLLM_SERVER_DEV_MODE=1
@@ -144,17 +142,17 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB BW1000 2x vLLM 0.33
 
-请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
+启动前请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
 
 ```bash
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_QWEN4_DMTP=1
+export VLLM_HCU_DMTP_FP8_ATTN=1
+export VLLM_KV_CACHE_LAYOUT=BLHNC
 
 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
-  -tp 1 \
-  -dp 2 \
-  --enable-expert-parallel \
-  --enable-ep-weight-filter \
+  -tp 2 \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
   --served-model-name qwen4 \
@@ -164,20 +162,17 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --enable-mamba-shared-prefix-checkpoint \
   --trust-remote-code \
   --engram-config.cpu_offload=true \
-  --engram-config.embedding_across_dp=true \
   --kv-cache-dtype fp8_e5m2 \
   --max-num-seqs 64 \
   --max-num-batched-tokens 10240 \
   --gpu-memory-utilization 0.95 \
-  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
-  --speculative-config.method mtp \
-  --speculative-config.num_speculative_tokens 3 \
-  --all2all-backend allgather_reducescatter
+  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256],"max_cudagraph_capture_size":256}'
 ```
 
 ### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors 1P1D BW1000 4x vLLM 0.33
 
-请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
+启动前请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
 
 > - 同机 1P1D（P 占 2 卡，D 占 2 卡）默认使用 Mooncake HIP IPC 传递 KV（`MC_USE_HIP_IPC=1`、`mooncake_protocol=hip`）；跨机部署时去掉 `MC_USE_HIP_IPC=1` 并将 `mooncake_protocol` 改为 `rdma`。
 
@@ -284,29 +279,17 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 
 ### W8A8 K100_AI 部署准备
 
-单卡任选 [compressed-tensors + DFlash](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033) 或 [SlimQuant + MTP](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033)，启动后[验证服务](#k100_ai-服务验证)。
+在宿主机上按权重拉取对应镜像。启动容器时映射端口（`-p 127.0.0.1:8000:8000`），以便在宿主机[验证服务](#k100_ai-服务验证)。
 
-- 宿主机安装 Docker 和 ModelScope（`python3 -m pip install modelscope`）。
-- 多卡时用 `hy-smi` 查看空闲卡，在容器内指定卡号，如 `export HIP_VISIBLE_DEVICES=0`。
+| 方案 | Docker 镜像拉取命令 |
+| --- | --- |
+| [compressed-tensors + DFlash](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033)（内网） | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261224-2223` |
+| [SlimQuant + MTP](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033) | `docker pull harbor.sourcefind.cn:5443/hcu/admin/base/custom:vllm0.33.0-dtk2610-qwen4-35b-a3b-channel-w8a8-slimquant-1210` |
 
-### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB K100_AI 1x vLLM 0.33
+SlimQuant 使用镜像自带插件，可直接启动。**仅 compressed-tensors 需要以下两步。**
 
-**宿主机** · 完成 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备) 后，下载主模型和 [DMTP 草稿模型](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp) 并启动容器（需访问内网镜像仓库）。
-
-```bash
-modelscope download --model hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
-  --local_dir "$HOME/qwen4-models/hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors"
-modelscope download --model piggyshen/Qwen4_35B_A3B_dmtp \
-  --local_dir "$HOME/qwen4-models/Qwen4_35B_A3B_dmtp"
-
-docker run --rm -it \
-  --device=/dev/kfd --device=/dev/dri --group-add video --shm-size 128G \
-  -p 127.0.0.1:8000:8000 -v /opt/hyhal:/opt/hyhal:ro \
-  -v "$HOME/qwen4-models:/data/models:ro" -w /data/models \
-  10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261224-2223 bash
-```
-
-**容器内编包并重装插件** · [PR #786](https://github.com/HYGON-AI/vllm-plugin-das/pull/786) 已合入 [proj_033_qwen4_35B_A3B_W8A8_INT8 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_W8A8_INT8)，直接从该分支构建。
+1. 下载 [DMTP 权重](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp) 并挂载到容器内的 `/data/models/Qwen4_35B_A3B_dmtp`。若挂载路径不同，请同步修改 `--speculative-config` 中的 `model`。
+2. 在容器内从 [vllm-plugin-das 的 W8A8 INT8 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_W8A8_INT8) 构建并重装插件。该分支已合入 [PR #786](https://github.com/HYGON-AI/vllm-plugin-das/pull/786)。
 
 ```bash
 (
@@ -321,7 +304,9 @@ docker run --rm -it \
 )
 ```
 
-**容器内启动** · 已有本地 PLE-MTP 权重时，可将 `vllm serve` 后的主模型路径替换为 `/data/models/Qwen4-35B-A3B-w8a8-compressed-tensors-ple-mtp`。
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB K100_AI 1x vLLM 0.33
+
+启动前请先完成 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备)。
 
 ```bash
 export VLLM_SERVER_DEV_MODE=1
@@ -361,24 +346,9 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --gpu-memory-utilization 0.95
 ```
 
-> 如需模拟平均接受长度为 3 的压测场景，在 `--speculative-config` 的右花括号前插入 `,"rejection_sample_method":"synthetic","synthetic_acceptance_length":3`。
-
 ### hygon/Qwen4-35B-A3B-channel-w8a8-slimquant IFB K100_AI 1x vLLM 0.33
 
-**宿主机** · 完成 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备) 后，下载主模型并启动容器。
-
-```bash
-modelscope download --model hygon/Qwen4-35B-A3B-channel-w8a8-slimquant \
-  --local_dir "$HOME/qwen4-models/hygon/Qwen4-35B-A3B-channel-w8a8-slimquant"
-
-docker run --rm -it \
-  --device=/dev/kfd --device=/dev/dri --group-add video --shm-size 128G \
-  -p 127.0.0.1:8000:8000 -v /opt/hyhal:/opt/hyhal:ro \
-  -v "$HOME/qwen4-models:/data/models:ro" -w /data/models \
-  harbor.sourcefind.cn:5443/hcu/admin/base/custom:vllm0.33.0-dtk2610-qwen4-35b-a3b-channel-w8a8-slimquant-1210 bash
-```
-
-**容器内启动** · 无需换包或下载 DMTP 权重。
+启动前请先完成 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备)。
 
 ```bash
 export VLLM_HCU_USE_CUSTOM_OPS=0
