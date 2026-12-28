@@ -9,19 +9,13 @@
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 16卡(PD分离) | prefill (CP8EP8)<br>decode (DP8EP8) | mlx | [**`>_`**](#pdglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-16x-cp8ep8dp8ep8-mlx) |
-|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8卡 | DP8EP8 (IFB) | mlx | [**`>_`**](#ifbglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8卡 | DP8EP8 (IFB) | mlx | [**`>_`**](#glm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
 
 ## 部署准备
-
-从 [HCU vLLM 镜像列表（内网）](http://10.16.1.152:5000/v2/hcu/base_env/vllm/tags/list) 获取 vLLM 0.33.0 镜像（DTK 26.10、Python 3.12）。mlx 环境请选择符合 `0.33.0-ubuntu22.04-dtk2610-py3.12-YYYYMMDD-HHMM` 格式且时间戳最新的标签。以 `20261227-2226` 为例，在宿主机执行以下命令。
 
 ```bash
 docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261227-2226
 ```
-
-本指南的八卡验证使用 `20261223-2223` 构建。保留镜像自带的 `sgl-kernel`，确认 FlashMLA、DeepGEMM、DeepEP 和 LightOP 可用。
-
-PD 分离时，Prefill 和 Decode 各用一个独立的 8 卡容器，分别完成以下准备步骤。IFB 只需一个 8 卡容器。将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
 
 安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/tree/proj_033_glm54_W4A8_FP8)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
 
@@ -61,7 +55,6 @@ export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3600
 
 vllm serve "$MODEL" \
   --served-model-name glm54 \
-  --host 127.0.0.1 \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel \
   --distributed-executor-backend mp \
@@ -93,7 +86,6 @@ export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800
 
 vllm serve "$MODEL" \
   --served-model-name glm54 \
-  --host 127.0.0.1 \
   --api-server-count 1 \
   --data-parallel-size 8 \
   --enable-expert-parallel \
@@ -113,14 +105,11 @@ vllm serve "$MODEL" \
   --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[1,2,4,8,12,16]}'
 ```
 
-### IFB(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx)
-
-同一服务混跑 Prefill 和 Decode，支持 MTP3 和工具调用。输入和输出合计上限为 32K，八卡已测 32,740 token 输入。DSA 索引另占显存。暂不支持 KV 卸载、跨实例传输、DBO 或 `--ubatch-size` 大于 1。按请求关闭思考时，传入 `"chat_template_kwargs":{"enable_thinking":false}`。
+### GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx
 
 ```bash
 vllm serve "$MODEL" \
   --served-model-name glm54 \
-  --host 127.0.0.1 \
   -dp 8 \
   --enable-expert-parallel \
   --api-server-count 1 \
