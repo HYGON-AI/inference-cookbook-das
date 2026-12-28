@@ -165,10 +165,6 @@ vllm serve hygon/Hy4-preview-Channel-INT4-w4a8 \
 
 ### Hy4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1101 144G 8x TP8
 
-单机使用 8 张 BW1301_LC（gfx938、64 CU）卡，TP=8，DP=1，PP=1。
-
-在 vLLM 容器内的仓库根目录执行。将 `Hy4-Channel-INT4-w4a8` 权重目录放在仓库根目录，或者创建同名符号链接。下列方式均加载原始 INT4 W4A8 权重，通过 [TP8 适配](configs/hy4/tp8/) 使用 AITER MoE 和 FLASHMLA_SPARSE，以纯文本模式提供服务。
-
 #### 环境准备
 
 以下步骤适用于本节的 TP8 和后面的 PD 分离部署。先在宿主机拉取 vLLM 0.33.0 基础镜像。
@@ -208,14 +204,11 @@ pip install --no-deps dist/sgl_kernel-*.whl dist/hcu_adapter-*.whl
 使用 `FULL_DECODE_ONLY` CUDA Graph，上下文上限为 8,192 tokens。
 
 ```bash
-export HCU_ADAPTER_HOST=vllm
-export VLLM_PLUGINS=hcu_adapter
 export HCU_ADAPTER_VLLM_REQUIRED_CAPABILITIES=hy4-ct-w4a8,hy4-vl,hy4-tp8
 export HCU_ADAPTER_VLLM_REQUIRED_EXTENSIONS=das_hcu_hy4_tp8
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 export VLLM_HCU_USE_CUSTOM_OPS=1
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export GPU_MAX_HW_QUEUES=4
 export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=128
 export TOKENIZERS_PARALLELISM=false
@@ -293,11 +286,8 @@ P 端需使用支持 `hy4_megamoe_prefill_max_rows` 的插件构建。离线专�
 export P_NODE_IP="<P node RoCE IP>"
 export RDMA_IFACE="<P node RDMA_IFACE>"
 
-export HCU_ADAPTER_HOST=vllm
-export VLLM_PLUGINS=hcu_adapter
 export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
 export NCCL_SOCKET_IFNAME="$RDMA_IFACE"
 export GLOO_SOCKET_IFNAME="$RDMA_IFACE"
 export ROCSHMEM_GDR_DISABLE_XDP=1
@@ -326,7 +316,6 @@ vllm serve hygon/Hy4-Channel-INT4-w4a8 \
   --trust-remote-code \
   --dtype bfloat16 \
   --quantization compressed-tensors \
-  --host 0.0.0.0 \
   --port 29320 \
   --tensor-parallel-size 1 \
   --prefill-context-parallel-size 16 \
@@ -346,13 +335,11 @@ vllm serve hygon/Hy4-Channel-INT4-w4a8 \
   --no-async-scheduling \
   --scheduler-cls hcu_vllm_das.models.hy4_standard.pcp_scheduler.HYV4PCPProducerScheduler \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_connector_module_path":"hcu_vllm_das.hy4_pcp_mooncake","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"rdma"}}' \
-  --additional-config '{"hcu_static_eplb":{"expert_map_path":"docs/model-deployment/vllm/configs/hy4/r16.json","num_redundant_experts":16},"hy4_megamoe_prefill_max_rows":3072}' \
+  --additional-config '{"hcu_static_eplb":{"expert_map_path":"r16.json","num_redundant_experts":16},"hy4_megamoe_prefill_max_rows":3072}' \
   --renderer-num-workers 4
 ```
 
 #### D node
-
-`synthetic_acceptance_length=4.5` 是本次压测使用的 DFly 合成接受长度。
 
 ```bash
 export D_NODE_IP="<D node RoCE IP>"
@@ -388,7 +375,6 @@ vllm serve hygon/Hy4-Channel-INT4-w4a8 \
   --trust-remote-code \
   --dtype bfloat16 \
   --quantization compressed-tensors \
-  --host 0.0.0.0 \
   --port 29330 \
   --tensor-parallel-size 1 \
   --data-parallel-size 16 \
