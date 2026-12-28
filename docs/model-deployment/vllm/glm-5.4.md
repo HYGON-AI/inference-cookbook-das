@@ -24,15 +24,13 @@ docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12
 
 确保容器仅可见本次使用的 8 张卡，将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
 
-安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/pull/812) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/pull/452)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
+安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/tree/proj_033_glm54_W4A8_FP8)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
 
 ```bash
 python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --no-deps \
-  'git+https://github.com/HYGON-AI/vllm-plugin-das.git@refs/pull/812/head#subdirectory=adapter_extension'
+  'git+https://github.com/HYGON-AI/vllm-plugin-das.git@proj_033_glm54_W4A8_FP8#subdirectory=adapter_extension'
 
-git clone --no-checkout --depth 1 https://github.com/HYGON-AI/adapter-das.git
-git -C adapter-das fetch --depth 1 origin refs/pull/452/head
-git -C adapter-das checkout --detach FETCH_HEAD
+git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/adapter-das.git
 python3 -m pip install --no-build-isolation --no-deps -e ./adapter-das/packaging/hcu-adapter
 ```
 
