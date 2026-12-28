@@ -36,7 +36,7 @@ git -C adapter-das checkout --detach FETCH_HEAD
 python3 -m pip install --no-build-isolation --no-deps -e ./adapter-das/packaging/hcu-adapter
 ```
 
-在终端一启动权重预加载。默认使用 08 专家布局，看到 `Weight cache daemon READY` 后保持运行。
+在终端一启动权重预加载。默认使用 08 专家布局，看到 `Weight cache daemon READY` 后保持运行。若复用自定义 IPC 目录，启动服务时用 `--model-loader-extra-config` 的 `socket_dir` 指定同一目录。
 
 ```bash
 MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/preload.sh
@@ -86,7 +86,7 @@ vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 --api-server-coun
 
 ### IFB(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx)
 
-同一服务混跑 Prefill 和 Decode，支持 MTP3 和工具调用。单请求输入和输出合计最多 32K token。按请求关闭思考时，传入 `"chat_template_kwargs":{"enable_thinking":false}`。
+同一服务混跑 Prefill 和 Decode，支持 MTP3 和工具调用。输入和输出合计上限为 32K，八卡已测 32,740 token 输入。DSA 索引另占显存，暂不支持 KV 卸载和跨实例传输。按请求关闭思考时，传入 `"chat_template_kwargs":{"enable_thinking":false}`。
 
 ```bash
 vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
