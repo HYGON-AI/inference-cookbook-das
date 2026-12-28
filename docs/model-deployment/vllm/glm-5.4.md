@@ -13,7 +13,15 @@
 
 ## 部署准备
 
-使用 HCU 版 vLLM 0.33.0、DTK 26.10 和 Python 3.12，保留镜像内的 `sgl-kernel`。环境需包含 FlashMLA、DeepGEMM、DeepEP 和 LightOP。确保容器仅可见本次使用的 8 张卡，将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
+从 [HCU vLLM 镜像列表（内网）](http://10.16.1.152:5000/v2/hcu/base_env/vllm/tags/list) 获取 vLLM 0.33.0 镜像（DTK 26.10、Python 3.12）。mlx 环境请选择符合 `0.33.0-ubuntu22.04-dtk2610-py3.12-YYYYMMDD-HHMM` 格式且时间戳最新的标签。以 `20261227-2226` 为例，在宿主机执行以下命令。
+
+```bash
+docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261227-2226
+```
+
+本指南的八卡验证使用 `20261223-2223` 构建。保留镜像自带的 `sgl-kernel`，确认 FlashMLA、DeepGEMM、DeepEP 和 LightOP 可用。
+
+确保容器仅可见本次使用的 8 张卡，将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
 
 安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/pull/812) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/pull/452)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
 
