@@ -2,15 +2,14 @@
 
 ## 模型简介
 
-[GLM-5.4](https://www.modelscope.cn/models/ZhipuAI/GLM-5.4) 的 Channel INT4 W4A8 文本模型支持单机八卡部署。长前缀预填充选 **CP8EP8**，并发生成或混合服务选 **DP8EP8**。
+[GLM-5.4](https://www.modelscope.cn/models/ZhipuAI/GLM-5.4) 的 Channel INT4 W4A8 文本模型采用 PD 分离时，Prefill 和 Decode 各用 8 张卡，共 16 张卡。单机 8 卡混合服务使用 **DP8EP8 (IFB)**。
 
 ## 模型列表
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | CP8EP8 | mlx | [**`>_`**](#prefillglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-cp8ep8-mlx) |
-|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#decodeglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
-|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 (IFB) | mlx | [**`>_`**](#ifbglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 16卡(PD分离) | prefill (CP8EP8)<br>decode (DP8EP8) | mlx | [prefill](#prefillglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-cp8ep8-mlx)<br>[decode](#decodeglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8卡 | DP8EP8 (IFB) | mlx | [IFB](#ifbglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
 
 ## 部署准备
 
@@ -22,7 +21,7 @@ docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12
 
 本指南的八卡验证使用 `20261223-2223` 构建。保留镜像自带的 `sgl-kernel`，确认 FlashMLA、DeepGEMM、DeepEP 和 LightOP 可用。
 
-确保容器仅可见本次使用的 8 张卡，将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
+PD 分离时，Prefill 和 Decode 各用一个独立的 8 卡容器，分别完成以下准备步骤。IFB 只需一个 8 卡容器。将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
 
 安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/tree/proj_033_glm54_W4A8_FP8)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
 
@@ -42,7 +41,9 @@ MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/pre
 
 ## 启动命令
 
-在同一容器的终端二设置模型路径，任选一种启动命令。Adapter 按权重配置校验上下文长度，自动选择 Runner 并启用 LightOP。切换时先停服，保留预加载权重并新开终端。
+在各容器的终端二设置模型路径，执行对应的启动命令。Adapter 自动选择 Runner 并启用 LightOP。
+
+PD 分离示例仅覆盖两端各自的八卡起服，端到端服务还需配置请求路由和跨实例 KV 传输。
 
 ```bash
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
@@ -53,15 +54,29 @@ export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
 适用于 128K 共享前缀追加 16K 后缀。相同前缀命中缓存后，完整后缀走 C4 和 08 DeepEP。
 
 ```bash
-export GPU_MAX_HW_QUEUES=8 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3600
+export GPU_MAX_HW_QUEUES=8
+export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3600
 
-vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
-  --prefill-context-parallel-size 8 --enable-expert-parallel --distributed-executor-backend mp \
+vllm serve "$MODEL" \
+  --served-model-name glm54 \
+  --host 127.0.0.1 \
+  --prefill-context-parallel-size 8 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
   --scheduler-cls hcu_adapter.features.glm54.pcp_scheduler.FixedPrefixScheduler \
-  --no-async-scheduling --enforce-eager --dtype bfloat16 --max-model-len 147457 \
-  --max-num-batched-tokens 65536 --max-num-seqs 64 --enable-chunked-prefill \
-  --enable-prefix-caching --enable-prompt-tokens-details --disable-custom-all-reduce \
-  --kv-cache-memory-bytes 12365332480 --gpu-memory-utilization 0.8 --load-format glm54_ipc
+  --no-async-scheduling \
+  --enforce-eager \
+  --dtype bfloat16 \
+  --max-model-len 147457 \
+  --max-num-batched-tokens 65536 \
+  --max-num-seqs 64 \
+  --enable-chunked-prefill \
+  --enable-prefix-caching \
+  --enable-prompt-tokens-details \
+  --disable-custom-all-reduce \
+  --kv-cache-memory-bytes 12365332480 \
+  --gpu-memory-utilization 0.8 \
+  --load-format glm54_ipc
 ```
 
 ### decode(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx)
@@ -71,13 +86,27 @@ Decode 使用 FP8 KV、FlashMLA 和 vLLM 整步 HIP Graph。保留 `--kv-cache-m
 单请求输入和输出合计上限为 148,480 个 token。每卡最多调度 16 条序列，按当前 KV 容量，每卡约能容纳 1 条无共享前缀的满长请求。DP 整模已验证的最长输入为 4,101 个 token。
 
 ```bash
-export HIP_GRAPH_ACCUMULATE_DISPATCH=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800
+export HIP_GRAPH_ACCUMULATE_DISPATCH=0
+export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800
 
-vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 --api-server-count 1 \
-  --data-parallel-size 8 --enable-expert-parallel --distributed-executor-backend mp \
-  --dtype bfloat16 --no-async-scheduling --max-model-len 148480 --max-num-seqs 16 \
-  --max-num-batched-tokens 512 --enable-chunked-prefill --enable-prefix-caching --enable-prompt-tokens-details \
-  --disable-custom-all-reduce --kv-cache-memory-bytes 11274289152 --gpu-memory-utilization 0.80 \
+vllm serve "$MODEL" \
+  --served-model-name glm54 \
+  --host 127.0.0.1 \
+  --api-server-count 1 \
+  --data-parallel-size 8 \
+  --enable-expert-parallel \
+  --distributed-executor-backend mp \
+  --dtype bfloat16 \
+  --no-async-scheduling \
+  --max-model-len 148480 \
+  --max-num-seqs 16 \
+  --max-num-batched-tokens 512 \
+  --enable-chunked-prefill \
+  --enable-prefix-caching \
+  --enable-prompt-tokens-details \
+  --disable-custom-all-reduce \
+  --kv-cache-memory-bytes 11274289152 \
+  --gpu-memory-utilization 0.80 \
   --load-format glm54_ipc \
   --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[1,2,4,8,12,16]}'
 ```
@@ -87,12 +116,22 @@ vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 --api-server-coun
 同一服务混跑 Prefill 和 Decode，支持 MTP3 和工具调用。输入和输出合计上限为 32K，八卡已测 32,740 token 输入。DSA 索引另占显存。暂不支持 KV 卸载、跨实例传输、DBO 或 `--ubatch-size` 大于 1。按请求关闭思考时，传入 `"chat_template_kwargs":{"enable_thinking":false}`。
 
 ```bash
-vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
-  -dp 8 --enable-expert-parallel --api-server-count 1 --load-format glm54_ifb \
-  --max-model-len 32K --max-num-seqs 8 --max-num-batched-tokens 256 \
-  --gpu-memory-utilization 0.8 --kv-cache-memory-bytes 4G \
+vllm serve "$MODEL" \
+  --served-model-name glm54 \
+  --host 127.0.0.1 \
+  -dp 8 \
+  --enable-expert-parallel \
+  --api-server-count 1 \
+  --load-format glm54_ifb \
+  --max-model-len 32K \
+  --max-num-seqs 8 \
+  --max-num-batched-tokens 256 \
+  --gpu-memory-utilization 0.8 \
+  --kv-cache-memory-bytes 4G \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
-  --reasoning-parser glm47 --enable-auto-tool-choice --tool-call-parser glm47
+  --reasoning-parser glm47 \
+  --enable-auto-tool-choice \
+  --tool-call-parser glm47
 ```
 
 ## API 调用
