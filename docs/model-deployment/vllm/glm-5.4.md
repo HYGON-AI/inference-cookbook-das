@@ -8,8 +8,8 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | CP8EP8 | mlx | [**`>_`**](#glm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-cp8ep8-mlx) |
-|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#glm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | CP8EP8 | mlx | [**`>_`**](#prefillglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-cp8ep8-mlx) |
+|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#decodeglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
 
 ## 部署准备
 
@@ -44,7 +44,7 @@ export VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 VLLM_WORKER_MULTIPROC_METHOD=spawn OMP_NU
 export NCCL_IB_DISABLE=1 LIGHTOP_MQA_LOGITS_BETA=1
 ```
 
-### GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x CP8EP8 mlx
+### prefill(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x CP8EP8 mlx)
 
 适用于 128K 共享前缀追加 16K 后缀。相同前缀命中缓存后，完整后缀走 C4 和 08 DeepEP。
 
@@ -61,7 +61,7 @@ vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
   --kv-cache-memory-bytes 12365332480 --gpu-memory-utilization 0.8 --load-format glm54_ipc
 ```
 
-### GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx
+### decode(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx)
 
 Decode 使用 FP8 KV、FlashMLA 和 vLLM 整步 HIP Graph。保留 `--kv-cache-memory-bytes`，自动显存探测可能因预留槽位不足而启动失败。
 
