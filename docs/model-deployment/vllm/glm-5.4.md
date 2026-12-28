@@ -8,8 +8,8 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 16卡(PD分离) | prefill (CP8EP8)<br>decode (DP8EP8) | mlx | [prefill](#prefillglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-cp8ep8-mlx)<br>[decode](#decodeglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
-|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8卡 | DP8EP8 (IFB) | mlx | [IFB](#ifbglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 16卡(PD分离) | prefill (CP8EP8)<br>decode (DP8EP8) | mlx | [**`>_`**](#pdglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-16x-cp8ep8dp8ep8-mlx) |
+|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8卡 | DP8EP8 (IFB) | mlx | [**`>_`**](#ifbglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
 
 ## 部署准备
 
@@ -43,13 +43,15 @@ MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/pre
 
 在各容器的终端二设置模型路径，执行对应的启动命令。Adapter 自动选择 Runner 并启用 LightOP。
 
-PD 分离示例仅覆盖两端各自的八卡起服，端到端服务还需配置请求路由和跨实例 KV 传输。
-
 ```bash
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
 ```
 
-### prefill(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x CP8EP8 mlx)
+### PD(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 16x CP8EP8/DP8EP8 mlx)
+
+PD 分离示例仅覆盖两端各自的八卡起服，端到端服务还需配置请求路由和跨实例 KV 传输。
+
+#### Prefill（8 卡，CP8EP8）
 
 适用于 128K 共享前缀追加 16K 后缀。相同前缀命中缓存后，完整后缀走 C4 和 08 DeepEP。
 
@@ -79,7 +81,7 @@ vllm serve "$MODEL" \
   --load-format glm54_ipc
 ```
 
-### decode(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx)
+#### Decode（8 卡，DP8EP8）
 
 Decode 使用 FP8 KV、FlashMLA 和 vLLM 整步 HIP Graph。保留 `--kv-cache-memory-bytes`，自动显存探测可能因预留槽位不足而启动失败。
 
