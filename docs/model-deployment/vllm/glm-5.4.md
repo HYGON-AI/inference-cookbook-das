@@ -2,7 +2,7 @@
 
 ## 模型简介
 
-[GLM-5.4](https://www.modelscope.cn/models/ZhipuAI/GLM-5.4) 的 Channel INT4 W4A8 文本模型支持单机八卡部署。长前缀预填充选 **CP8EP8**，并发生成选 **DP8EP8**。
+[GLM-5.4](https://www.modelscope.cn/models/ZhipuAI/GLM-5.4) 的 Channel INT4 W4A8 文本模型支持单机八卡部署。长前缀预填充选 **CP8EP8**，并发生成或混合服务选 **DP8EP8**。
 
 ## 模型列表
 
@@ -10,6 +10,7 @@
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
 | GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | CP8EP8 | mlx | [**`>_`**](#prefillglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-cp8ep8-mlx) |
 |  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 | mlx | [**`>_`**](#decodeglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
+|  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8 | DP8EP8 (IFB) | mlx | [**`>_`**](#ifbglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
 
 ## 部署准备
 
@@ -83,6 +84,19 @@ vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 --api-server-coun
   --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[1,2,4,8,12,16]}'
 ```
 
+### IFB(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx)
+
+同一服务混跑 Prefill 和 Decode，支持 MTP3 和工具调用。单请求输入和输出合计最多 32K token。按请求关闭思考时，传入 `"chat_template_kwargs":{"enable_thinking":false}`。
+
+```bash
+vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
+  -dp 8 --enable-expert-parallel --api-server-count 1 --load-format glm54_ifb \
+  --max-model-len 32K --max-num-seqs 8 --max-num-batched-tokens 256 \
+  --gpu-memory-utilization 0.8 --kv-cache-memory-bytes 4G \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --reasoning-parser glm47 --enable-auto-tool-choice --tool-call-parser glm47
+```
+
 ## API 调用
 
 在新终端验证在线生成。测试 Prefill 时将 `max_tokens` 设为 1。
@@ -93,7 +107,7 @@ curl -sS http://127.0.0.1:8000/v1/completions \
   -d '{"model":"glm54","prompt":"The capital of France is","temperature":0,"max_tokens":16}'
 ```
 
-DP8EP8 各 rank 独立缓存前缀。将相同请求发往同一 rank，下面两次的 `cached_tokens` 应依次为 0 和 512。
+以下示例使用上方的 Decode 命令。DP8EP8 各 rank 独立缓存前缀。将相同请求发往同一 rank，下面两次的 `cached_tokens` 应依次为 0 和 512。
 
 ```bash
 python3 - <<'PY'
