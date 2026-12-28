@@ -13,7 +13,7 @@
 
 ## 部署准备
 
-使用 HCU 版 vLLM 0.33.0、DTK 26.10 和 Python 3.12，保留镜像内的 `sgl-kernel`。环境需包含 FlashMLA、DeepGEMM、DeepEP 和 LightOP。将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
+使用 HCU 版 vLLM 0.33.0、DTK 26.10 和 Python 3.12，保留镜像内的 `sgl-kernel`。环境需包含 FlashMLA、DeepGEMM、DeepEP 和 LightOP。确保容器仅可见本次使用的 8 张卡，将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
 
 安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/pull/812) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/pull/452)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
 
@@ -35,13 +35,10 @@ MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/pre
 
 ## 启动命令
 
-在同一容器的终端二执行公共设置，然后任选一种配置。`glm54_ipc` 根据并行参数选择 CP8EP8 或 DP8EP8。切换时先停服，保留预加载权重并新开终端。
+在同一容器的终端二设置模型路径，任选一种启动命令。Adapter 按权重配置校验上下文长度，自动选择 Runner 并启用 LightOP。切换时先停服，保留预加载权重并新开终端。
 
 ```bash
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
-export VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 VLLM_WORKER_MULTIPROC_METHOD=spawn OMP_NUM_THREADS=2
-export NCCL_IB_DISABLE=1 LIGHTOP_MQA_LOGITS_BETA=1
 ```
 
 ### prefill(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x CP8EP8 mlx)
@@ -49,8 +46,7 @@ export NCCL_IB_DISABLE=1 LIGHTOP_MQA_LOGITS_BETA=1
 适用于 128K 共享前缀追加 16K 后缀。相同前缀命中缓存后，完整后缀走 C4 和 08 DeepEP。
 
 ```bash
-export VLLM_USE_V2_MODEL_RUNNER=1 GPU_MAX_HW_QUEUES=8
-export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3600
+export GPU_MAX_HW_QUEUES=8 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3600
 
 vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
   --prefill-context-parallel-size 8 --enable-expert-parallel --distributed-executor-backend mp \
@@ -68,8 +64,7 @@ Decode 使用 FP8 KV、FlashMLA 和 vLLM 整步 HIP Graph。保留 `--kv-cache-m
 单请求输入和输出合计上限为 148,480 个 token。每卡最多调度 16 条序列，按当前 KV 容量，每卡约能容纳 1 条无共享前缀的满长请求。DP 整模已验证的最长输入为 4,101 个 token。
 
 ```bash
-export VLLM_USE_V2_MODEL_RUNNER=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800
-export ROCSHMEM_BACKEND=ipc ROCSHMEM_GDR_DISABLE_HDP=1 HIP_GRAPH_ACCUMULATE_DISPATCH=0
+export HIP_GRAPH_ACCUMULATE_DISPATCH=0 VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800
 
 vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 --api-server-count 1 \
   --data-parallel-size 8 --enable-expert-parallel --distributed-executor-backend mp \
