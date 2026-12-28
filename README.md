@@ -327,7 +327,24 @@
   </tbody>
   <tbody>
     <tr>
-      <td rowspan="29" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62dc173789b4cf157d36ebee/i_pxzM2ZDo3Ub-BEgIkE9.png" height="40" alt=""/><br/>Z.ai</td>
+      <td rowspan="33" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/62dc173789b4cf157d36ebee/i_pxzM2ZDo3Ub-BEgIkE9.png" height="40" alt=""/><br/>Z.ai</td>
+      <td rowspan="3">GLM-5.4</td>
+      <td>vLLM</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/glm-5.4.md">✅</a></td>
+    </tr>
+    <tr></tr>
+    <tr>
+      <td>SGLang</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+    </tr>
+    <tr></tr>
+    <tr>
       <td rowspan="3">GLM-5.3-Flash</td>
       <td>vLLM</td>
       <td align="center">-</td>
