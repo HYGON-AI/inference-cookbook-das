@@ -1,6 +1,3 @@
-> [!TIP]
-> 点击「支持的模型」列中的模型名或硬件名称，可在对应的部署文档中查看具体支持的部署方案和启动命令。
-
 | 框架 | 版本号 | 适用硬件 | 网卡类型 | 支持的模型 | 推荐镜像 |
 | --- | --- | --- | --- | --- | --- |
 | SGLang | custom | BW1100 | mlx | [hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8](sglang/deepseek-v4.1.md#deepseek-v41-flash-1214-channel-fp8-w8a8-fp8-w8a8-sglang-custom-bw1100-144g-8x-cp8ep8-mlx) | `docker pull 42.228.13.241:5000/hcu/base_env/sglang:0.5.22-ubuntu22.04-dtk2610-py3.12-20261215-2203` |
