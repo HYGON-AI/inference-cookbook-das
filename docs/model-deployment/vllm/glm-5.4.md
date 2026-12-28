@@ -15,32 +15,31 @@
 
 使用 HCU 版 vLLM 0.33.0、DTK 26.10 和 Python 3.12，保留镜像内的 `sgl-kernel`。环境需包含 FlashMLA、DeepGEMM、DeepEP 和 LightOP。将 W4A8 权重放到当前目录的 `GLM-5.4-Channel-INT4-w4a8/`。
 
-安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/pull/801) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/pull/448)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
+安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/pull/812) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/pull/452)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
 
 ```bash
-HCU_REQUIRE_GLM54_GFX938=1 python3 -m pip install \
-  --force-reinstall --no-cache-dir --no-build-isolation --no-deps \
-  'git+https://github.com/HYGON-AI/vllm-plugin-das.git@refs/pull/801/head#subdirectory=adapter_extension'
+python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --no-deps \
+  'git+https://github.com/HYGON-AI/vllm-plugin-das.git@refs/pull/812/head#subdirectory=adapter_extension'
 
 git clone --no-checkout --depth 1 https://github.com/HYGON-AI/adapter-das.git
-git -C adapter-das fetch --depth 1 origin refs/pull/448/head
+git -C adapter-das fetch --depth 1 origin refs/pull/452/head
 git -C adapter-das checkout --detach FETCH_HEAD
 python3 -m pip install --no-build-isolation --no-deps -e ./adapter-das/packaging/hcu-adapter
 ```
 
-在终端一启动 08 专家布局的权重预加载，看到 `Weight cache daemon READY` 后保持运行。
+在终端一启动权重预加载。默认使用 08 专家布局，看到 `Weight cache daemon READY` 后保持运行。
 
 ```bash
-MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/preload.sh --static
+MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/preload.sh
 ```
 
 ## 启动命令
 
-在同一容器的终端二执行公共设置，然后任选一种配置。两种服务共用 0–7 号卡和预加载权重，切换时先停止当前服务并新开终端。
+在同一容器的终端二执行公共设置，然后任选一种配置。`glm54_ipc` 根据并行参数选择 CP8EP8 或 DP8EP8。切换时先停服，保留预加载权重并新开终端。
 
 ```bash
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
-export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 HCU_ADAPTER_GLM54_W4A8=1
+export HIP_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 export VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 VLLM_WORKER_MULTIPROC_METHOD=spawn OMP_NUM_THREADS=2
 export NCCL_IB_DISABLE=1 LIGHTOP_MQA_LOGITS_BETA=1
 ```
@@ -50,7 +49,7 @@ export NCCL_IB_DISABLE=1 LIGHTOP_MQA_LOGITS_BETA=1
 适用于 128K 共享前缀追加 16K 后缀。相同前缀命中缓存后，完整后缀走 C4 和 08 DeepEP。
 
 ```bash
-export GLM54_PCP=1 VLLM_USE_V2_MODEL_RUNNER=1 GPU_MAX_HW_QUEUES=8
+export VLLM_USE_V2_MODEL_RUNNER=1 GPU_MAX_HW_QUEUES=8
 export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3600
 
 vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
@@ -59,7 +58,7 @@ vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 \
   --no-async-scheduling --enforce-eager --dtype bfloat16 --max-model-len 147457 \
   --max-num-batched-tokens 65536 --max-num-seqs 64 --enable-chunked-prefill \
   --enable-prefix-caching --enable-prompt-tokens-details --disable-custom-all-reduce \
-  --kv-cache-memory-bytes 12365332480 --gpu-memory-utilization 0.8 --load-format glm54_pcp_ipc
+  --kv-cache-memory-bytes 12365332480 --gpu-memory-utilization 0.8 --load-format glm54_ipc
 ```
 
 ### GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx
@@ -77,7 +76,7 @@ vllm serve "$MODEL" --served-model-name glm54 --host 127.0.0.1 --api-server-coun
   --dtype bfloat16 --no-async-scheduling --max-model-len 148480 --max-num-seqs 16 \
   --max-num-batched-tokens 512 --enable-chunked-prefill --enable-prefix-caching --enable-prompt-tokens-details \
   --disable-custom-all-reduce --kv-cache-memory-bytes 11274289152 --gpu-memory-utilization 0.80 \
-  --load-format glm54_dp_ipc \
+  --load-format glm54_ipc \
   --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[1,2,4,8,12,16]}'
 ```
 
