@@ -152,7 +152,8 @@ export VLLM_HCU_DMTP_FP8_ATTN=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
 
 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
-  -tp 2 \
+  -tp 1 \
+  -dp 2 \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
   --served-model-name qwen4 \
