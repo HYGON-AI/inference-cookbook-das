@@ -17,17 +17,19 @@
 docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261227-2226
 ```
 
-安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/tree/proj_033_glm54_W4A8_FP8)。Plugin 安装时统一编译 C4、FP8 Decode 和 IPC 算子。
+安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/pull/465)。
 
 ```bash
 python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --no-deps \
   'git+https://github.com/HYGON-AI/vllm-plugin-das.git@proj_033_glm54_W4A8_FP8#subdirectory=adapter_extension'
 
-git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/adapter-das.git
+git clone --no-checkout --depth 1 https://github.com/HYGON-AI/adapter-das.git
+git -C adapter-das fetch --depth 1 origin refs/pull/465/head
+git -C adapter-das checkout --detach FETCH_HEAD
 python3 -m pip install --no-build-isolation --no-deps -e ./adapter-das/packaging/hcu-adapter
 ```
 
-在终端一启动权重预加载。默认使用 08 专家布局，看到 `Weight cache daemon READY` 后保持运行。若复用自定义 IPC 目录，启动服务时用 `--model-loader-extra-config` 的 `socket_dir` 指定同一目录。
+在终端一预加载权重，看到 `Weight cache daemon READY` 后保持运行。
 
 ```bash
 MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/preload.sh
@@ -35,7 +37,7 @@ MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/pre
 
 ## 启动命令
 
-在各容器的终端二设置模型路径，执行对应的启动命令。Adapter 自动选择 Runner 并启用 LightOP。
+在终端二设置模型路径，按部署方式选择启动命令。
 
 ```bash
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
@@ -43,66 +45,36 @@ export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
 
 ### PD(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 16x CP8EP8/DP8EP8 mlx)
 
-PD 分离示例仅覆盖两端各自的八卡起服，端到端服务还需配置请求路由和跨实例 KV 传输。
+两端分别起服，请求路由与 KV 传输需另行配置。
 
 #### Prefill（8 卡，CP8EP8）
 
-适用于 128K 共享前缀追加 16K 后缀。相同前缀命中缓存后，完整后缀走 C4 和 08 DeepEP。
-
 ```bash
-export GPU_MAX_HW_QUEUES=8
-export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3600
-
 vllm serve "$MODEL" \
   --served-model-name glm54 \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel \
-  --distributed-executor-backend mp \
-  --scheduler-cls hcu_adapter.features.glm54.pcp_scheduler.FixedPrefixScheduler \
-  --no-async-scheduling \
-  --enforce-eager \
-  --dtype bfloat16 \
   --max-model-len 147457 \
   --max-num-batched-tokens 65536 \
   --max-num-seqs 64 \
-  --enable-chunked-prefill \
-  --enable-prefix-caching \
-  --enable-prompt-tokens-details \
-  --disable-custom-all-reduce \
-  --kv-cache-memory-bytes 12365332480 \
   --gpu-memory-utilization 0.8 \
   --load-format glm54_ipc
 ```
 
 #### Decode（8 卡，DP8EP8）
 
-Decode 使用 FP8 KV、FlashMLA 和 vLLM 整步 HIP Graph。保留 `--kv-cache-memory-bytes`，自动显存探测可能因预留槽位不足而启动失败。
-
-单请求输入和输出合计上限为 148,480 个 token。每卡最多调度 16 条序列，按当前 KV 容量，每卡约能容纳 1 条无共享前缀的满长请求。DP 整模已验证的最长输入为 4,101 个 token。
-
 ```bash
-export HIP_GRAPH_ACCUMULATE_DISPATCH=0
-export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800
-
 vllm serve "$MODEL" \
   --served-model-name glm54 \
   --api-server-count 1 \
   --data-parallel-size 8 \
   --enable-expert-parallel \
-  --distributed-executor-backend mp \
-  --dtype bfloat16 \
-  --no-async-scheduling \
   --max-model-len 148480 \
   --max-num-seqs 16 \
   --max-num-batched-tokens 512 \
-  --enable-chunked-prefill \
-  --enable-prefix-caching \
   --enable-prompt-tokens-details \
-  --disable-custom-all-reduce \
-  --kv-cache-memory-bytes 11274289152 \
-  --gpu-memory-utilization 0.80 \
-  --load-format glm54_ipc \
-  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[1,2,4,8,12,16]}'
+  --gpu-memory-utilization 0.8 \
+  --load-format glm54_ipc
 ```
 
 ### GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 8x DP8EP8 mlx
@@ -118,7 +90,6 @@ vllm serve "$MODEL" \
   --max-num-seqs 8 \
   --max-num-batched-tokens 256 \
   --gpu-memory-utilization 0.8 \
-  --kv-cache-memory-bytes 4G \
   --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
   --reasoning-parser glm47 \
   --enable-auto-tool-choice \
