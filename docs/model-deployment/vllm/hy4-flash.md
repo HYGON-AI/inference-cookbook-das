@@ -35,6 +35,7 @@ python3 -m pip install --no-deps ./wheels/hcu_vllm_das_plugin-*.whl
 export VLLM_USE_MODELSCOPE=1
 export HCU_AITER_AR=1
 export AITER_AR_MAX_SIZE_MB=8  # <=8MiB 走 AITER Custom AllReduce，更大走默认通信
+export VLLM_USE_BREAKABLE_CUDAGRAPH=0
 
 vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
   --tensor-parallel-size 4 \
@@ -70,9 +71,9 @@ export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
 export OMP_NUM_THREADS=8
+export VLLM_USE_BREAKABLE_CUDAGRAPH=0
 
 vllm serve "$MODEL_ID" \
-  --host 0.0.0.0 \
   --numa-bind \
   --all2all-backend deepep_high_throughput \
   --moe-backend deep_gemm_mega_moe \
@@ -107,9 +108,9 @@ export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP=$P_IP
 export OMP_NUM_THREADS=8
+export VLLM_USE_BREAKABLE_CUDAGRAPH=0
 
 vllm serve "$MODEL_ID" \
-  --host 0.0.0.0 \
   --numa-bind \
   --all2all-backend deepep_high_throughput \
   --moe-backend deep_gemm_mega_moe \
@@ -140,9 +141,9 @@ export VLLM_MOONCAKE_BOOTSTRAP_PORT=18612
 export VLLM_ENGINE_READY_TIMEOUT_S=2400
 export VLLM_HOST_IP="<D_IP>"
 export OMP_NUM_THREADS=8
+export VLLM_USE_BREAKABLE_CUDAGRAPH=0
 
 vllm serve hygon/Hy4-flash-Channel-INT4-w4a8 \
-  --host 0.0.0.0 \
   --tensor-parallel-size 2 \
   --data-parallel-size 2 \
   --numa-bind \
