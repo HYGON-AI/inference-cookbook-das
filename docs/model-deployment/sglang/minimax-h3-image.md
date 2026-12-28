@@ -2,7 +2,7 @@
 
 本文提供 MiniMax-H3-Image 在单张 BW1000 上的文生图（T2I）和图片编辑（I2I）示例。
 
-**Docker 镜像**（[Daily #6134](../custom_docker_images.md)）
+**Docker 镜像**（[Daily #6134](../sglang_custom_docker_images.md)）
 
 ```text
 42.228.13.241:5000/hcu/base_env/sglang:1.0.0.dev0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261222-2204
@@ -12,7 +12,7 @@
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | BF16 | [1.0.1](../custom_docker_images.md) | BW1000 | 64G | 1 | TP1 | 无要求 | [**`>_`**](#minimax-h3-image-bf16-sglang-101-bw1000-64g-1x-t2ii2i-tp1) |
+| [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | BF16 | [1.0.1](../sglang_custom_docker_images.md) | BW1000 | 64G | 1 | TP1 | 无要求 | [**`>_`**](#minimax-h3-image-bf16-sglang-101-bw1000-64g-1x-t2ii2i-tp1) |
 
 ## 启动 Server
 

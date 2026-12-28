@@ -8,7 +8,7 @@ DeepSeek-V4.1 是 DeepSeek 系列大语言模型，本文档提供其在 vLLM �
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | ---- | -------- | -------- | -------- | -------- | ---- | -------- | -------- | -------- |
-| [hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8) | INT4 W4A8 | [0.33.0](../custom_docker_images.md) | BW1100 | 96G | 16 | CP8EP8+DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-16x-cp8ep8dp8ep8-mlx) |
+| [hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-INT4-w4a8) | INT4 W4A8 | [0.33.0](../vllm_custom_docker_images.md) | BW1100 | 96G | 16 | CP8EP8+DP8EP8 | mlx | [**`>_`**](#deepseek-v41-flash-1017-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-16x-cp8ep8dp8ep8-mlx) |
 
 ## 启动命令
 
