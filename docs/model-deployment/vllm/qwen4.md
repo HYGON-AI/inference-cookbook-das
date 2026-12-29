@@ -14,6 +14,7 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 |  | W8A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | mlx | [**`>_`**](#qwen4-35b-a3b-w8a8-w8a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-mlx) |
 | Qwen4-35B-A3B-W4A8 | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 1 | IFB | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-vllm-033-bw1000-64g-1x-ifb-shcasf_b090) |
 |  | W4A8 | [0.33](../docker_images.md) | BW1000 | 64G | 4 | DP2EP2+DP2EP2 | shca(sf_b090) | [**`>_`**](#qwen4-35b-a3b-w4a8-vllm-033-bw1000-64g-4x-dp2ep2dp2ep2-shcasf_b090) |
+|  | W4A8 | [0.33](../docker_images.md) | BW1100 | 144G | 1 | IFB | mlx | [**`>_`**](#qwen4-35b-a3b-w4a8-vllm-033-bw1100-144g-1x-ifb-mlx) |
 | Qwen4-35B-A3B-FP8 | FP8 | [0.33](../docker_images.md) | BW1100 | 96G | 1 | IFB | mlx | [**`>_`**](#qwen4-35b-a3b-fp8-vllm-033-bw1100-96g-1x-ifb-mlx) |
 
 ## 启动命令
@@ -455,6 +456,47 @@ vllm serve /model/Qwen4-35B-A3B-w4a8-GPTQ-compressed-tensors \
   --long-prefill-token-threshold-adaptive \
   --scheduler-cls hcu_vllm_das.qwen4.prefix_admission_scheduler.HybridPrefillAsyncScheduler \
   --renderer-num-workers 1
+```
+
+
+### Qwen4-35B-A3B W4A8 vLLM 0.33 BW1100 144G 1x IFB mlx
+
+> 镜像：沿用上文 vLLM 0.33.0 镜像体系（mlx 节点使用不带 `sf_b090` 后缀的版本，实测于 `20261227-2226` 镜像）
+>
+> 模型：[hygon/Qwen4-35B-A3B-Channel-w4a8-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-w4a8-compressed-tensors)
+>
+> DMTP draft：[piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)
+>
+> 插件：与上文 BW1000 W4A8 相同，安装 `vllm-plugin-das` 的 `proj_033_qwen4_35B_A3B_FP8_W4A8` 分支；BW1100（`gfx938`）使用 `--kv-cache-dtype fp8_e4m3` 并需设置 `HCU_INT8_HIP_GEMM=0`，144G 显存保留完整多模态视觉编码器。
+
+```bash
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export HCU_INT8_HIP_GEMM=0
+export VLLM_HCU_QWEN4_DMTP=1
+export VLLM_HCU_DMTP_FP8_ATTN=1
+
+HIP_VISIBLE_DEVICES=0 vllm serve hygon/Qwen4-35B-A3B-Channel-w4a8-compressed-tensors \
+  --served-model-name Qwen/Qwen4-35B-A3B \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --tensor-parallel-size 1 \
+  --moe-backend aiter \
+  --gdn-prefill-backend hcu-ck \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --max-model-len 65536 \
+  --max-num-seqs 128 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
+  --speculative-config '{"method":"dflash","model":"piggyshen/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}'
 ```
 
 
