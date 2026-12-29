@@ -73,7 +73,6 @@ BW1000 单卡 IFB、双卡 IFB（TP2）和 1P1D 部署使用 DFlash 投机解码
 启动前请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
 
 ```bash
-export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
 
 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
@@ -105,7 +104,6 @@ export VLLM_SERVER_DEV_MODE=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
 export VLLM_HCU_MAMBA_PREFILL_CHECKPOINT=1
 export VLLM_HCU_QSA_FUSED_PREPARE=flash_attn
-export VLLM_HCU_QWEN4_HC_TP1=boltops
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
 export VLLM_HCU_DPEP_ACT_QUANT=1
 
@@ -145,10 +143,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 启动前请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
 
 ```bash
-export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
-export VLLM_HCU_QWEN4_DMTP=1
-export VLLM_HCU_DMTP_FP8_ATTN=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
 
 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
@@ -176,19 +171,15 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 启动前请先完成 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备)。
 
 > - 同机 1P1D（P 占 2 卡，D 占 2 卡）默认使用 Mooncake HIP IPC 传递 KV（`MC_USE_HIP_IPC=1`、`mooncake_protocol=hip`）；跨机部署时去掉 `MC_USE_HIP_IPC=1` 并将 `mooncake_protocol` 改为 `rdma`。
+> - vLLM 默认自动获取本机 IP。多网卡环境下，建议在 P、D 启动前分别设置 `VLLM_HOST_IP`，指定对端可访问的本机 IP。
 
 #### P node
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1
-export VLLM_HOST_IP=<p_node_ip>
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18990
-export VLLM_DP_MASTER_PORT=29500
 export MC_USE_HIP_IPC=1
-export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
-export VLLM_HCU_QWEN4_DMTP=1
-export VLLM_HCU_DMTP_FP8_ATTN=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
 export VLLM_HCU_PREFILL_EP_IDLE=1
 export VLLM_HCU_PREFILL_DELAYER=1
@@ -203,7 +194,6 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --moe-backend aiter \
   --all2all-backend allgather_reducescatter \
   --gdn-prefill-backend hcu-ck \
-  --host 0.0.0.0 \
   --port 8010 \
   --served-model-name qwen4 \
   --default-chat-template-kwargs '{"enable_thinking": true}' \
@@ -224,14 +214,9 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 
 ```bash
 export HIP_VISIBLE_DEVICES=2,3
-export VLLM_HOST_IP=<d_node_ip>
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18999
-export VLLM_DP_MASTER_PORT=29600
 export MC_USE_HIP_IPC=1
-export VLLM_USE_V2_MODEL_RUNNER=1
 export VLLM_HCU_PLE_PREFETCH_STREAM=1
-export VLLM_HCU_QWEN4_DMTP=1
-export VLLM_HCU_DMTP_FP8_ATTN=1
 export VLLM_KV_CACHE_LAYOUT=BLHNC
 
 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
@@ -245,7 +230,6 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --engram-config.embedding_across_dp=true \
   --moe-backend aiter \
   --gdn-prefill-backend hcu-ck \
-  --host 0.0.0.0 \
   --port 8011 \
   --served-model-name qwen4 \
   --default-chat-template-kwargs '{"enable_thinking": true}' \
@@ -269,8 +253,6 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
 P、D 服务就绪后启动 HCU 版代理（位于 `vllm-plugin-das` 仓库）：
 
 ```bash
-export VLLM_HCU_MOONCAKE_FIRST_TOKEN=1
-
 python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/mooncake_connector_proxy_hcu.py" \
   --host 0.0.0.0 \
   --port 9645 \
