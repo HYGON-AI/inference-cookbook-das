@@ -16,7 +16,7 @@ Hy4.1 Flash 是 Hy 系列模型，本文档提供其在 vLLM 上的 2P1D 部署�
 shca(sf_b075)镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223
 ```
 
-将 `Hy4.1-flash-Channel-INT4-w4a8` 模型目录挂载到各容器的 `/model`。在每个容器中准备空工作目录，将下列命令所需的 wheel 包放入 `./wheels/`。
+将 `Hy4.1-flash-Channel-INT4-w4a8` 模型目录挂载到各容器的 `/model`。在各容器的空工作目录中执行以下命令。若镜像未安装兼容的 `sgl-kernel 0.2.0`，请先将适配 DTK 26.10、PyTorch 2.13 和 vLLM 0.33.0 的海光版 wheel 放入 `./wheels/`。
 
 ```bash
 git clone --single-branch --branch release/vllm_v0.33.0 \
@@ -25,9 +25,9 @@ git clone --single-branch --branch proj_033_hy4_flash_w4a8 \
   https://github.com/HYGON-AI/vllm-plugin-das.git .vllm-plugin-das
 python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir ./wheels \
   ./.adapter-das/packaging/hcu-adapter ./.vllm-plugin-das/adapter_extension
+python3 -m pip install --no-index --find-links ./wheels --no-deps "sgl-kernel==0.2.0"
 python3 -m pip install --no-deps --force-reinstall \
-  ./wheels/hcu_adapter-*.whl ./wheels/hcu_vllm_das_plugin-*.whl \
-  ./wheels/sgl_kernel-0.2.0+dtk2610.torch2130.2612252007.gd013ac.vllm0.33.0-cp312-cp312-linux_x86_64.whl
+  ./wheels/hcu_adapter-*.whl ./wheels/hcu_vllm_das_plugin-*.whl
 ```
 
 仅 P0 和 P1 安装以下 DeepGEMM。D 使用镜像自带的 `2.1.0+dtk2610.torch2130.2612241836.g2a658e`。
