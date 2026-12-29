@@ -9,12 +9,18 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
 | [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
+|  | BF16 | [0.33](#bw1100-144g-部署说明) | BW1100 | 144G | 1 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1100-144g-1x-vllm-033) |
+|  | BF16 | [0.33](#bw1100-144g-部署说明) | BW1100 | 144G | 2 | IFB (TP2) | [**`>_`**](#qwen4-35b-a3b-ifb-bw1100-144g-2x-tp2-vllm-033) |
 | [hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors) | W8A8 | [0.33](#w8a8-bw-机器部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1100-1x-vllm-033) |
+|  | W8A8 | [0.33](#bw1100-144g-部署说明) | BW1100 | 144G | 1 | IFB (DFlash) | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-dflash-bw1100-144g-1x-vllm-033) |
+|  | W8A8 | [0.33](#bw1100-144g-部署说明) | BW1100 | 144G | 1 | IFB (MTP3) | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-mtp3-bw1100-144g-1x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-bw-机器部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-1x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-bw-机器部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-2x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-bw-机器部署准备) | BW1000 | 64G | 4 | 1P1D | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-1p1d-bw1000-4x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-k100_ai-1x-vllm-033) |
 | [hygon/Qwen4-35B-A3B-channel-w8a8-slimquant](https://www.modelscope.cn/models/hygon/Qwen4-35B-A3B-channel-w8a8-slimquant) | W8A8 | [0.33](#w8a8-k100_ai-部署准备) | K100_AI | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-k100_ai-1x-vllm-033) |
+|  | W8A8 | [0.33](#bw1100-144g-部署说明) | BW1100 | 144G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-bw1100-144g-1x-vllm-033) |
+|  | W8A8 | [0.33](#bw1100-144g-部署说明) | BW1100 | 144G | 2 | IFB (DP2EP2) | [**`>_`**](#hygonqwen4-35b-a3b-channel-w8a8-slimquant-ifb-dp2ep2-bw1100-144g-2x-vllm-033) |
 
 ## 启动命令
 
@@ -356,6 +362,209 @@ vllm serve hygon/Qwen4-35B-A3B-channel-w8a8-slimquant \
   --tool-call-parser qwen4 \
   --reasoning-parser qwen4 \
   --speculative-config '{"method":"mtp","num_speculative_tokens":2,"index_share_for_mtp_iteration":true}'
+```
+
+### BW1100 144G 部署说明
+
+以下 6 组配方针对 **BW1100 144G**（mlx 节点）补齐，均保留完整多模态视觉编码器（无需 `--language-model-only`），沿用上文 [W8A8 BW 机器部署准备](#w8a8-bw-机器部署准备) 的 vLLM 0.33.0 镜像体系（非 `sf_b090` 版本，实测于 `20261227-2226` 镜像）：
+
+- **BF16 与 SlimQuant W8A8（下述前 4 组）**：直接使用镜像自带插件，**无需**覆盖安装 `proj_033_qwen4_35B_A3B_FP8_W4A8` 分支；在 BW1100（`gfx938`）原生镜像上需设置 `VLLM_HCU_USE_CUSTOM_CAUSAL_CONV1D=0`，SlimQuant 另需 `HCU_INT8_HIP_GEMM=0`。
+- **INT8 W8A8 compressed-tensors（下述后 2 组）**：按上文 [W8A8 K100_AI 部署准备](#w8a8-k100_ai-部署准备) 中的步骤安装 [vllm-plugin-das 的 `proj_033_qwen4_35B_A3B_W8A8_INT8` 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_W8A8_INT8)插件，并设置 `HCU_INT8_HIP_GEMM=0`；使用 DFlash 投机解码时需下载草稿权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)。
+
+### Qwen4-35B-A3B IFB BW1100 144G 1x vLLM 0.33
+
+启动前请先确认 [BW1100 144G 部署说明](#bw1100-144g-部署说明)（使用镜像自带插件）。
+
+```bash
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export VLLM_HCU_USE_CUSTOM_CAUSAL_CONV1D=0
+
+HIP_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen4-35B-A3B \
+  --served-model-name Qwen/Qwen4-35B-A3B \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --tensor-parallel-size 1 \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --max-model-len 65536 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+```
+
+### Qwen4-35B-A3B IFB BW1100 144G 2x TP2 vLLM 0.33
+
+启动前请先确认 [BW1100 144G 部署说明](#bw1100-144g-部署说明)（使用镜像自带插件）。
+
+```bash
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export VLLM_HCU_USE_CUSTOM_CAUSAL_CONV1D=0
+
+HIP_VISIBLE_DEVICES=0,1 vllm serve Qwen/Qwen4-35B-A3B \
+  --served-model-name Qwen/Qwen4-35B-A3B \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --tensor-parallel-size 2 \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --max-model-len 65536 \
+  --max-num-seqs 128 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+```
+
+### hygon/Qwen4-35B-A3B-channel-w8a8-slimquant IFB BW1100 144G 1x vLLM 0.33
+
+启动前请先确认 [BW1100 144G 部署说明](#bw1100-144g-部署说明)（使用镜像自带插件）。
+
+```bash
+export VLLM_HCU_USE_CUSTOM_CAUSAL_CONV1D=0
+export HCU_INT8_HIP_GEMM=0
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+
+HIP_VISIBLE_DEVICES=0 vllm serve hygon/Qwen4-35B-A3B-channel-w8a8-slimquant \
+  --served-model-name qwen4 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --tensor-parallel-size 1 \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --max-model-len 65536 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+```
+
+### hygon/Qwen4-35B-A3B-channel-w8a8-slimquant IFB DP2EP2 BW1100 144G 2x vLLM 0.33
+
+启动前请先确认 [BW1100 144G 部署说明](#bw1100-144g-部署说明)（使用镜像自带插件）。
+
+```bash
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export VLLM_HCU_USE_CUSTOM_CAUSAL_CONV1D=0
+export HCU_INT8_HIP_GEMM=0
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+
+HIP_VISIBLE_DEVICES=0,1 vllm serve hygon/Qwen4-35B-A3B-channel-w8a8-slimquant \
+  --served-model-name qwen4 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --tensor-parallel-size 1 \
+  --data-parallel-size 2 \
+  --enable-expert-parallel \
+  --enable-ep-weight-filter \
+  --all2all-backend allgather_reducescatter \
+  --engram-config.cpu_offload=true \
+  --engram-config.embedding_across_dp=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --max-model-len 65536 \
+  --max-num-seqs 128 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+```
+
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB DFlash BW1100 144G 1x vLLM 0.33
+
+启动前请先完成 [BW1100 144G 部署说明](#bw1100-144g-部署说明) 中的 `proj_033_qwen4_35B_A3B_W8A8_INT8` 插件安装与 DMTP 权重准备。
+
+```bash
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export HCU_INT8_HIP_GEMM=0
+export VLLM_HCU_SKINNY_LM_HEAD=0
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+export VLLM_HCU_QWEN4_DMTP=1
+export VLLM_HCU_DMTP_FP8_ATTN=1
+
+HIP_VISIBLE_DEVICES=0 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
+  --served-model-name qwen4 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --tensor-parallel-size 1 \
+  --gdn-prefill-backend hcu-ck \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --max-model-len 65536 \
+  --max-num-seqs 64 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
+  --speculative-config '{"method":"dflash","model":"piggyshen/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}'
+```
+
+### hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors IFB MTP3 BW1100 144G 1x vLLM 0.33
+
+启动前请先完成 [BW1100 144G 部署说明](#bw1100-144g-部署说明) 中的 `proj_033_qwen4_35B_A3B_W8A8_INT8` 插件安装。
+
+```bash
+export VLLM_ENGINE_READY_TIMEOUT_S=1800
+export HCU_INT8_HIP_GEMM=0
+export VLLM_HCU_SKINNY_LM_HEAD=0
+export VLLM_USE_V2_MODEL_RUNNER=1
+export VLLM_HCU_PLE_PREFETCH_STREAM=1
+
+HIP_VISIBLE_DEVICES=0 vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
+  --served-model-name qwen4 \
+  --tokenizer-mode qwen4 \
+  --trust-remote-code \
+  --enable-prefix-caching \
+  --prefix-match-unit 32 \
+  --enable-mamba-shared-prefix-checkpoint \
+  --tensor-parallel-size 1 \
+  --gdn-prefill-backend hcu-ck \
+  --engram-config.cpu_offload=true \
+  --kv-cache-dtype fp8_e4m3 \
+  --attention-config.indexer_kv_dtype fp8 \
+  --max-model-len 65536 \
+  --max-num-seqs 128 \
+  --max-num-batched-tokens 8192 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen4 \
+  --reasoning-parser qwen4 \
+  --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE"}' \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
 ```
 
 ## API 调用
