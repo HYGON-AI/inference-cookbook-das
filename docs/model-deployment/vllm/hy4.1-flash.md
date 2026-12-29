@@ -18,15 +18,11 @@ shca(sf_b075)镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2
 
 将 `Hy4.1-flash-Channel-INT4-w4a8` 模型目录挂载到各容器的 `/model`。在每个容器中准备空工作目录，将下列命令所需的 wheel 包放入 `./wheels/`。
 
-P0、P1 和 D 均安装 [Adapter `ef7bdf04a0`](https://github.com/HYGON-AI/adapter-das/commit/ef7bdf04a0785daf1c7785303ea02368341efac6)、[Plugin `f53d3587b9`](https://github.com/HYGON-AI/vllm-plugin-das/commit/f53d3587b96a296a6bfa3694c003f28a65d22c8e) 和 sgl-kernel。
-
 ```bash
 git clone --single-branch --branch release/vllm_v0.33.0 \
   https://github.com/HYGON-AI/adapter-das.git .adapter-das
-git -C .adapter-das checkout --detach ef7bdf04a0
 git clone --single-branch --branch proj_033_hy4_flash_w4a8 \
   https://github.com/HYGON-AI/vllm-plugin-das.git .vllm-plugin-das
-git -C .vllm-plugin-das checkout --detach f53d3587b9
 python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir ./wheels \
   ./.adapter-das/packaging/hcu-adapter ./.vllm-plugin-das/adapter_extension
 python3 -m pip install --no-deps --force-reinstall \
