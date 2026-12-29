@@ -16,7 +16,7 @@ Hy4.1 Flash 是 Hy 系列模型，本文档提供其在 vLLM 上的 2P1D 部署�
 shca(sf_b075)镜像：10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223
 ```
 
-将 `Hy4.1-flash-Channel-INT4-w4a8` 模型目录挂载到各容器的 `/model`。在各容器的空工作目录中执行以下命令。若镜像未安装兼容的 `sgl-kernel 0.2.0`，请先将适配 DTK 26.10、PyTorch 2.13 和 vLLM 0.33.0 的海光版 wheel 放入 `./wheels/`。
+将 `Hy4.1-flash-Channel-INT4-w4a8` 模型目录挂载到各容器的 `/model`。在各容器的空工作目录中执行以下命令。
 
 ```bash
 git clone --single-branch --branch release/vllm_v0.33.0 \
@@ -25,7 +25,6 @@ git clone --single-branch --branch proj_033_hy4_flash_w4a8 \
   https://github.com/HYGON-AI/vllm-plugin-das.git .vllm-plugin-das
 python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir ./wheels \
   ./.adapter-das/packaging/hcu-adapter ./.vllm-plugin-das/adapter_extension
-python3 -m pip install --no-index --find-links ./wheels --no-deps "sgl-kernel==0.2.0"
 python3 -m pip install --no-deps --force-reinstall \
   ./wheels/hcu_adapter-*.whl ./wheels/hcu_vllm_das_plugin-*.whl
 ```
