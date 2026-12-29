@@ -1,22 +1,16 @@
 # MiniMax-H3-Image on SGLang Diffusion
 
-本文提供 MiniMax-H3-Image 在单张 BW1000 上的文生图（T2I）和图片编辑（I2I）示例。
-
-**Docker 镜像**（[Daily #6134](../sglang_custom_docker_images.md)）
-
-```text
-42.228.13.241:5000/hcu/base_env/sglang:1.0.0.dev0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261222-2204
-```
+MiniMax-H3-Image 是 MiniMax 推出的图像生成与编辑模型，支持根据文本描述生成图片（T2I），也支持按指令编辑参考图（I2I），例如在保留构图和背景的同时改变主体颜色。
 
 ## 模型列表
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | BF16 | [1.0.1](../sglang_custom_docker_images.md) | BW1000 | 64G | 1 | TP1 | 无要求 | [**`>_`**](#minimax-h3-image-bf16-sglang-101-bw1000-64g-1x-t2ii2i-tp1) |
+| [MiniMaxAI/MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | BF16 | [1.0.0](../sglang_custom_docker_images.md#minimax-h3-image) | BW1000 | 64G | 1 | TP1 | shca(sf_b090) | [**`>_`**](#minimax-h3-image-bf16-sglang-100-bw1000-64g-1x-t2ii2i-tp1) |
 
 ## 启动 Server
 
-### MiniMax-H3-Image BF16 SGLang 1.0.1 BW1000 64G 1x T2I/I2I TP1
+### MiniMax-H3-Image BF16 SGLang 1.0.0 BW1000 64G 1x T2I/I2I TP1
 
 T2I 和 I2I 共用一个服务。单卡启用 CPU 卸载，参考图编码使用 FP32，文本编码、DiT 和 VAE 解码使用 BF16。
 
