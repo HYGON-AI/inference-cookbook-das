@@ -77,7 +77,7 @@ vllm serve "$MODEL" \
 
 #### Decode（8 卡，DP8EP8）
 
-以下独立 Decode 命令在未配置 KV 传输时自动启用 FP8 KV、MTP3 和前缀缓存。启动后可在各 rank 的日志中查看 `GLM54 paged MTP3`。
+以下命令显式开启 MTP3 和前缀缓存，并使用 FP8 KV。直启 MTP3 的 `--max-num-seqs` 支持每个 DP rank 设为 1、2、3、4 或 16。
 
 ```bash
 vllm serve "$MODEL" \
