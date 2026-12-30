@@ -21,16 +21,10 @@ python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --n
 
 ## 启动命令
 
-将 `MODEL` 设为实际模型目录，选择下方一条命令启动服务。
-
-```bash
-export MODEL="/path/to/GLM-5.4-Channel-INT4-w4a8"
-```
-
 ### 单机 8 卡混合服务（IFB）
 
 ```bash
-vllm serve "$MODEL" \
+vllm serve /path/to/GLM-5.4-Channel-INT4-w4a8 \
   --served-model-name glm54 \
   -dp 8 \
   --enable-expert-parallel \
@@ -55,7 +49,7 @@ Prefill 和 Decode 的 KV 存储格式不同，DSA 索引也单独存储。当�
 #### Prefill（8 卡，CP8EP8）
 
 ```bash
-vllm serve "$MODEL" \
+vllm serve /path/to/GLM-5.4-Channel-INT4-w4a8 \
   --served-model-name glm54 \
   --prefill-context-parallel-size 8 \
   --enable-expert-parallel \
@@ -71,7 +65,7 @@ vllm serve "$MODEL" \
 以下命令显式开启 MTP3 和前缀缓存，并使用 FP8 KV。直启 MTP3 的 `--max-num-seqs` 支持每个 DP rank 设为 1、2、3、4 或 16。
 
 ```bash
-vllm serve "$MODEL" \
+vllm serve /path/to/GLM-5.4-Channel-INT4-w4a8 \
   --served-model-name glm54 \
   --api-server-count 1 \
   --data-parallel-size 8 \
