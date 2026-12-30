@@ -19,8 +19,6 @@ docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12
 
 在 8 卡容器内新建一个工作目录，将模型挂载或软链接到该目录下的 `GLM-5.4-Channel-INT4-w4a8`。在工作目录中安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/tree/proj_033_glm54_W4A8_FP8)，安装后保留 `adapter-das` 目录。
 
-请在 [Adapter #488](https://github.com/HYGON-AI/adapter-das/pull/488) 合入后执行以下安装命令。
-
 ```bash
 git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/vllm-plugin-das.git &&
 git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/adapter-das.git &&
