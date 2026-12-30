@@ -8,7 +8,7 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 
 | 模型权重 | 量化方式 | vLLM 镜像 | 推荐硬件 | 硬件显存 | 卡数 | 部署方式 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | -------- | -------- |
-| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | [0.33](../docker_images.md) | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
+| [Qwen/Qwen4-35B-A3B](https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B) | BF16 | 0.33 | BW1000 | 64G | 2 | IFB | [**`>_`**](#qwen4-35b-a3b-ifb-bw1000-2x-vllm-033) |
 | [hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors](https://modelscope.cn/models/hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors) | W8A8 | [0.33](#w8a8-bw-机器部署准备) | BW1100 | 96G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1100-1x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-bw-机器部署准备) | BW1000 | 64G | 1 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-1x-vllm-033) |
 |  | W8A8 | [0.33](#w8a8-bw-机器部署准备) | BW1000 | 64G | 2 | IFB | [**`>_`**](#hygonqwen4-35b-a3b-channel-int8-w8a8-compressed-tensors-ifb-bw1000-2x-vllm-033) |
@@ -22,7 +22,6 @@ Qwen4 系列模型面向长上下文推理与工具调用场景，支持 vLLM �
 
 ```bash
 vllm serve Qwen/Qwen4-35B-A3B \
-  --served-model-name Qwen4-35B-A3B \
   --tokenizer-mode qwen4 \
   --language-model-only \
   --trust-remote-code \
@@ -43,7 +42,7 @@ vllm serve Qwen/Qwen4-35B-A3B \
 
 ### W8A8 BW 机器部署准备
 
-BW1000 单卡 IFB、双卡 IFB（TP2）和 1P1D 部署使用 DFlash 投机解码，请下载 DMTP 权重 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)，并将启动命令中 `--speculative-config` 的 `model` 设置为容器内的权重路径。
+BW1000 单卡 IFB、双卡 IFB（TP1 + DP2）和 1P1D 部署使用 DFlash 投机解码。示例使用 DMTP 模型 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)。若已下载权重，请将 `--speculative-config` 中的 `model` 改为容器内的实际路径。
 
 按节点类型在宿主机上拉取 vLLM 0.33.0 镜像：
 
@@ -121,7 +120,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --enable-prefix-caching \
   --prefix-match-unit 64 \
   --enable-mamba-shared-prefix-checkpoint \
-  --speculative-config '{"method":"dflash","model":"/data/models/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --speculative-config '{"method":"dflash","model":"piggyshen/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
   --compilation-config '{
     "mode": 3,
     "cudagraph_mode": "FULL_AND_PIECEWISE",
@@ -162,7 +161,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --max-num-seqs 64 \
   --max-num-batched-tokens 10240 \
   --gpu-memory-utilization 0.95 \
-  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --speculative-config '{"method":"dflash","model":"piggyshen/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256],"max_cudagraph_capture_size":256}'
 ```
 
@@ -206,7 +205,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --enable-prefix-caching \
   --prefix-match-unit 32 \
   --enable-mamba-shared-prefix-checkpoint \
-  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --speculative-config '{"method":"dflash","model":"piggyshen/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_producer","kv_connector_extra_config":{"mooncake_protocol":"hip"}}'
 ```
 
@@ -242,7 +241,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --enable-prefix-caching \
   --prefix-match-unit 32 \
   --enable-mamba-shared-prefix-checkpoint \
-  --speculative-config '{"method":"dflash","model":"Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --speculative-config '{"method":"dflash","model":"piggyshen/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
   --compilation-config '{"mode":3,"cudagraph_mode":"FULL_AND_PIECEWISE","cudagraph_capture_sizes":[4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256],"max_cudagraph_capture_size":256}' \
   --gpu-memory-utilization 0.95 \
   --kv-transfer-config '{"kv_connector":"MooncakeConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"mooncake_protocol":"hip"}}'
@@ -271,7 +270,7 @@ python3 -u "<vllm_plugin_das_dir>/examples/disaggregated_serving_mooncake/moonca
 
 SlimQuant 使用镜像自带插件，可直接启动。**仅 compressed-tensors 需要以下两步。**
 
-1. 下载 [DMTP 权重](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp) 并挂载到容器内的 `/data/models/Qwen4_35B_A3B_dmtp`。若挂载路径不同，请同步修改 `--speculative-config` 中的 `model`。
+1. DFlash 使用 DMTP 模型 [piggyshen/Qwen4_35B_A3B_dmtp](https://www.modelscope.cn/models/piggyshen/Qwen4_35B_A3B_dmtp)。若已下载权重，请将 `--speculative-config` 中的 `model` 改为容器内的实际路径。
 2. 在容器内从 [vllm-plugin-das 的 W8A8 INT8 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_W8A8_INT8) 构建并重装插件。该分支已合入 [PR #786](https://github.com/HYGON-AI/vllm-plugin-das/pull/786)。
 
 ```bash
@@ -313,7 +312,7 @@ vllm serve hygon/Qwen4-35B-A3B-Channel-INT8-w8a8-compressed-tensors \
   --max-num-seqs 64 \
   --max-num-batched-tokens 16384 \
   --enable-prefix-caching \
-  --speculative-config '{"method":"dflash","model":"/data/models/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
+  --speculative-config '{"method":"dflash","model":"piggyshen/Qwen4_35B_A3B_dmtp","num_speculative_tokens":3}' \
   --compilation-config '{
     "mode": 3,
     "cudagraph_mode": "FULL_AND_PIECEWISE",
@@ -375,6 +374,8 @@ curl -fsS http://127.0.0.1:8000/v1/chat/completions \
 模型列表中出现 `qwen4` 且 `choices[0].message.content` 包含回答，即验证通过。
 
 ### IFB
+
+以下示例使用 BF16 服务名 `Qwen/Qwen4-35B-A3B`。调用 W8A8 IFB 服务时，将请求中的 `model` 改为 `qwen4`。
 
 ```python
 from openai import OpenAI
