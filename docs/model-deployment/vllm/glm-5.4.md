@@ -32,7 +32,10 @@ python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --n
   ./vllm-plugin-das/adapter_extension -e ./adapter-das/packaging/hcu-adapter
 ```
 
-在终端一预加载权重，看到 `Weight cache daemon READY` 后保持运行。同一模型、卡序和 08 布局的常驻权重已就绪时，跳过此步。
+预加载和推理服务需使用相同的系统用户、临时目录和可见卡顺序。使用默认 IPC 目录时，两个终端均无需设置 `GLM54_IPC_DIR`。自定义目录须使用绝对路径，归当前用户所有，权限为 `0700`，且不能是符号链接。
+
+- **复用已有权重**时，确认模型、卡序和 08 布局一致，运行 `curl -fsS http://127.0.0.1:8053/health` 确认预加载服务就绪，再跳过下方命令。健康检查通过后，仍需核对预加载使用的 IPC 目录。
+- **首次预加载**时，在终端一运行下方命令。看到 `Weight cache daemon READY` 后保持运行。
 
 ```bash
 MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/preload.sh
@@ -40,10 +43,12 @@ MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/pre
 
 ## 启动命令
 
-在同一容器的终端二设置与预加载一致的模型路径，按部署方式选择一条启动命令。
+在同一容器的终端二设置与预加载一致的模型路径。若终端一指定了 `GLM54_IPC_DIR`，启动 Prefill、Decode 或 IFB 前，务必在终端二导出相同的绝对路径。否则服务会在默认目录查找 socket，无法绑定已加载的权重。
 
 ```bash
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
+# 仅使用自定义 IPC 目录时，取消下一行注释并替换为预加载时的实际路径
+# export GLM54_IPC_DIR="/path/to/your/ipc-dir"
 ```
 
 ### PD 两端独立起服示例
@@ -113,6 +118,12 @@ vllm serve "$MODEL" \
 curl -sS http://127.0.0.1:8000/v1/completions \
   -H 'Content-Type: application/json' \
   -d '{"model":"glm54","prompt":"The capital of France is","temperature":0,"max_tokens":16}'
+```
+
+单次请求只能检查一个 DP rank。验证 **8 卡 IFB** 时，请在服务空闲时从工作目录运行以下命令。脚本向 rank 0–7 分别发送相同的贪心请求，比较原始 token ID 并检查异常的 `[gMASK]` 输出。逐卡一致时会打印 `Greedy token IDs match across all eight DP ranks`，随后继续检查混批、流式与非流式响应、工具调用和 MTP 指标。请等脚本正常退出。
+
+```bash
+python3 adapter-das/examples/glm5.4-w4a8/check_ifb.py --base http://127.0.0.1:8000
 ```
 
 以下示例仅验证上方独立 Decode 实例的本地前缀缓存。DP8EP8 各 rank 独立缓存前缀。将相同请求发往同一 rank，下面两次的 `cached_tokens` 应依次为 0 和 512。
