@@ -19,15 +19,11 @@ docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12
 
 在容器内选择一个可写的空目录，将模型挂载或软链接到该目录下的 `GLM-5.4-Channel-INT4-w4a8`。两个终端都从这个工作目录执行命令，保持可见卡顺序一致。分别部署 Prefill 和 Decode 时，两端各在自己的 8 卡容器中执行以下步骤。
 
-在终端一安装 [Plugin #850](https://github.com/HYGON-AI/vllm-plugin-das/pull/850) 和 [Adapter #465](https://github.com/HYGON-AI/adapter-das/pull/465)。安装完成后保留 `adapter-das` 目录。
+在终端一从 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/tree/proj_033_glm54_W4A8_FP8) 的 `proj_033_glm54_W4A8_FP8` 分支安装配套版本。安装后保留 `adapter-das` 目录，后续预加载和验证会用到其中的脚本。
 
 ```bash
-git init vllm-plugin-das &&
-git -C vllm-plugin-das fetch --depth 1 https://github.com/HYGON-AI/vllm-plugin-das.git refs/pull/850/head &&
-git -C vllm-plugin-das checkout --detach FETCH_HEAD &&
-git init adapter-das &&
-git -C adapter-das fetch --depth 1 https://github.com/HYGON-AI/adapter-das.git refs/pull/465/head &&
-git -C adapter-das checkout --detach FETCH_HEAD &&
+git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/vllm-plugin-das.git &&
+git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/adapter-das.git &&
 python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --no-deps \
   ./vllm-plugin-das/adapter_extension -e ./adapter-das/packaging/hcu-adapter
 ```
