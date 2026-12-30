@@ -52,12 +52,12 @@ BW1000 单卡 IFB、双卡 IFB（TP2）和 1P1D 部署使用 DFlash 投机解码
 | 811 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-sf_b090-20261224-2223` |
 | 其他 | `docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261224-2223` |
 
-启动服务前，在每个运行 vLLM 的容器内拉取 [vllm-plugin-das 的 proj_033_qwen4_35B_A3B_FP8_W4A8 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_FP8_W4A8)，从 `adapter_extension` 构建 wheel。构建成功后，先卸载旧插件，再用 `--no-deps` 安装新插件，保留镜像中的依赖版本。若 P、D 使用不同容器，请在两边分别执行。
+启动服务前，在每个运行 vLLM 的容器内拉取 [vllm-plugin-das 的 W8A8 INT8 分支](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_qwen4_35B_A3B_W8A8_INT8)，从 `adapter_extension` 构建 wheel。构建成功后，先卸载旧插件，再用 `--no-deps` 安装新插件，保留镜像中的依赖版本。若 P、D 使用不同容器，请在两边分别执行。
 
 ```bash
 (
   set -e
-  git clone --single-branch --branch proj_033_qwen4_35B_A3B_FP8_W4A8 \
+  git clone --single-branch --branch proj_033_qwen4_35B_A3B_W8A8_INT8 \
     https://github.com/HYGON-AI/vllm-plugin-das.git
   cd vllm-plugin-das
   python3 -m pip wheel --no-deps --no-build-isolation \
