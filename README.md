@@ -844,13 +844,22 @@
   </tbody>
   <tbody>
     <tr>
-      <td align="center"><img src="assets/sand.ai.png" height="24" alt=""/><br/>Sand.ai</td>
+      <td rowspan="3" align="center"><img src="assets/sand.ai.png" height="24" alt=""/><br/>Sand.ai</td>
+      <td>MAGI-2</td>
+      <td>PyTorch</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/diffusion/magi-2/MAGI-2.md">✅</a></td>
+      <td align="center">-</td>
+    </tr>
+    <tr></tr>
+    <tr>
       <td>MAGI-2-preview</td>
       <td>PyTorch</td>
-      <td align="center">🚧</td>
+      <td align="center">-</td>
       <td align="center">-</td>
       <td align="center"><a href="docs/model-deployment/diffusion/magi-2-preview/MAGI-2-preview.md">✅</a></td>
-      <td align="center">🚧</td>
+      <td align="center">-</td>
     </tr>
   </tbody>
   <tbody>
