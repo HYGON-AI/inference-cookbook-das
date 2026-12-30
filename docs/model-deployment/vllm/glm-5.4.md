@@ -2,13 +2,13 @@
 
 ## 模型简介
 
-[GLM-5.4](https://www.modelscope.cn/models/ZhipuAI/GLM-5.4) 的 Channel INT4 W4A8 文本模型采用 PD 分离时，Prefill 和 Decode 各用 8 张卡，共 16 张卡。单机 8 卡混合服务使用 **DP8EP8 (IFB)**。
+[GLM-5.4](https://www.modelscope.cn/models/ZhipuAI/GLM-5.4) 的 Channel INT4 W4A8 文本模型可用 **DP8EP8 (IFB)** 部署单机 8 卡混合服务。本文还提供 Prefill 和 Decode 各自的 8 卡起服示例。两端独立运行，尚未完成 16 卡端到端 PD 联调。
 
 ## 模型列表
 
 | 模型 | 量化方式 | 框架版本 | 硬件型号 | 显存容量 | 卡数 | 部署方式 | 网卡型号 | 启动命令 |
 | -------- | -------- | --------- | -------- | --- | ---- | --- | --- | -------- |
-| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 16卡(PD分离) | prefill (CP8EP8)<br>decode (DP8EP8) | mlx | [**`>_`**](#pdglm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-16x-cp8ep8dp8ep8-mlx) |
+| GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8+8 卡（独立起服） | prefill (CP8EP8)<br>decode (DP8EP8) | mlx | [**`>_`**](#pd-两端独立起服示例) |
 |  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8卡 | DP8EP8 (IFB) | mlx | [**`>_`**](#glm-54-channel-int4-w4a8-int4-w4a8-vllm-0330-bw1100-96g-8x-dp8ep8-mlx) |
 
 ## 部署准备
@@ -17,7 +17,7 @@
 docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261223-2223
 ```
 
-在容器内选择一个可写的空目录，将模型挂载或软链接到该目录下的 `GLM-5.4-Channel-INT4-w4a8`。两个终端都从这个工作目录执行命令，保持可见卡顺序一致。PD 分离部署时，两端各在自己的 8 卡容器中执行以下步骤。
+在容器内选择一个可写的空目录，将模型挂载或软链接到该目录下的 `GLM-5.4-Channel-INT4-w4a8`。两个终端都从这个工作目录执行命令，保持可见卡顺序一致。分别部署 Prefill 和 Decode 时，两端各在自己的 8 卡容器中执行以下步骤。
 
 在终端一安装 [Plugin #850](https://github.com/HYGON-AI/vllm-plugin-das/pull/850) 和 [Adapter #465](https://github.com/HYGON-AI/adapter-das/pull/465)。安装完成后保留 `adapter-das` 目录。
 
@@ -46,9 +46,13 @@ MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/pre
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
 ```
 
-### PD(GLM-5.4-Channel-INT4-w4a8 INT4 W4A8 vLLM 0.33.0 BW1100 96G 16x CP8EP8/DP8EP8 mlx)
+### PD 两端独立起服示例
 
-两端分别起服，请求路由与 KV 传输需另行配置。
+以下两个实例各自处理请求。当前示例不提供跨实例请求路由或 KV 传输。需要在同一服务中完成提示词处理和生成时，请使用下方的 8 卡 IFB 命令。
+
+两端都按每个 token 640 字节分配缓存，但 Prefill C4 和 Decode 主模型分别按 612 和 576 字节连续存储，DSA 索引也各自独立分配。仅复制 vLLM 注册的 KV 块无法恢复完整历史。端到端部署还需适配 KV 格式转换、DSA 索引迁移，并验证 MTP 预测层的历史恢复。
+
+请勿设置 `--kv-transfer-config` 或 `--kv-offloading-size`。Adapter 会拒绝通用 KV 传输和卸载配置。专用的 `Glm54DecodeBenchConnector` 仅用于 Decode 零历史压测。
 
 #### Prefill（8 卡，CP8EP8）
 
@@ -66,7 +70,7 @@ vllm serve "$MODEL" \
 
 #### Decode（8 卡，DP8EP8）
 
-以下配置自动启用 FP8 KV、MTP3 和前缀缓存。启动后可在各 rank 的日志中查看 `GLM54 paged MTP3`。
+以下独立 Decode 命令在未配置 KV 传输时自动启用 FP8 KV、MTP3 和前缀缓存。启动后可在各 rank 的日志中查看 `GLM54 paged MTP3`。
 
 ```bash
 vllm serve "$MODEL" \
@@ -103,7 +107,7 @@ vllm serve "$MODEL" \
 
 ## API 调用
 
-在新终端验证在线生成。测试 Prefill 时将 `max_tokens` 设为 1。
+在目标实例所在容器的新终端验证在线生成。测试 Prefill 时将 `max_tokens` 设为 1。
 
 ```bash
 curl -sS http://127.0.0.1:8000/v1/completions \
@@ -111,7 +115,7 @@ curl -sS http://127.0.0.1:8000/v1/completions \
   -d '{"model":"glm54","prompt":"The capital of France is","temperature":0,"max_tokens":16}'
 ```
 
-以下示例使用上方的 Decode 命令。DP8EP8 各 rank 独立缓存前缀。将相同请求发往同一 rank，下面两次的 `cached_tokens` 应依次为 0 和 512。
+以下示例仅验证上方独立 Decode 实例的本地前缀缓存。DP8EP8 各 rank 独立缓存前缀。将相同请求发往同一 rank，下面两次的 `cached_tokens` 应依次为 0 和 512。
 
 ```bash
 python3 - <<'PY'
