@@ -11,27 +11,20 @@
 | GLM-5.4-Channel-INT4-w4a8 | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8+8 卡（独立起服） | prefill (CP8EP8)<br>decode (DP8EP8) | mlx | [**`>_`**](#pd-两端独立起服示例) |
 |  | INT4 W4A8 | 0.33.0 | BW1100 | 96G | 8卡 | DP8EP8 (IFB) | mlx | [**`>_`**](#单机-8-卡混合服务ifb) |
 
-## 部署准备
+## 安装 Plugin 和 Adapter
 
 ```bash
-docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261223-2223
-```
-
-在 8 卡容器内新建一个工作目录，将模型挂载或软链接到该目录下的 `GLM-5.4-Channel-INT4-w4a8`。在工作目录中安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/tree/proj_033_glm54_W4A8_FP8)，安装后保留 `adapter-das` 目录。
-
-```bash
-git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/vllm-plugin-das.git &&
-git clone --depth 1 --branch proj_033_glm54_W4A8_FP8 https://github.com/HYGON-AI/adapter-das.git &&
 python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --no-deps \
-  ./vllm-plugin-das/adapter_extension -e ./adapter-das/packaging/hcu-adapter
+  "git+https://github.com/HYGON-AI/vllm-plugin-das.git@proj_033_glm54_W4A8_FP8#subdirectory=adapter_extension" \
+  "git+https://github.com/HYGON-AI/adapter-das.git@proj_033_glm54_W4A8_FP8#subdirectory=packaging/hcu-adapter"
 ```
 
 ## 启动命令
 
-在同一工作目录设置模型路径，选择一条命令启动服务。服务启动时直接从模型目录读取权重。
+将 `MODEL` 设为实际模型目录，选择下方一条命令启动服务。
 
 ```bash
-export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
+export MODEL="/path/to/GLM-5.4-Channel-INT4-w4a8"
 ```
 
 ### 单机 8 卡混合服务（IFB）
@@ -95,7 +88,7 @@ vllm serve "$MODEL" \
 
 ## API 调用
 
-在目标实例所在容器的新终端验证在线生成。测试 Prefill 时将 `max_tokens` 设为 1。
+另开终端验证在线生成。测试 Prefill 时将 `max_tokens` 设为 1。
 
 ```bash
 curl -sS http://127.0.0.1:8000/v1/completions \
@@ -103,10 +96,10 @@ curl -sS http://127.0.0.1:8000/v1/completions \
   -d '{"model":"glm54","prompt":"The capital of France is","temperature":0,"max_tokens":16}'
 ```
 
-单次请求只覆盖一个 DP rank。验证 **8 卡 IFB** 时，在服务空闲时从工作目录运行以下命令，逐卡对比 token ID、排查 `[gMASK]` 异常，并检查混批、工具调用和 MTP 指标。
+单次请求只覆盖一个 DP rank。验证 **8 卡 IFB** 时，下载 [check_ifb.py](https://github.com/HYGON-AI/adapter-das/blob/proj_033_glm54_W4A8_FP8/examples/glm5.4-w4a8/check_ifb.py)，在服务空闲时运行。脚本会逐卡对比 token ID、排查 `[gMASK]` 异常，并检查混批、工具调用和 MTP 指标。
 
 ```bash
-python3 adapter-das/examples/glm5.4-w4a8/check_ifb.py --base http://127.0.0.1:8000
+python3 check_ifb.py
 ```
 
 以下示例仅验证上方独立 Decode 实例的本地前缀缓存。DP8EP8 各 rank 独立缓存前缀。将相同请求发往同一 rank，下面两次的 `cached_tokens` 应依次为 0 和 512。
