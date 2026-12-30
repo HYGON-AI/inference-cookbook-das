@@ -1,0 +1,3 @@
+[vllm.general_plugins]
+hy4_tp8 = hy4_tp8_plugin:register
+hy4_tp8_graph = hy4_tp8_graph:register
