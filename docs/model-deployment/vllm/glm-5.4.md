@@ -14,22 +14,25 @@
 ## 部署准备
 
 ```bash
-docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261227-2226
+docker pull 10.16.1.152:5000/hcu/base_env/vllm:0.33.0-ubuntu22.04-dtk2610-py3.12-20261223-2223
 ```
 
-安装配套的 [Plugin](https://github.com/HYGON-AI/vllm-plugin-das/tree/proj_033_glm54_W4A8_FP8) 和 [Adapter](https://github.com/HYGON-AI/adapter-das/pull/465)。
+在容器内选择一个可写的空目录，将模型挂载或软链接到该目录下的 `GLM-5.4-Channel-INT4-w4a8`。两个终端都从这个工作目录执行命令，保持可见卡顺序一致。PD 分离部署时，两端各在自己的 8 卡容器中执行以下步骤。
+
+在终端一安装 [Plugin #850](https://github.com/HYGON-AI/vllm-plugin-das/pull/850) 和 [Adapter #465](https://github.com/HYGON-AI/adapter-das/pull/465)。安装完成后保留 `adapter-das` 目录。
 
 ```bash
+git init vllm-plugin-das &&
+git -C vllm-plugin-das fetch --depth 1 https://github.com/HYGON-AI/vllm-plugin-das.git refs/pull/850/head &&
+git -C vllm-plugin-das checkout --detach FETCH_HEAD &&
+git init adapter-das &&
+git -C adapter-das fetch --depth 1 https://github.com/HYGON-AI/adapter-das.git refs/pull/465/head &&
+git -C adapter-das checkout --detach FETCH_HEAD &&
 python3 -m pip install --force-reinstall --no-cache-dir --no-build-isolation --no-deps \
-  'git+https://github.com/HYGON-AI/vllm-plugin-das.git@proj_033_glm54_W4A8_FP8#subdirectory=adapter_extension'
-
-git clone --no-checkout --depth 1 https://github.com/HYGON-AI/adapter-das.git
-git -C adapter-das fetch --depth 1 origin refs/pull/465/head
-git -C adapter-das checkout --detach FETCH_HEAD
-python3 -m pip install --no-build-isolation --no-deps -e ./adapter-das/packaging/hcu-adapter
+  ./vllm-plugin-das/adapter_extension -e ./adapter-das/packaging/hcu-adapter
 ```
 
-在终端一预加载权重，看到 `Weight cache daemon READY` 后保持运行。
+在终端一预加载权重，看到 `Weight cache daemon READY` 后保持运行。同一模型、卡序和 08 布局的常驻权重已就绪时，跳过此步。
 
 ```bash
 MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/preload.sh
@@ -37,7 +40,7 @@ MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8" bash adapter-das/examples/glm5.4-w4a8/pre
 
 ## 启动命令
 
-在终端二设置模型路径，按部署方式选择启动命令。
+在同一容器的终端二设置与预加载一致的模型路径，按部署方式选择一条启动命令。
 
 ```bash
 export MODEL="$PWD/GLM-5.4-Channel-INT4-w4a8"
@@ -62,6 +65,8 @@ vllm serve "$MODEL" \
 ```
 
 #### Decode（8 卡，DP8EP8）
+
+以下配置自动启用 FP8 KV、MTP3 和前缀缓存。启动后可在各 rank 的日志中查看 `GLM54 paged MTP3`。
 
 ```bash
 vllm serve "$MODEL" \
