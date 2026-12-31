@@ -1,5 +1,6 @@
 | 框架 | 版本号 | 适用硬件 | 网卡类型 | 支持的模型 | 推荐镜像 |
 | --- | --- | --- | --- | --- | --- |
+| SGLang | 1.0.0 | BW1100 | mlx | [hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1214-Channel-FP8-w8a8) | 待发布 |
 | SGLang | 0.5.18 | BW1100 | mlx | [hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8](https://modelscope.cn/models/hygon/DeepSeek-V4.1-Flash-1017-Channel-FP8-w8a8) | `docker pull harbor.sourcefind.cn:5443/hcu/admin/base/custom:sglang0.5.18-ubuntu22.04-dtk26041-py3.10-20261218-1237-dpskv4.1-flash-1017-fp8` |
 | SGLang | 0.5.18 | YH32 | mlx | [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8) | `docker pull harbor.sourcefind.cn:5443/hcu/admin/base/custom:sglang0.5.18-ubuntu22.04-dtk26041-py3.10-20261210-1421-glm53-flash` |
 | SGLang | 0.5.18 | BW1100 | mlx | [hygon/GLM-5.3-Flash-Channel-FP8-w8a8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-Channel-FP8-w8a8)<br>[hygon/GLM-5.3-Flash-W8A8-INT8](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-W8A8-INT8)<br>[hygon/GLM-5.3-Flash-W4A8-INT4](https://www.modelscope.cn/models/hygon/GLM-5.3-Flash-W4A8-INT4) | `docker pull harbor.sourcefind.cn:5443/hcu/admin/base/custom:sglang0.5.18-ubuntu22.04-dtk26041-py3.10-20261210-1421-glm53-flash` |
