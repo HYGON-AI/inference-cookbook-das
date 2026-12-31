@@ -42,28 +42,13 @@ python3 -m pip install --no-deps --force-reinstall \
 
 P 使用 2 台节点，每台 8 卡。D 使用 1 台节点、4 卡。将 `<P0_IP>`、`<P1_IP>` 和 `<D_IP>` 替换为各节点的通信 IP。P、D 使用默认端口 `8000`，Proxy 在 D 节点监听 `127.0.0.1:8001`。
 
-#### P 节点准备
-
-P0、P1 各独占一台节点。每台 P 的 Engram 表约占 118 GiB 共享主存，`/dev/shm` 还需为进程间通信预留空间。
-
-启动前，请管理员在 **P0、P1 宿主机** 上分别记录驱动参数的原值，并确认设为 `Y`，避免 Engram 主存注册失败。D 节点无需设置。
-
-```bash
-param=/sys/module/hycu/parameters/no_system_mem_limit
-cat "$param"
-if [ "$(cat "$param")" = N ]; then
-  printf 'Y
-' | sudo tee "$param"
-fi
-cat "$param"
-```
-
-确认两台宿主机均返回 `Y` 后，在对应容器内启动服务。
+Engram 表约 118 GiB。请为每个 P 节点预留足够的主存和至少 118 GiB 的 `/dev/shm` 空间。
 
 #### P0
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
+printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 export HCU_AITER_AR=1
 export AITER_AR_MAX_SIZE_MB=8
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
@@ -99,6 +84,7 @@ vllm serve /model \
 
 ```bash
 export VLLM_USE_MODELSCOPE=1
+printf 'Y\n' > /sys/module/hycu/parameters/no_system_mem_limit
 export HCU_AITER_AR=1
 export AITER_AR_MAX_SIZE_MB=8
 export VLLM_MOONCAKE_BOOTSTRAP_PORT=18621
@@ -267,13 +253,3 @@ PY
 ```
 
 </details>
-
-## 恢复 P 节点设置
-
-停止服务并确认所有 P worker 退出后，请管理员仅在原值为 `N` 的 P 宿主机上执行以下命令，确认恢复为 `N`。
-
-```bash
-printf 'N
-' | sudo tee /sys/module/hycu/parameters/no_system_mem_limit
-cat /sys/module/hycu/parameters/no_system_mem_limit
-```
