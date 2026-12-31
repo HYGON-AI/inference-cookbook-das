@@ -464,7 +464,16 @@
   </tbody>
   <tbody>
     <tr>
-      <td rowspan="9" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png" height="40" alt=""/><br/>Tencent</td>
+      <td rowspan="11" align="center"><img src="https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/Lp3m-XLpjQGwBItlvn69q.png" height="40" alt=""/><br/>Tencent</td>
+      <td>Hy4.1 Flash</td>
+      <td>vLLM</td>
+      <td align="center">-</td>
+      <td align="center">-</td>
+      <td align="center"><a href="docs/model-deployment/vllm/hy4.1-flash.md">✅</a></td>
+      <td align="center">-</td>
+    </tr>
+    <tr></tr>
+    <tr>
       <td rowspan="3">Hy4</td>
       <td>vLLM</td>
       <td align="center">-</td>
